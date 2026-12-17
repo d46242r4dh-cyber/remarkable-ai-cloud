@@ -142,16 +142,19 @@ export class LiveBridge {
     });
     found.sort((a, b) => a.page - b.page);
     let answered = 0;
+    let fresh = 0;
     for (const read of found) {
       // Reply pages added earlier in this pass moved the later pages down.
       const cmd = this.insertedPages > 0 ? { ...read, page: read.page + this.insertedPages } : read;
       const key = commandKey(id, cmd.page, cmd.kind, cmd.question);
       if (alreadyHandled(handled, key, cmd.page, cmd.kind, cmd.question)) continue;
+      fresh++;
       const outcome = await this.apply(id, name, cmd, key, signal);
       if (outcome === 'answered') answered++;
       (this.state.handled[id] ??= []).push({ key, page: cmd.page, kind: cmd.kind, question: cmd.question.slice(0, 300), outcome, at: this.now().toISOString() });
       this.o.store.save(this.state);
     }
+    this.log(`Read "${name}": ${found.length} command(s) seen, ${fresh} new.`);
     return answered;
   }
 

@@ -80,6 +80,12 @@ async function main(): Promise<number> {
   if (command === 'status') {
     const s = store.load();
     const all = await tablet.listAll();
+    const recent = all.filter((e) => e.kind === 'notebook').sort((a, b) => b.modified.localeCompare(a.modified)).slice(0, 5);
+    for (const n of recent) {
+      const d = s.docs[n.id];
+      const h = s.handled[n.id] ?? [];
+      log(`Notebook ${n.id.slice(0, 4)}: changed ${n.modified}; ${!d ? 'not seen yet' : d.processed === n.modified ? 'read at this version' : d.seen === n.modified ? 'waiting to be read' : 'change not seen yet'}; handled ${h.length}${h.length ? ` (last ${h[h.length - 1]!.kind} p${h[h.length - 1]!.page} ${h[h.length - 1]!.outcome} ${h[h.length - 1]!.at})` : ''}`);
+    }
     log(`Cloud: ${all.filter((e) => e.kind === 'notebook').length} notebooks. AI is ${s.locked ? 'LOCKED' : 'on'}. Replies waiting: ${s.pending.length}. Commands handled so far: ${Object.values(s.handled).flat().length}.`);
     return 0;
   }
