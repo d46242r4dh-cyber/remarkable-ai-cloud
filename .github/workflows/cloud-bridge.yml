@@ -60,6 +60,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           BRIDGE_SECRET: ${{ secrets.BRIDGE_SECRET }}
           BRIDGE_MODELS: ${{ vars.BRIDGE_MODELS }}
+          BRIDGE_REPLY: ${{ vars.BRIDGE_REPLY }}
           REMARKABLE_CODE: ${{ inputs.code }}
           ACTION: ${{ inputs.action || 'run' }}
           BRIDGE_MINUTES: ${{ github.event.repository.private && '0' || '340' }}

@@ -8,7 +8,7 @@
 //
 // Settings (environment): GEMINI_API_KEY (required), BRIDGE_SECRET (vault key; defaults to the
 // Gemini key), BRIDGE_DATA (folder, default .cloud-data), BRIDGE_MINUTES, BRIDGE_INTERVAL (seconds),
-// BRIDGE_MODELS (comma list), REMARKABLE_CODE (connect only).
+// BRIDGE_MODELS (comma list), BRIDGE_REPLY (pdf = always reply as a separate PDF), REMARKABLE_CODE (connect only).
 //
 // The run's log may be public (a public repository's Actions logs are), so it never prints
 // notebook names, questions or answers: quoted text in log lines is replaced by "…".
@@ -86,7 +86,7 @@ async function main(): Promise<number> {
   if (command !== 'run') { log(`Unknown command ${command}. Use connect, run, lock, unlock or status.`); return 1; }
 
   const reader = createGeminiReader({ apiKey, models: models.length ? models : DEFAULT_MODELS });
-  const bridge = new LiveBridge({ tablet, reader, store, log });
+  const bridge = new LiveBridge({ tablet, reader, store, log, inNotebook: env('BRIDGE_REPLY').toLowerCase() !== 'pdf' });
   const minutes = Math.max(0, Number(env('BRIDGE_MINUTES') || '0'));
   const intervalMs = Math.max(10, Number(env('BRIDGE_INTERVAL') || '30')) * 1000;
   const stopAt = Date.now() + minutes * 60_000;

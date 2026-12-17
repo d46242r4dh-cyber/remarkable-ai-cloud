@@ -2,11 +2,11 @@
 // student stops writing in it, answers new ANSWER commands and uploads each reply as a new PDF.
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import type { TabletClient } from './usb.ts';
-import type { FoundCommand, NotebookReader } from './reader.ts';
+import type { AnswerBlock, FoundCommand, NotebookReader } from './reader.ts';
 import { ReaderError } from './reader.ts';
 import type { HandledRecord, LiveState, StateFile } from './state.ts';
 import { alreadyHandled, commandKey, memoryNotes, remember, searchIndex } from './state.ts';
-import { renderDocument, renderReply, replyTitle } from './render.ts';
+import { fitsTextPage, renderDocument, renderReply, replyLabel, replyParagraphs, replyTitle } from './render.ts';
 
 export interface LoopOptions {
   readonly tablet: TabletClient;
@@ -20,6 +20,8 @@ export interface LoopOptions {
   readonly now?: () => Date;
   /** Least time between two AI requests (the free tier allows about 5 a minute). */
   readonly minReadGapMs?: number;
+  /** false: never write into the notebook, always send a PDF (default: write when the tablet client can). */
+  readonly inNotebook?: boolean;
 }
 
 /** Sent with each request only while the optional automatic mode is on. */
@@ -38,6 +40,8 @@ export class LiveBridge {
   private pauseMs = 0;
 
   private readonly o: LoopOptions;
+  /** Reply pages added to the notebook being processed (cloud bridge). */
+  private insertedPages = 0;
 
   constructor(o: LoopOptions) {
     this.o = o;
@@ -88,15 +92,22 @@ export class LiveBridge {
 
     for (const n of notebooks) {
       const d = this.state.docs[n.id] ??= { seen: n.modified, seenAt: t, processed: '' };
-      if (d.seen !== n.modified) { d.seen = n.modified; d.seenAt = t; this.o.store.save(this.state); continue; }
+      if (d.seen !== n.modified) {
+        // The change right after the bridge added its own reply page is that page arriving, not new writing.
+        if (d.selfWriteAt !== undefined && t - d.selfWriteAt < 90_000) d.processed = n.modified;
+        delete d.selfWriteAt;
+        d.seen = n.modified; d.seenAt = t; this.o.store.save(this.state); continue;
+      }
       if (d.processed === n.modified || t - d.seenAt < this.settleMs) continue;
       if (t < this.pausedUntil) break;
       if (t - this.lastReadAt < (this.o.minReadGapMs ?? 13_000)) break; // the rest waits for the next pass
       this.lastReadAt = t;
       try {
         read++;
+        this.insertedPages = 0;
         answered += await this.processNotebook(n.id, n.name, signal);
         d.processed = n.modified;
+        if (this.insertedPages > 0) d.selfWriteAt = this.now().getTime();
         this.o.store.save(this.state);
         this.pauseMs = 0;
       } catch (e) {
@@ -131,7 +142,9 @@ export class LiveBridge {
     });
     found.sort((a, b) => a.page - b.page);
     let answered = 0;
-    for (const cmd of found) {
+    for (const read of found) {
+      // Reply pages added earlier in this pass moved the later pages down.
+      const cmd = this.insertedPages > 0 ? { ...read, page: read.page + this.insertedPages } : read;
       const key = commandKey(id, cmd.page, cmd.kind, cmd.question);
       if (alreadyHandled(handled, key, cmd.page, cmd.kind, cmd.question)) continue;
       const outcome = await this.apply(id, name, cmd, key, signal);
@@ -151,6 +164,7 @@ export class LiveBridge {
       const exam = this.state.examKeys[id];
       if (!exam) { this.log(`ANSWER KEY in "${name}" p${cmd.page}: no practice exam from this notebook yet.`); return 'no-exam'; }
       const title = replyTitle({ kind: 'ANSWER_KEY', page: exam.page, title: exam.title }, now, true);
+      if (await this.writeIntoNotebook(id, name, cmd.page, replyLabel(cmd, true), '', exam.blocks, signal)) return 'answered';
       await this.queue(key, title, renderDocument({ title, question: '', questionLabel: '', blocks: exam.blocks }, key, this.o.reader.name), signal);
       this.log(`Sent the exam key in "${name}": ${title}`);
       return 'answered';
@@ -164,7 +178,9 @@ export class LiveBridge {
           ? [{ type: 'paragraph' as const, text: 'No matches in the other notebooks read so far.' }]
           : others.map((h) => ({ type: 'paragraph' as const, text: `${h.notebook}, page ${h.page}: ${h.topics}` })))] };
     }
-    await this.queue(key, title, renderReply(reply, key, now, this.o.reader.name), signal);
+    if (!await this.writeIntoNotebook(id, name, cmd.page, replyLabel(cmd), cmd.question, reply.blocks, signal)) {
+      await this.queue(key, title, renderReply(reply, key, now, this.o.reader.name), signal);
+    }
     remember(this.state.memory, cmd.topic, cmd.mistakes, cmd.mode === 'check', now.toISOString());
     if ((cmd.kind === 'PRACTICE_EXAM' || cmd.kind === 'PRACTICE') && cmd.keyBlocks) {
       this.state.examKeys[id] = { page: cmd.page, title: cmd.title, blocks: cmd.keyBlocks, at: now.toISOString() };
@@ -172,6 +188,33 @@ export class LiveBridge {
     }
     this.log(`Answered "${name}" p${cmd.page}: ${title}`);
     return 'answered';
+  }
+
+  /**
+   * Cloud bridge: adds the reply as a typed page right after the question's page. Returns false
+   * (so the reply goes out as a PDF instead) when the tablet client cannot, the reply has a
+   * graph or figure, or the write fails.
+   */
+  private async writeIntoNotebook(id: string, name: string, page: number, label: string, question: string, blocks: readonly AnswerBlock[], signal?: AbortSignal): Promise<boolean> {
+    if (!this.o.tablet.appendTextPage || this.o.inNotebook === false || !fitsTextPage(blocks)) return false;
+    try {
+      await this.o.tablet.appendTextPage(id, page, replyParagraphs(label, question, blocks), signal);
+    } catch (e) {
+      if (signal?.aborted) throw e;
+      this.log(`Could not add the reply page to "${name}" (${(e as Error).message}); sending a PDF instead.`);
+      return false;
+    }
+    // Pages after the new one moved down by one: keep the records of handled commands on their pages.
+    for (const h of this.state.handled[id] ?? []) {
+      if (h.page > page) { (h as { page: number }).page = h.page + 1; (h as { key: string }).key = commandKey(id, h.page, h.kind, h.question); }
+    }
+    const exam = this.state.examKeys[id];
+    if (exam && exam.page > page) this.state.examKeys[id] = { ...exam, page: exam.page + 1 };
+    const idx = this.state.index[id];
+    if (idx) this.state.index[id] = { ...idx, pages: idx.pages.map((p) => (p.page > page ? { ...p, page: p.page + 1 } : p)) };
+    this.insertedPages++;
+    this.o.store.save(this.state);
+    return true;
   }
 
   private async queue(key: string, title: string, pdf: Uint8Array, signal?: AbortSignal): Promise<void> {

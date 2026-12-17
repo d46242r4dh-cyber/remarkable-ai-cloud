@@ -99,16 +99,51 @@ test('cloud round trip against the simulated reMarkable cloud', async (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'cloud-'));
   try {
     let t0 = Date.parse('2026-12-17T10:00:00Z');
+    let reads = 0;
+    const answer = (blocks: unknown[]) => ({ page: 1, kind: 'ANSWER', mode: 'answer', question: '2+2', title: 'Sums', blocks }) as never;
+    let next = answer([{ type: 'paragraph', text: 'Add them.' }, { type: 'math', text: 'x^2 + a_1 = 4' }]);
     const bridge = new LiveBridge({
       tablet, store: new StateFile(dir), log: () => {}, scanExisting: true, settleMs: 1000, minReadGapMs: 0,
       now: () => new Date(t0),
-      reader: { name: 'fake', read: async () => [{ page: 1, kind: 'ANSWER', mode: 'answer', question: '2+2', title: 'Sums', blocks: [{ type: 'paragraph', text: '4' }] } as never] },
+      reader: { name: 'fake', read: async () => { reads++; return [next]; } },
     });
     await bridge.pass(); // baseline
     t0 += 5000;
     const r = await bridge.pass();
     assert.equal(r.answered, 1);
-    const pdfs = cloud.items().filter((i) => cloud.metadata(i.id)?.name.startsWith('AI reply'));
-    assert.equal(pdfs.length, 1);
+    // The reply is a typed page right after the question's page, not a separate PDF.
+    const replies = () => cloud.items().filter((i) => cloud.metadata(i.id)?.name.startsWith('AI reply'));
+    assert.equal(replies().length, 0);
+    const doc = (await client.listItems()).items;
+    const ref = [...doc].find((i) => i.item.id === nbId)!.item as import('rmapi-js').DocumentRef;
+    const content = await client.content(ref) as import('rmapi-js').ClientDocumentContent;
+    const order = content.pageOrder();
+    assert.equal(order.length, 2);
+    assert.equal(order[0], pageId);
+    const added = await client.page(ref, order[1]!);
+    const typed = JSON.stringify(added!.text());
+    assert.match(typed, /AI reply/);
+    assert.match(typed, /x² \+ a₁ = 4/);
+    added![Symbol.dispose]();
+    // The handwriting is untouched.
+    const first = (await client.page(ref, pageId))!;
+    assert.equal(first.layers().flatMap((l) => l.strokes()).length, 1);
+    first[Symbol.dispose]();
+
+    // The bridge's own page arriving is not read as new writing.
+    t0 += 5000; await bridge.pass();
+    t0 += 5000; await bridge.pass();
+    assert.equal(reads, 1);
+
+    // A reply with a graph cannot be typed: it goes out as a PDF.
+    const bridge2 = new LiveBridge({
+      tablet, store: new StateFile(mkdtempSync(join(tmpdir(), 'cloud2-'))), log: () => {}, scanExisting: true, settleMs: 1000, minReadGapMs: 0,
+      now: () => new Date(t0),
+      reader: { name: 'fake', read: async () => [answer([{ type: 'paragraph', text: 'See the graph.' }, { type: 'graph', text: 'y = x' }])] },
+    });
+    await bridge2.pass();
+    t0 += 5000;
+    assert.equal((await bridge2.pass()).answered, 1);
+    assert.equal(replies().length, 1);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

@@ -3,9 +3,9 @@
 // tablet downloads at its next sync. Nothing is ever changed or deleted in the account.
 //
 // Uses rmapi-js (MIT, https://github.com/hafacc/rmapi), installed only where the cloud bridge runs.
-import { displayRgb, isEraser, isHighlighter, penTool } from 'rmapi-js';
+import { displayRgb, isEraser, isHighlighter, ParagraphStyle, penTool, TextWidth } from 'rmapi-js';
 import type { Client, ClientDocumentContent, DocumentRef, TypedRef } from 'rmapi-js';
-import type { TabletClient, TabletEntry } from '../live/usb.ts';
+import type { TabletClient, TabletEntry, TextParagraph } from '../live/usb.ts';
 import { inkPdf, type InkPage, type InkStroke } from './strokesPdf.ts';
 
 /** The reMarkable 2 screen, for a page with nothing drawn on it. */
@@ -85,5 +85,33 @@ export class CloudTablet implements TabletClient {
 
   async uploadPdf(title: string, pdf: Uint8Array): Promise<void> {
     await this.client.createDocument(title, { kind: 'pdf', body: pdf });
+  }
+
+  /** Adds a typed page right after page `afterPage`, merged with anything the tablet wrote meanwhile. */
+  async appendTextPage(id: string, afterPage: number, paragraphs: readonly TextParagraph[]): Promise<void> {
+    await this.listAll(); // the newest reference: the tablet may have synced since the notebook was read
+    const ref = this.refs.get(id);
+    if (!ref || ref.kind !== 'document') throw new Error('notebook not found in the cloud');
+    const doc = ref as DocumentRef;
+    const content = await this.client.content(doc) as ClientDocumentContent;
+    const order = content.pageOrder();
+    const after = order[Math.min(afterPage, order.length) - 1];
+    const pageId = content.addPage(after ? { after } : 'end');
+    const page = this.client.blankPage(doc, pageId, 'RM110');
+    try {
+      const text = page.edit().textOrCreate('RM110');
+      text.setWidth(TextWidth.Wide);
+      const body = paragraphs.map((p) => p.text.replace(/\n/g, ' ')).join('\n');
+      text.insert(0, body);
+      let at = 0;
+      for (const p of paragraphs) {
+        const style = p.style === 'heading' ? ParagraphStyle.Heading : p.style === 'bold' ? ParagraphStyle.Bold : ParagraphStyle.Plain;
+        text.setParagraphStyle(at, style);
+        at += p.text.length + 1;
+      }
+      await this.client.batch().add(content).add(page).push('merge');
+    } finally {
+      (page as unknown as { [Symbol.dispose]?: () => void })[Symbol.dispose]?.();
+    }
   }
 }

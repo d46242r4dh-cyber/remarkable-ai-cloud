@@ -6,7 +6,12 @@ reaches the tablet through the reMarkable cloud. The tablet only needs Wi-Fi.
 
 Same commands as the live bridge: write a question, then `ANSWER` (or HINT, CHECK, EXPLAIN,
 TUTOR), `SEARCH`, `SUMMARIZE`, `STUDY GUIDE`, `FLASHCARDS`, `PRACTICE EXAM`, `ANSWER KEY`,
-`LOCK AI` / `UNLOCK AI`. The reply arrives as a new PDF in the tablet's main folder.
+`LOCK AI` / `UNLOCK AI`.
+
+The reply appears inside the same notebook, as a typed page right after the page with your
+question. A reply with a graph or figure cannot be typed, so it arrives as a new PDF in the
+tablet's main folder instead (also the fallback if writing into the notebook fails). To always
+get PDFs, set the repository variable `BRIDGE_REPLY` to `pdf`.
 
 ## How it works
 
@@ -14,7 +19,8 @@ TUTOR), `SEARCH`, `SUMMARIZE`, `STUDY GUIDE`, `FLASHCARDS`, `PRACTICE EXAM`, `AN
    the reMarkable cloud.
 2. A GitHub Actions run reads the changed notebook from the cloud, draws its pages into a PDF
    and sends it to Gemini (free tier), exactly as the live bridge does.
-3. The reply PDF is added to your reMarkable account, and the tablet downloads it at its next sync.
+3. The reply is added to the notebook in your reMarkable account (or as a PDF), and the tablet
+   downloads it at its next sync.
 
 Cost: nothing. reMarkable's free plan syncs every notebook you used in the last 50 days, which
 covers the notebook you are writing in. Gemini's free tier and GitHub Actions are free, and no

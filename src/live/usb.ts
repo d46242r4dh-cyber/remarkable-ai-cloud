@@ -28,7 +28,14 @@ export interface TabletClient {
   listAll(signal?: AbortSignal): Promise<TabletEntry[]>;
   downloadPdf(id: string, signal?: AbortSignal): Promise<Uint8Array>;
   uploadPdf(title: string, pdf: Uint8Array, signal?: AbortSignal): Promise<void>;
+  /**
+   * Optional: add a typed page to the notebook, right after page `afterPage` (1-based).
+   * Only the cloud bridge can do this; the USB interface cannot write into a notebook.
+   */
+  appendTextPage?(id: string, afterPage: number, paragraphs: readonly TextParagraph[], signal?: AbortSignal): Promise<void>;
 }
+
+export interface TextParagraph { readonly style: 'heading' | 'bold' | 'text'; readonly text: string }
 
 export interface TabletOptions {
   readonly baseUrl?: string;

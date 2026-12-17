@@ -5,6 +5,8 @@ import { defuseBlocks, defuseCommandText } from '../output/compose/commandSafety
 import type { ComposedBlock, ComposedResponse } from '../output/compose/compose.ts';
 import type { AnswerBlock, FoundCommand } from './reader.ts';
 import { graphFigure, specFigure } from './graph.ts';
+import { linearizeLatex } from '../output/compose/pdf/mathText.ts';
+import type { TextParagraph } from './usb.ts';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -80,4 +82,34 @@ export function renderReply(cmd: FoundCommand, requestKey: string, now: Date, mo
     questionLabel: cmd.kind === 'ANSWER' ? 'Your question (as read)' : 'Your request (as read)',
     blocks: cmd.blocks,
   }, requestKey, modelName);
+}
+
+const SUP: Record<string, string> = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '+': '⁺', '-': '⁻', n: 'ⁿ' };
+const SUB: Record<string, string> = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉', '+': '₊', '-': '₋' };
+
+/** A formula as one line of plain text: x², a₁, and x^(n+1) where no raised letter exists. */
+export function mathLine(latex: string): string {
+  return linearizeLatex(latex).map((r) => {
+    if (r.script === 'base') return r.text;
+    const map = r.script === 'sup' ? SUP : SUB;
+    if ([...r.text].every((c) => c in map)) return [...r.text].map((c) => map[c]).join('');
+    return `${r.script === 'sup' ? '^' : '_'}(${r.text})`;
+  }).join('');
+}
+
+/** True when the reply can be shown as typed text (no graph or figure). */
+export function fitsTextPage(blocks: readonly AnswerBlock[]): boolean {
+  return blocks.every((b) => b.type === 'heading' || b.type === 'paragraph' || b.type === 'math');
+}
+
+/** The reply as typed paragraphs for a notebook page (cloud bridge). */
+export function replyParagraphs(label: string, question: string, blocks: readonly AnswerBlock[]): TextParagraph[] {
+  const clean = (t: string) => t.replace(/\s*\n\s*/g, ' ').trim();
+  const out: TextParagraph[] = [{ style: 'heading', text: label }];
+  if (question.trim()) out.push({ style: 'text', text: `You asked (as read): ${clean(question)}` });
+  for (const b of blocks) {
+    const text = b.type === 'math' ? mathLine(b.text) : clean(b.text);
+    if (text) out.push({ style: b.type === 'heading' ? 'bold' : 'text', text });
+  }
+  return out;
 }

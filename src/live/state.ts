@@ -18,6 +18,8 @@ export interface DocState {
   seenAt: number;
   /** Modification time of the last version that was read. */
   processed: string;
+  /** When the bridge itself last added a reply page to this notebook (cloud bridge only). */
+  selfWriteAt?: number;
 }
 
 export interface PendingUpload { readonly key: string; readonly title: string; readonly file: string }
