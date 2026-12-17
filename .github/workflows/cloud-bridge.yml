@@ -62,7 +62,7 @@ jobs:
           BRIDGE_MODELS: ${{ vars.BRIDGE_MODELS }}
           REMARKABLE_CODE: ${{ inputs.code }}
           ACTION: ${{ inputs.action || 'run' }}
-          BRIDGE_MINUTES: ${{ (github.event.repository.private || inputs.action == 'run') && '0' || '340' }}
+          BRIDGE_MINUTES: ${{ github.event.repository.private && '0' || '340' }}
           TZ: ${{ vars.BRIDGE_TZ || 'UTC' }}
         run: node src/cloud/main.ts "$ACTION"
       - name: Save the connection and state (encrypted)
