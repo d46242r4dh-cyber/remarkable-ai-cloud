@@ -80,7 +80,7 @@ in your notebooks, run `node src/live/main.ts run --scan-existing`.
 | Setting | Default |
 |---|---|
 | `GEMINI_API_KEY` | read from the key saved by setup |
-| `BRIDGE_MODELS` | `gemini-3.8-flash,gemini-3.5-flash-lite` (falls back to any Flash model your key has) |
+| `BRIDGE_MODELS` | `gemini-3-flash-preview,gemini-flash-latest,gemini-2.5-flash` (falls back to any Flash model your key has) |
 | `BRIDGE_DATA_DIR` | `%LOCALAPPDATA%\remarkable-ai-bridge\live` |
 | `--tablet` | `http://10.11.99.1` |
 | `--interval` | 10 seconds |

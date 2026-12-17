@@ -66,7 +66,7 @@ export class ReaderError extends Error {
   }
 }
 
-export const DEFAULT_MODELS: readonly string[] = ['gemini-3.8-flash', 'gemini-3.5-flash-lite'];
+export const DEFAULT_MODELS: readonly string[] = ['gemini-3-flash-preview', 'gemini-flash-latest', 'gemini-2.5-flash'];
 const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models';
 const MAX_PDF_BYTES = 14 * 1024 * 1024; // inline request limit is 20 MB after base64
 
@@ -276,6 +276,7 @@ export function createGeminiReader(options: GeminiOptions): NotebookReader {
           continue;
         }
         if (res.status === 429) { lastError = new ReaderError(`free quota used up for ${model}`, 'quota'); continue; }
+        if (res.status >= 500) { lastError = new ReaderError(`Gemini busy (HTTP ${res.status}) for ${model}`, 'http'); continue; }
         if (res.status === 404) {
           lastError = new ReaderError(`model ${model} is not available`, 'http');
           // Model names change over time: when every configured name is gone, ask Google which Flash models exist.
