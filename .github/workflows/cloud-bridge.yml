@@ -43,7 +43,7 @@ permissions:
 
 env:
   # How long one run watches, in minutes (a GitHub job may take 6 hours at most).
-  RUN_MINUTES: '340'
+  RUN_MINUTES: '4'
   # When the bridge keeps itself running in a public repository. Empty ACTIVE_DAYS = day and night.
   # Example: ACTIVE_DAYS '12345', ACTIVE_FROM '7', ACTIVE_TO '18' = Monday to Friday, 7:00 to 18:00.
   # Outside these hours "Run workflow" still starts it for one run.
