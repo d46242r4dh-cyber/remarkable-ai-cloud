@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { newerBridgeWaiting, redact, runCommand, AUTH_RETRY_MS, BRIDGE_RUN_TITLE, type AppDeps, type WorkflowRun } from '../../src/cloud/app.ts';
+import { askNewerRunWaiting, newerBridgeWaiting, redact, runCommand, AUTH_RETRY_MS, BRIDGE_RUN_TITLE, type AppDeps, type WorkflowRun } from '../../src/cloud/app.ts';
 import { open } from '../../src/cloud/vault.ts';
 import type { FoundCommand } from '../../src/live/reader.ts';
 import type { LiveState } from '../../src/live/state.ts';
@@ -313,6 +313,26 @@ test('newer run waiting: only a newer, unfinished bridge run started by hand or 
   const workflow = readFileSync(new URL('../../.github/workflows/cloud-bridge.yml', import.meta.url), 'utf8');
   assert.match(workflow, new RegExp(`run-name:[^]*\\|\\| '${BRIDGE_RUN_TITLE}' \\}\\}`));
   assert.equal(workflow.match(new RegExp(`display_title == \\\\"${BRIDGE_RUN_TITLE}\\\\"`, 'g'))?.length, 2, 'the schedule check and the next-run step');
+});
+
+test('asking GitHub about a newer run: the right question, and no handover when GitHub does not answer well', async () => {
+  const me = { api: 'http://github.test/api', repo: 'owner/name', workflow: 'cloud-bridge.yml', runId: 100, token: 'synthetic-token' };
+  const calls: { url: string; headers: Record<string, string> }[] = [];
+  let reply: () => Response = () => Response.json({ workflow_runs: [{ id: 101, status: 'pending', event: 'workflow_dispatch', display_title: BRIDGE_RUN_TITLE }] });
+  const fakeFetch = (async (url: string | URL | Request, init?: RequestInit) => {
+    calls.push({ url: String(url), headers: init?.headers as Record<string, string> });
+    return reply();
+  }) as typeof fetch;
+  const never = new AbortController().signal;
+  assert.equal(await askNewerRunWaiting(me, never, fakeFetch), true);
+  assert.equal(calls[0]!.url, 'http://github.test/api/repos/owner/name/actions/workflows/cloud-bridge.yml/runs?per_page=20');
+  assert.equal(calls[0]!.headers.authorization, 'Bearer synthetic-token');
+  reply = () => Response.json({ workflow_runs: [{ id: 99, status: 'in_progress', event: 'workflow_dispatch', display_title: BRIDGE_RUN_TITLE }] });
+  assert.equal(await askNewerRunWaiting(me, never, fakeFetch), false, 'only an older run');
+  reply = () => Response.json({ message: 'Bad credentials' }, { status: 401 });
+  assert.equal(await askNewerRunWaiting(me, never, fakeFetch), false, 'GitHub refuses: carry on');
+  reply = () => Response.json({});
+  assert.equal(await askNewerRunWaiting(me, never, fakeFetch), false, 'an answer without runs');
 });
 
 test('redact: quoted text and reply titles never reach the log', () => {

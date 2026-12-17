@@ -55,6 +55,30 @@ export function newerBridgeWaiting(runs: readonly WorkflowRun[], myRunId: number
   return runs.some((r) => r.id > myRunId && r.status !== 'completed' && r.event === 'workflow_dispatch' && r.display_title === BRIDGE_RUN_TITLE);
 }
 
+/** Where and as which run the bridge runs, inside a GitHub workflow run. */
+export interface GitHubRun {
+  /** GitHub's API address (GITHUB_API_URL). */
+  readonly api: string;
+  /** owner/name */
+  readonly repo: string;
+  /** The workflow's file name. */
+  readonly workflow: string;
+  readonly runId: number;
+  readonly token: string;
+}
+
+/** Asks GitHub for the workflow's newest runs: true when a newer bridge run is waiting behind this one. */
+export async function askNewerRunWaiting(g: GitHubRun, signal: AbortSignal, fetchImpl?: typeof fetch): Promise<boolean> {
+  const doFetch = fetchImpl ?? fetch;
+  const res = await doFetch(`${g.api}/repos/${g.repo}/actions/workflows/${g.workflow}/runs?per_page=20`, {
+    headers: { authorization: `Bearer ${g.token}`, accept: 'application/vnd.github+json', 'user-agent': 'remarkable-ai-bridge' },
+    signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)]),
+  });
+  if (!res.ok) return false;
+  const body = await res.json() as { workflow_runs?: WorkflowRun[] };
+  return newerBridgeWaiting(body.workflow_runs ?? [], g.runId);
+}
+
 /** A scheduled run does not retry a refused pairing more often than this. */
 export const AUTH_RETRY_MS = 6 * 60 * 60_000;
 
