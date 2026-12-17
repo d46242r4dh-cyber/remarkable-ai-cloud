@@ -2,23 +2,35 @@ name: Cloud bridge (no laptop)
 
 # Answers the tablet through the reMarkable cloud, so no laptop has to be on. See docs/CLOUD-BRIDGE.md.
 #
-# Public repository: GitHub Actions is free and unlimited, so each run stays on for almost
-# 6 hours and checks the cloud every 30 seconds; the next run takes over when it ends.
-# Private repository: off unless the repository variable CLOUD_BRIDGE is 'on'; then it makes one
-# quick check an hour (the free plan has about 2,000 minutes a month).
+# Public repository: one run watches the account for almost 6 hours, checking the cloud every
+# 20 seconds, and starts the next run when it ends. The schedule below is only the safety net:
+# it starts the bridge when it is not running. ACTIVE_DAYS can limit all of this to some days
+# and hours.
+# Private repository: nothing runs by itself (the free plan's minutes would not last long);
+# "Run workflow" makes one quick check.
 #
-# To pause it: Settings > Secrets and variables > Actions > Variables > CLOUD_BRIDGE = off.
+# To restart it (for example after a change to the code): "Run workflow" with action run. The
+# run that is going notices within about a minute, saves its state and hands over.
+# To pause it: Settings > Secrets and variables > Actions > Variables > CLOUD_BRIDGE = off
+# (and cancel the run that is going).
+
+# The names in the list of runs. 'Bridge' is also how a run recognises a newer one that is
+# waiting to take over (BRIDGE_RUN_TITLE in src/cloud/app.ts): keep the two the same.
+run-name: >-
+  ${{ github.event_name == 'schedule' && 'Check that the bridge is on'
+  || inputs.action == 'connect' && 'Pair with reMarkable'
+  || inputs.action == 'status' && 'Status'
+  || 'Bridge' }}
 
 on:
   schedule:
-    - cron: '*/20 * * * *'   # public repository: restarts the long run when one ends
-    - cron: '3 * * * *'      # private repository: one quick check an hour
+    - cron: '11,41 * * * *'
   workflow_dispatch:
     inputs:
       action:
         description: 'What to do'
         type: choice
-        options: [run, connect, status, lock, unlock]
+        options: [run, connect, status]
         default: run
       code:
         description: 'For "connect" only: the one-time code from my.remarkable.com/device/browser/connect'
@@ -27,19 +39,71 @@ on:
 
 permissions:
   contents: read
+  actions: write   # see whether a run is active, stop it before pairing again, start the next run
 
-# One run at a time, so two runs never answer the same question.
-concurrency:
-  group: cloud-bridge
-  cancel-in-progress: false
+env:
+  # How long one run watches, in minutes (a GitHub job may take 6 hours at most).
+  RUN_MINUTES: '340'
+  # When the bridge keeps itself running in a public repository. Empty ACTIVE_DAYS = day and night.
+  # Example: ACTIVE_DAYS '12345', ACTIVE_FROM '7', ACTIVE_TO '18' = Monday to Friday, 7:00 to 18:00.
+  # Outside these hours "Run workflow" still starts it for one run.
+  ACTIVE_DAYS: ''
+  ACTIVE_FROM: '7'
+  ACTIVE_TO: '18'
+  # Local time = UTC + this many whole hours. Also used for the time in reply titles.
+  UTC_OFFSET: '-7'
+  WORKFLOW_FILE: cloud-bridge.yml
 
 jobs:
+  # A scheduled tick starts the bridge only when no run is active (and inside the active hours).
+  gate:
+    if: github.event_name == 'schedule' && !github.event.repository.private && vars.CLOUD_BRIDGE != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - name: Is the bridge needed?
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          go=true
+          if [ -n "$ACTIVE_DAYS" ]; then
+            read -r dow hour <<<"$(date -u -d "$UTC_OFFSET hours" '+%u %-H')"
+            case "$ACTIVE_DAYS" in *"$dow"*) ;; *) go=false ;; esac
+            if [ "$hour" -lt "$ACTIVE_FROM" ] || [ "$hour" -ge "$ACTIVE_TO" ]; then go=false; fi
+            [ "$go" = true ] || echo "Outside the active hours."
+          fi
+          if [ "$go" = true ]; then
+            # Unfinished runs that are the bridge or about to be: any older run, and newer ones that
+            # were started by hand or by the run before them. (Older than 12 hours: stuck, not active.)
+            filter="[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and .status != \"completed\""
+            filter="$filter and ((.created_at | fromdateiso8601) > (now - 43200))"
+            filter="$filter and (.id < $GITHUB_RUN_ID or (.event == \"workflow_dispatch\" and .display_title == \"Bridge\")))] | length"
+            active=
+            for attempt in 1 2 3; do
+              if active=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$WORKFLOW_FILE/runs?per_page=50" --jq "$filter"); then break; fi
+              echo "GitHub did not answer (attempt $attempt)."
+              active=
+              sleep 10
+            done
+            # If GitHub cannot say, start anyway: only one bridge job runs at a time.
+            if [ "${active:-0}" -gt 0 ]; then go=false; echo "The bridge is already running."; fi
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+          echo "Start the bridge: $go"
+
   bridge:
+    needs: gate
     if: >-
-      vars.CLOUD_BRIDGE != 'off' && (
-        github.event_name == 'workflow_dispatch' ||
-        (github.event.repository.private && vars.CLOUD_BRIDGE == 'on' && github.event.schedule == '3 * * * *') ||
-        (!github.event.repository.private && github.event.schedule == '*/20 * * * *'))
+      !cancelled() && vars.CLOUD_BRIDGE != 'off' && (
+        (github.event_name == 'workflow_dispatch' && inputs.action == 'run') ||
+        needs.gate.outputs.go == 'true')
+    # One bridge at a time, so two runs never answer the same question. A second one waits.
+    concurrency:
+      group: cloud-bridge
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
@@ -53,22 +117,155 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: .cloud-data/vault.bin
-          key: cloud-bridge-vault-${{ github.run_id }}
+          key: cloud-bridge-vault-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: cloud-bridge-vault-
+      - name: Plan this run
+        id: plan
+        env:
+          PRIVATE: ${{ github.event.repository.private }}
+        run: |
+          minutes=$RUN_MINUTES
+          if [ "$PRIVATE" = true ]; then
+            minutes=0   # private repository: one quick check
+          elif [ -n "$ACTIVE_DAYS" ]; then
+            read -r dow hour minute <<<"$(date -u -d "$UTC_OFFSET hours" '+%u %-H %-M')"
+            case "$ACTIVE_DAYS" in
+              *"$dow"*)
+                if [ "$hour" -ge "$ACTIVE_FROM" ] && [ "$hour" -lt "$ACTIVE_TO" ]; then
+                  left=$(( (ACTIVE_TO - hour) * 60 - minute ))
+                  if [ "$left" -lt "$minutes" ]; then minutes=$left; fi
+                  if [ "$minutes" -lt 2 ]; then minutes=2; fi
+                fi ;;
+            esac
+          fi
+          # The time zone for reply titles, from the offset (Etc/GMT+7 is UTC-7).
+          if [ "$UTC_OFFSET" -le 0 ]; then tz="Etc/GMT+$(( -UTC_OFFSET ))"; else tz="Etc/GMT-$UTC_OFFSET"; fi
+          echo "minutes=$minutes" >> "$GITHUB_OUTPUT"
+          echo "tz=$tz" >> "$GITHUB_OUTPUT"
+          echo "This run: $minutes minutes."
       - name: Bridge
+        id: bridge
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           BRIDGE_SECRET: ${{ secrets.BRIDGE_SECRET }}
           BRIDGE_MODELS: ${{ vars.BRIDGE_MODELS }}
-          BRIDGE_REPLY: ${{ vars.BRIDGE_REPLY || 'pdf' }}
-          REMARKABLE_CODE: ${{ inputs.code }}
-          ACTION: ${{ inputs.action || 'run' }}
-          BRIDGE_MINUTES: ${{ github.event.repository.private && '0' || '340' }}
-          TZ: ${{ vars.BRIDGE_TZ || 'UTC' }}
-        run: node src/cloud/main.ts "$ACTION"
+          BRIDGE_REPLY: ${{ vars.BRIDGE_REPLY }}
+          BRIDGE_LOG: ${{ vars.BRIDGE_LOG }}
+          BRIDGE_MINUTES: ${{ steps.plan.outputs.minutes }}
+          BRIDGE_EVENT: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}   # to notice a newer run that is waiting to take over
+          TZ: ${{ vars.BRIDGE_TZ || steps.plan.outputs.tz }}
+        # exec: a cancelled run's stop signal then reaches the bridge itself.
+        run: exec node src/cloud/main.ts run
       - name: Save the connection and state (encrypted)
         if: always()
         uses: actions/cache/save@v4
         with:
           path: .cloud-data/vault.bin
-          key: cloud-bridge-vault-${{ github.run_id }}
+          key: cloud-bridge-vault-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Start the next run
+        # Only after a run that watched for its whole time, and only while inside the active hours.
+        if: ${{ !cancelled() && steps.bridge.outputs.chain == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "$ACTIVE_DAYS" ]; then
+            read -r dow hour <<<"$(date -u -d "$UTC_OFFSET hours" '+%u %-H')"
+            case "$ACTIVE_DAYS" in *"$dow"*) ;; *) echo "Outside the active hours: not starting another run."; exit 0 ;; esac
+            if [ "$hour" -lt "$ACTIVE_FROM" ] || [ "$hour" -ge "$ACTIVE_TO" ]; then echo "Outside the active hours: not starting another run."; exit 0; fi
+          fi
+          # A run started by hand a moment ago is already waiting: it takes over.
+          filter="[.workflow_runs[] | select(.id > $GITHUB_RUN_ID and .status != \"completed\""
+          filter="$filter and .event == \"workflow_dispatch\" and .display_title == \"Bridge\")] | length"
+          waiting=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$WORKFLOW_FILE/runs?per_page=20" --jq "$filter" || echo 0)
+          if [ "${waiting:-0}" -gt 0 ]; then echo "Another run is already waiting: it takes over."; exit 0; fi
+          for attempt in 1 2 3 4 5; do
+            if gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/$WORKFLOW_FILE/dispatches" \
+                -f ref="$GITHUB_REF_NAME" -f 'inputs[action]=run'; then
+              echo "Started the next run."
+              exit 0
+            fi
+            echo "GitHub did not accept the start (attempt $attempt)."
+            sleep 15
+          done
+          echo "Could not start the next run. The schedule starts it instead."
+          exit 1
+
+  # Shows what the cloud holds and what the bridge last did. Reads only, and does not wait for
+  # (or disturb) a bridge that is running.
+  status:
+    if: github.event_name == 'workflow_dispatch' && inputs.action == 'status'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: Install the reMarkable cloud library
+        run: npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund rmapi-js@15.0.0
+      - name: Load the saved connection and state (encrypted)
+        uses: actions/cache/restore@v4
+        with:
+          path: .cloud-data/vault.bin
+          key: cloud-bridge-vault-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: cloud-bridge-vault-
+      - name: Status
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BRIDGE_SECRET: ${{ secrets.BRIDGE_SECRET }}
+        run: node src/cloud/main.ts status
+
+  # Pairs with the reMarkable account. Stops a running bridge first: it holds the old connection
+  # and would save it over the new one when it ends.
+  connect:
+    if: github.event_name == 'workflow_dispatch' && inputs.action == 'connect'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Stop the running bridge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          others() {
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$WORKFLOW_FILE/runs?per_page=50" \
+              --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID and .status != \"completed\") | .id"
+          }
+          for id in $(others); do
+            echo "Stopping run $id"
+            gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$id/cancel" >/dev/null || true
+          done
+          for _ in $(seq 1 36); do
+            [ -z "$(others)" ] && break
+            sleep 5
+          done
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: Install the reMarkable cloud library
+        run: npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund rmapi-js@15.0.0
+      - name: Load the saved state (encrypted)
+        uses: actions/cache/restore@v4
+        with:
+          path: .cloud-data/vault.bin
+          key: cloud-bridge-vault-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: cloud-bridge-vault-
+      - name: Pair
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BRIDGE_SECRET: ${{ secrets.BRIDGE_SECRET }}
+          REMARKABLE_CODE: ${{ inputs.code }}
+        run: node src/cloud/main.ts connect
+      - name: Save the connection (encrypted)
+        uses: actions/cache/save@v4
+        with:
+          path: .cloud-data/vault.bin
+          key: cloud-bridge-vault-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Start the bridge
+        if: ${{ !github.event.repository.private && vars.CLOUD_BRIDGE != 'off' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/$WORKFLOW_FILE/dispatches" \
+            -f ref="$GITHUB_REF_NAME" -f 'inputs[action]=run'

@@ -8,10 +8,8 @@ Same commands as the live bridge: write a question, then `ANSWER` (or HINT, CHEC
 TUTOR), `SEARCH`, `SUMMARIZE`, `STUDY GUIDE`, `FLASHCARDS`, `PRACTICE EXAM`, `ANSWER KEY`,
 `LOCK AI` / `UNLOCK AI`.
 
-The reply appears inside the same notebook, as a typed page right after the page with your
-question. A reply with a graph or figure cannot be typed, so it arrives as a new PDF in the
-tablet's main folder instead (also the fallback if writing into the notebook fails). To always
-get PDFs, set the repository variable `BRIDGE_REPLY` to `pdf`.
+The reply arrives as a new PDF in the tablet's main folder, named "AI reply" with the page, the
+topic and the time.
 
 ## How it works
 
@@ -19,24 +17,25 @@ get PDFs, set the repository variable `BRIDGE_REPLY` to `pdf`.
    the reMarkable cloud.
 2. A GitHub Actions run reads the changed notebook from the cloud, draws its pages into a PDF
    and sends it to Gemini (free tier), exactly as the live bridge does.
-3. The reply is added to the notebook in your reMarkable account (or as a PDF), and the tablet
-   downloads it at its next sync.
+3. The reply is added to your reMarkable account as a PDF, and the tablet downloads it at its
+   next sync.
 
 Cost: nothing. reMarkable's free plan syncs every notebook you used in the last 50 days, which
 covers the notebook you are writing in. Gemini's free tier and GitHub Actions are free, and no
 card is on file, so nothing can be charged.
 
 How fast:
-- **Public repository**: GitHub Actions is unlimited, so the bridge checks every 30 seconds.
-  A reply usually arrives 1 to 3 minutes after you stop writing (tablet sync + AI time).
-- **Private repository**: off by default. With the repository variable `CLOUD_BRIDGE` set to
-  `on` it checks once an hour (the free plan has about 2,000 minutes a month), so a reply can
-  take up to an hour.
+- **Public repository**: the bridge checks the cloud every 20 seconds (and again 6 seconds after
+  it sees a change). A reply usually arrives 1 to 3 minutes after you stop writing: most of
+  that is the tablet syncing and the AI thinking.
+- **Private repository**: nothing runs by itself, because the free plan's 2,000 minutes a month
+  would be gone in a few days. "Run workflow" makes one quick check.
 
 Making the repository public shows the code to anyone. Your notes, your keys and your
 reMarkable connection are never in the code: keys are GitHub secrets, and the saved connection
-is encrypted. The run logs (which are public in a public repository) never show notebook
-names, questions or answers.
+is encrypted. The run logs (public in a public repository) never show notebook names,
+questions or answers. They do show at what time something was read or answered; the
+repository variable `BRIDGE_LOG` = `quiet` leaves only problems and totals in the log.
 
 ## One-time setup (about 5 minutes, works from a phone)
 
@@ -50,26 +49,81 @@ names, questions or answers.
 3. **Tablet**: make sure it is on Wi-Fi and signed in to your reMarkable account (Settings,
    then Account). That's all.
 
-The bridge then starts by itself (every 20 minutes GitHub starts a run if none is going). It
-only answers writing that is new after its first run.
+After pairing the bridge starts by itself. It only answers writing that is new after its first
+run.
 
-## Everyday use, and stopping it
+## How it keeps running
+
+In the list of runs (Actions tab) you will see these names:
+
+- **Bridge**: the bridge itself. One run watches your account for almost 6 hours (GitHub's
+  limit for a run), then starts the next one, which carries on from the saved state.
+- **Check that the bridge is on**: twice an hour GitHub looks whether a bridge run is going.
+  If one is, this check ends in a few seconds (its bridge part shows as skipped). If none is,
+  it becomes the bridge. This is the safety net when a run ends unexpectedly.
+- **Status** and **Pair with reMarkable**: the two things you can start by hand (below).
+
+Only one bridge runs at a time, so a question never gets two replies from it.
+
+## Everyday use
 
 - Lock and unlock by writing `LOCK AI` / `UNLOCK AI` on the tablet, as with the live bridge.
-- To switch the cloud bridge off: Settings, Secrets and variables, Actions, Variables, New
-  repository variable `CLOUD_BRIDGE` with value `off`. Delete it to switch back on.
 - Do not run the laptop bridge and the cloud bridge at the same time, or a question can get two replies.
-- Optional variable `BRIDGE_TZ` (for example `Europe/London` or `America/Toronto`) makes the
-  time in reply titles your local time.
+- **A reply does not come?** First look at the tablet: is the Wi-Fi symbol on, and does the
+  notebook show as synced? The bridge can only read what has reached the reMarkable cloud.
+  Then start a status run: Actions, "Cloud bridge (no laptop)", Run workflow, action `status`.
+  It does not disturb the bridge. Its log shows when each of the newest notebooks last changed
+  in the cloud, whether the bridge has read that version, and what it did with it.
+- **Restart the bridge**: Run workflow with action `run`. The run that is going notices within
+  about a minute, saves its state and lets the new one take over. Nothing is lost or answered
+  twice.
+- **Switch it off**: Settings, Secrets and variables, Actions, Variables, New repository
+  variable `CLOUD_BRIDGE` with value `off`, then cancel the Bridge run that is going. Delete the
+  variable to switch it back on. If it stays off for more than 7 days GitHub deletes the saved
+  connection, and you pair again (setup step 2).
 - If you change the `GEMINI_API_KEY` secret, pair again (step 2): the saved connection is
   locked with that key. (Or set a separate secret `BRIDGE_SECRET` before pairing.)
-- GitHub pauses scheduled runs in a repository with no activity for 60 days; pressing
-  "Enable workflow" on the Actions page turns it back on.
+- If the reMarkable account refuses the saved connection (for example after the bridge was
+  removed under "Devices" in the account), the Bridge run fails with "Pair again": do setup
+  step 2 once more.
+
+## Settings
+
+At the top of `.github/workflows/cloud-bridge.yml`:
+
+- `ACTIVE_DAYS`, `ACTIVE_FROM`, `ACTIVE_TO`: when the bridge keeps itself running. Empty
+  `ACTIVE_DAYS` means day and night. `'12345'` with `'7'` and `'18'` means Monday to Friday,
+  7:00 to 18:00; outside those hours "Run workflow" with action `run` still starts it for
+  one run of almost 6 hours.
+- `UTC_OFFSET`: your local time as hours from UTC (`'-7'` for Vancouver). Used for the active
+  hours and for the time in reply titles.
+- `RUN_MINUTES`: how long one run watches (340).
+
+As repository variables (Settings, Secrets and variables, Actions, Variables):
+
+- `BRIDGE_REPLY` = `notebook`: the reply is typed onto a new page right after your question's
+  page, inside the notebook, instead of a separate PDF (a reply with a graph or figure still
+  comes as a PDF). Off by default until it has been checked on a real tablet.
+- `BRIDGE_LOG` = `quiet`: see above.
+- `BRIDGE_TZ` (for example `America/Toronto`): a named time zone for reply titles, instead of
+  `UTC_OFFSET`.
+- `BRIDGE_MODELS`: a comma-separated list of Gemini models to use instead of the built-in list.
 
 ## Limits to know
 
 - Unofficial access: reMarkable has no public API. The bridge uses rmapi-js, an open-source
   library that talks to the cloud the way reMarkable's own apps do. If reMarkable changes its
   cloud, the bridge can stop until the library is updated (the laptop bridge keeps working).
-- Notebooks not opened for 50 days stop syncing on the free plan, so they are not read.
+- GitHub's rules: GitHub Actions is free for public repositories, but its terms say the free
+  machines are meant for building and testing a repository's software, not for running a
+  service around the clock. Small always-on jobs like this one are common, and GitHub may still
+  decide to switch the workflow off. Limiting the hours with `ACTIVE_DAYS` keeps the use
+  small. If GitHub ever stops it, the same code can run on any computer that stays on
+  (`src/cloud/main.ts` lists its settings at the top).
+- GitHub pauses scheduled runs in a repository with no changes for 60 days; pressing
+  "Enable workflow" on the Actions page turns them back on.
+- Notebooks not opened for 50 days stop syncing on the free plan, so they are not read. The
+  tablet shows a "not syncing" notice on those; it does not affect the notebook you write in.
+- Gemini's free tier allows a limited number of requests a day. When it is used up the bridge
+  waits and tries again, so a reply can be late.
 - Typed text (keyboard) is not read yet, only handwriting.

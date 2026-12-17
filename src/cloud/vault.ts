@@ -10,6 +10,8 @@ export interface VaultContent {
   deviceToken: string;
   /** Files of the live bridge's data folder (state.json and the outbox), base64. */
   files: Record<string, string>;
+  /** Set when the reMarkable cloud stopped accepting the pairing (ISO time); cleared when it works again. */
+  authFailedAt?: string;
 }
 
 const MAGIC = Buffer.from('RMAIV1');
@@ -34,7 +36,7 @@ export function open(data: Buffer, secret: string): VaultContent {
   try {
     const json = Buffer.concat([d.update(body), d.final()]).toString('utf8');
     const v = JSON.parse(json) as Partial<VaultContent>;
-    return { deviceToken: v.deviceToken ?? '', files: v.files ?? {} };
+    return { deviceToken: v.deviceToken ?? '', files: v.files ?? {}, ...(typeof v.authFailedAt === 'string' ? { authFailedAt: v.authFailedAt } : {}) };
   } catch {
     throw new Error('the saved connection cannot be unlocked (was the GEMINI_API_KEY secret changed?). Pair again (run the workflow with action connect).');
   }

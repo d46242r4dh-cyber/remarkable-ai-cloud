@@ -1,0 +1,323 @@
+// Cloud bridge commands, end to end against rmapi-js's simulated reMarkable cloud:
+// pairing, a watching session that answers and hands over, restart from the saved state,
+// cancellation, a refused pairing, and the status report. Skipped when rmapi-js is not installed.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { newerBridgeWaiting, redact, runCommand, AUTH_RETRY_MS, BRIDGE_RUN_TITLE, type AppDeps, type WorkflowRun } from '../../src/cloud/app.ts';
+import { open } from '../../src/cloud/vault.ts';
+import type { FoundCommand } from '../../src/live/reader.ts';
+import type { LiveState } from '../../src/live/state.ts';
+
+const KEY = 'test-gemini-key-long-enough';
+const NOTEBOOK = 'Private Maths Notes';
+const QUESTION = 'what is the secret of 2+2';
+
+async function world(t: { skip: (why: string) => void }) {
+  let rm: typeof import('rmapi-js');
+  let testing: typeof import('rmapi-js/testing');
+  try {
+    rm = await import('rmapi-js');
+    testing = await import('rmapi-js/testing');
+  } catch {
+    t.skip('rmapi-js is not installed (npm install --no-save rmapi-js)');
+    return null;
+  }
+  const page = rm.Page.blank('RM110');
+  page.editAs('00000000-0000-4000-8000-000000000011').drawingLayer()
+    .addStroke({ pen: rm.Pen.Fineliner, color: 0, points: new Float32Array([-300, 200, 0, 0, 2, 0.5, -100, 260, 0, 0, 2, 0.5]) });
+  /** A new reMarkable account with one handwritten notebook. */
+  const account = () => {
+    const cloud = new testing.FakeCloud();
+    const notebook = cloud.newItemId();
+    cloud.seeding().notebook(notebook, NOTEBOOK, [{ id: cloud.newPageId(), rm: page.toBytes() }]).put();
+    return { cloud, notebook };
+  };
+
+  const dir = mkdtempSync(join(tmpdir(), 'cloud-app-'));
+  const w = {
+    ...account(), dir,
+    /** Signs the bridge's device out for good and starts over with another account (as pairing again does). */
+    newAccount() { Object.assign(w, account()); },
+    clock: Date.parse('2026-12-17T10:00:00Z'),
+    settings: { GEMINI_API_KEY: KEY, BRIDGE_MINUTES: '2' } as Record<string, string>,
+    lines: [] as string[],
+    outputs: {} as Record<string, string>,
+    reads: 0,
+    found: [{ page: 1, kind: 'ANSWER', mode: 'answer', question: QUESTION, title: 'Secret sums', blocks: [{ type: 'paragraph', text: 'Four.' }] }] as FoundCommand[],
+    stop: new AbortController(),
+    /** The network between the bridge and the reMarkable cloud is down. */
+    offline: false,
+    /** A newer run of the workflow is waiting to take over. */
+    newerRun: false,
+    /** The cloud client is stuck: every listing fails at once, with something that is not a refusal. */
+    stuck: false,
+    /** Runs between two passes, with the number of waits so far (1 = after the first pass). */
+    between: (async () => {}) as (waits: number) => Promise<void> | void,
+    waits: 0,
+    /** The tablet syncs new writing in the notebook. */
+    tabletWrites() { w.cloud.metadataEdit(w.notebook)!.setLastModified(new Date(w.clock)).put(); },
+    replies: () => w.cloud.items().filter((i) => (w.cloud.metadata(i.id)?.name ?? '').startsWith('AI reply')),
+    vault: () => open(readFileSync(join(dir, 'vault.bin')), KEY),
+    state: () => JSON.parse(Buffer.from(w.vault().files['state.json']!, 'base64').toString('utf8')) as LiveState,
+    run: (command: string) => runCommand(command, deps),
+    dispose: () => rmSync(dir, { recursive: true, force: true }),
+  };
+  const deps: AppDeps = {
+    env: (name) => w.settings[name] ?? '',
+    say: (line) => w.lines.push(redact(line)),
+    dir,
+    register: async (code) => { if (code !== 'abcdefgh') throw new Error('wrong code'); return rm.DeviceToken.parse(w.cloud.deviceToken); },
+    parseToken: (text) => rm.DeviceToken.parse(text),
+    makeClient: (token) => w.stuck ? { listItemsWithContent: async () => { throw new Error('unreachable executed'); } } as unknown as InstanceType<typeof rm.Client> : new rm.Client(token, {
+      fetch: ((...a: Parameters<typeof fetch>) => (w.offline ? Promise.reject(new TypeError('fetch failed')) : w.cloud.fetch(...a))) as typeof fetch,
+      ...testing.testHosts(),
+    }),
+    makeReader: () => ({ name: 'fake', read: async () => { w.reads++; return w.found; } }),
+    isAuthError: (e) => e instanceof rm.UnauthorizedError,
+    get signal() { return w.stop.signal; },
+    output: (name, value) => { w.outputs[name] = value; },
+    newerRunWaiting: async () => w.newerRun,
+    now: () => w.clock,
+    sleep: async (ms) => { w.clock += ms; w.waits++; await w.between(w.waits); },
+  };
+  return w;
+}
+
+test('before pairing: a manual run fails with the instruction, a scheduled one ends quietly', async (t) => {
+  const w = await world(t); if (!w) return;
+  try {
+    assert.equal(await w.run('run'), 1);
+    assert.match(w.lines.at(-1)!, /Not connected yet/);
+    w.settings.BRIDGE_EVENT = 'schedule';
+    assert.equal(await w.run('run'), 0);
+    delete w.settings.GEMINI_API_KEY;
+    assert.equal(await w.run('run'), 1);
+    assert.match(w.lines.at(-1)!, /GEMINI_API_KEY secret is missing/);
+  } finally { w.dispose(); }
+});
+
+test('connect, then a session that sees new writing, answers it and hands over; the next run carries on', async (t) => {
+  const w = await world(t); if (!w) return;
+  try {
+    w.settings.REMARKABLE_CODE = 'abc';
+    assert.equal(await w.run('connect'), 1);
+    assert.match(w.lines.at(-1)!, /Paste the 8-letter code/);
+    w.settings.REMARKABLE_CODE = 'wrongone';
+    assert.equal(await w.run('connect'), 1);
+    assert.match(w.lines.at(-1)!, /did not accept the code \(wrong code\)/);
+    w.settings.REMARKABLE_CODE = 'abcd efgh';
+    assert.equal(await w.run('connect'), 0);
+    assert.match(w.lines.at(-1)!, /Connected to the reMarkable cloud: 1 items visible/);
+    // The saved connection is encrypted.
+    assert.ok(!readFileSync(join(w.dir, 'vault.bin')).includes(Buffer.from(w.cloud.deviceToken)));
+    assert.equal(w.vault().deviceToken, w.cloud.deviceToken);
+
+    // The tablet syncs a question after the first check.
+    w.between = (waits) => { if (waits === 1) w.tabletWrites(); };
+    assert.equal(await w.run('run'), 0);
+    assert.equal(w.reads, 1);
+    assert.equal(w.replies().length, 1);
+    assert.equal(w.outputs.chain, 'true');
+    const log = w.lines.join('\n');
+    assert.match(log, /Found 1 notebooks/);
+    assert.match(log, /New writing seen in "…"/);
+    assert.match(log, /Read "…": 1 command\(s\) seen, 1 new/);
+    assert.match(log, /Answered "…" p1$/m);
+    assert.match(log, /Done \(time\): \d+ checks, 0 failed checks, 1 notebook reads, 1 replies sent, 0 problems\./);
+    // Nothing private in the log: no notebook name, question, or reply title.
+    assert.ok(!log.includes(NOTEBOOK) && !log.includes('secret') && !log.includes('Secret sums'));
+    // The change was read on the check right after it was seen (6 s later, not 20).
+    assert.equal(w.state().handled[w.notebook]!.length, 1);
+
+    // The next run starts from the saved state: no new baseline, nothing read or answered twice.
+    w.lines.length = 0; w.outputs = {}; w.between = () => {};
+    assert.equal(await w.run('run'), 0);
+    assert.equal(w.reads, 1);
+    assert.equal(w.replies().length, 1);
+    assert.ok(!w.lines.join('\n').includes('Found 1 notebooks'));
+    assert.equal(w.outputs.chain, 'true');
+
+    // Status changes nothing and names no notebook.
+    w.lines.length = 0;
+    const before = w.cloud.rootHash;
+    assert.equal(await w.run('status'), 0);
+    assert.equal(w.cloud.rootHash, before);
+    const status = w.lines.join('\n');
+    assert.match(status, new RegExp(`Notebook ${w.notebook.slice(0, 4)}: 1 page\\(s\\), changed .*; read at this version; handled 1 \\(last ANSWER p1 answered `));
+    assert.match(status, /Cloud: 1 notebooks, 2 items; newest other document changed 2026-/);
+    assert.ok(!status.includes(NOTEBOOK));
+  } finally { w.dispose(); }
+});
+
+test('quiet log: activity is counted, not printed', async (t) => {
+  const w = await world(t); if (!w) return;
+  try {
+    w.settings.REMARKABLE_CODE = 'abcdefgh';
+    await w.run('connect');
+    w.settings.BRIDGE_LOG = 'quiet';
+    w.lines.length = 0;
+    w.between = (waits) => { if (waits === 1) w.tabletWrites(); };
+    assert.equal(await w.run('run'), 0);
+    const log = w.lines.join('\n');
+    assert.equal(w.replies().length, 1);
+    assert.ok(!/Answered|New writing|Read /.test(log));
+    assert.match(log, /1 replies sent, 0 problems, \d+ activity lines not printed/);
+  } finally { w.dispose(); }
+});
+
+test('a cancelled run stops at once, keeps what it did and does not ask for another run', async (t) => {
+  const w = await world(t); if (!w) return;
+  try {
+    w.settings.REMARKABLE_CODE = 'abcdefgh';
+    await w.run('connect');
+    w.settings.BRIDGE_MINUTES = '340';
+    // Cancelled during the wait right after the reply went out.
+    w.between = (waits) => { if (waits === 1) w.tabletWrites(); if (w.replies().length === 1) w.stop.abort(); };
+    assert.equal(await w.run('run'), 0);
+    assert.match(w.lines.at(-1)!, /Done \(stopped\)/);
+    assert.equal(w.outputs.chain, undefined);
+    assert.equal(w.state().handled[w.notebook]!.length, 1);
+    assert.ok(w.waits < 10, 'did not keep running');
+
+    // The next run does not answer the same question again.
+    w.stop = new AbortController(); w.between = () => {}; w.settings.BRIDGE_MINUTES = '1';
+    assert.equal(await w.run('run'), 0);
+    assert.equal(w.reads, 1);
+    assert.equal(w.replies().length, 1);
+  } finally { w.dispose(); }
+});
+
+test('a pairing the cloud refuses: the run fails once, scheduled runs then wait, pairing again clears it', async (t) => {
+  const w = await world(t); if (!w) return;
+  try {
+    w.settings.REMARKABLE_CODE = 'abcdefgh';
+    await w.run('connect');
+    w.settings.BRIDGE_MINUTES = '340';
+    w.cloud.revokeDevice();
+    w.cloud.expireAllSessions();
+    const started = w.clock;
+    assert.equal(await w.run('run'), 1);
+    assert.match(w.lines.join('\n'), /Done \(auth\)/);
+    assert.match(w.lines.at(-1)!, /no longer accepts the saved pairing/);
+    assert.equal(w.outputs.chain, undefined);
+    assert.ok(w.clock - started < 10 * 60_000, 'gave up within minutes, not hours');
+    assert.ok(w.vault().authFailedAt);
+    assert.equal(w.vault().deviceToken, w.cloud.deviceToken, 'the pairing is kept in case the refusal was a mistake');
+
+    // Scheduled runs wait without touching the cloud...
+    w.settings.BRIDGE_EVENT = 'schedule';
+    w.cloud.resetTraffic();
+    w.lines.length = 0;
+    assert.equal(await w.run('run'), 0);
+    assert.match(w.lines.at(-1)!, /Waiting for a new pairing/);
+    assert.equal(w.cloud.traffic().requests, 0);
+    // ...until the retry time has passed.
+    w.clock += AUTH_RETRY_MS + 1;
+    assert.equal(await w.run('run'), 1);
+    assert.ok(w.cloud.traffic().requests > 0);
+
+    // Pairing again (a new device token) clears the mark, and the bridge works again.
+    w.newAccount();
+    assert.equal(await w.run('connect'), 0);
+    assert.equal(w.vault().authFailedAt, undefined);
+    assert.equal(w.vault().deviceToken, w.cloud.deviceToken);
+    w.settings.BRIDGE_MINUTES = '1';
+    assert.equal(await w.run('run'), 0);
+  } finally { w.dispose(); }
+});
+
+test('a newer run waiting: this run saves, ends cleanly and leaves the next start to it', async (t) => {
+  const w = await world(t); if (!w) return;
+  try {
+    w.settings.REMARKABLE_CODE = 'abcdefgh';
+    await w.run('connect');
+    w.settings.BRIDGE_MINUTES = '340';
+    // A question is answered, and then somebody presses "Run workflow" again.
+    w.between = (waits) => { if (waits === 1) w.tabletWrites(); if (w.replies().length === 1) w.newerRun = true; };
+    assert.equal(await w.run('run'), 0);
+    const log = w.lines.join('\n');
+    assert.match(log, /Done \(handover\)/);
+    assert.match(w.lines.at(-1)!, /A newer run is waiting/);
+    assert.equal(w.outputs.chain, undefined, 'the waiting run takes over: no second start');
+    assert.ok(w.waits < 12, 'ended within about a minute of the newer run appearing');
+    assert.equal(w.state().handled[w.notebook]!.length, 1);
+
+    // The run that takes over does not answer the same question again.
+    w.newerRun = false; w.between = () => {}; w.settings.BRIDGE_MINUTES = '1';
+    assert.equal(await w.run('run'), 0);
+    assert.equal(w.reads, 1);
+    assert.equal(w.replies().length, 1);
+  } finally { w.dispose(); }
+});
+
+test('a run that never reaches the reMarkable cloud is shown as failed, and the next run still starts', async (t) => {
+  const w = await world(t); if (!w) return;
+  try {
+    w.settings.REMARKABLE_CODE = 'abcdefgh';
+    await w.run('connect');
+    w.offline = true;
+    w.lines.length = 0;
+    assert.equal(await w.run('run'), 1);
+    const log = w.lines.join('\n');
+    assert.equal(log.match(/reMarkable cloud not reachable/g)?.length, 1, 'said once, not on every check');
+    assert.match(log, /Done \(time\): 0 checks, \d+ failed checks/);
+    assert.match(w.lines.at(-1)!, /No check reached the reMarkable cloud/);
+    assert.equal(w.outputs.chain, 'true');
+    assert.equal(w.vault().authFailedAt, undefined, 'a network problem is not a refused pairing');
+
+    // Back online: the next run works and says nothing about failures.
+    w.offline = false; w.lines.length = 0; w.outputs = {};
+    assert.equal(await w.run('run'), 0);
+    assert.match(w.lines.join('\n'), /0 failed checks/);
+  } finally { w.dispose(); }
+});
+
+test('a bridge that stays stuck gives up after half an hour: the run fails and a fresh one starts', async (t) => {
+  const w = await world(t); if (!w) return;
+  try {
+    w.settings.REMARKABLE_CODE = 'abcdefgh';
+    await w.run('connect');
+    w.settings.BRIDGE_MINUTES = '340';
+    w.stuck = true;
+    w.lines.length = 0;
+    const started = w.clock;
+    assert.equal(await w.run('run'), 1);
+    assert.match(w.lines.join('\n'), /Every check has failed for 30 minutes: starting fresh\.\n.*Done \(restart\): 0 checks/);
+    assert.equal(w.outputs.chain, 'true');
+    assert.ok(w.clock - started < 35 * 60_000, 'after half an hour, not at the end of the run');
+    assert.equal(w.vault().authFailedAt, undefined);
+    assert.equal(w.vault().deviceToken, w.cloud.deviceToken, 'the pairing is kept');
+
+    // The fresh run works again.
+    w.stuck = false; w.outputs = {}; w.settings.BRIDGE_MINUTES = '1';
+    assert.equal(await w.run('run'), 0);
+    assert.equal(w.outputs.chain, 'true');
+  } finally { w.dispose(); }
+});
+
+test('newer run waiting: only a newer, unfinished bridge run started by hand or by the run before counts', async () => {
+  const run = (over: Partial<WorkflowRun>): WorkflowRun => ({ id: 200, status: 'pending', event: 'workflow_dispatch', display_title: BRIDGE_RUN_TITLE, ...over });
+  assert.equal(newerBridgeWaiting([run({})], 100), true);
+  assert.equal(newerBridgeWaiting([run({ status: 'queued' })], 100), true);
+  assert.equal(newerBridgeWaiting([run({ status: 'completed' })], 100), false);
+  assert.equal(newerBridgeWaiting([run({ id: 50 })], 100), false, 'an older run');
+  assert.equal(newerBridgeWaiting([run({ id: 100 })], 100), false, 'this run itself');
+  assert.equal(newerBridgeWaiting([run({ event: 'schedule', display_title: 'Check that the bridge is on' })], 100), false, 'a scheduled check');
+  assert.equal(newerBridgeWaiting([run({ display_title: 'Status' })], 100), false, 'a status run');
+  assert.equal(newerBridgeWaiting([run({ display_title: 'Pair with reMarkable' })], 100), false);
+  assert.equal(newerBridgeWaiting([], 100), false);
+  // The workflow gives its runs these names, and its own checks look for the same one.
+  const workflow = readFileSync(new URL('../../.github/workflows/cloud-bridge.yml', import.meta.url), 'utf8');
+  assert.match(workflow, new RegExp(`run-name:[^]*\\|\\| '${BRIDGE_RUN_TITLE}' \\}\\}`));
+  assert.equal(workflow.match(new RegExp(`display_title == \\\\"${BRIDGE_RUN_TITLE}\\\\"`, 'g'))?.length, 2, 'the schedule check and the next-run step');
+});
+
+test('redact: quoted text and reply titles never reach the log', () => {
+  assert.equal(redact('Answered "My Notes" p3: AI reply - p3 - Photosynthesis - 14.05'), 'Answered "…" p3');
+  assert.equal(redact('Sent the exam key in "Bio": AI exam key - p2 - Cells - 09.10'), 'Sent the exam key in "…"');
+  assert.equal(redact('Could not handle "Bio" (Gemini error HTTP 400: {"error":"bad"}); trying again in 1 min.'), 'Could not handle "…" (Gemini error HTTP 400: {"…":"…"}); trying again in 1 min.');
+  assert.equal(redact('Upload of "AI reply - p1 - Topic - 10.00" failed (timeout); will retry.'), 'Upload of "…" failed (timeout); will retry.');
+});

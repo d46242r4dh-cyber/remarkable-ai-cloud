@@ -1,6 +1,7 @@
 // Cloud bridge: the live bridge's TabletClient, served by the reMarkable cloud instead of the
 // USB cable. Reads notebooks the tablet has synced, and adds each reply as a new PDF, which the
-// tablet downloads at its next sync. Nothing is ever changed or deleted in the account.
+// tablet downloads at its next sync. Nothing is ever deleted, and a notebook is only changed
+// when replies inside the notebook are switched on (appendTextPage adds one page to it).
 //
 // Uses rmapi-js (MIT, https://github.com/hafacc/rmapi), installed only where the cloud bridge runs.
 import { displayRgb, isEraser, isHighlighter, ParagraphStyle, penTool, TextWidth } from 'rmapi-js';
@@ -11,15 +12,25 @@ import { inkPdf, type InkPage, type InkStroke } from './strokesPdf.ts';
 /** The reMarkable 2 screen, for a page with nothing drawn on it. */
 const BLANK = { width: 1404, height: 1872 } as const;
 
+/** What the cloud says about a notebook besides its name (for the status report). */
+export interface NotebookDetails {
+  readonly pages?: number;
+  /** When the tablet last had it open (ISO time), and at which page (from 1). */
+  readonly opened?: string;
+  readonly openPage?: number;
+}
+
 export class CloudTablet implements TabletClient {
   private readonly client: Client;
   private refs = new Map<string, TypedRef>();
+  private info = new Map<string, NotebookDetails>();
 
   constructor(client: Client) { this.client = client; }
 
   async listAll(): Promise<TabletEntry[]> {
     const listing = await this.client.listItemsWithContent();
     const refs = new Map<string, TypedRef>();
+    const info = new Map<string, NotebookDetails>();
     const out: TabletEntry[] = [];
     for (const li of listing.items) {
       const m = li.metadata;
@@ -32,11 +43,26 @@ export class CloudTablet implements TabletClient {
         kind = type === 'notebook' || type === '' ? 'notebook' : type === 'pdf' ? 'pdf' : type === 'epub' ? 'epub' : 'other';
       }
       refs.set(ref.id, ref);
+      if (kind === 'notebook') {
+        let pages: number | undefined;
+        try { pages = (li.content as unknown as { pageOrder(): string[] }).pageOrder().length; } catch { /* a notebook whose page list cannot be read */ }
+        const opened = m.lastOpened;
+        const openPage = m.lastOpenedPage;
+        info.set(ref.id, {
+          ...(pages !== undefined ? { pages } : {}),
+          ...(opened && opened.getTime() > 0 ? { opened: opened.toISOString() } : {}),
+          ...(openPage !== undefined ? { openPage: openPage + 1 } : {}),
+        });
+      }
       out.push({ id: ref.id, name: m.name, kind, modified: m.lastModified.toISOString(), parent: m.parent === '' ? null : m.parent });
     }
     this.refs = refs;
+    this.info = info;
     return out;
   }
+
+  /** A notebook's details as of the last listing (for the status report). */
+  details(id: string): NotebookDetails { return this.info.get(id) ?? {}; }
 
   /** Draws the notebook's pages from their strokes into a PDF. */
   async downloadPdf(id: string): Promise<Uint8Array> {

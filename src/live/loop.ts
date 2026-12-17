@@ -27,7 +27,11 @@ export interface LoopOptions {
 /** Sent with each request only while the optional automatic mode is on. */
 export const AUTO_EQUALS_NOTE = 'Automatic calculation is ON: a handwritten line that ends in "= ?" (an expression or equation followed by an equals sign and a question mark) also counts as an ANSWER command for that line, with mode "answer". Report it as kind ANSWER on its page, with the line as the question. Keep the reply short: the result, then at most three steps.';
 
-export interface PassReport { readonly read: number; readonly answered: number; readonly errors: number }
+export interface PassReport {
+  readonly read: number; readonly answered: number; readonly errors: number;
+  /** Notebooks with a change that is still waiting to be read (settling, or spaced out after another read). */
+  readonly pending: number;
+}
 
 export class LiveBridge {
   private state: LiveState;
@@ -72,7 +76,7 @@ export class LiveBridge {
 
   /** One pass: retry pending uploads, list the tablet, read every settled changed notebook. */
   async pass(signal?: AbortSignal): Promise<PassReport> {
-    let read = 0, answered = 0, errors = 0;
+    let read = 0, answered = 0, errors = 0, pending = 0;
     answered += await this.flushOutbox(signal);
     const entries = await this.o.tablet.listAll(signal);
     const notebooks = entries.filter((e) => e.kind === 'notebook');
@@ -87,20 +91,25 @@ export class LiveBridge {
       this.log(this.o.scanExisting
         ? `Found ${notebooks.length} notebooks. Reading each once it is settled.`
         : `Found ${notebooks.length} notebooks. Watching for new writing (existing pages are left alone).`);
-      if (!this.o.scanExisting) return { read, answered, errors };
+      if (!this.o.scanExisting) return { read, answered, errors, pending };
     }
 
     for (const n of notebooks) {
       const d = this.state.docs[n.id] ??= { seen: n.modified, seenAt: t, processed: '' };
       if (d.seen !== n.modified) {
         // The change right after the bridge added its own reply page is that page arriving, not new writing.
-        if (d.selfWriteAt !== undefined && t - d.selfWriteAt < 90_000) d.processed = n.modified;
+        const own = d.selfWriteAt !== undefined && t - d.selfWriteAt < 90_000;
+        // Said once per burst of writing: only when the version before this one had been read.
+        if (own) this.log(`The reply page arrived in "${n.name}".`);
+        else if (d.processed === d.seen) this.log(`New writing seen in "${n.name}".`);
+        if (own) d.processed = n.modified; else pending++;
         delete d.selfWriteAt;
         d.seen = n.modified; d.seenAt = t; this.o.store.save(this.state); continue;
       }
-      if (d.processed === n.modified || t - d.seenAt < this.settleMs) continue;
+      if (d.processed === n.modified) continue;
+      if (t - d.seenAt < this.settleMs) { pending++; continue; }
       if (t < this.pausedUntil) break;
-      if (t - this.lastReadAt < (this.o.minReadGapMs ?? 13_000)) break; // the rest waits for the next pass
+      if (t - this.lastReadAt < (this.o.minReadGapMs ?? 13_000)) { pending++; break; } // the rest waits for the next pass
       this.lastReadAt = t;
       try {
         read++;
@@ -129,7 +138,7 @@ export class LiveBridge {
         break;
       }
     }
-    return { read, answered, errors };
+    return { read, answered, errors, pending };
   }
 
   private async processNotebook(id: string, name: string, signal?: AbortSignal): Promise<number> {

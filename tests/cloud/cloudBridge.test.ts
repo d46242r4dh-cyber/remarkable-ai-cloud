@@ -40,11 +40,11 @@ test('inkPdf: one page per notebook page, strokes as lines, valid xref offset', 
 });
 
 test('vault: seals and opens, refuses a wrong secret, restores only safe file names', () => {
-  const secret = 'a-long-enough-secret-value';
+  const vaultKey = 'a-long-enough-synthetic-value';
   const v = { deviceToken: 'tok', files: { 'state.json': Buffer.from('{"v":1}').toString('base64') } };
-  const sealed = seal(v, secret);
+  const sealed = seal(v, vaultKey);
   assert.ok(!sealed.includes(Buffer.from('tok')));
-  assert.deepEqual(open(sealed, secret), v);
+  assert.deepEqual(open(sealed, vaultKey), v);
   assert.throws(() => open(sealed, 'another-long-secret-value'), /Pair again/);
   const dir = mkdtempSync(join(tmpdir(), 'vault-'));
   try {
@@ -74,7 +74,7 @@ test('cloud round trip against the simulated reMarkable cloud', async (t) => {
     -100, 260, 0, 0, 2, 0.5,
     100, 220, 0, 0, 2, 0.5,
   ]);
-  page.editAs('6f1c1a8e-3f53-4a2e-9a55-6a8c2e1f0b11').drawingLayer().addStroke({ pen: rm.Pen.Fineliner, color: 0, points: pts });
+  page.editAs('00000000-0000-4000-8000-000000000011').drawingLayer().addStroke({ pen: rm.Pen.Fineliner, color: 0, points: pts });
   const nbId = cloud.newItemId();
   const pageId = cloud.newPageId();
   cloud.seeding().notebook(nbId, 'Maths', [{ id: pageId, rm: page.toBytes() }]).put();
