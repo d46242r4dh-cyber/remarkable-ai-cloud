@@ -1,6 +1,7 @@
 // Cloud bridge commands, end to end against rmapi-js's simulated reMarkable cloud:
 // pairing, a watching session that answers and hands over, restart from the saved state,
-// cancellation, a refused pairing, and the status report. Skipped when rmapi-js is not installed.
+// cancellation, a refused pairing, and the status report. Those tests are skipped when rmapi-js
+// is not installed; the ones that need no cloud always run.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
@@ -18,9 +19,11 @@ const QUESTION = 'what is the secret of 2+2';
 async function world(t: { skip: (why: string) => void }) {
   let rm: typeof import('rmapi-js');
   let testing: typeof import('rmapi-js/testing');
+  let CloudTablet: typeof import('../../src/cloud/cloudTablet.ts').CloudTablet;
   try {
     rm = await import('rmapi-js');
     testing = await import('rmapi-js/testing');
+    ({ CloudTablet } = await import('../../src/cloud/cloudTablet.ts'));
   } catch {
     t.skip('rmapi-js is not installed (npm install --no-save rmapi-js)');
     return null;
@@ -76,6 +79,7 @@ async function world(t: { skip: (why: string) => void }) {
       ...testing.testHosts(),
     }),
     makeReader: () => ({ name: 'fake', read: async () => { w.reads++; return w.found; } }),
+    makeTablet: (client) => new CloudTablet(client),
     isAuthError: (e) => e instanceof rm.UnauthorizedError,
     get signal() { return w.stop.signal; },
     output: (name, value) => { w.outputs[name] = value; },

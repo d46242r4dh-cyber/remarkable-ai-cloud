@@ -1,10 +1,11 @@
 // Cloud bridge: the commands (connect, run, status, lock, unlock). Everything that reaches
 // outside (the reMarkable cloud, Gemini, the clock, the environment) is passed in, so the
 // commands are tested against rmapi-js's simulated cloud. main.ts wires the real things.
+// Nothing here loads rmapi-js itself (types only), so this file also loads where it is not installed.
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Client, DeviceToken } from 'rmapi-js';
-import { CloudTablet } from './cloudTablet.ts';
+import type { CloudTablet } from './cloudTablet.ts';
 import { collectFiles, open, restoreFiles, seal, type VaultContent } from './vault.ts';
 import { runSession, type SessionOptions } from './session.ts';
 import type { NotebookReader } from '../live/reader.ts';
@@ -21,6 +22,8 @@ export interface AppDeps {
   readonly register: (code: string) => Promise<DeviceToken>;
   readonly parseToken: (text: string) => DeviceToken;
   readonly makeClient: (token: DeviceToken) => Client;
+  /** The live bridge's view of the account, on top of a cloud client. */
+  readonly makeTablet: (client: Client) => CloudTablet;
   readonly makeReader: (apiKey: string, models: readonly string[]) => NotebookReader;
   /** True for the error the cloud client throws when the pairing is no longer accepted. */
   readonly isAuthError: (e: unknown) => boolean;
@@ -141,7 +144,7 @@ export async function runCommand(command: string, d: AppDeps): Promise<number> {
   restoreFiles(dir, vault.files);
   const store = new StateFile(dir);
   const save = () => saveVault({ ...vault, files: collectFiles(dir) });
-  const tablet = new CloudTablet(d.makeClient(d.parseToken(vault.deviceToken)));
+  const tablet = d.makeTablet(d.makeClient(d.parseToken(vault.deviceToken)));
   const models = env('BRIDGE_MODELS').split(',').map((s) => s.trim()).filter(Boolean);
 
   if (command === 'lock' || command === 'unlock') {

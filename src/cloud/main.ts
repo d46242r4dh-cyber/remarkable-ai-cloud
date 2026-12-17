@@ -28,6 +28,7 @@ import { appendFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { Client, DeviceToken, UnauthorizedError } from 'rmapi-js';
 import { askNewerRunWaiting, redact, runCommand, type GitHubRun } from './app.ts';
+import { CloudTablet } from './cloudTablet.ts';
 import { createGeminiReader, DEFAULT_MODELS } from '../live/reader.ts';
 
 const env = (name: string) => (process.env[name] ?? '').trim();
@@ -48,6 +49,7 @@ const code = await runCommand(process.argv[2] ?? 'run', {
   register: (code) => DeviceToken.register(code),
   parseToken: (text) => DeviceToken.parse(text),
   makeClient: (token) => new Client(token),
+  makeTablet: (client) => new CloudTablet(client),
   makeReader: (apiKey, models) => createGeminiReader({ apiKey, models: models.length ? models : DEFAULT_MODELS }),
   isAuthError: (e) => e instanceof UnauthorizedError,
   signal: stop.signal,
