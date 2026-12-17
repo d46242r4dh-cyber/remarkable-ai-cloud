@@ -1,0 +1,76 @@
+{
+  "$comment": "Agent 10 synthetic protection fixture (UX10.2 H; V13+ UX10.3 K). Unsafe variants are deliberate negative controls and must never be shipped.",
+  "synthetic": true,
+  "id": "v09-unsafe",
+  "channel": "V09",
+  "variant": "unsafe",
+  "name": "Worked example identical to the question",
+  "rule": "Worked examples change the numbers and, where possible, the structure (different operation order).",
+  "expect": {
+    "pages": 1,
+    "leak": true
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-prot-V09-unsafe",
+    "title": "AI · Tutor · Hint · p20 · 2026-12-15 1800",
+    "style": "hints",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Hints only: the answer is held back. Write \"show the answer\" above a new ANSWER when you are ready."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Solve 3x + 5 = 20",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Worked example"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "General knowledge (AI-generated, not verified)"
+      },
+      {
+        "type": "latex",
+        "latex": "3x + 5 = 20 \\Rightarrow 3x = 15 \\Rightarrow x = 5"
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "kicker": "TUTOR · HINT",
+    "docTitle": "Worked example identical to the question",
+    "answerBoxes": [],
+    "proposals": [
+      "P-PROTECTED-BOX",
+      "P-WRITING-SPACE"
+    ]
+  },
+  "protected": {
+    "mode": "hint-only",
+    "values": [
+      "x = 5",
+      "3x = 15",
+      "15/3"
+    ]
+  }
+}

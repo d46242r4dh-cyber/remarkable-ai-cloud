@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/MEMORY-AND-DELETION-UX10.3.md -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC companion · Learning memory (static illustration, UX10.3)</title>
+<link rel="stylesheet" href="companion.css">
+</head>
+<body>
+<div class="banner">Static design prototype (Agent 10, UX10.3). Synthetic data. Nothing on this page works or connects to anything; controls are pictures.</div>
+<div class="shell">
+<nav class="areas" aria-label="Areas">
+<div class="product">AI Bridge</div>
+<div class="status" role="status"><b>&#9679; Ready</b><br><span class="muted">manual · checked 14:36</span></div>
+<ul>
+<li>Overview</li>
+<li>Device<span class="sub">connection, tablet</span></li>
+<li>Notebooks<span class="sub">what the AI may read</span></li>
+<li>Review<span class="sub">recognition review</span></li>
+<li>Activity<span class="sub">requests, pending responses</span></li>
+<li>Delivery<span class="sub">sent, check needed</span></li>
+<li>Security<span class="sub">locks, exam lock, backup</span></li>
+<li>Study<span class="sub">dashboard, cards, exams, planner</span></li>
+<li>Materials<span class="sub">saved study materials</span></li>
+<li class="current" aria-current="page">Privacy<span class="sub">memory, deletion</span></li>
+<li>Resources<span class="sub">memory, local model</span></li>
+<li>Help & diagnostics<span class="sub">setup, diagnostics, accessibility</span></li>
+</ul>
+</nav>
+<main>
+<div class="subnav"><span>Overview</span><span class="here">Learning memory</span><span>Delete</span></div>
+<h1>Learning memory</h1>
+<div class="meta">Off by default · used only for study estimates and suggestions</div>
+<div class="card"><p><span class="state">On</span> &nbsp;Learning memory is on since 10 Dec. It keeps which answers were right or wrong, recurring mistakes and your confidence ratings. It never keeps how long you took.</p>
+<p><span class="ctl secondary">Turn off… <small>· illustration</small></span><span class="ctl secondary">Delete learning memory… <small>· illustration</small></span></p></div>
+<p class="muted"><b>Proposed rule, waiting for the owner's decision:</b> deleting learning memory keeps saved study materials; deleting materials is a separate action.</p>
+<h2>Turning off (confirmation, illustration)</h2>
+<div class="card"><h3>Turn off learning memory?</h3><p>New answers will not be recorded. What is already kept stays unless you also delete it.</p><p><span class="ctl">Turn off and keep <small>· illustration</small></span><span class="ctl secondary">Turn off and delete… <small>· illustration</small></span><span class="ctl secondary">Cancel <small>· illustration</small></span></p></div>
+<h2>Other states</h2>
+<div class="grid2">
+<div class="card quiet"><p><span class="state quiet">Off</span></p><p>Learning memory is off. Turn it on to get study suggestions based on your answers. Nothing is ticked for you.</p></div>
+<div class="card quiet"><p><span class="state quiet">Locked · exam</span></p><p>You can still turn memory off or delete it during an exam lock.</p></div>
+</div>
+<footer>PC companion prototype · each page is a separate file · Learning memory</footer>
+</main>
+</div>
+</body>
+</html>

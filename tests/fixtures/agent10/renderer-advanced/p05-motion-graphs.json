@@ -1,0 +1,159 @@
+{
+  "$comment": "Agent 10 synthetic advanced response fixture (UX10.2 D/E/F). Synthetic worked example for design review; not engine output.",
+  "synthetic": true,
+  "id": "p05-motion-graphs",
+  "area": "physics",
+  "capability": "supported (motion graphs)",
+  "expect": {
+    "pages": 2
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-adv-p05-motion-graphs",
+    "title": "AI · Physics · Explanation · p12 · 2026-12-15 1630",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Sketch v-t and s-t: accelerate 2 m/s^2 for 5 s, then constant speed for 5 s",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Velocity against time"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "motion-graph",
+          "title": "Figure 1 · v–t",
+          "quantity": "velocity",
+          "timeUnit": "s",
+          "valueUnit": "m/s",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              10
+            ],
+            [
+              10,
+              10
+            ]
+          ]
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "Slope of the v–t graph = acceleration (2 m/s², then 0). Area under it = displacement."
+      },
+      {
+        "type": "heading",
+        "text": "Displacement against time"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "motion-graph",
+          "title": "Figure 2 · s–t",
+          "quantity": "displacement",
+          "timeUnit": "s",
+          "valueUnit": "m",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              9
+            ],
+            [
+              4,
+              16
+            ],
+            [
+              5,
+              25
+            ],
+            [
+              6,
+              35
+            ],
+            [
+              7,
+              45
+            ],
+            [
+              8,
+              55
+            ],
+            [
+              9,
+              65
+            ],
+            [
+              10,
+              75
+            ]
+          ]
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "Curved while accelerating, then a straight line (constant speed). Total displacement 75 m."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": true
+    }
+  },
+  "design": {
+    "kicker": "SMART PHYSICS · EXPLANATION",
+    "docTitle": "Motion graphs for one journey",
+    "answerBoxes": [],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX"
+    ],
+    "notes": []
+  }
+}

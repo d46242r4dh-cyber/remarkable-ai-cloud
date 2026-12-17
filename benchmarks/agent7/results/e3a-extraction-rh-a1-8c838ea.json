@@ -1,0 +1,137 @@
+{
+ "generatedAt": "2026-12-15T19:07:39.040Z",
+ "a1": "8c838ea246066931cf2984157cc484c319ea3ca8",
+ "env": {
+  "node": "v22.23.5",
+  "platform": "linux",
+  "arch": "x64",
+  "logicalCpus": 4,
+  "totalMemGB": 16,
+  "note": "Cloud container measurement. NOT a Windows laptop measurement."
+ },
+ "resourcePolicy": {
+  "floorMB": 300,
+  "settleSeconds": 30,
+  "sampleMs": 1000,
+  "sequentialOnly": true,
+  "automaticRetries": 0,
+  "source": "owner general laptop policy (P7.3 Part B); supersedes 1,000 MB start / 500 MB stop",
+  "preflight": {
+   "ok": true,
+   "reason": "stable",
+   "requiredMB": 962,
+   "samples": 31,
+   "minMB": 15710,
+   "maxMB": 15716,
+   "pagingDelta": {
+    "in": 0,
+    "out": 0
+   },
+   "pagingUnobservedAck": false
+  }
+ },
+ "page-kinds": {
+  "heapLimitMB": 512,
+  "rows": [
+   {
+    "kind": "text-light",
+    "strokes": 109,
+    "pdfBytes": 19360,
+    "shapes": 109,
+    "segments": 2528,
+    "units": 109,
+    "reconstructed": 109,
+    "uncertain": 0,
+    "openMs": 3.442,
+    "extractMs": 19.8,
+    "inkMs": 335.077,
+    "render200Ms": 25.112,
+    "heapAfterExtractMB": 1.257,
+    "heapAfterInkMB": 5.056,
+    "imageMB": 1.945
+   },
+   {
+    "kind": "text-dense",
+    "strokes": 1232,
+    "pdfBytes": 218450,
+    "shapes": 1232,
+    "segments": 31236,
+    "units": 1232,
+    "reconstructed": 1210,
+    "uncertain": 22,
+    "openMs": 3.684,
+    "extractMs": 61.417,
+    "inkMs": 3052.994,
+    "render200Ms": 68.819,
+    "heapAfterExtractMB": 1.719,
+    "heapAfterInkMB": 8.245,
+    "imageMB": 1.945
+   },
+   {
+    "kind": "text-xdense",
+    "strokes": 2883,
+    "pdfBytes": 507340,
+    "shapes": 2883,
+    "segments": 74616,
+    "inkRefused": "TOO_LARGE:ink-pair-checks",
+    "render200Ms": 101.439,
+    "imageMB": 1.945
+   },
+   {
+    "kind": "math-dense",
+    "strokes": 517,
+    "pdfBytes": 80717,
+    "shapes": 517,
+    "segments": 13086,
+    "units": 517,
+    "reconstructed": 517,
+    "uncertain": 0,
+    "openMs": 2.879,
+    "extractMs": 35.741,
+    "inkMs": 1379.082,
+    "render200Ms": 34.074,
+    "heapAfterExtractMB": -2.23,
+    "heapAfterInkMB": 11.696,
+    "imageMB": 1.945
+   },
+   {
+    "kind": "diagram-small",
+    "strokes": 12,
+    "pdfBytes": 25101,
+    "shapes": 12,
+    "segments": 3236,
+    "units": 12,
+    "reconstructed": 10,
+    "uncertain": 2,
+    "openMs": 1.414,
+    "extractMs": 14.784,
+    "inkMs": 291.351,
+    "render200Ms": 38.756,
+    "heapAfterExtractMB": -0.813,
+    "heapAfterInkMB": 5.716,
+    "imageMB": 1.945
+   },
+   {
+    "kind": "diagram",
+    "strokes": 102,
+    "pdfBytes": 235765,
+    "shapes": 102,
+    "segments": 32108,
+    "inkRefused": "TOO_LARGE:ink-pair-checks",
+    "render200Ms": 191.634,
+    "imageMB": 1.945
+   },
+   {
+    "kind": "mixed",
+    "strokes": 604,
+    "pdfBytes": 144106,
+    "shapes": 604,
+    "segments": 20814,
+    "inkRefused": "TOO_LARGE:ink-pair-checks",
+    "render200Ms": 38.718,
+    "imageMB": 1.945
+   }
+  ],
+  "rssPeakMB": 169.559
+ }
+}

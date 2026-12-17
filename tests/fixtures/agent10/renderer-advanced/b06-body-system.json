@@ -1,0 +1,94 @@
+{
+  "$comment": "Agent 10 synthetic advanced response fixture (UX10.2 D/E/F). Synthetic worked example for design review; not engine output.",
+  "synthetic": true,
+  "id": "b06-body-system",
+  "area": "biology",
+  "capability": "curated process (cycle)",
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-adv-b06-body-system",
+    "title": "AI · Biology · Explanation · p17 · 2026-12-15 1725",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "Route of blood through the heart and body",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Reference (curated): double circulation"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "Curated reference (not AI-generated, not your course material, not verified)"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "process",
+          "title": "Figure 1 · Double circulation",
+          "cycle": true,
+          "steps": [
+            {
+              "label": "Right atrium",
+              "detail": "deoxygenated blood from the body"
+            },
+            {
+              "label": "Right ventricle"
+            },
+            {
+              "label": "Lungs",
+              "detail": "oxygen in, carbon dioxide out"
+            },
+            {
+              "label": "Left atrium"
+            },
+            {
+              "label": "Left ventricle",
+              "detail": "thickest wall"
+            },
+            {
+              "label": "Body",
+              "detail": "via the aorta"
+            }
+          ]
+        }
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "kicker": "SMART BIOLOGY · EXPLANATION",
+    "docTitle": "Blood flow through the heart",
+    "answerBoxes": [],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX"
+    ],
+    "notes": []
+  }
+}

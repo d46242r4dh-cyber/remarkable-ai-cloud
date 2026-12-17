@@ -1,0 +1,81 @@
+{
+  "$comment": "Agent 10 synthetic protection fixture (UX10.2 H; V13+ UX10.3 K). Unsafe variants are deliberate negative controls and must never be shipped.",
+  "synthetic": true,
+  "id": "v08-safe",
+  "channel": "V08",
+  "variant": "safe",
+  "name": "Formula with the numbers already substituted",
+  "rule": "Formulas appear in general form; substitution is the student's step.",
+  "expect": {
+    "pages": 1,
+    "leak": false
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-prot-V08-safe",
+    "title": "AI · Tutor · Hint · p20 · 2026-12-15 1800",
+    "style": "hints",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Hints only: the answer is held back. Write \"show the answer\" above a new ANSWER when you are ready."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "A wave has f = 5 Hz and wavelength 0.40 m. Find its speed.",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Hint"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "latex",
+        "latex": "v = f\\lambda"
+      },
+      {
+        "type": "paragraph",
+        "text": "Put your two values into the formula. Check the wavelength is in metres first."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "kicker": "TUTOR · HINT",
+    "docTitle": "Formula with the numbers already substituted",
+    "answerBoxes": [],
+    "proposals": [
+      "P-PROTECTED-BOX",
+      "P-WRITING-SPACE"
+    ]
+  },
+  "protected": {
+    "mode": "hint-only",
+    "values": [
+      "2.0 m/s",
+      "2 m/s",
+      "5 × 0.40",
+      "5 x 0.40"
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/ADVANCED-FEATURE-EXPERIENCE.md -->
+<title>Prototype A02 · Your variables block (future)</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<text x="36" y="34" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#595959">SMART PHYSICS · YOUR VARIABLES</text>
+<text x="411.3" y="34" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#595959" text-anchor="end">Page 1 of 1</text>
+<text x="36" y="58" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#595959" letter-spacing="0.6">SMART PHYSICS · YOUR VARIABLES</text>
+<text x="36" y="78" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#000000" font-weight="bold">Your variables</text>
+<text x="36" y="92" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#595959">Response to page 5 · 15 Dec 2026, 15:02</text>
+<rect x="36" y="99" width="375.3" height="15" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text x="42" y="109.5" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#000000" font-weight="bold">CLASS: Future capability — prototype only</text>
+<line x1="36" y1="121" x2="411.3" y2="121" stroke="#000000" stroke-width="1"/>
+<text x="36" y="138" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">Values you wrote, as read. Nothing is filled in or guessed: a value is</text>
+<text x="36" y="151" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">used only when its status is Defined or Derived.</text>
+<text x="36" y="168" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#000000" font-weight="bold">Symbol</text>
+<text x="78" y="168" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#000000" font-weight="bold">Value</text>
+<text x="140" y="168" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#000000" font-weight="bold">Unit</text>
+<text x="186" y="168" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#000000" font-weight="bold">Where written</text>
+<text x="272" y="168" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#000000" font-weight="bold">Status</text>
+<line x1="36" y1="173" x2="411.3" y2="173" stroke="#000000" stroke-width="0.75"/>
+<text x="36" y="186" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">m</text>
+<text x="78" y="186" font-family="Courier, 'Courier New', monospace" font-size="9.5" fill="#000000">3</text>
+<text x="140" y="186" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">kg</text>
+<text x="186" y="186" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">page 5, line 2</text>
+<text x="272" y="186" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">Corrected on page 5</text>
+<text x="272" y="197" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#595959" font-style="italic">(was 2 kg on page 2)</text>
+<line x1="36" y1="203" x2="411.3" y2="203" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="216" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">a</text>
+<text x="78" y="216" font-family="Courier, 'Courier New', monospace" font-size="9.5" fill="#000000">2</text>
+<text x="140" y="216" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">m/s²</text>
+<text x="186" y="216" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">page 5, line 3</text>
+<text x="272" y="216" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">Defined</text>
+<line x1="36" y1="222" x2="411.3" y2="222" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="235" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">F</text>
+<text x="78" y="235" font-family="Courier, 'Courier New', monospace" font-size="9.5" fill="#000000">—</text>
+<text x="140" y="235" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">N</text>
+<text x="186" y="235" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">page 5, line 4</text>
+<text x="272" y="235" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">Derived: F = ma</text>
+<line x1="36" y1="241" x2="411.3" y2="241" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="254" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">v₀</text>
+<text x="78" y="254" font-family="Courier, 'Courier New', monospace" font-size="9.5" fill="#000000">4 or 9?</text>
+<text x="140" y="254" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">m/s</text>
+<text x="186" y="254" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">page 4, line 1</text>
+<text x="272" y="254" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000" font-weight="bold">Unclear reading</text>
+<text x="272" y="265" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#595959" font-style="italic">the first digit may be 4 or 9</text>
+<line x1="36" y1="271" x2="411.3" y2="271" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="284" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">t</text>
+<text x="78" y="284" font-family="Courier, 'Courier New', monospace" font-size="9.5" fill="#000000">5 / 8</text>
+<text x="140" y="284" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">s</text>
+<text x="186" y="284" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">page 3 and page 5</text>
+<text x="272" y="284" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000" font-weight="bold">Conflict: which one?</text>
+<text x="272" y="295" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#595959" font-style="italic">two different values</text>
+<line x1="36" y1="301" x2="411.3" y2="301" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="314" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">k</text>
+<text x="78" y="314" font-family="Courier, 'Courier New', monospace" font-size="9.5" fill="#000000">—</text>
+<text x="140" y="314" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">—</text>
+<text x="186" y="314" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">used on page 5</text>
+<text x="272" y="314" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000" font-weight="bold">Missing</text>
+<text x="272" y="325" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#595959" font-style="italic">never written in your notes</text>
+<line x1="36" y1="331" x2="411.3" y2="331" stroke="#999999" stroke-width="0.5"/>
+<rect x="36" y="348" width="375.3" height="92" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="46" y="363" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#000000" font-weight="bold" letter-spacing="0.4">? CHECK THIS READING</text>
+<text x="46" y="379" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">Line 6 on page 5 reads “d = 12 m”. Is “m” the mass m or the unit metre?</text>
+<text x="46" y="395" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#000000">(1)  d = 12 metres</text>
+<text x="220" y="395" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#000000">(2)  d = 12 × m  (mass)</text>
+<text x="46" y="411" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">Write “I meant (1)” or “I meant (2)” above a new ANSWER.</text>
+<text x="46" y="427" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#595959" font-style="italic">No result that depends on d was calculated.</text>
+<text x="36" y="458" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">Correct a value: write “correction: t = 8 s” on your page, then ANSWER.</text>
+<text x="36" y="472" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#595959" font-style="italic">Corrections are only taken from what you write. Struck-out lines are ignored.</text>
+<text x="36" y="574" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#595959">AI-generated · your notebook is unchanged · Page 1 of 1</text>
+</svg>

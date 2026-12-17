@@ -1,0 +1,60 @@
+{
+ "generatedAt": "2026-12-15T06:37:07.806Z",
+ "node": "v22.23.5",
+ "rows": [
+  {
+   "cards": 100,
+   "deckRecordBytes": 35594,
+   "merges": 10,
+   "a4ConsolidateMs": 39.7,
+   "agent7LoopWithA4IsDuplicateMs": 25.9,
+   "cachedTokensMs": 6.8,
+   "prefixFilterMs": 4.4,
+   "pairsChecked": {
+    "all": 4291,
+    "prefix": 10
+   },
+   "identicalMerges": {
+    "loop": true,
+    "cached": true,
+    "prefix": true
+   }
+  },
+  {
+   "cards": 500,
+   "deckRecordBytes": 179404,
+   "merges": 50,
+   "a4ConsolidateMs": 535.5,
+   "agent7LoopWithA4IsDuplicateMs": 544.3,
+   "cachedTokensMs": 69.5,
+   "prefixFilterMs": 42,
+   "pairsChecked": {
+    "all": 107839,
+    "prefix": 50
+   },
+   "identicalMerges": {
+    "loop": true,
+    "cached": true,
+    "prefix": true
+   }
+  },
+  {
+   "cards": 2000,
+   "deckRecordBytes": 722430,
+   "merges": 200,
+   "a4ConsolidateMs": 8958.2,
+   "agent7LoopWithA4IsDuplicateMs": 9543.5,
+   "cachedTokensMs": 908.7,
+   "prefixFilterMs": 496,
+   "pairsChecked": {
+    "all": 1745131,
+    "prefix": 200
+   },
+   "identicalMerges": {
+    "loop": true,
+    "cached": true,
+    "prefix": true
+   }
+  }
+ ]
+}

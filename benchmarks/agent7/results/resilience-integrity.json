@@ -1,0 +1,26 @@
+{
+ "generatedAt": "2026-12-15T04:14:01.745Z",
+ "node": "v22.23.5",
+ "results": {
+  "a2-response-record": {
+   "bytes": 310,
+   "refused (null)": 124,
+   "ALTERED": 186
+  },
+  "a4-deck-record (saveDeck)": {
+   "bytes": 6313,
+   "refused (STORAGE_CORRUPT)": 4462,
+   "ALTERED": 1351,
+   "identical": 500
+  },
+  "a4-learning-memory scope record (plain JSON + schema validation)": {
+   "bytes": 3082,
+   "refused (STORAGE_CORRUPT)": 2622,
+   "ALTERED": 460
+  },
+  "a4 writeRecord envelope (control: checksummed)": {
+   "bytes": 1226,
+   "refused (STORAGE_CORRUPT)": 1226
+  }
+ }
+}

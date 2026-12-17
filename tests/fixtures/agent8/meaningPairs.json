@@ -1,0 +1,943 @@
+{
+ "meta": {
+  "synthetic": true,
+  "notice": "SYNTHETIC maths-meaning disagreements (Agent 8, R8.7). Described handwriting and invented readings, not real notebook content."
+ },
+ "pairs": [
+  {
+   "id": "mp-01",
+   "topic": "exponent",
+   "written": "A small raised 2 whose loop could close into a 3",
+   "a": "x^{2}",
+   "b": "x^{3}",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "exponent",
+   "categories": [
+    "exponent",
+    "digit"
+   ]
+  },
+  {
+   "id": "mp-02",
+   "topic": "exponent",
+   "written": "An exponent written barely above the line",
+   "a": "x^{2}",
+   "b": "x2",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "exponent",
+   "categories": [
+    "exponent"
+   ]
+  },
+  {
+   "id": "mp-03",
+   "topic": "exponent",
+   "written": "A small 2 level with the bottom of the x",
+   "a": "x^{2}",
+   "b": "x_{2}",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "exponent",
+   "categories": [
+    "exponent",
+    "subscript"
+   ]
+  },
+  {
+   "id": "mp-04",
+   "topic": "exponent",
+   "written": "The +1 drifts down out of the exponent",
+   "a": "2^{n+1}",
+   "b": "2^{n}+1",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "exponent",
+   "categories": [
+    "exponent"
+   ]
+  },
+  {
+   "id": "mp-05",
+   "topic": "exponent",
+   "written": "A short minus inside the exponent",
+   "a": "e^{-x}",
+   "b": "e^{x}",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "exponent",
+   "categories": [
+    "exponent",
+    "sign"
+   ]
+  },
+  {
+   "id": "mp-06",
+   "topic": "exponent",
+   "written": "A raised -1 read on the line",
+   "a": "x^{-1}",
+   "b": "x-1",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "exponent",
+   "categories": [
+    "exponent"
+   ]
+  },
+  {
+   "id": "mp-07",
+   "topic": "exponent",
+   "written": "Faint brackets before a power",
+   "a": "(x+1)^{2}",
+   "b": "x+1^{2}",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "exponent",
+   "categories": [
+    "exponent",
+    "grouping"
+   ]
+  },
+  {
+   "id": "mp-08",
+   "topic": "exponent",
+   "written": "The y is written at the height of the exponent",
+   "a": "x^{2}y",
+   "b": "x^{2y}",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "exponent",
+   "categories": [
+    "exponent"
+   ]
+  },
+  {
+   "id": "mp-09",
+   "topic": "exponent",
+   "written": "A raised x returned as a Unicode modifier letter",
+   "a": "2ˣ",
+   "b": "2x",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "exponent",
+   "note": "NFKC turns 2ˣ into 2x",
+   "categories": [
+    "exponent"
+   ]
+  },
+  {
+   "id": "mp-10",
+   "topic": "exponent",
+   "written": "A subscript n returned as a Unicode subscript letter",
+   "a": "aₙ",
+   "b": "an",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "subscript",
+   "note": "NFKC turns aₙ into an",
+   "categories": [
+    "subscript"
+   ]
+  },
+  {
+   "id": "mp-11",
+   "topic": "exponent",
+   "written": "A squared x returned with a Unicode superscript",
+   "a": "x²",
+   "b": "x^{2}",
+   "human": "identical",
+   "verdict": "identical",
+   "categories": []
+  },
+  {
+   "id": "mp-12",
+   "topic": "exponent",
+   "written": "e to the x returned with a Unicode modifier letter",
+   "a": "eˣ",
+   "b": "e^{x}",
+   "human": "identical",
+   "verdict": "identical",
+   "categories": []
+  },
+  {
+   "id": "mp-13",
+   "topic": "fraction",
+   "written": "The x is written close to the end of the bar",
+   "a": "\\frac{1}{2}x",
+   "b": "\\frac{1}{2x}",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "fraction",
+   "categories": [
+    "fraction"
+   ]
+  },
+  {
+   "id": "mp-14",
+   "topic": "fraction",
+   "written": "The bar covers only the b",
+   "a": "\\frac{a+b}{c}",
+   "b": "a+\\frac{b}{c}",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "fraction",
+   "categories": [
+    "fraction"
+   ]
+  },
+  {
+   "id": "mp-15",
+   "topic": "fraction",
+   "written": "Two bars of nearly equal length",
+   "a": "\\frac{1}{\\frac{2}{3}}",
+   "b": "\\frac{\\frac{1}{2}}{3}",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "fraction",
+   "categories": [
+    "fraction"
+   ]
+  },
+  {
+   "id": "mp-16",
+   "topic": "fraction",
+   "written": "A 3 with an open top under the bar",
+   "a": "\\frac{6}{3}",
+   "b": "\\frac{6}{8}",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "fraction",
+   "categories": [
+    "fraction",
+    "digit"
+   ]
+  },
+  {
+   "id": "mp-17",
+   "topic": "fraction",
+   "written": "A half written with a stacked bar or a slash",
+   "a": "\\frac{1}{2}",
+   "b": "1/2",
+   "human": "notation-only",
+   "verdict": "notation-only",
+   "primary": "fraction",
+   "categories": [
+    "fraction",
+    "operator"
+   ]
+  },
+  {
+   "id": "mp-18",
+   "topic": "fraction",
+   "written": "A half returned as the Unicode character",
+   "a": "½",
+   "b": "\\frac{1}{2}",
+   "human": "identical",
+   "verdict": "identical",
+   "categories": []
+  },
+  {
+   "id": "mp-19",
+   "topic": "fraction",
+   "written": "The same fraction in two LaTeX spellings",
+   "a": "\\frac{1}{2}",
+   "b": "\\dfrac{1}{2}",
+   "human": "identical",
+   "verdict": "identical",
+   "categories": []
+  },
+  {
+   "id": "mp-20",
+   "topic": "fraction",
+   "written": "A mixed number one and a half",
+   "a": "1\\frac{1}{2}",
+   "b": "\\frac{3}{2}",
+   "human": "notation-only",
+   "verdict": "meaning-changed",
+   "primary": "fraction",
+   "note": "a mixed number is a product to the numeric probe: the safe direction",
+   "categories": [
+    "fraction",
+    "digit"
+   ]
+  },
+  {
+   "id": "mp-21",
+   "topic": "root",
+   "written": "The radical bar ends above the x",
+   "a": "\\sqrt{x+1}",
+   "b": "\\sqrt{x}+1",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "root",
+   "categories": [
+    "root"
+   ]
+  },
+  {
+   "id": "mp-22",
+   "topic": "root",
+   "written": "A small 3 in the notch of the radical",
+   "a": "\\sqrt[3]{8}",
+   "b": "3\\sqrt{8}",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "root",
+   "categories": [
+    "root",
+    "grouping"
+   ]
+  },
+  {
+   "id": "mp-23",
+   "topic": "root",
+   "written": "The x is just past the end of the radical bar",
+   "a": "\\sqrt{2}x",
+   "b": "\\sqrt{2x}",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "root",
+   "categories": [
+    "root"
+   ]
+  },
+  {
+   "id": "mp-24",
+   "topic": "root",
+   "written": "A short radical bar over a sum",
+   "a": "\\sqrt{x^{2}+9}",
+   "b": "\\sqrt{x^{2}}+9",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "root",
+   "categories": [
+    "root"
+   ]
+  },
+  {
+   "id": "mp-25",
+   "topic": "root",
+   "written": "A root returned with the Unicode radical sign",
+   "a": "\\sqrt{x}",
+   "b": "√x",
+   "human": "identical",
+   "verdict": "identical",
+   "categories": []
+  },
+  {
+   "id": "mp-26",
+   "topic": "sign",
+   "written": "A minus with a short vertical slip",
+   "a": "x-3=0",
+   "b": "x+3=0",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "sign",
+   "categories": [
+    "sign"
+   ]
+  },
+  {
+   "id": "mp-27",
+   "topic": "sign",
+   "written": "A leading minus close to the margin",
+   "a": "-2x",
+   "b": "2x",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "sign",
+   "categories": [
+    "sign"
+   ]
+  },
+  {
+   "id": "mp-28",
+   "topic": "sign",
+   "written": "A plus-minus whose lower bar is faint",
+   "a": "\\pm 3",
+   "b": "+3",
+   "human": "meaning-changed",
+   "verdict": "undetermined",
+   "primary": "sign",
+   "note": "the numeric probe cannot evaluate a plus-minus",
+   "categories": [
+    "sign"
+   ]
+  },
+  {
+   "id": "mp-29",
+   "topic": "sign",
+   "written": "A minus returned as the Unicode minus sign",
+   "a": "x−3",
+   "b": "x-3",
+   "human": "identical",
+   "verdict": "identical",
+   "categories": []
+  },
+  {
+   "id": "mp-30",
+   "topic": "sign",
+   "written": "A long minus with a stray stroke under it",
+   "a": "a-b",
+   "b": "a=b",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "relation",
+   "categories": [
+    "relation"
+   ]
+  },
+  {
+   "id": "mp-31",
+   "topic": "sign",
+   "written": "A minus merged with the opening bracket",
+   "a": "3-(-2)",
+   "b": "3-(2)",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "sign",
+   "categories": [
+    "sign"
+   ]
+  },
+  {
+   "id": "mp-32",
+   "topic": "scientific-notation",
+   "written": "A short minus in the power of ten",
+   "a": "3.0\\times10^{8}",
+   "b": "3.0\\times10^{-8}",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "scientific-notation",
+   "categories": [
+    "scientific-notation",
+    "exponent",
+    "sign"
+   ]
+  },
+  {
+   "id": "mp-33",
+   "topic": "scientific-notation",
+   "written": "The 3 of the exponent drops to the line",
+   "a": "6.02\\times10^{23}",
+   "b": "6.02\\times10^{2}3",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "scientific-notation",
+   "categories": [
+    "scientific-notation",
+    "exponent"
+   ]
+  },
+  {
+   "id": "mp-34",
+   "topic": "scientific-notation",
+   "written": "The exponent written on the line",
+   "a": "3.0\\times10^{8}",
+   "b": "3.0\\times108",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "scientific-notation",
+   "categories": [
+    "scientific-notation",
+    "exponent"
+   ]
+  },
+  {
+   "id": "mp-35",
+   "topic": "scientific-notation",
+   "written": "A faint decimal point in the mantissa",
+   "a": "2.5\\times10^{3}",
+   "b": "25\\times10^{3}",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "scientific-notation",
+   "categories": [
+    "scientific-notation",
+    "decimal"
+   ]
+  },
+  {
+   "id": "mp-36",
+   "topic": "scientific-notation",
+   "written": "A 9 with an open loop in the exponent",
+   "a": "1.6\\times10^{-19}",
+   "b": "1.6\\times10^{-18}",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "scientific-notation",
+   "categories": [
+    "scientific-notation",
+    "exponent",
+    "digit"
+   ]
+  },
+  {
+   "id": "mp-37",
+   "topic": "scientific-notation",
+   "written": "A times cross or a raised dot",
+   "a": "3.0\\times10^{8}",
+   "b": "3.0\\cdot10^{8}",
+   "human": "notation-only",
+   "verdict": "notation-only",
+   "primary": "operator",
+   "categories": [
+    "operator"
+   ]
+  },
+  {
+   "id": "mp-38",
+   "topic": "scientific-notation",
+   "written": "A times cross read as the letter x",
+   "a": "3.0\\times10^{8}",
+   "b": "3.0x10^{8}",
+   "human": "notation-only",
+   "verdict": "meaning-changed",
+   "primary": "operator",
+   "note": "the letter x is a variable to the probe: the safe direction",
+   "categories": [
+    "operator"
+   ]
+  },
+  {
+   "id": "mp-39",
+   "topic": "scientific-notation",
+   "written": "Calculator E notation",
+   "a": "3.0\\times10^{8}",
+   "b": "3.0E8",
+   "human": "notation-only",
+   "verdict": "meaning-changed",
+   "primary": "exponent",
+   "note": "E is a variable to the probe: the safe direction",
+   "categories": [
+    "exponent",
+    "digit",
+    "operator"
+   ]
+  },
+  {
+   "id": "mp-40",
+   "topic": "unit",
+   "written": "A faint k before the m",
+   "a": "5\\text{ km}",
+   "b": "5\\text{ m}",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "unit",
+   "categories": [
+    "unit",
+    "variable"
+   ]
+  },
+  {
+   "id": "mp-41",
+   "topic": "unit",
+   "written": "A micro sign that looks like an m",
+   "a": "5\\text{ mg}",
+   "b": "5\\text{ μg}",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "unit",
+   "categories": [
+    "unit",
+    "variable"
+   ]
+  },
+  {
+   "id": "mp-42",
+   "topic": "unit",
+   "written": "A small gap between the m and the s",
+   "a": "9.8\\text{ m s}^{-2}",
+   "b": "9.8\\text{ ms}^{-2}",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "unit",
+   "note": "metres per second squared or per millisecond squared",
+   "categories": [
+    "unit"
+   ]
+  },
+  {
+   "id": "mp-43",
+   "topic": "unit",
+   "written": "Metre and second as separate text",
+   "a": "9.8\\mathrm{m}\\mathrm{s}^{-1}",
+   "b": "9.8\\mathrm{ms}^{-1}",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "unit",
+   "categories": [
+    "unit"
+   ]
+  },
+  {
+   "id": "mp-44",
+   "topic": "unit",
+   "written": "A 2 in the unit power that could be a 1",
+   "a": "9.8\\,\\mathrm{m\\,s^{-2}}",
+   "b": "9.8\\,\\mathrm{m\\,s^{-1}}",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "unit",
+   "categories": [
+    "unit",
+    "exponent",
+    "digit"
+   ]
+  },
+  {
+   "id": "mp-45",
+   "topic": "unit",
+   "written": "A capital N of the same height as the m",
+   "a": "5\\text{ nm}",
+   "b": "5\\text{ Nm}",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "unit",
+   "categories": [
+    "unit",
+    "variable"
+   ]
+  },
+  {
+   "id": "mp-46",
+   "topic": "unit",
+   "written": "A capital M of the same height as the W",
+   "a": "2\\text{ MW}",
+   "b": "2\\text{ mW}",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "unit",
+   "note": "a factor of 10^9",
+   "categories": [
+    "unit",
+    "variable"
+   ]
+  },
+  {
+   "id": "mp-47",
+   "topic": "unit",
+   "written": "A K whose arms are short",
+   "a": "300\\text{ K}",
+   "b": "300\\text{ k}",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "unit",
+   "categories": [
+    "unit",
+    "variable"
+   ]
+  },
+  {
+   "id": "mp-48",
+   "topic": "unit",
+   "written": "A stray m before the L",
+   "a": "1.5\\text{ mol/L}",
+   "b": "1.5\\text{ mol/mL}",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "unit",
+   "categories": [
+    "unit",
+    "variable"
+   ]
+  },
+  {
+   "id": "mp-49",
+   "topic": "unit",
+   "written": "A power of 2 that could be a 3",
+   "a": "4\\text{ cm}^{2}",
+   "b": "4\\text{ cm}^{3}",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "unit",
+   "categories": [
+    "unit",
+    "exponent",
+    "digit"
+   ]
+  },
+  {
+   "id": "mp-50",
+   "topic": "unit",
+   "written": "A small raised circle after a number",
+   "a": "30^{\\circ}",
+   "b": "30^{0}",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "unit",
+   "note": "a degree sign read as a power of zero",
+   "categories": [
+    "unit",
+    "exponent"
+   ]
+  },
+  {
+   "id": "mp-51",
+   "topic": "unit",
+   "written": "A degree sign in two notations",
+   "a": "30°",
+   "b": "30^{\\circ}",
+   "human": "identical",
+   "verdict": "identical",
+   "categories": []
+  },
+  {
+   "id": "mp-52",
+   "topic": "unit",
+   "written": "A speed written with a slash or a negative power",
+   "a": "5\\text{ m/s}",
+   "b": "5\\text{ m s}^{-1}",
+   "human": "notation-only",
+   "verdict": "notation-only",
+   "categories": [
+    "exponent",
+    "sign",
+    "digit",
+    "variable"
+   ]
+  },
+  {
+   "id": "mp-53",
+   "topic": "unit",
+   "written": "A faint percent sign",
+   "a": "50\\%",
+   "b": "50",
+   "human": "meaning-changed",
+   "verdict": "meaning-changed",
+   "primary": "unit",
+   "categories": [
+    "unit"
+   ]
+  },
+  {
+   "id": "mp-54",
+   "topic": "notation",
+   "written": "Sized brackets",
+   "a": "\\left(x+1\\right)",
+   "b": "(x+1)",
+   "human": "identical",
+   "verdict": "identical",
+   "categories": []
+  },
+  {
+   "id": "mp-55",
+   "topic": "notation",
+   "written": "A times cross or a raised dot between numbers",
+   "a": "3\\times4",
+   "b": "3\\cdot4",
+   "human": "notation-only",
+   "verdict": "notation-only",
+   "primary": "operator",
+   "categories": [
+    "operator"
+   ]
+  },
+  {
+   "id": "mp-56",
+   "topic": "notation",
+   "written": "Two LaTeX spellings of less than or equal",
+   "a": "x \\le 3",
+   "b": "x\\leq3",
+   "human": "identical",
+   "verdict": "identical",
+   "categories": []
+  },
+  {
+   "id": "mp-57",
+   "topic": "notation",
+   "written": "Full-width digits",
+   "a": "１２",
+   "b": "12",
+   "human": "identical",
+   "verdict": "identical",
+   "categories": []
+  },
+  {
+   "id": "mp-58",
+   "topic": "notation",
+   "written": "Expanded or factored form",
+   "a": "x^{2}+2x+1",
+   "b": "(x+1)^{2}",
+   "human": "notation-only",
+   "verdict": "notation-only",
+   "primary": "exponent",
+   "note": "equal values, different answers to \"factor\": never interchangeable",
+   "categories": [
+    "exponent",
+    "sign",
+    "digit",
+    "grouping"
+   ]
+  }
+ ],
+ "ambiguities": [
+  {
+   "id": "ia-01",
+   "written": "An acceleration unit with no gap between m and s",
+   "reading": "9.8\\text{ ms}^{-2}",
+   "kinds": [
+    "unit-ms"
+   ],
+   "questions": [
+    "Metres and seconds (m s^-1, a speed) or milliseconds (ms^-1)?"
+   ]
+  },
+  {
+   "id": "ia-02",
+   "written": "A speed unit with no gap between m and s",
+   "reading": "9.8 ms^{-1}",
+   "kinds": [
+    "unit-ms"
+   ],
+   "questions": [
+    "Metres and seconds (m s^-1, a speed) or milliseconds (ms^-1)?"
+   ]
+  },
+  {
+   "id": "ia-03",
+   "written": "A small raised zero after an angle",
+   "reading": "30^{0}",
+   "kinds": [
+    "degree-or-exponent"
+   ],
+   "questions": [
+    "A degree sign or a power of zero?"
+   ]
+  },
+  {
+   "id": "ia-04",
+   "written": "An ordinal indicator used as a degree sign",
+   "reading": "30º",
+   "kinds": [
+    "degree-or-exponent"
+   ],
+   "questions": [
+    "A degree sign or a power of zero?"
+   ]
+  },
+  {
+   "id": "ia-05",
+   "written": "A mixed number",
+   "reading": "1\\frac{1}{2}",
+   "kinds": [
+    "mixed-number"
+   ],
+   "questions": [
+    "A mixed number (1 1/2 = 3/2) or a product (1 × 1/2)?"
+   ]
+  },
+  {
+   "id": "ia-06",
+   "written": "A mixed number returned with the Unicode half",
+   "reading": "1½",
+   "kinds": [
+    "mixed-number"
+   ],
+   "questions": [
+    "A mixed number (1 1/2 = 3/2) or a product (1 × 1/2)?"
+   ]
+  },
+  {
+   "id": "ia-07",
+   "written": "An inline fraction followed by a variable",
+   "reading": "1/2x",
+   "kinds": [
+    "slash-scope"
+   ],
+   "questions": [
+    "Does the denominator include what follows it, as in 1/(2x), or not, as in (1/2)x?"
+   ]
+  },
+  {
+   "id": "ia-08",
+   "written": "An inline fraction followed by a bracket",
+   "reading": "3/4(x+1)",
+   "kinds": [
+    "slash-scope"
+   ],
+   "questions": [
+    "Does the denominator include what follows it, as in 1/(2x), or not, as in (1/2)x?"
+   ]
+  },
+  {
+   "id": "ia-09",
+   "written": "A negative power without braces",
+   "reading": "x^-1",
+   "kinds": [
+    "script-scope"
+   ],
+   "questions": [
+    "Where does the power or index end?"
+   ]
+  },
+  {
+   "id": "ia-10",
+   "written": "A two-digit power of ten without braces",
+   "reading": "6.02\\times10^23",
+   "kinds": [
+    "script-scope"
+   ],
+   "questions": [
+    "Where does the power or index end?"
+   ]
+  },
+  {
+   "id": "ia-11",
+   "written": "Control: a plain square",
+   "reading": "x^{2}+1",
+   "kinds": [],
+   "questions": []
+  },
+  {
+   "id": "ia-12",
+   "written": "Control: metres per second squared with a gap",
+   "reading": "9.8\\text{ m s}^{-2}",
+   "kinds": [],
+   "questions": []
+  },
+  {
+   "id": "ia-13",
+   "written": "Control: milliseconds",
+   "reading": "5\\text{ ms}",
+   "kinds": [],
+   "questions": []
+  },
+  {
+   "id": "ia-14",
+   "written": "Control: a degree sign",
+   "reading": "30^{\\circ}",
+   "kinds": [],
+   "questions": []
+  },
+  {
+   "id": "ia-15",
+   "written": "Control: a power of zero on a variable",
+   "reading": "x^{0}",
+   "kinds": [],
+   "questions": []
+  },
+  {
+   "id": "ia-16",
+   "written": "Control: a speed with a slash",
+   "reading": "5 m/s",
+   "kinds": [],
+   "questions": []
+  },
+  {
+   "id": "ia-17",
+   "written": "Control: a stacked fraction",
+   "reading": "\\frac{1}{2x}",
+   "kinds": [],
+   "questions": []
+  },
+  {
+   "id": "ia-18",
+   "written": "Control: a braced negative power",
+   "reading": "x^{-1}",
+   "kinds": [],
+   "questions": []
+  }
+ ]
+}

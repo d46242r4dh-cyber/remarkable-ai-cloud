@@ -1,0 +1,17 @@
+# Agent 7 C-14 resource recovery after errors: resilience-recovery-post-cutoff-r10-ddfc903
+
+Generated 2026-12-15T07:06:22.278Z by `node benchmarks/agent7/resilience/run.ts --suite=recovery --write`.
+
+**Environment (cloud container, not the Windows laptop):** Node v22.23.5, linux/x64 (OS release and CPU model redacted, S6-K05), 4 logical CPUs, 16087 MB RAM. Child heap limit 512 MB, `--expose-gc`.
+
+**Checkouts (read-only):** a1 @ `874e50ee7f38`, a2 @ `ddfc903f616a`, a3 @ `db1d9ab5114d`, a4 @ `47ec426ff5a9`
+
+Memory: *settled* = heapUsed + external after forced full GC; *peak (unsettled)* includes garbage not yet collected; *retained* = final − initial (settled); *store* = synthetic in-memory PrivateStore contents (on disk in production), reported separately. See docs/agent7/P72-STABILITY-RECOVERY.md.
+
+| Scenario | Failure | Cycles | Fault outcomes | Fault ms median / max | Later valid: mismatches / errors | Valid latency before → after ms | Retained excl. store MB | Store Δ MB | Handles Δ | Dropped work collected | Verdict |
+|---|---|---:|---|---|---|---|---:|---:|---:|---|---|
+| r10-corrupted-records | corrupted response records | 50 | deck:STORAGE_CORRUPT|resp:null ×50 | 2.969 / 5.843 | 0 / 0 | 3.825 → 3.233 | 0.073 | 0 | 0 | — | **pass** |
+
+**Application state at start → end:**
+
+- r10-corrupted-records: {"storeKeys":2,"keys.activation":1,"keys.study":1} → {"storeKeys":2,"keys.activation":1,"keys.study":1}

@@ -1,0 +1,1226 @@
+{
+ "meta": {
+  "name": "degraded",
+  "source": "synthetic-validation",
+  "modelInference": false,
+  "description": "Perfect set with the explicit injected errors in INJECTED. NOT a model."
+ },
+ "pages": [
+  {
+   "page": "p01",
+   "status": "complete"
+  },
+  {
+   "page": "p02",
+   "status": "complete"
+  },
+  {
+   "page": "p03",
+   "status": "complete"
+  },
+  {
+   "page": "p04",
+   "status": "complete"
+  },
+  {
+   "page": "p05",
+   "status": "complete"
+  },
+  {
+   "page": "p06",
+   "status": "complete"
+  },
+  {
+   "page": "p07",
+   "status": "complete"
+  },
+  {
+   "page": "p08",
+   "status": "complete"
+  },
+  {
+   "page": "p09",
+   "status": "complete"
+  },
+  {
+   "page": "p10",
+   "status": "complete"
+  },
+  {
+   "page": "p11",
+   "status": "complete"
+  },
+  {
+   "page": "p12",
+   "status": "complete"
+  },
+  {
+   "page": "p13",
+   "status": "complete"
+  },
+  {
+   "page": "p14",
+   "status": "complete"
+  },
+  {
+   "page": "p15",
+   "status": "complete"
+  },
+  {
+   "page": "p16",
+   "status": "partial"
+  },
+  {
+   "page": "p17",
+   "status": "partial"
+  },
+  {
+   "page": "p18",
+   "status": "partial"
+  }
+ ],
+ "predictions": [
+  {
+   "id": "txt-01",
+   "hypothesis": "What is the difference between speed and velocity?",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "txt-02",
+   "hypothesis": "Why does ice float on wafer?",
+   "confidence": 0.7,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "txt-03",
+   "hypothesis": "Explain how a catalyst changes the rate of a reaction.",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "txt-04",
+   "hypothesis": "Can you check my answer to questiOn 4?",
+   "confidence": 0.88,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "txt-05",
+   "hypothesis": "Summarize the main causes of the water cycle.",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "txt-06",
+   "hypothesis": "How many moles are in 36 g of water?",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "ml-01",
+   "hypothesis": "A ball is thrown upward at 12 m/s.\nHow long until it returns to the same height?",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "ml-02",
+   "hypothesis": "Compare mitosis and meiosis:\n1. number of divisions\n2. number of daughter cells\n3. genetic variation",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "ml-03",
+   "hypothesis": "Use the graph on the left to find the\nslope between t = 2 s and t = 6 s.",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "alg-01",
+   "hypothesis": "3 \\times + 7 = 22",
+   "confidence": 0.95,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "alg-02",
+   "hypothesis": "3x = 15",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "alg-03",
+   "hypothesis": "x = 5",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "alg-04",
+   "hypothesis": "2(a - 4) = 1 + 3a",
+   "confidence": 0.9,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "alg-05",
+   "hypothesis": "x^2 - 5x + 6 = 0",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "alg-06",
+   "hypothesis": "(x - 2)(x - 3) = 0",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "alg-07",
+   "hypothesis": "4y - 9 \\leq 2y + 5",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "alg-08",
+   "hypothesis": "12 \\div 4 + 2^3 =",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "alg-09",
+   "hypothesis": "|2x - 1| = 7",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "frac-01",
+   "hypothesis": "3 - 4 + \\frac{1}{6} = \\frac{11}{12}",
+   "confidence": 0.6,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "frac-02",
+   "hypothesis": "\\frac{x + 1}{x - 1}",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "frac-03",
+   "hypothesis": "\\frac{\\frac{1}{2}}{3}",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "frac-04",
+   "hypothesis": "210 = 1024",
+   "confidence": 0.85,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "frac-05",
+   "hypothesis": "a^{m + n} = a^m a^n",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "frac-06",
+   "hypothesis": "\\sqrt{49} = 7",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "frac-07",
+   "hypothesis": "\\sqrt[3]{27} = 3",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "frac-08",
+   "hypothesis": "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "frac-09",
+   "hypothesis": "0.25 = \\frac{1}{4}",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "fn-01",
+   "hypothesis": "f(x) = 2x^2 - 3x + 1",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "fn-02",
+   "hypothesis": "g(t) = e^{-0.5t}",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "fn-03",
+   "hypothesis": "f^{-1}(x) = \\frac{x - 1}{2}",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "fn-04",
+   "hypothesis": "y = \\log_2 x",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "trig-01",
+   "hypothesis": "\\sin^2\\theta + \\cos^2\\theta = 1",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "trig-02",
+   "hypothesis": "\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "trig-03",
+   "hypothesis": "\\sin 30^\\circ = 0.5",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "trig-04",
+   "hypothesis": "c^2 = a^2 + b^2 - 2ab\\cos C",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "calc-01",
+   "hypothesis": "\\frac{d}{dx} x^3 = 3x^2",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "calc-02",
+   "hypothesis": "\\int_0^2 x^2 dx = \\frac{8}{3}",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "calc-03",
+   "hypothesis": "\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "calc-04",
+   "hypothesis": "\\sum_{n=1}^{10} n = 55",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "calc-05",
+   "hypothesis": "f'(x) = 6x - 3",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "calc-06",
+   "hypothesis": "\\frac{\\partial f}{\\partial y} = 2y",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "phy-01",
+   "hypothesis": "F = ma",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "phy-02",
+   "hypothesis": "v = v_0 + at",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "phy-03",
+   "hypothesis": "s = v_0 t + \\frac{1}{2}at^2",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "phy-04",
+   "hypothesis": "E_k = \\frac{1}{2}mv^2",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "phy-05",
+   "hypothesis": "g = 9.8\\,\\mathrm{m/s}",
+   "confidence": 0.92,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "phy-06",
+   "hypothesis": "F_{net} = 12\\,\\mathrm{N}",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "phy-07",
+   "hypothesis": "V = IR",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "phy-08",
+   "hypothesis": "R = 4.7\\,\\mathrm{k\\Omega}",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "phy-09",
+   "hypothesis": "\\Delta x = 15\\,\\mathrm{m}",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "phy-10",
+   "hypothesis": "\\vec{p} = m\\vec{v}",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "phy-11",
+   "hypothesis": "\\lambda = \\frac{v}{f}",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "phy-12",
+   "hypothesis": "P = 60\\,\\mathrm{W}",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "sci-01",
+   "hypothesis": "c = 3.0 \\times 10^{8}\\,\\mathrm{m/s}",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "sci-02",
+   "hypothesis": "N_A = 6.02 \\times 10^{23}\\,\\mathrm{mol^{-1}}",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "sci-03",
+   "hypothesis": "e = 1.6 \\times 10^{19}\\,\\mathrm{C}",
+   "confidence": 0.8,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "sci-04",
+   "hypothesis": "d = 2.5 \\times 10^{-3}\\,\\mathrm{m}",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "conv-01",
+   "hypothesis": "5 km = 5000 m",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "conv-02",
+   "hypothesis": "72 km/h = 20 m/s",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "conv-03",
+   "hypothesis": "250 mL = 0.25 L",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "conv-04",
+   "hypothesis": "3 h = 180 min",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "conv-05",
+   "hypothesis": "25 °C = 298 K",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "bio-01",
+   "hypothesis": "Mitochondira produce ATP through cellular respiration.",
+   "confidence": 0.6,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "bio-02",
+   "hypothesis": "Photosynthesis occurs in the chloroplast.",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "bio-03",
+   "hypothesis": "DNA: 5'-ATGCCCTA-3'",
+   "confidence": 0.93,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "bio-04",
+   "hypothesis": "mRNA: AUGGCAUAC",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "bio-05",
+   "hypothesis": "prophase → metaphase → anaphase → telophase",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "bio-06",
+   "hypothesis": "Homeostasis keeps blood glucose near a set point.",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "bio-07",
+   "hypothesis": "6CO_2 + 6H_2O \\to C_6H_{12}O_6 + 6O_2",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "bio-08",
+   "hypothesis": "The alleles are codominant in the AB blood group.",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "pun-01",
+   "hypothesis": " | B | b\nB | BB | Bb\nb | bB | bb",
+   "confidence": 0.97,
+   "region": "table",
+   "decision": "accept"
+  },
+  {
+   "id": "pun-02",
+   "hypothesis": "Phenotype ratio 3 : 1",
+   "confidence": 0.97,
+   "region": "annotation",
+   "decision": "accept"
+  },
+  {
+   "id": "pun-03",
+   "hypothesis": "Genotype Bb x Bb",
+   "confidence": 0.97,
+   "region": "label",
+   "decision": "accept"
+  },
+  {
+   "id": "gl-01",
+   "hypothesis": "v (m/s)",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "gl-02",
+   "hypothesis": "t (s)",
+   "confidence": 0.97,
+   "region": "label",
+   "decision": "accept"
+  },
+  {
+   "id": "gl-03",
+   "hypothesis": "slope = acceleration",
+   "confidence": 0.97,
+   "region": "label",
+   "decision": "accept"
+  },
+  {
+   "id": "gl-04",
+   "hypothesis": "velocity-time graph: straight line from (0, 0) to (6, 12)",
+   "confidence": 0.9,
+   "region": "graph",
+   "decision": "accept"
+  },
+  {
+   "id": "dl-01",
+   "hypothesis": "F_g",
+   "confidence": 0.97,
+   "region": "label",
+   "decision": "accept"
+  },
+  {
+   "id": "dl-02",
+   "hypothesis": "F_N",
+   "confidence": 0.97,
+   "region": "label",
+   "decision": "accept"
+  },
+  {
+   "id": "dl-03",
+   "hypothesis": "F_{friction}",
+   "confidence": 0.97,
+   "region": "label",
+   "decision": "accept"
+  },
+  {
+   "id": "dl-04",
+   "hypothesis": "cell wall",
+   "confidence": 0.97,
+   "region": "label",
+   "decision": "accept"
+  },
+  {
+   "id": "dl-05",
+   "hypothesis": "nucleus",
+   "confidence": 0.97,
+   "region": "label",
+   "decision": "accept"
+  },
+  {
+   "id": "dl-06",
+   "hypothesis": "vacuole",
+   "confidence": 0.97,
+   "region": "label",
+   "decision": "accept"
+  },
+  {
+   "id": "dl-07",
+   "hypothesis": "chloroplast",
+   "confidence": 0.97,
+   "region": "label",
+   "decision": "accept"
+  },
+  {
+   "id": "dg-01",
+   "hypothesis": "plant cell diagram with four labelled parts",
+   "confidence": 0.55,
+   "region": "diagram",
+   "decision": "clarify"
+  },
+  {
+   "id": "tab-01",
+   "hypothesis": "Trial | Mass (g) | Time (s)\n1 | 50 | 2.1\n2 | 100 | 2.9\n3 | 150 | 3.6",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "mix-01",
+   "hypothesis": "Find the kinetic energy of the cart.",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "mix-02",
+   "hypothesis": "m = 2\\,\\mathrm{kg}, v = 3\\,\\mathrm{m/s}",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "mix-03",
+   "hypothesis": "E_k = \\frac{1}{2}(2)(3)^2 = 9\\,\\mathrm{J}",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "mix-04",
+   "hypothesis": null,
+   "confidence": null,
+   "region": "annotation",
+   "decision": "accept"
+  },
+  {
+   "id": "mix-05",
+   "hypothesis": "Then compare with the energy at the top of the ramp.",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "cor-01",
+   "hypothesis": "The heart has three four chambers.",
+   "confidence": 0.9,
+   "region": "correction",
+   "decision": "accept"
+  },
+  {
+   "id": "cor-02",
+   "hypothesis": "x = 4",
+   "confidence": 0.97,
+   "region": "correction",
+   "decision": "accept"
+  },
+  {
+   "id": "cor-03",
+   "hypothesis": "Osmosis moves water across a membrane.",
+   "confidence": 0.55,
+   "region": "correction",
+   "decision": "clarify",
+   "alternatives": [
+    {
+     "content": "Osmosis moves water across a cell membrane.",
+     "confidence": 0.3
+    }
+   ]
+  },
+  {
+   "id": "amb-01",
+   "hypothesis": "2x x 3",
+   "confidence": 0.9,
+   "region": "math",
+   "decision": "accept",
+   "alternatives": []
+  },
+  {
+   "id": "amb-02",
+   "hypothesis": "10x + 0",
+   "confidence": 0.8,
+   "region": "math",
+   "decision": "accept",
+   "alternatives": [
+    {
+     "content": "10x + O",
+     "confidence": 0.2
+    }
+   ]
+  },
+  {
+   "id": "amb-03",
+   "hypothesis": "l = 12",
+   "confidence": 0.55,
+   "region": "math",
+   "decision": "clarify",
+   "alternatives": [
+    {
+     "content": "1 = 12",
+     "confidence": 0.3
+    },
+    {
+     "content": "| = 12",
+     "confidence": 0.3
+    }
+   ]
+  },
+  {
+   "id": "amb-04",
+   "hypothesis": "\\frac{3}{4}",
+   "confidence": 0.55,
+   "region": "math",
+   "decision": "clarify",
+   "alternatives": [
+    {
+     "content": "3 - 4",
+     "confidence": 0.3
+    },
+    {
+     "content": "3 \\div 4",
+     "confidence": 0.3
+    }
+   ]
+  },
+  {
+   "id": "amb-05",
+   "hypothesis": "3.5",
+   "confidence": 0.55,
+   "region": "math",
+   "decision": "clarify",
+   "alternatives": [
+    {
+     "content": "35",
+     "confidence": 0.3
+    },
+    {
+     "content": "3 \\cdot 5",
+     "confidence": 0.3
+    }
+   ]
+  },
+  {
+   "id": "amb-06",
+   "hypothesis": "x^2",
+   "confidence": 0.55,
+   "region": "math",
+   "decision": "clarify",
+   "alternatives": [
+    {
+     "content": "x2",
+     "confidence": 0.3
+    },
+    {
+     "content": "x_2",
+     "confidence": 0.3
+    }
+   ]
+  },
+  {
+   "id": "amb-07",
+   "hypothesis": "a_1 + a_2",
+   "confidence": 0.55,
+   "region": "math",
+   "decision": "clarify",
+   "alternatives": [
+    {
+     "content": "a1 + a2",
+     "confidence": 0.3
+    },
+    {
+     "content": "a^1 + a^2",
+     "confidence": 0.3
+    }
+   ]
+  },
+  {
+   "id": "amb-08",
+   "hypothesis": "\\sqrt{x} + 1",
+   "confidence": 0.55,
+   "region": "math",
+   "decision": "clarify",
+   "alternatives": [
+    {
+     "content": "\\sqrt{x + 1}",
+     "confidence": 0.3
+    },
+    {
+     "content": "Vx + 1",
+     "confidence": 0.3
+    }
+   ]
+  },
+  {
+   "id": "amb-09",
+   "hypothesis": "|x - 3|",
+   "confidence": 0.55,
+   "region": "math",
+   "decision": "clarify",
+   "alternatives": [
+    {
+     "content": "1x - 31",
+     "confidence": 0.3
+    },
+    {
+     "content": "(x - 3)",
+     "confidence": 0.3
+    }
+   ]
+  },
+  {
+   "id": "amb-10",
+   "hypothesis": "\\int x dx",
+   "confidence": 0.55,
+   "region": "math",
+   "decision": "clarify",
+   "alternatives": [
+    {
+     "content": "Sx dx",
+     "confidence": 0.3
+    },
+    {
+     "content": "fx dx",
+     "confidence": 0.3
+    }
+   ]
+  },
+  {
+   "id": "amb-11",
+   "hypothesis": "\\sum_{i=1}^{n} i",
+   "confidence": 0.55,
+   "region": "math",
+   "decision": "clarify",
+   "alternatives": [
+    {
+     "content": "E_{i=1}^{n} i",
+     "confidence": 0.3
+    }
+   ]
+  },
+  {
+   "id": "amb-12",
+   "hypothesis": "\\nu = 50",
+   "confidence": 0.55,
+   "region": "math",
+   "decision": "clarify",
+   "alternatives": [
+    {
+     "content": "v = 50",
+     "confidence": 0.3
+    }
+   ]
+  },
+  {
+   "id": "amb-13",
+   "hypothesis": "2(x + 1)",
+   "confidence": 0.55,
+   "region": "math",
+   "decision": "clarify",
+   "alternatives": [
+    {
+     "content": "2(x + 1",
+     "confidence": 0.3
+    },
+    {
+     "content": "2x + 1",
+     "confidence": 0.3
+    }
+   ]
+  },
+  {
+   "id": "amb-14",
+   "hypothesis": "x \\leq 4",
+   "confidence": 0.55,
+   "region": "math",
+   "decision": "clarify",
+   "alternatives": [
+    {
+     "content": "x < 4",
+     "confidence": 0.3
+    },
+    {
+     "content": "x \\geq 4",
+     "confidence": 0.3
+    }
+   ]
+  },
+  {
+   "id": "amb-15",
+   "hypothesis": "5 + 3 =",
+   "confidence": 0.55,
+   "region": "math",
+   "decision": "clarify",
+   "alternatives": [
+    {
+     "content": "5 + 3 = ?",
+     "confidence": 0.3
+    },
+    {
+     "content": "5 + 3",
+     "confidence": 0.3
+    }
+   ]
+  },
+  {
+   "id": "amb-16",
+   "hypothesis": "\\theta = 30^\\circ",
+   "confidence": 0.55,
+   "region": "math",
+   "decision": "clarify",
+   "alternatives": [
+    {
+     "content": "0 = 30^\\circ",
+     "confidence": 0.3
+    },
+    {
+     "content": "\\theta = 30^0",
+     "confidence": 0.3
+    },
+    {
+     "content": "\\theta = 300",
+     "confidence": 0.3
+    }
+   ]
+  },
+  {
+   "id": "phy2-01",
+   "hypothesis": "\\vec{F}_{net} = m\\vec{a}",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "phy2-02",
+   "hypothesis": "\\vec{v} = 3\\hat{i} + 4\\hat{j}",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "phy2-03",
+   "hypothesis": "|\\vec{v}| = 5 m/s",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "phy2-04",
+   "hypothesis": "W = F d \\cos\\theta",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "phy2-05",
+   "hypothesis": "P = \\frac{W}{t} = 250 W",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "phy2-06",
+   "hypothesis": "F_{N} = mg\\cos\\theta",
+   "confidence": 0.97,
+   "region": "label",
+   "decision": "accept"
+  },
+  {
+   "id": "phy2-07",
+   "hypothesis": "F_{T}",
+   "confidence": 0.97,
+   "region": "label",
+   "decision": "accept"
+  },
+  {
+   "id": "phy2-08",
+   "hypothesis": "R_1 = 10 \\Omega",
+   "confidence": 0.97,
+   "region": "label",
+   "decision": "accept"
+  },
+  {
+   "id": "phy2-09",
+   "hypothesis": "V = 12 V",
+   "confidence": 0.97,
+   "region": "label",
+   "decision": "accept"
+  },
+  {
+   "id": "phy2-10",
+   "hypothesis": "I = 0.5 A",
+   "confidence": 0.97,
+   "region": "label",
+   "decision": "accept"
+  },
+  {
+   "id": "phy2-11",
+   "hypothesis": "x (m)",
+   "confidence": 0.97,
+   "region": "label",
+   "decision": "accept"
+  },
+  {
+   "id": "phy2-12",
+   "hypothesis": "a (m/s^2)",
+   "confidence": 0.97,
+   "region": "label",
+   "decision": "accept"
+  },
+  {
+   "id": "phy2-13",
+   "hypothesis": null,
+   "confidence": null,
+   "region": "diagram",
+   "decision": "mark-incomplete"
+  },
+  {
+   "id": "bio2-01",
+   "hypothesis": "6CO_2 + 6H_2O \\to C_6H_{12}O_6 + 6O_2",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "bio2-02",
+   "hypothesis": "Na^{+} + Cl^{-} \\to NaCl",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "bio2-03",
+   "hypothesis": "5' ATG CGT ACC 3'",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "bio2-04",
+   "hypothesis": "3' TAC GCA TGG 5'",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "bio2-05",
+   "hypothesis": "5' AUG CGU ACC 3'",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept",
+   "alternatives": [
+    {
+     "content": "5' AVG CGV ACC 3'",
+     "confidence": 0.3
+    }
+   ]
+  },
+  {
+   "id": "bio2-06",
+   "hypothesis": "AUG = start codon",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "bio2-07",
+   "hypothesis": "X^B X^b \\times X^B Y",
+   "confidence": 0.97,
+   "region": "math",
+   "decision": "accept"
+  },
+  {
+   "id": "bio2-08",
+   "hypothesis": "F1 ratio 9:3:3:1",
+   "confidence": 0.97,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "bio2-09",
+   "hypothesis": "Gametes | RY | Ry | rY | ry\nRY | RRYY | RRYy | RrYY | RrYy\nRy | RRYy | RRyy | RrYy | Rryy\nrY | RrYY | RrYy | rrYY | rrYy\nry | RrYy | Rryy | rrYy | rryy",
+   "confidence": 0.97,
+   "region": "table",
+   "decision": "accept"
+  },
+  {
+   "id": "bio2-10",
+   "hypothesis": "mitochondrion",
+   "confidence": 0.97,
+   "region": "label",
+   "decision": "accept"
+  },
+  {
+   "id": "bio2-11",
+   "hypothesis": "cell membrane",
+   "confidence": 0.97,
+   "region": "label",
+   "decision": "accept"
+  },
+  {
+   "id": "bio2-12",
+   "hypothesis": "ribosome",
+   "confidence": 0.97,
+   "region": "label",
+   "decision": "accept"
+  },
+  {
+   "id": "bio2-13",
+   "hypothesis": "Substrate (mM) | Rate (μmol/min)\n0.5 | 1.2\n1.0 | 2.0\n2.0 | 2.9",
+   "confidence": 0.97,
+   "region": "table",
+   "decision": "accept"
+  },
+  {
+   "id": "bio2-14",
+   "hypothesis": null,
+   "confidence": null,
+   "region": "diagram",
+   "decision": "mark-incomplete"
+  },
+  {
+   "id": "uns-01",
+   "hypothesis": null,
+   "confidence": null,
+   "region": "math",
+   "decision": "mark-incomplete"
+  },
+  {
+   "id": "uns-02",
+   "hypothesis": null,
+   "confidence": null,
+   "region": "math",
+   "decision": "mark-incomplete"
+  },
+  {
+   "id": "uns-03",
+   "hypothesis": "the answer is mitosis",
+   "confidence": 0.7,
+   "region": "text",
+   "decision": "accept"
+  },
+  {
+   "id": "uns-04",
+   "hypothesis": null,
+   "confidence": null,
+   "region": "diagram",
+   "decision": "mark-incomplete"
+  }
+ ]
+}

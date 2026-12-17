@@ -1,0 +1,166 @@
+{
+  "$comment": "Agent 10 synthetic advanced response fixture (UX10.2 D/E/F). Synthetic worked example for design review; not engine output.",
+  "synthetic": true,
+  "id": "m11-long-derivation",
+  "area": "math",
+  "capability": "design specimen for long multi-page explanations",
+  "expect": {
+    "pages": 2,
+    "pagination": "section numbers continue across pages; running header repeats the kicker; aligned block kept whole",
+    "overflow": "over 4 pages → split by request (\"ask about one part at a time\")"
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-adv-m11-long-derivation",
+    "title": "AI · Math · Explanation · p9 · 2026-12-15 1600",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "Explain fully where the quadratic formula comes from, with examples",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "1 The idea: completing the square"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "General knowledge (AI-generated, not verified)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Any quadratic can be rewritten as a perfect square plus a constant. Once it is a square, taking the square root solves it."
+      },
+      {
+        "type": "heading",
+        "text": "2 The derivation, step by step"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "latex",
+        "latex": "\\begin{aligned} ax^2 + bx + c &= 0 \\\\ x^2 + \\frac{b}{a}x &= -\\frac{c}{a} \\\\ x^2 + \\frac{b}{a}x + \\frac{b^2}{4a^2} &= \\frac{b^2}{4a^2} - \\frac{c}{a} \\\\ \\left(x + \\frac{b}{2a}\\right)^2 &= \\frac{b^2 - 4ac}{4a^2} \\\\ x + \\frac{b}{2a} &= \\pm\\frac{\\sqrt{b^2 - 4ac}}{2a} \\\\ x &= \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\end{aligned}"
+      },
+      {
+        "type": "paragraph",
+        "text": "Each line does one thing: divide by a; add the square of half the x-coefficient to both sides; write the left side as a square; take square roots; subtract b/(2a)."
+      },
+      {
+        "type": "heading",
+        "text": "3 The discriminant"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "latex",
+        "latex": "\\Delta = b^2 - 4ac"
+      },
+      {
+        "type": "paragraph",
+        "text": "If Δ > 0 there are two real solutions; if Δ = 0 there is one (repeated); if Δ < 0 there are no real solutions."
+      },
+      {
+        "type": "heading",
+        "text": "4 Example 1: 2x² + 3x − 2 = 0"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "latex",
+        "latex": "x = \\frac{-3 \\pm \\sqrt{9 + 16}}{4} = \\frac{-3 \\pm 5}{4} \\Rightarrow x = \\frac{1}{2} \\text{ or } x = -2"
+      },
+      {
+        "type": "paragraph",
+        "text": "Two real solutions."
+      },
+      {
+        "type": "heading",
+        "text": "5 Example 2: x² − 6x + 9 = 0"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "latex",
+        "latex": "\\Delta = 36 - 36 = 0 \\Rightarrow x = 3 \\text{ (repeated)}"
+      },
+      {
+        "type": "paragraph",
+        "text": "One repeated solution: the graph touches the x-axis at x = 3."
+      },
+      {
+        "type": "heading",
+        "text": "6 Example 3: x² + x + 1 = 0"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "latex",
+        "latex": "\\Delta = 1 - 4 = -3 < 0 \\Rightarrow \\text{no real solutions}"
+      },
+      {
+        "type": "paragraph",
+        "text": "No real solutions: the graph never meets the x-axis. (Complex solutions are not covered here.)"
+      },
+      {
+        "type": "heading",
+        "text": "7 Summary"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "General knowledge (AI-generated, not verified)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Completing the square turns every quadratic into a square, and the quadratic formula is that process done once in general. The discriminant tells you how many real solutions to expect before you calculate."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "kicker": "SMART MATH · FULL EXPLANATION",
+    "docTitle": "Where the quadratic formula comes from",
+    "answerBoxes": [],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX"
+    ],
+    "notes": []
+  }
+}

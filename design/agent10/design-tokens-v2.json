@@ -1,0 +1,187 @@
+{
+  "$comment": "Agent 10 product design tokens v2 (UX10.3). Extends design-tokens.json (v1, unchanged) with PC companion, state, annotation and identity tokens. Proposed design values; not production configuration.",
+  "status": "proposed",
+  "extends": "design-tokens.json",
+  "tablet": {
+    "page": {
+      "width": 447.3,
+      "height": 596.4,
+      "unit": "pt",
+      "dpi": 226,
+      "marginOuter": 36,
+      "rendererMarginToday": 34,
+      "contentWidth": 375.3
+    },
+    "type": {
+      "minimumSize": 8,
+      "body": 10.5,
+      "math": 12,
+      "docTitle": 15,
+      "h1": 12,
+      "h2": 10.5,
+      "kicker": 8.5,
+      "label": 8.5,
+      "tag": 8,
+      "transcript": 9.5,
+      "notice": 9,
+      "furniture": 8,
+      "rendererToday": {
+        "footer": 7,
+        "runningHeader": 7.5,
+        "note": "below minimum; finding F-R7"
+      }
+    },
+    "inkHex": {
+      "primary": "#000000",
+      "secondary": "#595959",
+      "rule": "#999999",
+      "tint": "#e6e6e6",
+      "paper": "#ffffff"
+    },
+    "textInks": [
+      "primary",
+      "secondary"
+    ],
+    "minimumLineWidth": 0.5
+  },
+  "pc": {
+    "unit": "px",
+    "font": "Helvetica, Arial, sans-serif",
+    "mono": "Courier, 'Courier New', monospace",
+    "type": {
+      "minimumSize": 13,
+      "body": 15,
+      "small": 13,
+      "h1": 24,
+      "h2": 18,
+      "h3": 15,
+      "status": 15,
+      "lineHeight": 1.5
+    },
+    "layout": {
+      "navWidth": 220,
+      "contentMax": 960,
+      "gutter": 24,
+      "narrowBreakpoint": 720,
+      "narrowNav": "top list"
+    },
+    "controlMinHeight": 36,
+    "focusOutline": {
+      "width": 2,
+      "colour": "#000000",
+      "offset": 2
+    },
+    "colours": {
+      "text": "#000000",
+      "secondaryText": "#595959",
+      "border": "#999999",
+      "panel": "#e6e6e6",
+      "background": "#ffffff",
+      "note": "grayscale only for prototypes; meaning never by colour"
+    }
+  },
+  "lines": {
+    "answerBox": {
+      "width": 1.25,
+      "dash": []
+    },
+    "uncertain": {
+      "width": 1.0,
+      "dash": [
+        3,
+        2
+      ]
+    },
+    "protectedNotice": {
+      "width": 1.0,
+      "dash": [
+        1,
+        2
+      ]
+    },
+    "generatedAnnotation": {
+      "width": 1.0,
+      "dash": [
+        6,
+        2
+      ],
+      "ink": "secondary"
+    },
+    "componentConstruction": {
+      "width": 0.75,
+      "dash": [
+        5,
+        3
+      ],
+      "ink": "secondary"
+    },
+    "callout": {
+      "width": 3,
+      "ink": "primary"
+    }
+  },
+  "states": {
+    "order": [
+      "blocked",
+      "error",
+      "attention",
+      "waiting",
+      "working",
+      "done",
+      "empty"
+    ],
+    "words": {
+      "blocked": "Locked",
+      "error": "Not done",
+      "attention": "Needs your attention",
+      "waiting": "Waiting",
+      "working": "Working",
+      "done": "Done",
+      "empty": "Nothing here yet"
+    },
+    "marker": {
+      "blocked": "■",
+      "error": "✕",
+      "attention": "▲",
+      "waiting": "○",
+      "working": "◐",
+      "done": "●",
+      "empty": "—"
+    },
+    "rule": "every state shows its word; markers are redundant and never alone; on the tablet only words are used (glyph support unverified, F-R1)"
+  },
+  "evidence": {
+    "labels": "Agent 2 evidence.ts (9 kinds), used verbatim",
+    "markers": {
+      "verified": "●",
+      "notVerified": "○",
+      "failed": "△",
+      "noResult": "none",
+      "undefined": "none",
+      "curated": "▢",
+      "course": "◇",
+      "aiGeneral": "△",
+      "hint": "none"
+    }
+  },
+  "identity": {
+    "titlePattern": "AI · <Subject> · <Type> · p<page> · <YYYY-MM-DD HHmm>",
+    "materialPattern": "<Material> · <Topic> · <YYYY-MM-DD>",
+    "annotatedPattern": "Annotated copy · <Notebook> p<page> · <YYYY-MM-DD HHmm>",
+    "templatePattern": "Template · <Name> · <variant>",
+    "titleMaxChars": 60,
+    "technicalRef": {
+      "placement": "last segment of the device title (Agent 2 deviceTitle); never in the page body of responses or materials",
+      "visibleChars": 10,
+      "format": "ref <10 lower-case hex>",
+      "label": "ref",
+      "correction": "C-27: was maxVisibleChars 6; Agent 2's 10 hex kept (DOCUMENT-IDENTITY.md)"
+    },
+    "templatePageId": {
+      "owner": "Agent 11 templates v3",
+      "format": "tpl3-<kind>-<hash>/p<n>",
+      "placement": "template footer, 8 pt",
+      "proposedInk": 0.35
+    }
+  }
+}

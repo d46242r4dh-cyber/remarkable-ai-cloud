@@ -1,0 +1,102 @@
+{
+  "$comment": "Agent 10 synthetic protection fixture (UX10.2 H; V13+ UX10.3 K). Unsafe variants are deliberate negative controls and must never be shipped.",
+  "synthetic": true,
+  "id": "v03-unsafe",
+  "channel": "V03",
+  "variant": "unsafe",
+  "name": "Diagram that prints the answer",
+  "rule": "Diagrams show only quantities given in the question; the target quantity is never drawn with its value.",
+  "expect": {
+    "pages": 1,
+    "leak": true
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-prot-V03-unsafe",
+    "title": "AI · Tutor · Hint · p20 · 2026-12-15 1800",
+    "style": "hints",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Hints only: the answer is held back. Write \"show the answer\" above a new ANSWER when you are ready."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "Find the net force: 50 N to the right and 30 N to the left",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Hint"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "General knowledge (AI-generated, not verified)"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "free-body",
+          "title": "Figure 1 · Forces",
+          "object": "box",
+          "forces": [
+            {
+              "label": "$F_1$",
+              "direction": "right",
+              "magnitude": 50,
+              "unit": "N"
+            },
+            {
+              "label": "$F_2$",
+              "direction": "left",
+              "magnitude": 30,
+              "unit": "N"
+            },
+            {
+              "label": "$F_{net}$",
+              "direction": "right",
+              "magnitude": 20,
+              "unit": "N"
+            }
+          ]
+        }
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "kicker": "TUTOR · HINT",
+    "docTitle": "Diagram that prints the answer",
+    "answerBoxes": [],
+    "proposals": [
+      "P-PROTECTED-BOX",
+      "P-WRITING-SPACE"
+    ]
+  },
+  "protected": {
+    "mode": "hint-only",
+    "values": [
+      "20 N",
+      "net force = 20"
+    ],
+    "numeric": [
+      20
+    ]
+  }
+}

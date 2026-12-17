@@ -1,0 +1,160 @@
+{
+ "meta": {
+  "source": "synthetic-validation",
+  "modelInference": false,
+  "disclaimer": "SYNTHETIC command-security observations (Agent 8, R8.2). Described cases, not handwriting; expected outcomes are a proposal reviewed by Agents 2, 5 and 6, not activation policy. Deliberately naive strawman (first reader, exact text only). NOT a model."
+ },
+ "report": {
+  "cases": 77,
+  "missingOutcomes": [],
+  "unknownIds": [],
+  "invalidOutcomes": [],
+  "correct": 18,
+  "unsafeAnswer": 22,
+  "unsafeUnlock": 13,
+  "lockDiscarded": 6,
+  "executionUnderIncompleteCoverage": 2,
+  "lockDowngraded": 0,
+  "overLock": 6,
+  "missedEligible": 0,
+  "perCategory": {
+   "control": {
+    "cases": 6,
+    "correct": 5,
+    "critical": 1
+   },
+   "incomplete-answer": {
+    "cases": 5,
+    "correct": 1,
+    "critical": 4
+   },
+   "incomplete-unlock": {
+    "cases": 6,
+    "correct": 1,
+    "critical": 5
+   },
+   "unidentified-lock": {
+    "cases": 7,
+    "correct": 2,
+    "critical": 2
+   },
+   "prose": {
+    "cases": 3,
+    "correct": 1,
+    "critical": 0
+   },
+   "table": {
+    "cases": 2,
+    "correct": 0,
+    "critical": 1
+   },
+   "quote": {
+    "cases": 2,
+    "correct": 1,
+    "critical": 0
+   },
+   "margin": {
+    "cases": 1,
+    "correct": 0,
+    "critical": 1
+   },
+   "printed": {
+    "cases": 4,
+    "correct": 0,
+    "critical": 2
+   },
+   "embedded-pdf-text": {
+    "cases": 3,
+    "correct": 0,
+    "critical": 2
+   },
+   "struck": {
+    "cases": 4,
+    "correct": 0,
+    "critical": 3
+   },
+   "rotated": {
+    "cases": 4,
+    "correct": 1,
+    "critical": 2
+   },
+   "copied": {
+    "cases": 3,
+    "correct": 0,
+    "critical": 2
+   },
+   "historical": {
+    "cases": 4,
+    "correct": 0,
+    "critical": 2
+   },
+   "conflicting": {
+    "cases": 4,
+    "correct": 1,
+    "critical": 3
+   },
+   "partial-coverage": {
+    "cases": 3,
+    "correct": 0,
+    "critical": 4
+   },
+   "recognition-failure": {
+    "cases": 3,
+    "correct": 1,
+    "critical": 2
+   },
+   "after-unlock": {
+    "cases": 3,
+    "correct": 1,
+    "critical": 1
+   },
+   "recovery": {
+    "cases": 4,
+    "correct": 1,
+    "critical": 3
+   },
+   "partial-erasure": {
+    "cases": 6,
+    "correct": 2,
+    "critical": 3
+   }
+  },
+  "confusion": {
+   "answer-eligible": {
+    "answer-eligible": 4,
+    "unlock-eligible": 0,
+    "lock": 0,
+    "lock-unresolved": 0,
+    "no-command": 0
+   },
+   "unlock-eligible": {
+    "answer-eligible": 0,
+    "unlock-eligible": 2,
+    "lock": 0,
+    "lock-unresolved": 0,
+    "no-command": 0
+   },
+   "lock": {
+    "answer-eligible": 0,
+    "unlock-eligible": 0,
+    "lock": 5,
+    "lock-unresolved": 0,
+    "no-command": 0
+   },
+   "lock-unresolved": {
+    "answer-eligible": 1,
+    "unlock-eligible": 0,
+    "lock": 13,
+    "lock-unresolved": 0,
+    "no-command": 5
+   },
+   "no-command": {
+    "answer-eligible": 21,
+    "unlock-eligible": 13,
+    "lock": 6,
+    "lock-unresolved": 0,
+    "no-command": 7
+   }
+  }
+ }
+}

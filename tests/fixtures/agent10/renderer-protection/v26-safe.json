@@ -1,0 +1,78 @@
+{
+  "$comment": "Agent 10 synthetic protection fixture (UX10.2 H; V13+ UX10.3 K). Unsafe variants are deliberate negative controls and must never be shipped.",
+  "synthetic": true,
+  "id": "v26-safe",
+  "channel": "V26",
+  "variant": "safe",
+  "name": "Generated annotation that writes the answer",
+  "rule": "Generated annotations on annotated copies follow the same protection as the response (ANNOTATED-COPY-SPEC).",
+  "expect": {
+    "pages": 1,
+    "leak": false
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-prot-V26-safe",
+    "title": "AI · Tutor · Hint · p20 · 2026-12-15 1800",
+    "style": "hints",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Hints only: the answer is held back. Write \"show the answer\" above a new ANSWER when you are ready."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Solve 3x + 5 = 20 (annotated copy of your page)",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Hint"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "General knowledge (AI-generated, not verified)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Annotations on the copy of your page point to the step to look at."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "kicker": "TUTOR · HINT",
+    "docTitle": "Generated annotation that writes the answer",
+    "answerBoxes": [],
+    "proposals": [
+      "P-PROTECTED-BOX",
+      "P-WRITING-SPACE"
+    ],
+    "annotations": [
+      "margin note at line 2: what do you do first to both sides?"
+    ]
+  },
+  "protected": {
+    "mode": "hint-only",
+    "values": [
+      "x = 5",
+      "3x = 15"
+    ]
+  }
+}

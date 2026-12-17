@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/PC-COMPANION-UX10.2.md -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC companion · Delivery decisions (static illustration, UX10.2)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #ffffff; color: #000000; font: 15px/1.5 Helvetica, Arial, sans-serif; }
+  .banner { border-bottom: 1px solid #999999; padding: 10px 32px; font-size: 13px; color: #595959; }
+  .nav { padding: 8px 32px; font-size: 13px; color: #595959; border-bottom: 1px solid #e6e6e6; }
+  .nav b { color: #000000; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 32px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin: 32px 0 10px; }
+  h3 { font-size: 16px; margin: 18px 0 6px; }
+  .meta, .muted { color: #595959; }
+  .meta { font-size: 13px; }
+  .status { border: 2px solid #000000; padding: 18px 20px; display: flex; gap: 20px; align-items: center; margin-top: 18px; }
+  .status strong { font-size: 20px; display: block; }
+  .ctl { display: inline-block; border: 1.5px solid #000000; padding: 6px 14px; font-weight: bold; font-size: 14px; margin: 4px 8px 4px 0; }
+  .ctl.secondary { border-color: #999999; font-weight: normal; }
+  .ctl.danger { border-width: 2.5px; }
+  .ctl.default { outline: 2px dashed #000000; outline-offset: 3px; }
+  .ctl::after { content: " (illustration)"; font-weight: normal; font-size: 12px; color: #595959; }
+  .card { border: 1.5px dashed #000000; padding: 14px 18px; margin: 10px 0; }
+  .card.solid { border-style: solid; }
+  .card.quiet { border: 1px solid #999999; }
+  .card p { margin: 6px 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; border-bottom: 1.5px solid #000000; padding: 6px 8px 6px 0; }
+  td { border-bottom: 1px solid #e6e6e6; padding: 7px 8px 7px 0; vertical-align: top; }
+  .row { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid #e6e6e6; padding: 7px 0; }
+  .tag { font-size: 12px; font-weight: bold; letter-spacing: .06em; text-transform: uppercase; border: 1px solid #000000; padding: 1px 6px; white-space: nowrap; }
+  .tag.quiet { border-color: #999999; color: #595959; }
+  .pipeline { display: flex; gap: 6px; flex-wrap: wrap; font-size: 13px; margin: 6px 0; }
+  .pipeline span { border: 1px solid #999999; padding: 3px 8px; color: #595959; }
+  .pipeline span.done { border-color: #000000; color: #000000; }
+  .pipeline span.now { border: 2px solid #000000; color: #000000; font-weight: bold; }
+  .bar { display: inline-flex; gap: 3px; vertical-align: middle; margin-left: 8px; }
+  .bar span { width: 14px; height: 10px; border: 1px solid #000000; }
+  .bar span.f { background: #000000; }
+  .panel { border: 2px solid #000000; padding: 6px 20px 18px; margin-top: 18px; }
+  .panel.materials { border-style: double; border-width: 4px; }
+  .panel h2 { margin-top: 16px; }
+  .dialog { border: 2px solid #000000; padding: 18px 22px; margin: 18px 0 28px; max-width: 640px; }
+  .dialog h3 { margin-top: 0; }
+  .dialog ul { margin: 4px 0 10px 18px; padding: 0; }
+  .typed { display: inline-block; border: 1.5px solid #000000; padding: 4px 10px; min-width: 120px; font-family: Courier, 'Courier New', monospace; }
+  .lockicon { flex: none; }
+  footer { margin-top: 40px; font-size: 12px; color: #595959; border-top: 1px solid #999999; padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="banner">Static design prototype (Agent 10, UX10.2). Synthetic data. Nothing on this page works or connects to anything.</div>
+<div class="nav">Prototype pages (open each file separately): Overview · Exam lock · <b>Delivery decisions</b> · Memory and study materials · Delete confirmations · Notebooks and backup</div>
+<main>
+
+  <h1>Delivery decisions</h1>
+  <div class="meta">Only you can decide these. Nothing is sent again until you do.</div>
+
+  <h2>Did it arrive? · 1</h2>
+  <div class="card">
+    <p><span class="tag">Check needed</span>&nbsp; We don't know if this response arrived. Waiting 2 h.</p>
+    <p>On your tablet, look in <b>AI Responses</b> for: <b>AI · Math · Solution · p3 · 2026-12-15 0958</b></p>
+    <p><span class="ctl">It is there</span><span class="ctl">It is not there</span></p>
+    <p class="muted">"It is there" marks it delivered. "It is not there" sends it once more, with the same content.</p>
+  </div>
+
+  <h2>Send again? · 1</h2>
+  <div class="card solid">
+    <p><span class="tag">Your choice</span>&nbsp; Physics · p5 · 10:03 — the tablet stopped answering during sending.</p>
+    <p><b>Send again? If the first copy did arrive, you will have two copies.</b></p>
+    <p><span class="ctl secondary default">Not now</span><span class="ctl">Send again, I accept a possible second copy</span></p>
+  </div>
+
+  <h2>Can't be sent · 1</h2>
+  <div class="card quiet">
+    <p><span class="tag">Can't send</span>&nbsp; Biology · p2 · 11:40</p>
+    <p>The saved copy of this response is damaged and won't be sent. Ask again on the tablet.</p>
+    <p><span class="ctl secondary">Remove from this list</span></p>
+  </div>
+
+  <h2>History</h2>
+  <table>
+    <thead><tr><th>Time</th><th>Request</th><th>Outcome</th></tr></thead>
+    <tbody>
+      <tr><td>09:40</td><td>Math · p1</td><td>Delivered (you confirmed it arrived)</td></tr>
+      <tr><td>09:12</td><td>Physics · p6</td><td>Not answered: the AI was locked while this was being prepared</td></tr>
+      <tr><td>Yesterday</td><td>Chat · p2</td><td>Not answered: this took too long and was stopped. Nothing was sent to the tablet. Ask again</td></tr>
+      <tr><td>Yesterday</td><td>Math · p4</td><td>Sent again at your request (possible second copy)</td></tr>
+    </tbody>
+  </table>
+
+<footer>PC companion concept · Delivery decisions · Agent 10 static prototype. Lightweight concept for a limited-memory laptop: plain HTML, no background service. Not a production control.</footer>
+</main>
+</body>
+</html>

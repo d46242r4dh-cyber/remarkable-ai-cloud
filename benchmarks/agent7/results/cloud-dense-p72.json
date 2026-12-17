@@ -1,0 +1,1120 @@
+{
+ "generatedAt": "2026-12-15T04:30:21.380Z",
+ "env": {
+  "node": "v22.23.5",
+  "platform": "linux",
+  "osType": "Linux",
+  "osRelease": "redacted (S6-K05)",
+  "arch": "x64",
+  "cpu": "redacted (S6-K05)",
+  "logicalCpus": 4,
+  "totalMemMB": 16087,
+  "freeMemAtStartMB": 15680,
+  "childHeapLimitMB": 512,
+  "quick": false,
+  "note": "Cloud container measurement. NOT a Windows laptop measurement."
+ },
+ "probeHeads": {},
+ "unavailable": [],
+ "rows": [
+  {
+   "id": "d01-string-objects",
+   "kind": "model",
+   "size": 5,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 72.32,
+   "afterSetup": {
+    "rssMB": 136.89,
+    "heapUsedMB": 49.18,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "maxRssPeakMB": 214.36,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 260.044,
+    "median": 275.634,
+    "p95": 289.619,
+    "max": 289.619,
+    "mean": 275.099
+   },
+   "cpuMsMean": 462.812,
+   "heapDeltaMBMedian": 41.449,
+   "peakAfterIteration": {
+    "rssMB": 206.32,
+    "heapUsedMB": 89.45,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": -4.017,
+   "outputBytes": 1,
+   "outputDigest": "6b86b273ff34fce1"
+  },
+  {
+   "id": "d01-string-objects",
+   "kind": "model",
+   "size": 20,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 72.48,
+   "afterSetup": {
+    "rssMB": 236.16,
+    "heapUsedMB": 148.43,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "maxRssPeakMB": 409.41,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 1071.07,
+    "median": 1083.477,
+    "p95": 1095.911,
+    "max": 1095.911,
+    "mean": 1083.486
+   },
+   "cpuMsMean": 1996.383,
+   "heapDeltaMBMedian": 67.13,
+   "peakAfterIteration": {
+    "rssMB": 381.49,
+    "heapUsedMB": 215.66,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.015,
+   "outputBytes": 1,
+   "outputDigest": "6b86b273ff34fce1"
+  },
+  {
+   "id": "d01-string-objects",
+   "kind": "model",
+   "size": 60,
+   "sizeUnit": "dense pages",
+   "error": "heap limit exceeded (child --max-old-space-size=512)"
+  },
+  {
+   "id": "d01-string-objects",
+   "kind": "model",
+   "size": 200,
+   "sizeUnit": "dense pages",
+   "error": "heap limit exceeded (child --max-old-space-size=512)"
+  },
+  {
+   "id": "d02-hash-objects",
+   "kind": "model",
+   "size": 5,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 73.57,
+   "afterSetup": {
+    "rssMB": 145.16,
+    "heapUsedMB": 50.92,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "maxRssPeakMB": 145.41,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 58.403,
+    "median": 61.606,
+    "p95": 64.347,
+    "max": 64.347,
+    "mean": 61.452
+   },
+   "cpuMsMean": 95.225,
+   "heapDeltaMBMedian": 13.084,
+   "peakAfterIteration": {
+    "rssMB": 145.29,
+    "heapUsedMB": 54.79,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.023,
+   "outputBytes": 1,
+   "outputDigest": "6b86b273ff34fce1"
+  },
+  {
+   "id": "d02-hash-objects",
+   "kind": "model",
+   "size": 20,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 73.79,
+   "afterSetup": {
+    "rssMB": 233.6,
+    "heapUsedMB": 154.68,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "maxRssPeakMB": 244.17,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 216.897,
+    "median": 217.427,
+    "p95": 235.868,
+    "max": 235.868,
+    "mean": 223.397
+   },
+   "cpuMsMean": 307.615,
+   "heapDeltaMBMedian": 11.527,
+   "peakAfterIteration": {
+    "rssMB": 244.02,
+    "heapUsedMB": 147.22,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.026,
+   "outputBytes": 1,
+   "outputDigest": "6b86b273ff34fce1"
+  },
+  {
+   "id": "d02-hash-objects",
+   "kind": "model",
+   "size": 60,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 71.94,
+   "afterSetup": {
+    "rssMB": 505.35,
+    "heapUsedMB": 413.97,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "maxRssPeakMB": 512.76,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 643.515,
+    "median": 648.761,
+    "p95": 651.781,
+    "max": 651.781,
+    "mean": 648.019
+   },
+   "cpuMsMean": 853.395,
+   "heapDeltaMBMedian": 9.454,
+   "peakAfterIteration": {
+    "rssMB": 512.63,
+    "heapUsedMB": 410.59,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.017,
+   "outputBytes": 1,
+   "outputDigest": "6b86b273ff34fce1"
+  },
+  {
+   "id": "d02-hash-objects",
+   "kind": "model",
+   "size": 200,
+   "sizeUnit": "dense pages",
+   "error": "heap limit exceeded (child --max-old-space-size=512)"
+  },
+  {
+   "id": "d03-packed-f64",
+   "kind": "model",
+   "size": 5,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 73.92,
+   "afterSetup": {
+    "rssMB": 134.98,
+    "heapUsedMB": 39.94,
+    "externalMB": 15.22,
+    "arrayBuffersMB": 7.28
+   },
+   "maxRssPeakMB": 135.51,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 48.278,
+    "median": 48.392,
+    "p95": 48.949,
+    "max": 48.949,
+    "mean": 48.54
+   },
+   "cpuMsMean": 60.327,
+   "heapDeltaMBMedian": 8.806,
+   "peakAfterIteration": {
+    "rssMB": 135.51,
+    "heapUsedMB": 16.95,
+    "externalMB": 15.22,
+    "arrayBuffersMB": 7.28
+   },
+   "retainedHeapMB": 0.033,
+   "outputBytes": 1,
+   "outputDigest": "6b86b273ff34fce1"
+  },
+  {
+   "id": "d03-packed-f64",
+   "kind": "model",
+   "size": 20,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 72.96,
+   "afterSetup": {
+    "rssMB": 157.44,
+    "heapUsedMB": 42.81,
+    "externalMB": 37,
+    "arrayBuffersMB": 29.07
+   },
+   "maxRssPeakMB": 157.82,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 188.604,
+    "median": 194.338,
+    "p95": 201.11,
+    "max": 201.11,
+    "mean": 194.684
+   },
+   "cpuMsMean": 210.351,
+   "heapDeltaMBMedian": 14.241,
+   "peakAfterIteration": {
+    "rssMB": 157.57,
+    "heapUsedMB": 18.75,
+    "externalMB": 37,
+    "arrayBuffersMB": 29.07
+   },
+   "retainedHeapMB": 0.028,
+   "outputBytes": 1,
+   "outputDigest": "6b86b273ff34fce1"
+  },
+  {
+   "id": "d03-packed-f64",
+   "kind": "model",
+   "size": 60,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 74.76,
+   "afterSetup": {
+    "rssMB": 215.43,
+    "heapUsedMB": 42.08,
+    "externalMB": 95.09,
+    "arrayBuffersMB": 87.15
+   },
+   "maxRssPeakMB": 215.96,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 580.811,
+    "median": 606.741,
+    "p95": 616.537,
+    "max": 616.537,
+    "mean": 601.363
+   },
+   "cpuMsMean": 595.919,
+   "heapDeltaMBMedian": 6.519,
+   "peakAfterIteration": {
+    "rssMB": 215.71,
+    "heapUsedMB": 11.04,
+    "externalMB": 95.09,
+    "arrayBuffersMB": 87.15
+   },
+   "retainedHeapMB": 0.011,
+   "outputBytes": 1,
+   "outputDigest": "6b86b273ff34fce1"
+  },
+  {
+   "id": "d03-packed-f64",
+   "kind": "model",
+   "size": 200,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 73.6,
+   "afterSetup": {
+    "rssMB": 418.58,
+    "heapUsedMB": 42.95,
+    "externalMB": 298.39,
+    "arrayBuffersMB": 290.45
+   },
+   "maxRssPeakMB": 419.1,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 1863.914,
+    "median": 1940.373,
+    "p95": 1963.649,
+    "max": 1963.649,
+    "mean": 1922.646
+   },
+   "cpuMsMean": 1919.465,
+   "heapDeltaMBMedian": 11.628,
+   "peakAfterIteration": {
+    "rssMB": 418.85,
+    "heapUsedMB": 15.84,
+    "externalMB": 298.39,
+    "arrayBuffersMB": 290.45
+   },
+   "retainedHeapMB": 0.011,
+   "outputBytes": 1,
+   "outputDigest": "6b86b273ff34fce1"
+  },
+  {
+   "id": "d04-packed-f32",
+   "kind": "model",
+   "size": 5,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 71.6,
+   "afterSetup": {
+    "rssMB": 141.3,
+    "heapUsedMB": 28.06,
+    "externalMB": 11.62,
+    "arrayBuffersMB": 3.68
+   },
+   "maxRssPeakMB": 141.58,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 49.562,
+    "median": 49.803,
+    "p95": 50.529,
+    "max": 50.529,
+    "mean": 49.965
+   },
+   "cpuMsMean": 63.042,
+   "heapDeltaMBMedian": 9.412,
+   "peakAfterIteration": {
+    "rssMB": 141.58,
+    "heapUsedMB": 17.49,
+    "externalMB": 11.62,
+    "arrayBuffersMB": 3.68
+   },
+   "retainedHeapMB": 0.033,
+   "outputBytes": 1,
+   "outputDigest": "6b86b273ff34fce1"
+  },
+  {
+   "id": "d04-packed-f32",
+   "kind": "model",
+   "size": 20,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 74.58,
+   "afterSetup": {
+    "rssMB": 159.94,
+    "heapUsedMB": 17.93,
+    "externalMB": 22.58,
+    "arrayBuffersMB": 14.65
+   },
+   "maxRssPeakMB": 160.2,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 185.961,
+    "median": 186.242,
+    "p95": 192.486,
+    "max": 192.486,
+    "mean": 188.229
+   },
+   "cpuMsMean": 201.769,
+   "heapDeltaMBMedian": 0.704,
+   "peakAfterIteration": {
+    "rssMB": 160.07,
+    "heapUsedMB": 5.14,
+    "externalMB": 22.58,
+    "arrayBuffersMB": 14.65
+   },
+   "retainedHeapMB": 0.011,
+   "outputBytes": 1,
+   "outputDigest": "6b86b273ff34fce1"
+  },
+  {
+   "id": "d04-packed-f32",
+   "kind": "model",
+   "size": 60,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 73.53,
+   "afterSetup": {
+    "rssMB": 191.11,
+    "heapUsedMB": 17.85,
+    "externalMB": 51.83,
+    "arrayBuffersMB": 43.89
+   },
+   "maxRssPeakMB": 191.77,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 590.693,
+    "median": 618.021,
+    "p95": 634.539,
+    "max": 634.539,
+    "mean": 614.418
+   },
+   "cpuMsMean": 616.788,
+   "heapDeltaMBMedian": 13.976,
+   "peakAfterIteration": {
+    "rssMB": 191.64,
+    "heapUsedMB": 18.41,
+    "externalMB": 51.83,
+    "arrayBuffersMB": 43.89
+   },
+   "retainedHeapMB": 0.01,
+   "outputBytes": 1,
+   "outputDigest": "6b86b273ff34fce1"
+  },
+  {
+   "id": "d04-packed-f32",
+   "kind": "model",
+   "size": 200,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 72.84,
+   "afterSetup": {
+    "rssMB": 294.66,
+    "heapUsedMB": 28.08,
+    "externalMB": 154.19,
+    "arrayBuffersMB": 146.26
+   },
+   "maxRssPeakMB": 295.05,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 1852.884,
+    "median": 1963.195,
+    "p95": 2138.21,
+    "max": 2138.21,
+    "mean": 1984.763
+   },
+   "cpuMsMean": 1990.164,
+   "heapDeltaMBMedian": 5.256,
+   "peakAfterIteration": {
+    "rssMB": 294.8,
+    "heapUsedMB": 9.73,
+    "externalMB": 154.19,
+    "arrayBuffersMB": 146.26
+   },
+   "retainedHeapMB": 0.01,
+   "outputBytes": 1,
+   "outputDigest": "6b86b273ff34fce1"
+  },
+  {
+   "id": "d05-stream-pages",
+   "kind": "model",
+   "size": 5,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 73.96,
+   "afterSetup": {
+    "rssMB": 130.11,
+    "heapUsedMB": 19.28,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "maxRssPeakMB": 142.11,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 91.574,
+    "median": 95.24,
+    "p95": 95.946,
+    "max": 95.946,
+    "mean": 94.253
+   },
+   "cpuMsMean": 136.345,
+   "heapDeltaMBMedian": 20.594,
+   "peakAfterIteration": {
+    "rssMB": 141.61,
+    "heapUsedMB": 28.63,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": -4.012,
+   "outputBytes": 1,
+   "outputDigest": "6b86b273ff34fce1"
+  },
+  {
+   "id": "d05-stream-pages",
+   "kind": "model",
+   "size": 20,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 73.88,
+   "afterSetup": {
+    "rssMB": 138.54,
+    "heapUsedMB": 37.12,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "maxRssPeakMB": 140.03,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 345.632,
+    "median": 359.476,
+    "p95": 365.847,
+    "max": 365.847,
+    "mean": 356.985
+   },
+   "cpuMsMean": 453.779,
+   "heapDeltaMBMedian": 29.158,
+   "peakAfterIteration": {
+    "rssMB": 139.9,
+    "heapUsedMB": 40.92,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.012,
+   "outputBytes": 1,
+   "outputDigest": "6b86b273ff34fce1"
+  },
+  {
+   "id": "d05-stream-pages",
+   "kind": "model",
+   "size": 60,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 73.33,
+   "afterSetup": {
+    "rssMB": 135.66,
+    "heapUsedMB": 34.31,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "maxRssPeakMB": 142.68,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 975.679,
+    "median": 1031.041,
+    "p95": 1088.503,
+    "max": 1088.503,
+    "mean": 1031.741
+   },
+   "cpuMsMean": 1336.059,
+   "heapDeltaMBMedian": 36.096,
+   "peakAfterIteration": {
+    "rssMB": 142.55,
+    "heapUsedMB": 40.91,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.011,
+   "outputBytes": 1,
+   "outputDigest": "6b86b273ff34fce1"
+  },
+  {
+   "id": "d05-stream-pages",
+   "kind": "model",
+   "size": 200,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 72.11,
+   "afterSetup": {
+    "rssMB": 137.88,
+    "heapUsedMB": 40.62,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "maxRssPeakMB": 144.38,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 3513.442,
+    "median": 3547.515,
+    "p95": 3862.714,
+    "max": 3862.714,
+    "mean": 3641.224
+   },
+   "cpuMsMean": 4559.8,
+   "heapDeltaMBMedian": 34.094,
+   "peakAfterIteration": {
+    "rssMB": 144.26,
+    "heapUsedMB": 40.47,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.002,
+   "outputBytes": 1,
+   "outputDigest": "6b86b273ff34fce1"
+  },
+  {
+   "id": "d06-parse-only",
+   "kind": "model",
+   "size": 5,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 74.91,
+   "afterSetup": {
+    "rssMB": 75.03,
+    "heapUsedMB": 8.33,
+    "externalMB": 8.01,
+    "arrayBuffersMB": 0.02
+   },
+   "maxRssPeakMB": 137.94,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 44.157,
+    "median": 44.873,
+    "p95": 45.247,
+    "max": 45.247,
+    "mean": 44.759
+   },
+   "cpuMsMean": 90.442,
+   "heapDeltaMBMedian": 27.771,
+   "peakAfterIteration": {
+    "rssMB": 137.81,
+    "heapUsedMB": 36.3,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.025,
+   "outputBytes": 3500,
+   "outputDigest": "889e2fc00981675e"
+  },
+  {
+   "id": "d06-parse-only",
+   "kind": "model",
+   "size": 20,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 74.58,
+   "afterSetup": {
+    "rssMB": 74.58,
+    "heapUsedMB": 8.33,
+    "externalMB": 8.01,
+    "arrayBuffersMB": 0.07
+   },
+   "maxRssPeakMB": 149.39,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 208.797,
+    "median": 217.369,
+    "p95": 220.913,
+    "max": 220.913,
+    "mean": 215.693
+   },
+   "cpuMsMean": 458.715,
+   "heapDeltaMBMedian": 48.499,
+   "peakAfterIteration": {
+    "rssMB": 147.43,
+    "heapUsedMB": 52.49,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.011,
+   "outputBytes": 14000,
+   "outputDigest": "e1b9c8731585bef2"
+  },
+  {
+   "id": "d06-parse-only",
+   "kind": "model",
+   "size": 60,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 71.87,
+   "afterSetup": {
+    "rssMB": 72.05,
+    "heapUsedMB": 8.33,
+    "externalMB": 8.01,
+    "arrayBuffersMB": 0.07
+   },
+   "maxRssPeakMB": 148.62,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 654.4,
+    "median": 673.429,
+    "p95": 682.101,
+    "max": 682.101,
+    "mean": 669.977
+   },
+   "cpuMsMean": 1513.069,
+   "heapDeltaMBMedian": 29.05,
+   "peakAfterIteration": {
+    "rssMB": 148.5,
+    "heapUsedMB": 39.01,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.002,
+   "outputBytes": 42000,
+   "outputDigest": "c18d4cbad6a778b7"
+  },
+  {
+   "id": "d06-parse-only",
+   "kind": "model",
+   "size": 200,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 74.12,
+   "afterSetup": {
+    "rssMB": 74.3,
+    "heapUsedMB": 8.33,
+    "externalMB": 8.01,
+    "arrayBuffersMB": 0.02
+   },
+   "maxRssPeakMB": 150.18,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 2289.268,
+    "median": 2311.012,
+    "p95": 2400.574,
+    "max": 2400.574,
+    "mean": 2333.618
+   },
+   "cpuMsMean": 5155.938,
+   "heapDeltaMBMedian": 28.356,
+   "peakAfterIteration": {
+    "rssMB": 148.1,
+    "heapUsedMB": 32.44,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.002,
+   "outputBytes": 140000,
+   "outputDigest": "f4dd96228b9a0d6e"
+  },
+  {
+   "id": "d07-metadata-first",
+   "kind": "model",
+   "size": 5,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 73.64,
+   "afterSetup": {
+    "rssMB": 121.34,
+    "heapUsedMB": 28.6,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "maxRssPeakMB": 124.5,
+   "iterations": 5,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 25.896,
+    "median": 28.172,
+    "p95": 31.341,
+    "max": 31.341,
+    "mean": 28.2
+   },
+   "cpuMsMean": 38.386,
+   "heapDeltaMBMedian": 15.316,
+   "peakAfterIteration": {
+    "rssMB": 124.35,
+    "heapUsedMB": 25.21,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.036,
+   "outputBytes": 1,
+   "outputDigest": "6b86b273ff34fce1"
+  },
+  {
+   "id": "d07-metadata-first",
+   "kind": "model",
+   "size": 20,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 74.71,
+   "afterSetup": {
+    "rssMB": 140.41,
+    "heapUsedMB": 36.46,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "maxRssPeakMB": 140.73,
+   "iterations": 5,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 24.497,
+    "median": 25.54,
+    "p95": 27.164,
+    "max": 27.164,
+    "mean": 25.635
+   },
+   "cpuMsMean": 35.473,
+   "heapDeltaMBMedian": 13.646,
+   "peakAfterIteration": {
+    "rssMB": 140.59,
+    "heapUsedMB": 22.13,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.005,
+   "outputBytes": 1,
+   "outputDigest": "6b86b273ff34fce1"
+  },
+  {
+   "id": "d07-metadata-first",
+   "kind": "model",
+   "size": 60,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 74.44,
+   "afterSetup": {
+    "rssMB": 136.39,
+    "heapUsedMB": 42.73,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "maxRssPeakMB": 138.81,
+   "iterations": 5,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 19.427,
+    "median": 20.256,
+    "p95": 20.576,
+    "max": 20.576,
+    "mean": 20.204
+   },
+   "cpuMsMean": 30.221,
+   "heapDeltaMBMedian": 13.906,
+   "peakAfterIteration": {
+    "rssMB": 136.52,
+    "heapUsedMB": 19.53,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.007,
+   "outputBytes": 1,
+   "outputDigest": "6b86b273ff34fce1"
+  },
+  {
+   "id": "d07-metadata-first",
+   "kind": "model",
+   "size": 200,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 74.06,
+   "afterSetup": {
+    "rssMB": 136.79,
+    "heapUsedMB": 42.49,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "maxRssPeakMB": 139.77,
+   "iterations": 5,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 26.232,
+    "median": 27.984,
+    "p95": 29.667,
+    "max": 29.667,
+    "mean": 27.952
+   },
+   "cpuMsMean": 37.412,
+   "heapDeltaMBMedian": 13.055,
+   "peakAfterIteration": {
+    "rssMB": 137.07,
+    "heapUsedMB": 18.33,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.007,
+   "outputBytes": 1,
+   "outputDigest": "6b86b273ff34fce1"
+  },
+  {
+   "id": "d08-metadata-25pct-missing",
+   "kind": "model",
+   "size": 5,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 73.53,
+   "afterSetup": {
+    "rssMB": 130.93,
+    "heapUsedMB": 18.19,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "maxRssPeakMB": 137.19,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 49.652,
+    "median": 50.537,
+    "p95": 52.185,
+    "max": 52.185,
+    "mean": 50.791
+   },
+   "cpuMsMean": 70.074,
+   "heapDeltaMBMedian": 23.223,
+   "peakAfterIteration": {
+    "rssMB": 137.06,
+    "heapUsedMB": 35.24,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.031,
+   "outputBytes": 1,
+   "outputDigest": "6b86b273ff34fce1"
+  },
+  {
+   "id": "d08-metadata-25pct-missing",
+   "kind": "model",
+   "size": 20,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 73.27,
+   "afterSetup": {
+    "rssMB": 138.72,
+    "heapUsedMB": 36.28,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "maxRssPeakMB": 138.72,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 128.007,
+    "median": 128.253,
+    "p95": 131.75,
+    "max": 131.75,
+    "mean": 129.337
+   },
+   "cpuMsMean": 163.515,
+   "heapDeltaMBMedian": 20.065,
+   "peakAfterIteration": {
+    "rssMB": 135.78,
+    "heapUsedMB": 27.46,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.025,
+   "outputBytes": 1,
+   "outputDigest": "6b86b273ff34fce1"
+  },
+  {
+   "id": "d08-metadata-25pct-missing",
+   "kind": "model",
+   "size": 60,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 74.28,
+   "afterSetup": {
+    "rssMB": 136.92,
+    "heapUsedMB": 24.08,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "maxRssPeakMB": 139.53,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 247.774,
+    "median": 256.655,
+    "p95": 286.134,
+    "max": 286.134,
+    "mean": 263.521
+   },
+   "cpuMsMean": 324.562,
+   "heapDeltaMBMedian": 30.249,
+   "peakAfterIteration": {
+    "rssMB": 137.45,
+    "heapUsedMB": 34.31,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.017,
+   "outputBytes": 1,
+   "outputDigest": "6b86b273ff34fce1"
+  },
+  {
+   "id": "d08-metadata-25pct-missing",
+   "kind": "model",
+   "size": 200,
+   "sizeUnit": "dense pages",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 72.47,
+   "afterSetup": {
+    "rssMB": 135.98,
+    "heapUsedMB": 40.37,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "maxRssPeakMB": 137.24,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 738.217,
+    "median": 883.799,
+    "p95": 913.062,
+    "max": 913.062,
+    "mean": 845.026
+   },
+   "cpuMsMean": 1034.602,
+   "heapDeltaMBMedian": 29.088,
+   "peakAfterIteration": {
+    "rssMB": 137.12,
+    "heapUsedMB": 34.42,
+    "externalMB": 7.96,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.016,
+   "outputBytes": 1,
+   "outputDigest": "6b86b273ff34fce1"
+  }
+ ],
+ "scaling": [
+  {
+   "id": "d01-string-objects",
+   "exponent": 0.99
+  },
+  {
+   "id": "d02-hash-objects",
+   "exponent": 0.95
+  },
+  {
+   "id": "d03-packed-f64",
+   "exponent": 1
+  },
+  {
+   "id": "d04-packed-f32",
+   "exponent": 1
+  },
+  {
+   "id": "d05-stream-pages",
+   "exponent": 0.98
+  },
+  {
+   "id": "d06-parse-only",
+   "exponent": 1.07
+  },
+  {
+   "id": "d07-metadata-first",
+   "exponent": 0
+  },
+  {
+   "id": "d08-metadata-25pct-missing",
+   "exponent": 0.78
+  }
+ ]
+}

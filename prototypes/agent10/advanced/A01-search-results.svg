@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/ADVANCED-FEATURE-EXPERIENCE.md -->
+<title>Prototype A01 · Notebook search results (future)</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<text x="36" y="34" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#595959">AI SEARCH · RESULTS</text>
+<text x="411.3" y="34" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#595959" text-anchor="end">Page 1 of 1</text>
+<text x="36" y="58" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#595959" letter-spacing="0.6">AI SEARCH · RESULTS</text>
+<text x="36" y="78" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#000000" font-weight="bold">Search results</text>
+<text x="36" y="92" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#595959">Search run on the PC · 15 Dec 2026, 14:41</text>
+<rect x="36" y="99" width="375.3" height="15" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text x="42" y="109.5" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#000000" font-weight="bold">CLASS: Future capability — prototype only</text>
+<line x1="36" y1="121" x2="411.3" y2="121" stroke="#000000" stroke-width="1"/>
+<text x="36" y="138" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#000000" font-weight="bold" letter-spacing="0.4">YOUR SEARCH (AS TYPED ON THE PC)</text>
+<text x="48" y="152" font-family="Courier, 'Courier New', monospace" font-size="9.5" fill="#000000">osmosis water potential</text>
+<text x="36" y="166" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#595959" font-style="italic">Mode: keyword · Notebooks: opted-in only · Subject: any · Dates: any</text>
+<text x="36" y="179" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#000000" font-weight="bold">7 results · searched 3 opted-in notebooks · index up to 15 Dec 14:30</text>
+<line x1="36" y1="189" x2="411.3" y2="189" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="209" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" font-weight="bold">Notebook A (Biology)</text>
+<text x="36" y="225" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000" font-weight="bold">p. 4</text>
+<text x="78" y="225" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">… <tspan font-weight="bold">Osmosis</tspan> is the diffusion of <tspan font-weight="bold">water</tspan> across a partially</text>
+<text x="78" y="237.5" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">permeable membrane, from high to low <tspan font-weight="bold">water potential</tspan> …</text>
+<text x="78" y="249.5" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#595959" font-style="italic">from your handwriting</text>
+<text x="36" y="265.5" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000" font-weight="bold">p. 7</text>
+<text x="78" y="265.5" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">… potato in sugar solution lost mass because <tspan font-weight="bold">water</tspan> left the</text>
+<text x="78" y="278.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">cells by <tspan font-weight="bold">osmosis</tspan> …</text>
+<text x="78" y="290.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#595959" font-style="italic">from your handwriting · read with some uncertainty</text>
+<rect x="279.0" y="281.5" width="10" height="11" fill="none" stroke="#000000" stroke-width="0.75" stroke-dasharray="3 2"/>
+<text x="281.6" y="290.0" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#000000" font-weight="bold">?</text>
+<text x="36" y="306.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000" font-weight="bold">p. 9</text>
+<text x="78" y="306.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">… red blood cell in pure <tspan font-weight="bold">water</tspan>: <tspan font-weight="bold">water</tspan> enters, cell bursts …</text>
+<text x="78" y="318.5" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#595959" font-style="italic">from your handwriting</text>
+<text x="36" y="340.5" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" font-weight="bold">Notebook C (Revision)</text>
+<text x="36" y="356.5" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000" font-weight="bold">p. 2</text>
+<text x="78" y="356.5" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">… <tspan font-weight="bold">osmosis</tspan> = passive, no energy; active transport =</text>
+<text x="78" y="369.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">needs energy …</text>
+<text x="78" y="381.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#595959" font-style="italic">from your handwriting</text>
+<text x="36" y="397.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000" font-weight="bold">p. 3</text>
+<text x="78" y="397.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">… compare diffusion / <tspan font-weight="bold">osmosis</tspan> / active transport table …</text>
+<text x="78" y="409.5" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#595959" font-style="italic">from your handwriting</text>
+<text x="36" y="431.5" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" font-weight="bold">AI documents</text>
+<text x="36" y="447.5" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000" font-weight="bold">—</text>
+<text x="78" y="447.5" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">Study · Biology · Guide · Cell transport (15 Dec) — section 1</text>
+<text x="78" y="460.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">“Key terms: <tspan font-weight="bold">osmosis</tspan> …”</text>
+<text x="78" y="472.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#595959" font-style="italic">from a saved study guide · not your handwriting</text>
+<text x="36" y="488.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#595959" font-style="italic">+1 more result on the PC. Excerpts are short quotes; open the notebook to read the page.</text>
+<text x="36" y="574" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#595959">AI-generated · your notebook is unchanged · Page 1 of 1</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/ACADEMIC-EXPERIENCE-UX10.3.md -->
+<title>G08 · Physics: given, calculated, assumed</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<text x="36" y="34" font-size="8" fill="#595959" letter-spacing="0.6">SMART PHYSICS · WORKED SOLUTION</text>
+<text x="411.3" y="34" font-size="8" fill="#595959" text-anchor="end">Page 1 of 1</text>
+<text x="36" y="60" font-size="8.5" fill="#595959" letter-spacing="0.6">SMART PHYSICS · WORKED SOLUTION</text>
+<text x="36" y="79" font-size="15" font-weight="bold">Two masses over a pulley</text>
+<text x="36" y="94" font-size="8.5" fill="#595959">Response to page 2 · 15 Dec 2026, 10:12</text>
+<line x1="36" y1="103" x2="411.3" y2="103" stroke="#000000" stroke-width="1"/>
+<text x="36" y="123" font-size="8" font-weight="bold" letter-spacing="0.4">GIVEN (FROM YOUR QUESTION)</text>
+<text x="36" y="140.82" font-size="9.5" font-weight="bold">m₁</text>
+<text x="96" y="140.82" font-size="9.5">3.0 kg</text>
+<text x="176" y="140.82" font-size="9.5">hanging mass</text>
+<line x1="36" y1="145.82" x2="411.3" y2="145.82" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="160.65" font-size="9.5" font-weight="bold">m₂</text>
+<text x="96" y="160.65" font-size="9.5">2.0 kg</text>
+<text x="176" y="160.65" font-size="9.5">mass on the table</text>
+<line x1="36" y1="165.65" x2="411.3" y2="165.65" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="180.47" font-size="9.5" font-weight="bold">μ</text>
+<text x="96" y="180.47" font-size="9.5">0.20</text>
+<text x="176" y="180.47" font-size="9.5">friction coefficient, table</text>
+<line x1="36" y1="185.47" x2="411.3" y2="185.47" stroke="#999999" stroke-width="0.5"/>
+<text x="46" y="205.47" font-size="8" font-weight="bold" letter-spacing="0.4">ASSUMED (NOT IN YOUR QUESTION)</text>
+<text x="49" y="218.77" font-size="9.5">•</text>
+<text x="58" y="218.77" font-size="9.5">g = 9.81 m/s²</text>
+<text x="49" y="232.07" font-size="9.5">•</text>
+<text x="58" y="232.07" font-size="9.5">light string, frictionless pulley</text>
+<text x="49" y="245.38" font-size="9.5">•</text>
+<text x="58" y="245.38" font-size="9.5">string does not stretch</text>
+<rect x="36" y="191.47" width="375.3" height="64.9" fill="none" stroke="#595959" stroke-width="1" stroke-dasharray="6 2"/>
+<text x="36" y="272.38" font-size="8" font-weight="bold" letter-spacing="0.4">CALCULATED</text>
+<text x="36" y="289.18" font-size="10">Net force on the system: F = m₁g − μm₂g = 29.43 − 3.924 = 25.506 N</text>
+<text x="36" y="304.98" font-size="10">Acceleration: a = F / (m₁ + m₂) = 25.506 / 5.0</text>
+<text x="36" y="320.09" font-size="9.5" fill="#595959">Check: tension from each side, T = m₁(g − a) and T = m₂a + μm₂g, gives the same</text>
+<text x="36" y="333.2" font-size="9.5" fill="#595959">value.</text>
+<text x="36" y="349.2" font-size="8.5" font-style="italic">Checked by an independent calculation (numerical, to a stated tolerance)</text>
+<text x="48" y="379.2" font-size="12" font-weight="bold">a ≈ 5.1 m/s²</text>
+<text x="48" y="393.2" font-size="9">2 significant figures, as in the data. Units are consistent.</text>
+<rect x="36" y="357.2" width="375.3" height="45" fill="none" stroke="#000000" stroke-width="1.25"/>
+<text x="36" y="416.62" font-size="9" fill="#595959">The diagram of this set-up is a proposed figure and is not drawn here.</text>
+<line x1="36" y1="560.4" x2="411.3" y2="560.4" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="574.4" font-size="8" fill="#595959">AI-generated · your notebook is unchanged · Page 1 of 1</text>
+</g>
+</svg>

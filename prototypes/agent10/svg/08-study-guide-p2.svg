@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/GRAYSCALE-DESIGN-SYSTEM.md -->
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<title>Study guide prototype, page 2</title>
+<style>
+text{font-family:Helvetica, Arial, sans-serif;fill:#000000}
+.f{font-size:8px;fill:#595959}
+.k{font-size:8.5px;fill:#595959;letter-spacing:0.6px}
+.t{font-size:15px;font-weight:bold}
+.h1{font-size:12px;font-weight:bold}
+.h2{font-size:10.5px;font-weight:bold}
+.b{font-size:10.5px}
+.bb{font-size:10.5px;font-weight:bold}
+.m{font-size:12px}
+.mb{font-size:12px;font-weight:bold}
+.l{font-size:8.5px;font-style:italic}
+.g{font-size:8px;font-weight:bold;letter-spacing:0.4px}
+.tr{font-family:Courier, 'Courier New', monospace;font-size:9.5px}
+.n{font-size:9px;font-style:italic}
+.ax{font-size:8px}
+.tb{font-size:9.5px}
+.tbb{font-size:9.5px;font-weight:bold}
+</style>
+<text x="36" y="34" class="f">STUDY CENTRE · STUDY GUIDE</text><text x="411.3" y="34" class="f" text-anchor="end">Page 2 of 2</text>
+<text x="36" y="56" class="h1">3  Worked example</text>
+<path d="M39 65.8L42.4 71.6L35.6 71.6Z" fill="none" stroke="#000000" stroke-width="0.8"/><text x="46" y="72" class="l">AI explanation — not checked</text>
+<text x="36" y="86" class="bb">A potato cylinder is placed in a concentrated salt solution.</text>
+<text x="36" y="100.5" class="bb">Predict and explain the change in mass.</text>
+<text x="50" y="119" class="b">Water is at a higher concentration inside the potato cells than in</text>
+<text x="50" y="133.5" class="b">the solution, so water leaves the cells by osmosis. The cylinder</text>
+<text x="50" y="148" class="b">loses mass and becomes softer.</text>
+<line x1="36" y1="166.5" x2="411.3" y2="166.5" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="180.5" class="h1">4  Self-check questions</text>
+<text x="36" y="196.5" class="l">Write your answers in the space below. Answers are in the separate answer key.</text>
+<text x="36" y="213.5" class="b">1. Explain why oxygen can diffuse directly across a cell membrane.</text>
+<line x1="50" y1="240" x2="411.3" y2="240" stroke="#999999" stroke-width="0.5"/>
+<line x1="50" y1="260" x2="411.3" y2="260" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="276" class="b">2. State one difference between osmosis and active transport.</text>
+<line x1="50" y1="302.5" x2="411.3" y2="302.5" stroke="#999999" stroke-width="0.5"/>
+<line x1="50" y1="322.5" x2="411.3" y2="322.5" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="338.5" class="b">3. Predict what happens to a red blood cell placed in pure water.</text>
+<line x1="50" y1="365" x2="411.3" y2="365" stroke="#999999" stroke-width="0.5"/>
+<line x1="50" y1="385" x2="411.3" y2="385" stroke="#999999" stroke-width="0.5"/>
+<line x1="36" y1="401" x2="411.3" y2="401" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="415" class="h1">5  Summary</text>
+<path d="M39 424.8L42.2 428L39 431.2L35.8 428Z" fill="none" stroke="#000000" stroke-width="0.8"/><text x="46" y="431" class="l">From your course material</text>
+<text x="36" y="445" class="b">Passive transport (diffusion, osmosis) follows the concentration</text>
+<text x="36" y="459.5" class="b">gradient and needs no energy. Active transport moves substances</text>
+<text x="36" y="474" class="b">against the gradient and needs ATP and carrier proteins.</text>
+<rect x="36" y="488.5" width="375.3" height="53" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="1 2"/>
+<text x="45" y="502.5" class="g">ANSWER KEY IS SEPARATE</text>
+<text x="45" y="517.5" class="b">Answers to the self-check questions are in "Cell transport ·</text>
+<text x="45" y="532" class="b">Answer key".</text>
+<text x="36" y="574" class="f">AI-generated study material · your notebook is unchanged · Page 2 of 2</text>
+</svg>

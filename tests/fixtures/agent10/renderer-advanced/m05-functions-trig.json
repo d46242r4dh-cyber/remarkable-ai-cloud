@@ -1,0 +1,425 @@
+{
+  "$comment": "Agent 10 synthetic advanced response fixture (UX10.2 D/E/F). Synthetic worked example for design review; not engine output.",
+  "synthetic": true,
+  "id": "m05-functions-trig",
+  "area": "math",
+  "capability": "supported (special angles; degrees/radians notice)",
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-adv-m05-functions-trig",
+    "title": "AI · Math · Explanation · p5 · 2026-12-15 1520",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "sin 30 = ? and sketch y = 2 sin x for 0 to 360",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Exact value"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "latex",
+        "latex": "\\sin 30^\\circ = \\frac{1}{2}"
+      },
+      {
+        "type": "notice",
+        "text": "Assumed degrees, because the question uses 360. If you meant radians, write \"in radians\" above a new ANSWER."
+      },
+      {
+        "type": "heading",
+        "text": "Graph"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine · includes rounded or approximate values"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "graph",
+          "title": "Figure 1 · y = 2 sin x, x in degrees",
+          "x": {
+            "label": "x",
+            "unit": "°",
+            "min": 0,
+            "max": 360
+          },
+          "y": {
+            "label": "y",
+            "min": -2.5,
+            "max": 2.5
+          },
+          "series": [
+            {
+              "label": "y = 2 sin x",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0.3473
+                ],
+                [
+                  20,
+                  0.684
+                ],
+                [
+                  30,
+                  1
+                ],
+                [
+                  40,
+                  1.2856
+                ],
+                [
+                  50,
+                  1.5321
+                ],
+                [
+                  60,
+                  1.7321
+                ],
+                [
+                  70,
+                  1.8794
+                ],
+                [
+                  80,
+                  1.9696
+                ],
+                [
+                  90,
+                  2
+                ],
+                [
+                  100,
+                  1.9696
+                ],
+                [
+                  110,
+                  1.8794
+                ],
+                [
+                  120,
+                  1.7321
+                ],
+                [
+                  130,
+                  1.5321
+                ],
+                [
+                  140,
+                  1.2856
+                ],
+                [
+                  150,
+                  1
+                ],
+                [
+                  160,
+                  0.684
+                ],
+                [
+                  170,
+                  0.3473
+                ],
+                [
+                  180,
+                  0
+                ],
+                [
+                  190,
+                  -0.3473
+                ],
+                [
+                  200,
+                  -0.684
+                ],
+                [
+                  210,
+                  -1
+                ],
+                [
+                  220,
+                  -1.2856
+                ],
+                [
+                  230,
+                  -1.5321
+                ],
+                [
+                  240,
+                  -1.7321
+                ],
+                [
+                  250,
+                  -1.8794
+                ],
+                [
+                  260,
+                  -1.9696
+                ],
+                [
+                  270,
+                  -2
+                ],
+                [
+                  280,
+                  -1.9696
+                ],
+                [
+                  290,
+                  -1.8794
+                ],
+                [
+                  300,
+                  -1.7321
+                ],
+                [
+                  310,
+                  -1.5321
+                ],
+                [
+                  320,
+                  -1.2856
+                ],
+                [
+                  330,
+                  -1
+                ],
+                [
+                  340,
+                  -0.684
+                ],
+                [
+                  350,
+                  -0.3473
+                ],
+                [
+                  360,
+                  0
+                ]
+              ]
+            },
+            {
+              "label": "y = sin x",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0.1736
+                ],
+                [
+                  20,
+                  0.342
+                ],
+                [
+                  30,
+                  0.5
+                ],
+                [
+                  40,
+                  0.6428
+                ],
+                [
+                  50,
+                  0.766
+                ],
+                [
+                  60,
+                  0.866
+                ],
+                [
+                  70,
+                  0.9397
+                ],
+                [
+                  80,
+                  0.9848
+                ],
+                [
+                  90,
+                  1
+                ],
+                [
+                  100,
+                  0.9848
+                ],
+                [
+                  110,
+                  0.9397
+                ],
+                [
+                  120,
+                  0.866
+                ],
+                [
+                  130,
+                  0.766
+                ],
+                [
+                  140,
+                  0.6428
+                ],
+                [
+                  150,
+                  0.5
+                ],
+                [
+                  160,
+                  0.342
+                ],
+                [
+                  170,
+                  0.1736
+                ],
+                [
+                  180,
+                  0
+                ],
+                [
+                  190,
+                  -0.1736
+                ],
+                [
+                  200,
+                  -0.342
+                ],
+                [
+                  210,
+                  -0.5
+                ],
+                [
+                  220,
+                  -0.6428
+                ],
+                [
+                  230,
+                  -0.766
+                ],
+                [
+                  240,
+                  -0.866
+                ],
+                [
+                  250,
+                  -0.9397
+                ],
+                [
+                  260,
+                  -0.9848
+                ],
+                [
+                  270,
+                  -1
+                ],
+                [
+                  280,
+                  -0.9848
+                ],
+                [
+                  290,
+                  -0.9397
+                ],
+                [
+                  300,
+                  -0.866
+                ],
+                [
+                  310,
+                  -0.766
+                ],
+                [
+                  320,
+                  -0.6428
+                ],
+                [
+                  330,
+                  -0.5
+                ],
+                [
+                  340,
+                  -0.342
+                ],
+                [
+                  350,
+                  -0.1736
+                ],
+                [
+                  360,
+                  0
+                ]
+              ]
+            }
+          ],
+          "marks": [
+            {
+              "x": 90,
+              "y": 2,
+              "label": "maximum (90°, 2)"
+            },
+            {
+              "x": 270,
+              "y": -2,
+              "label": "minimum (270°, −2)"
+            }
+          ]
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "Amplitude 2 (twice that of sin x); period 360°."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": true
+    }
+  },
+  "design": {
+    "kicker": "SMART MATH · EXPLANATION",
+    "docTitle": "A sine value and graph",
+    "answerBoxes": [
+      "sin 30° = 1/2"
+    ],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX"
+    ],
+    "notes": [
+      "Agent 9 R9-M07: sin 30 evaluated in radians was shown as verified. The unit assumption must always be stated next to the result."
+    ]
+  }
+}

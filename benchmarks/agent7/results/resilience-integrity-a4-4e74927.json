@@ -1,0 +1,20 @@
+{
+ "generatedAt": "2026-12-15T04:53:58.592030Z",
+ "command": "node benchmarks/agent7/resilience/integrity.ts --a4=<checkout>",
+ "a4Head": "4e74927",
+ "note": "Labels come from the CP2 tool; at 4e74927 the learning-memory scope record is read through decodeRecord (checksummed envelope), so the \"plain JSON\" label is historical.",
+ "results": {
+  "a4-deck-record (saveDeck)": {
+   "bytes": 6381,
+   "refused (STORAGE_CORRUPT)": 6381
+  },
+  "a4-learning-memory scope record (plain JSON + schema validation)": {
+   "bytes": 3159,
+   "refused (STORAGE_CORRUPT)": 3159
+  },
+  "a4 writeRecord envelope (control: checksummed)": {
+   "bytes": 1226,
+   "refused (STORAGE_CORRUPT)": 1226
+  }
+ }
+}

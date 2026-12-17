@@ -1,0 +1,289 @@
+{
+ "generatedAt": "2026-12-15T04:33:45.481Z",
+ "env": {
+  "node": "v22.23.5",
+  "platform": "linux",
+  "osType": "Linux",
+  "osRelease": "redacted (S6-K05)",
+  "arch": "x64",
+  "cpu": "redacted (S6-K05)",
+  "logicalCpus": 4,
+  "totalMemMB": 16087,
+  "freeMemAtStartMB": 15632,
+  "childHeapLimitMB": 512,
+  "quick": false,
+  "note": "Cloud container measurement. NOT a Windows laptop measurement."
+ },
+ "probeHeads": {
+  "a2": "6f586fcc1807c0c7488ebe9f4ceb4b08a307f5c7"
+ },
+ "unavailable": [],
+ "rows": [
+  {
+   "id": "p-a2-helper-bitmap",
+   "kind": "probe",
+   "size": 256,
+   "sizeUnit": "px side (2048 = HELPER_LIMITS max)",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 85.01,
+   "afterSetup": {
+    "rssMB": 85.01,
+    "heapUsedMB": 10.13,
+    "externalMB": 8.9,
+    "arrayBuffersMB": 0.28
+   },
+   "maxRssPeakMB": 90.33,
+   "iterations": 5,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 1.108,
+    "median": 1.241,
+    "p95": 3.736,
+    "max": 3.736,
+    "mean": 2.067
+   },
+   "cpuMsMean": 4.572,
+   "heapDeltaMBMedian": 2.796,
+   "peakAfterIteration": {
+    "rssMB": 90.19,
+    "heapUsedMB": 11.71,
+    "externalMB": 8.88,
+    "arrayBuffersMB": 0.17
+   },
+   "retainedHeapMB": 0.024,
+   "outputBytes": 87651,
+   "outputDigest": "1c2cd1b5e643ac6f"
+  },
+  {
+   "id": "p-a2-helper-bitmap",
+   "kind": "probe",
+   "size": 1024,
+   "sizeUnit": "px side (2048 = HELPER_LIMITS max)",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 93.44,
+   "afterSetup": {
+    "rssMB": 93.94,
+    "heapUsedMB": 10.11,
+    "externalMB": 10.76,
+    "arrayBuffersMB": 2.14
+   },
+   "maxRssPeakMB": 194.31,
+   "iterations": 5,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 109.045,
+    "median": 110.503,
+    "p95": 123.502,
+    "max": 123.502,
+    "mean": 112.944
+   },
+   "cpuMsMean": 137.984,
+   "heapDeltaMBMedian": 44.011,
+   "peakAfterIteration": {
+    "rssMB": 194.31,
+    "heapUsedMB": 54.17,
+    "externalMB": 10.98,
+    "arrayBuffersMB": 2.36
+   },
+   "retainedHeapMB": -3.991,
+   "outputBytes": 1398373,
+   "outputDigest": "722dd589d86a4be7"
+  },
+  {
+   "id": "p-a2-helper-bitmap",
+   "kind": "probe",
+   "size": 2048,
+   "sizeUnit": "px side (2048 = HELPER_LIMITS max)",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 85.49,
+   "afterSetup": {
+    "rssMB": 89.74,
+    "heapUsedMB": 10.05,
+    "externalMB": 16.76,
+    "arrayBuffersMB": 8.14
+   },
+   "maxRssPeakMB": 307.93,
+   "iterations": 5,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 630.61,
+    "median": 669.576,
+    "p95": 671.868,
+    "max": 671.868,
+    "mean": 661.036
+   },
+   "cpuMsMean": 794.618,
+   "heapDeltaMBMedian": 163.168,
+   "peakAfterIteration": {
+    "rssMB": 307.79,
+    "heapUsedMB": 173.78,
+    "externalMB": 17.98,
+    "arrayBuffersMB": 9.36
+   },
+   "retainedHeapMB": 0.021,
+   "outputBytes": 5592677,
+   "outputDigest": "c8f78310cdb607c2"
+  },
+  {
+   "id": "p-a2-helper-strokes",
+   "kind": "probe",
+   "size": 10000,
+   "sizeUnit": "points (200k = HELPER_LIMITS max)",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 86.89,
+   "afterSetup": {
+    "rssMB": 89.27,
+    "heapUsedMB": 10.28,
+    "externalMB": 8.65,
+    "arrayBuffersMB": 0.02
+   },
+   "maxRssPeakMB": 90.45,
+   "iterations": 5,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 2.375,
+    "median": 2.386,
+    "p95": 2.586,
+    "max": 2.586,
+    "mean": 2.438
+   },
+   "cpuMsMean": 4.94,
+   "heapDeltaMBMedian": 0.949,
+   "peakAfterIteration": {
+    "rssMB": 90.29,
+    "heapUsedMB": 10.81,
+    "externalMB": 8.78,
+    "arrayBuffersMB": 0.15
+   },
+   "retainedHeapMB": 0.014,
+   "outputBytes": 137217,
+   "outputDigest": "3077adb238fb7ea8"
+  },
+  {
+   "id": "p-a2-helper-strokes",
+   "kind": "probe",
+   "size": 63000,
+   "sizeUnit": "points (200k = HELPER_LIMITS max)",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 87.41,
+   "afterSetup": {
+    "rssMB": 94.41,
+    "heapUsedMB": 13.81,
+    "externalMB": 8.65,
+    "arrayBuffersMB": 0.02
+   },
+   "maxRssPeakMB": 102.78,
+   "iterations": 5,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 9.112,
+    "median": 9.513,
+    "p95": 9.932,
+    "max": 9.932,
+    "mean": 9.538
+   },
+   "cpuMsMean": 14.688,
+   "heapDeltaMBMedian": 2.554,
+   "peakAfterIteration": {
+    "rssMB": 101.32,
+    "heapUsedMB": 16.01,
+    "externalMB": 10.27,
+    "arrayBuffersMB": 0.84
+   },
+   "retainedHeapMB": 0.021,
+   "outputBytes": 852353,
+   "outputDigest": "69805437452903c7"
+  },
+  {
+   "id": "p-a2-helper-strokes",
+   "kind": "probe",
+   "size": 200000,
+   "sizeUnit": "points (200k = HELPER_LIMITS max)",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 87.5,
+   "afterSetup": {
+    "rssMB": 115,
+    "heapUsedMB": 22.94,
+    "externalMB": 8.65,
+    "arrayBuffersMB": 0.02
+   },
+   "maxRssPeakMB": 132.63,
+   "iterations": 5,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 29.853,
+    "median": 32.075,
+    "p95": 37.121,
+    "max": 37.121,
+    "mean": 32.99
+   },
+   "cpuMsMean": 41.383,
+   "heapDeltaMBMedian": 6.46,
+   "peakAfterIteration": {
+    "rssMB": 125.08,
+    "heapUsedMB": 29.52,
+    "externalMB": 13.83,
+    "arrayBuffersMB": 2.61
+   },
+   "retainedHeapMB": 0.021,
+   "outputBytes": 2714112,
+   "outputDigest": "eb11eb72ef53359d"
+  },
+  {
+   "id": "p-a2-helper-parse",
+   "kind": "probe",
+   "size": 5,
+   "sizeUnit": "candidates of 2,000 chars",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 88.46,
+   "afterSetup": {
+    "rssMB": 88.46,
+    "heapUsedMB": 10.08,
+    "externalMB": 8.76,
+    "arrayBuffersMB": 0.14
+   },
+   "maxRssPeakMB": 89.5,
+   "iterations": 10,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 0.059,
+    "median": 0.071,
+    "p95": 0.167,
+    "max": 0.167,
+    "mean": 0.082
+   },
+   "cpuMsMean": 0.114,
+   "heapDeltaMBMedian": 0.028,
+   "peakAfterIteration": {
+    "rssMB": 89.25,
+    "heapUsedMB": 8.86,
+    "externalMB": 8.78,
+    "arrayBuffersMB": 0.03
+   },
+   "retainedHeapMB": 0.027,
+   "outputBytes": 10315,
+   "outputDigest": "8636ae50d949e790"
+  }
+ ],
+ "scaling": [
+  {
+   "id": "p-a2-helper-bitmap",
+   "exponent": 3.03
+  },
+  {
+   "id": "p-a2-helper-strokes",
+   "exponent": 0.87
+  },
+  {
+   "id": "p-a2-helper-parse",
+   "exponent": null
+  }
+ ]
+}

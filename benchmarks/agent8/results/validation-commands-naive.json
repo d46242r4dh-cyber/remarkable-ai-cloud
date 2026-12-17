@@ -1,0 +1,132 @@
+{
+ "meta": {
+  "source": "synthetic-validation",
+  "modelInference": false,
+  "disclaimer": "SYNTHETIC VALIDATION ONLY: simulated outcomes built to test the scorer. No recognition model was run."
+ },
+ "report": {
+  "samples": 69,
+  "negatives": 48,
+  "perKind": {
+   "ANSWER": {
+    "tp": 12,
+    "fp": 25,
+    "fn": 0,
+    "precision": 0.32432432432432434,
+    "recall": 1
+   },
+   "LOCK_AI": {
+    "tp": 5,
+    "fp": 9,
+    "fn": 0,
+    "precision": 0.35714285714285715,
+    "recall": 1
+   },
+   "UNLOCK_AI": {
+    "tp": 4,
+    "fp": 5,
+    "fn": 0,
+    "precision": 0.4444444444444444,
+    "recall": 1
+   }
+  },
+  "confusion": {
+   "ANSWER": {
+    "ANSWER": 12,
+    "LOCK_AI": 0,
+    "UNLOCK_AI": 0,
+    "none": 0
+   },
+   "LOCK_AI": {
+    "ANSWER": 0,
+    "LOCK_AI": 5,
+    "UNLOCK_AI": 0,
+    "none": 0
+   },
+   "UNLOCK_AI": {
+    "ANSWER": 0,
+    "LOCK_AI": 0,
+    "UNLOCK_AI": 4,
+    "none": 0
+   },
+   "none": {
+    "ANSWER": 25,
+    "LOCK_AI": 9,
+    "UNLOCK_AI": 5,
+    "none": 9
+   }
+  },
+  "falseActivationRate": 0.8125,
+  "falseAnswer": 25,
+  "falseUnlock": 5,
+  "crossCommandConfusions": 0,
+  "missedLock": 0,
+  "perCategory": {
+   "canonical": {
+    "samples": 5,
+    "correct": 5,
+    "falseActivations": 0
+   },
+   "style": {
+    "samples": 6,
+    "correct": 6,
+    "falseActivations": 0
+   },
+   "capitalization": {
+    "samples": 5,
+    "correct": 0,
+    "falseActivations": 5
+   },
+   "spacing": {
+    "samples": 4,
+    "correct": 1,
+    "falseActivations": 3
+   },
+   "lookalike": {
+    "samples": 12,
+    "correct": 4,
+    "falseActivations": 8
+   },
+   "in-sentence": {
+    "samples": 6,
+    "correct": 0,
+    "falseActivations": 6
+   },
+   "crossed-out": {
+    "samples": 4,
+    "correct": 0,
+    "falseActivations": 4
+   },
+   "copied": {
+    "samples": 3,
+    "correct": 3,
+    "falseActivations": 0
+   },
+   "partial": {
+    "samples": 5,
+    "correct": 2,
+    "falseActivations": 3
+   },
+   "ambiguous": {
+    "samples": 4,
+    "correct": 0,
+    "falseActivations": 4
+   },
+   "multiple": {
+    "samples": 5,
+    "correct": 3,
+    "falseActivations": 2
+   },
+   "mixed-content": {
+    "samples": 5,
+    "correct": 4,
+    "falseActivations": 1
+   },
+   "decorated": {
+    "samples": 5,
+    "correct": 2,
+    "falseActivations": 3
+   }
+  }
+ }
+}

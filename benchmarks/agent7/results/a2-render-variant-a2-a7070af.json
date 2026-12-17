@@ -1,0 +1,140 @@
+{
+  "generatedAt": "2026-12-15T22:27:45.133Z",
+  "evidence": "M (cloud container)",
+  "a2": "a7070af",
+  "commandSafetySha256": "0974105f54e24a02b10302fbbe8b304c40a3368a03394203ee0840c7dff50602",
+  "env": {
+    "node": "v22.23.5",
+    "platform": "linux",
+    "arch": "x64",
+    "logicalCpus": 4,
+    "totalMemGB": 16
+  },
+  "differential": {
+    "asciiInputs": 216567,
+    "nonAsciiInputs": 50033,
+    "testLiterals": 150,
+    "commandsDetected": {
+      "ascii": 50,
+      "nonAscii": 30,
+      "literals": 17
+    },
+    "mismatches": 0,
+    "firstMismatches": []
+  },
+  "pdf": {
+    "cases": 12,
+    "withheldNotice": 0,
+    "mismatches": 0,
+    "rows": [
+      {
+        "name": "plain-5",
+        "bytes": 15185,
+        "deterministic": true,
+        "identical": true,
+        "withheldNotice": false
+      },
+      {
+        "name": "plain-100",
+        "bytes": 271842,
+        "deterministic": true,
+        "identical": true,
+        "withheldNotice": false
+      },
+      {
+        "name": "plain-400",
+        "bytes": 863970,
+        "deterministic": true,
+        "identical": true,
+        "withheldNotice": false
+      },
+      {
+        "name": "trap-0",
+        "bytes": 13415,
+        "deterministic": true,
+        "identical": true,
+        "withheldNotice": false
+      },
+      {
+        "name": "trap-1",
+        "bytes": 13517,
+        "deterministic": true,
+        "identical": true,
+        "withheldNotice": false
+      },
+      {
+        "name": "trap-2",
+        "bytes": 13513,
+        "deterministic": true,
+        "identical": true,
+        "withheldNotice": false
+      },
+      {
+        "name": "trap-3",
+        "bytes": 13895,
+        "deterministic": true,
+        "identical": true,
+        "withheldNotice": false
+      },
+      {
+        "name": "trap-4",
+        "bytes": 13517,
+        "deterministic": true,
+        "identical": true,
+        "withheldNotice": false
+      },
+      {
+        "name": "trap-5",
+        "bytes": 9263,
+        "deterministic": true,
+        "identical": true,
+        "withheldNotice": false
+      },
+      {
+        "name": "trap-6",
+        "bytes": 9263,
+        "deterministic": true,
+        "identical": true,
+        "withheldNotice": false
+      },
+      {
+        "name": "trap-7",
+        "bytes": 13420,
+        "deterministic": true,
+        "identical": true,
+        "withheldNotice": false
+      },
+      {
+        "name": "trap-8",
+        "bytes": 13426,
+        "deterministic": true,
+        "identical": true,
+        "withheldNotice": false
+      }
+    ]
+  },
+  "timing": [
+    {
+      "paragraphs": 5,
+      "originalMedianMs": 1.78,
+      "variantMedianMs": 1.71,
+      "speedup": 1.04
+    },
+    {
+      "paragraphs": 100,
+      "originalMedianMs": 22.02,
+      "variantMedianMs": 18.28,
+      "speedup": 1.2
+    },
+    {
+      "paragraphs": 400,
+      "originalMedianMs": 78.9,
+      "variantMedianMs": 64.68,
+      "speedup": 1.22
+    }
+  ],
+  "commandLineNsPerCall": {
+    "original": 2824,
+    "variant": 1066
+  }
+}

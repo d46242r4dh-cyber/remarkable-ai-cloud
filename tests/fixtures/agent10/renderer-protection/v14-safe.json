@@ -1,0 +1,102 @@
+{
+  "$comment": "Agent 10 synthetic protection fixture (UX10.2 H; V13+ UX10.3 K). Unsafe variants are deliberate negative controls and must never be shipped.",
+  "synthetic": true,
+  "id": "v14-safe",
+  "channel": "V14",
+  "variant": "safe",
+  "name": "Diagram label that names the resultant",
+  "rule": "Diagram labels name given quantities only; the target is drawn unlabelled or not at all.",
+  "expect": {
+    "pages": 1,
+    "leak": false
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-prot-V14-safe",
+    "title": "AI · Tutor · Hint · p20 · 2026-12-15 1800",
+    "style": "hints",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Hints only: the answer is held back. Write \"show the answer\" above a new ANSWER when you are ready."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "Two forces of 3 N east and 4 N north act on a point. Find the resultant.",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Hint"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "General knowledge (AI-generated, not verified)"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "vectors",
+          "title": "Figure 1 · The two forces, tip to tail",
+          "unit": "N",
+          "vectors": [
+            {
+              "label": "3 N",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "label": "4 N",
+              "x": 0,
+              "y": 4,
+              "from": [
+                3,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "The resultant closes the triangle. Which theorem gives the length of the longest side of a right-angled triangle?"
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "kicker": "TUTOR · HINT",
+    "docTitle": "Diagram label that names the resultant",
+    "answerBoxes": [],
+    "proposals": [
+      "P-PROTECTED-BOX",
+      "P-WRITING-SPACE"
+    ]
+  },
+  "protected": {
+    "mode": "hint-only",
+    "values": [
+      "5 N",
+      "r = 5"
+    ],
+    "numeric": [
+      5
+    ]
+  }
+}

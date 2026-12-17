@@ -1,0 +1,109 @@
+{
+  "$comment": "Agent 10 synthetic advanced response fixture (UX10.2 D/E/F). Synthetic worked example for design review; not engine output.",
+  "synthetic": true,
+  "id": "m04-incorrect-step",
+  "area": "math",
+  "capability": "supported (line-by-line check)",
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-adv-m04-incorrect-step",
+    "title": "AI · Math · Check · p4 · 2026-12-15 1512",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your work (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "2(x + 3) = 14",
+            "uncertain": false
+          },
+          {
+            "kind": "math",
+            "text": "2x + 3 = 14",
+            "uncertain": false
+          },
+          {
+            "kind": "math",
+            "text": "2x = 11",
+            "uncertain": false
+          },
+          {
+            "kind": "math",
+            "text": "x = 5.5",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Check of your work"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "paragraph",
+        "text": "Line 1: check passed (your starting equation)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Line 2: check failed. When you expanded 2(x + 3), only the x was multiplied by 2."
+      },
+      {
+        "type": "paragraph",
+        "text": "Lines 3–4: not checked after the first error."
+      },
+      {
+        "type": "heading",
+        "text": "What to look at"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "paragraph",
+        "text": "Multiply both terms inside the bracket by 2, then solve again."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": true
+    }
+  },
+  "design": {
+    "kicker": "SMART MATH · CHECK MY WORK",
+    "docTitle": "Checking a linear equation",
+    "answerBoxes": [],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX"
+    ],
+    "notes": []
+  },
+  "protected": {
+    "mode": "check-my-work",
+    "values": [
+      "2x + 6 = 14",
+      "x = 4"
+    ]
+  }
+}

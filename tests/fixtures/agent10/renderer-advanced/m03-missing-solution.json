@@ -1,0 +1,101 @@
+{
+  "$comment": "Agent 10 synthetic advanced response fixture (UX10.2 D/E/F). Synthetic worked example for design review; not engine output.",
+  "synthetic": true,
+  "id": "m03-missing-solution",
+  "area": "math",
+  "capability": "supported (lost roots detected)",
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-adv-m03-missing-solution",
+    "title": "AI · Math · Check · p4 · 2026-12-15 1510",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your work (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "x^2 = 3x",
+            "uncertain": false
+          },
+          {
+            "kind": "math",
+            "text": "x = 3",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Check of your work"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "paragraph",
+        "text": "Line 1: x² = 3x. Your starting equation."
+      },
+      {
+        "type": "paragraph",
+        "text": "Line 2: x = 3. Check failed: a solution is missing. You divided both sides by x, but x could be 0."
+      },
+      {
+        "type": "heading",
+        "text": "What to look at"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "paragraph",
+        "text": "Instead of dividing by x, move everything to one side and factor. How many values make the product zero?"
+      },
+      {
+        "type": "notice",
+        "text": "Hints first: the full correction is held back. Write \"show the correction\" above a new ANSWER to see it."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": true
+    }
+  },
+  "design": {
+    "kicker": "SMART MATH · CHECK MY WORK",
+    "docTitle": "Checking a solution",
+    "answerBoxes": [],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX"
+    ],
+    "notes": []
+  },
+  "protected": {
+    "mode": "check-my-work",
+    "values": [
+      "x = 0",
+      "x(x - 3)",
+      "x(x − 3)",
+      "0 or 3"
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "$comment": "Agent 10 synthetic renderer sample fixture (UX10.2 C). Synthetic content only. See docs/agent10/RENDERER-SAMPLE-FIXTURES.md.",
+  "synthetic": true,
+  "id": "12-answer-key",
+  "prototype": "12",
+  "svg": [
+    "12-answer-key.svg"
+  ],
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-fixture-12",
+    "title": "Study · Physics · Key · Kinematics · 2026-12-15",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Answer key: keep separate from the exam booklet."
+      },
+      {
+        "type": "heading",
+        "text": "Question 1 [2]"
+      },
+      {
+        "type": "paragraph",
+        "text": "Rate of change of velocity (1). Unit m/s² (1)."
+      },
+      {
+        "type": "heading",
+        "text": "Question 2 [4]"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "latex",
+        "latex": "a = \\frac{8.0 - 2.0}{4.0} = 1.5\\,\\mathrm{m/s^2}, \\qquad s = \\frac{(2.0 + 8.0)}{2} \\times 4.0 = 20\\,\\mathrm{m}"
+      },
+      {
+        "type": "paragraph",
+        "text": "Formula (1), substitution (1), each answer with unit (1 + 1). Accept s = ut + ½at²."
+      },
+      {
+        "type": "heading",
+        "text": "Question 3 [1]"
+      },
+      {
+        "type": "paragraph",
+        "text": "C velocity."
+      },
+      {
+        "type": "heading",
+        "text": "Question 4 [5]"
+      },
+      {
+        "type": "paragraph",
+        "text": "(a) Constant velocity of 12 m/s (1). (b) Area under the graph: ½×4×12 + 4×12 + ½×2×12 = 84 m (method 2, answer 1, unit 1)."
+      },
+      {
+        "type": "heading",
+        "text": "Question 5 [8]"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine · includes rounded or approximate values"
+      },
+      {
+        "type": "latex",
+        "latex": "h = \\frac{u^2}{2g} = \\frac{15^2}{2 \\times 9.81} \\approx 11.5\\,\\mathrm{m}, \\qquad t = \\frac{2u}{g} \\approx 3.06\\,\\mathrm{s}"
+      },
+      {
+        "type": "paragraph",
+        "text": "Common errors: using g = 10 without stating it; forgetting the return trip doubles the time."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": true
+    }
+  },
+  "design": {
+    "page": {
+      "width": 447.3,
+      "height": 596.4,
+      "marginOuter": 36,
+      "contentTop": 58,
+      "contentBottom": 46,
+      "footerBaseline": 22,
+      "units": "pt"
+    },
+    "footer": "AI-generated · your notebook is unchanged · Page {i} of {n}",
+    "runningHeader": "{KICKER} (left) · Page {i} of {n} (right), 8 pt, grey 0.35, every page",
+    "kicker": "ANSWER KEY",
+    "protectedNotice": "dotted box at top (P-PROTECTED-BOX)",
+    "proposals": [
+      "P-KICKER",
+      "P-PROTECTED-BOX"
+    ]
+  }
+}

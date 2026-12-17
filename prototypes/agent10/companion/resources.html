@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/RESOURCE-EXPERIENCE.md -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC companion · Resources (static illustration, UX10.3)</title>
+<link rel="stylesheet" href="companion.css">
+</head>
+<body>
+<div class="banner">Static design prototype (Agent 10, UX10.3). Synthetic data. Nothing on this page works or connects to anything; controls are pictures.</div>
+<div class="shell">
+<nav class="areas" aria-label="Areas">
+<div class="product">AI Bridge</div>
+<div class="status" role="status"><b>&#9679; Ready</b><br><span class="muted">manual · checked 14:36</span></div>
+<ul>
+<li>Overview</li>
+<li>Device<span class="sub">connection, tablet</span></li>
+<li>Notebooks<span class="sub">what the AI may read</span></li>
+<li>Review<span class="sub">recognition review</span></li>
+<li>Activity<span class="sub">requests, pending responses</span></li>
+<li>Delivery<span class="sub">sent, check needed</span></li>
+<li>Security<span class="sub">locks, exam lock, backup</span></li>
+<li>Study<span class="sub">dashboard, cards, exams, planner</span></li>
+<li>Materials<span class="sub">saved study materials</span></li>
+<li>Privacy<span class="sub">memory, deletion</span></li>
+<li class="current" aria-current="page">Resources<span class="sub">memory, local model</span></li>
+<li>Help & diagnostics<span class="sub">setup, diagnostics, accessibility</span></li>
+</ul>
+</nav>
+<main>
+<div class="subnav"><span class="here">Memory</span><span>Local model</span></div>
+<h1>Resources</h1>
+<div class="meta">Free memory on this computer · checked 14:36</div>
+<div class="card"><p><span class="state">Ready</span> &nbsp;<b>820 MB free, steady for 30 seconds.</b> Heavy work can start; one task at a time.</p></div>
+<h2>Rules</h2>
+<ul><li>At least 300 MB free, steady for 30 seconds, before heavy work starts.</li><li>Work stops at once if free memory falls below 300 MB or keeps changing.</li><li>One heavy task and one AI model at a time.</li><li>Nothing is retried on its own after a stop: you choose.</li></ul>
+<h2>Waiting and stopped</h2>
+<table><tr><th>Page</th><th>State</th><th>Action (illustration)</th></tr>
+<tr><td>page 2</td><td>Waiting: 240 MB was free at 14:20 (300 MB needed). Nothing started.</td><td>Try now</td></tr>
+<tr><td>page 4</td><td>Stopped at 13:05: free memory fell below 300 MB. Nothing was sent.</td><td>Try again</td></tr>
+<tr><td>page 6</td><td>Working: reading handwriting</td><td>—</td></tr></table>
+<h2>Messages used</h2>
+<table><tr><th>Situation</th><th>Message</th></tr>
+<tr><td>Recognition unavailable</td><td>Handwriting recognition could not start because there was not enough free memory. Your question was not read.</td></tr>
+<tr><td>Model unavailable</td><td>The local AI model could not be loaded. Explanations cannot be written now. Nothing was sent.</td></tr>
+<tr><td>Unstable</td><td>Free memory was changing too much to start safely. Nothing has started.</td></tr>
+<tr><td>Higher requirement</td><td>This task needs about 900 MB free; 420 MB is free now.</td></tr></table>
+<p class="muted">Proposal, not approved: a calculation-only answer when the model is not available. It would still need ANSWER, the AI unlocked, the hint and exam rules, and your choice for each request.</p>
+<footer>PC companion prototype · each page is a separate file · Resources</footer>
+</main>
+</div>
+</body>
+</html>

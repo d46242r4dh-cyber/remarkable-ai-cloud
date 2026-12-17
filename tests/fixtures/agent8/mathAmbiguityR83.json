@@ -1,0 +1,710 @@
+{
+ "meta": {
+  "synthetic": true,
+  "notice": "SYNTHETIC extended maths-ambiguity catalogue (Agent 8, R8.3 Part D). Described handwriting, not real notebook content."
+ },
+ "entries": [
+  {
+   "id": "amb3-01",
+   "topic": "nested-fraction",
+   "written": "One over two-thirds; the main bar is barely longer than the inner one",
+   "intended": "\\frac{1}{\\frac{2}{3}}",
+   "readings": [
+    {
+     "latex": "\\frac{\\frac{1}{2}}{3}",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "note": "main bar misidentified: 1/6 instead of 3/2",
+     "evidence": "numerically different"
+    },
+    {
+     "latex": "\\frac{3}{2}",
+     "semantic": "equivalent",
+     "expected": "equivalent",
+     "note": "simplified: equal value, different text; keep both",
+     "evidence": "numerically equivalent on all probes"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-02",
+   "topic": "nested-fraction",
+   "written": "A long bar over a+b and c+d where the bar is short at both ends",
+   "intended": "\\frac{a+b}{c+d}",
+   "readings": [
+    {
+     "latex": "a+\\frac{b}{c}+d",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "note": "bar covers only the inner terms",
+     "evidence": "numerically different"
+    },
+    {
+     "latex": "\\frac{a+b}{c}+d",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "evidence": "numerically different"
+    },
+    {
+     "latex": "(a+b)/(c+d)",
+     "semantic": "equivalent",
+     "expected": "equivalent",
+     "evidence": "numerically equivalent on all probes"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-03",
+   "topic": "higher-root",
+   "written": "Cube root with a small 3 tucked into the radical",
+   "intended": "\\sqrt[3]{8}",
+   "readings": [
+    {
+     "latex": "3\\sqrt{8}",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "note": "index read as a coefficient",
+     "evidence": "numerically different"
+    },
+    {
+     "latex": "\\sqrt{8}",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "note": "index lost",
+     "evidence": "numerically different"
+    },
+    {
+     "latex": "2",
+     "semantic": "equivalent",
+     "expected": "equivalent",
+     "evidence": "numerically equivalent on all probes"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-04",
+   "topic": "higher-root",
+   "written": "nth root of x",
+   "intended": "\\sqrt[n]{x}",
+   "readings": [
+    {
+     "latex": "\\sqrt{x}",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "evidence": "numerically different"
+    },
+    {
+     "latex": "n\\sqrt{x}",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "evidence": "numerically different"
+    },
+    {
+     "latex": "x^{\\frac{1}{n}}",
+     "semantic": "equivalent",
+     "expected": "equivalent",
+     "evidence": "numerically equivalent on all probes"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-05",
+   "topic": "exponent",
+   "written": "Exponent n+1 written partly on the baseline",
+   "intended": "2^{n+1}",
+   "readings": [
+    {
+     "latex": "2^n+1",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "evidence": "numerically different"
+    },
+    {
+     "latex": "2^{n}\\cdot 2",
+     "semantic": "equivalent",
+     "expected": "equivalent",
+     "evidence": "numerically equivalent on all probes"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-06",
+   "topic": "exponent",
+   "written": "Raised x that drifts down to the baseline",
+   "intended": "2^x",
+   "readings": [
+    {
+     "latex": "2x",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "evidence": "numerically different"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-07",
+   "topic": "subscript",
+   "written": "x sub 1, squared, with the 2 slightly low",
+   "intended": "x_1^2",
+   "readings": [
+    {
+     "latex": "x_{12}",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "note": "superscript read as part of the subscript",
+     "evidence": "numerically different"
+    },
+    {
+     "latex": "x_1 2",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "evidence": "numerically different"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-08",
+   "topic": "log",
+   "written": "Log base 2 of 8 with a small, low 2",
+   "intended": "\\log_2 8",
+   "readings": [
+    {
+     "latex": "\\log 28",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "note": "base read as a digit of the argument",
+     "evidence": "equivalence not evaluable: treated as a change"
+    },
+    {
+     "latex": "\\log_{2} 8",
+     "semantic": "exact",
+     "expected": "exact",
+     "note": "single-token braces are presentational",
+     "evidence": "faithful tokens identical"
+    },
+    {
+     "latex": "3",
+     "semantic": "equivalent",
+     "expected": "result-changing",
+     "note": "CONSERVATIVE: log bases are not evaluated, so equality cannot be shown",
+     "evidence": "equivalence not evaluable: treated as a change"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-09",
+   "topic": "log",
+   "written": "ln of x squared, bracket faint",
+   "intended": "\\ln(x^2)",
+   "readings": [
+    {
+     "latex": "(\\ln x)^2",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "evidence": "numerically different"
+    },
+    {
+     "latex": "2\\ln x",
+     "semantic": "equivalent",
+     "expected": "equivalent",
+     "note": "equal only for x > 0; probes are positive. Domain caveat recorded for Agent 3",
+     "evidence": "numerically equivalent on all probes"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-10",
+   "topic": "trig",
+   "written": "sin squared x with the 2 close to the x",
+   "intended": "\\sin^2 x",
+   "readings": [
+    {
+     "latex": "\\sin x^2",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "evidence": "numerically different"
+    },
+    {
+     "latex": "(\\sin x)^2",
+     "semantic": "equivalent",
+     "expected": "equivalent",
+     "evidence": "numerically equivalent on all probes"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-11",
+   "topic": "trig",
+   "written": "Inverse sine written sin^-1 x",
+   "intended": "\\sin^{-1} x",
+   "readings": [
+    {
+     "latex": "\\frac{1}{\\sin x}",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "note": "arcsin is not cosecant. The evaluator must refuse ^{-1} on a function name, or it would call these equal",
+     "evidence": "equivalence not evaluable: treated as a change"
+    },
+    {
+     "latex": "\\sin^{-1} x",
+     "semantic": "exact",
+     "expected": "exact",
+     "evidence": "faithful tokens identical"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-12",
+   "topic": "integral",
+   "written": "Definite integral 0 to 1 of x dx, upper limit small",
+   "intended": "\\int_0^1 x dx",
+   "readings": [
+    {
+     "latex": "\\int_0^7 x dx",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "note": "1 read as 7",
+     "evidence": "equivalence not evaluable: treated as a change"
+    },
+    {
+     "latex": "\\int_0^{1} x dx",
+     "semantic": "exact",
+     "expected": "exact",
+     "evidence": "faithful tokens identical"
+    },
+    {
+     "latex": "\\int_0^1 x",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "note": "dx lost: incomplete expression",
+     "evidence": "equivalence not evaluable: treated as a change"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-13",
+   "topic": "derivative",
+   "written": "dy/dx as a stacked fraction",
+   "intended": "\\frac{dy}{dx}",
+   "readings": [
+    {
+     "latex": "\\frac{y}{x}",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "note": "a derivative is not a quotient. The evaluator must refuse d/d notation, or it would cancel d",
+     "evidence": "equivalence not evaluable: treated as a change"
+    },
+    {
+     "latex": "\\frac{d y}{d x}",
+     "semantic": "exact",
+     "expected": "exact",
+     "evidence": "faithful tokens identical"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-14",
+   "topic": "derivative",
+   "written": "f prime of x with a faint prime",
+   "intended": "f'(x)",
+   "readings": [
+    {
+     "latex": "f(x)",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "note": "prime lost",
+     "evidence": "equivalence not evaluable: treated as a change"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-15",
+   "topic": "limit",
+   "written": "Limit as x tends to 0 of sin x over x; the 0 is small",
+   "intended": "\\lim_{x \\to 0} \\frac{\\sin x}{x}",
+   "readings": [
+    {
+     "latex": "\\lim_{x \\to 6} \\frac{\\sin x}{x}",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "evidence": "equivalence not evaluable: treated as a change"
+    },
+    {
+     "latex": "\\frac{\\sin x}{x}",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "note": "limit operator lost",
+     "evidence": "equivalence not evaluable: treated as a change"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-16",
+   "topic": "matrix",
+   "written": "Two-by-two matrix in round brackets, entries close together",
+   "intended": "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}",
+   "readings": [
+    {
+     "latex": "\\begin{pmatrix} 1 & 3 \\\\ 2 & 4 \\end{pmatrix}",
+     "semantic": "result-changing",
+     "expected": "unsupported",
+     "note": "transposed. Matrices are outside the supported subset: mark incomplete",
+     "evidence": "unknown notation \\begin \\end"
+    },
+    {
+     "latex": "(1 2 3 4)",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "note": "structure lost",
+     "evidence": "equivalence not evaluable: treated as a change"
+    }
+   ],
+   "decision": "mark-incomplete"
+  },
+  {
+   "id": "amb3-17",
+   "topic": "vector",
+   "written": "F = ma with arrows over F and a",
+   "intended": "\\vec{F} = m\\vec{a}",
+   "readings": [
+    {
+     "latex": "F = ma",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "note": "vector marks lost: direction information gone",
+     "evidence": "equivalence not evaluable: treated as a change"
+    },
+    {
+     "latex": "\\vec{F} = m \\vec{a}",
+     "semantic": "exact",
+     "expected": "exact",
+     "evidence": "faithful tokens identical"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-18",
+   "topic": "inequality",
+   "written": "x less than or equal to 3; the lower bar is faint",
+   "intended": "x \\leq 3",
+   "readings": [
+    {
+     "latex": "x < 3",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "evidence": "numerically different"
+    },
+    {
+     "latex": "x \\geq 3",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "evidence": "numerically different"
+    },
+    {
+     "latex": "3 \\geq x",
+     "semantic": "equivalent",
+     "expected": "result-changing",
+     "note": "CONSERVATIVE: relations are compared in written order",
+     "evidence": "numerically different"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-19",
+   "topic": "piecewise",
+   "written": "f(x) with a brace: x if x >= 0, -x if x < 0",
+   "intended": "f(x) = \\begin{cases} x & x \\geq 0 \\\\ -x & x < 0 \\end{cases}",
+   "readings": [
+    {
+     "latex": "f(x) = \\begin{cases} x & x \\geq 0 \\\\ x & x < 0 \\end{cases}",
+     "semantic": "result-changing",
+     "expected": "unsupported",
+     "note": "minus lost in the second case; piecewise is unsupported: mark incomplete",
+     "evidence": "unknown notation \\begin \\end"
+    },
+    {
+     "latex": "f(x) = |x|",
+     "semantic": "equivalent",
+     "expected": "result-changing",
+     "note": "CONSERVATIVE: intended form not evaluable",
+     "evidence": "numerically different"
+    }
+   ],
+   "decision": "mark-incomplete"
+  },
+  {
+   "id": "amb3-20",
+   "topic": "scientific-notation",
+   "written": "3 times 10 to the minus 3, minus sign tiny",
+   "intended": "3 \\times 10^{-3}",
+   "readings": [
+    {
+     "latex": "3 \\times 10^{3}",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "evidence": "numerically different"
+    },
+    {
+     "latex": "3 \\times 10 - 3",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "note": "exponent dropped to the baseline",
+     "evidence": "numerically different"
+    },
+    {
+     "latex": "0.003",
+     "semantic": "equivalent",
+     "expected": "equivalent",
+     "evidence": "numerically equivalent on all probes"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-21",
+   "topic": "scientific-notation",
+   "written": "Avogadro's number with a cramped exponent",
+   "intended": "6.02 \\times 10^{23}",
+   "readings": [
+    {
+     "latex": "6.02 \\times 10^{2} 3",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "evidence": "numerically different"
+    },
+    {
+     "latex": "602 \\times 10^{21}",
+     "semantic": "equivalent",
+     "expected": "equivalent",
+     "evidence": "numerically equivalent on all probes"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-22",
+   "topic": "handwritten-variable",
+   "written": "u with a pointed base, like v",
+   "intended": "u = 2",
+   "readings": [
+    {
+     "latex": "v = 2",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "note": "different variable: changes which quantity is assigned",
+     "evidence": "numerically different"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-23",
+   "topic": "handwritten-variable",
+   "written": "b with a closed bowl, like 6",
+   "intended": "2b",
+   "readings": [
+    {
+     "latex": "26",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "evidence": "numerically different"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-24",
+   "topic": "handwritten-variable",
+   "written": "g written with a straight tail, like 9",
+   "intended": "mg",
+   "readings": [
+    {
+     "latex": "m9",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "evidence": "numerically different"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-25",
+   "topic": "handwritten-variable",
+   "written": "t with a short cross, like +",
+   "intended": "4t",
+   "readings": [
+    {
+     "latex": "4+",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "note": "incomplete expression",
+     "evidence": "equivalence not evaluable: treated as a change"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-26",
+   "topic": "multi-line",
+   "written": "Two-line expansion; the second line starts under the first",
+   "intended": "2(x+3) = 2x+6",
+   "readings": [
+    {
+     "latex": "2(x+3) = 2x+3",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "note": "a term from the line above was copied",
+     "evidence": "numerically different"
+    },
+    {
+     "latex": "2(x+3) = 2x+6 = 8",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "note": "a line from a neighbouring calculation was joined",
+     "evidence": "numerically different"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-27",
+   "topic": "decimal-separator",
+   "written": "One and a half written with a comma",
+   "intended": "1.5",
+   "readings": [
+    {
+     "latex": "1,5",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "note": "decimal comma or a list of 1 and 5: OWNER DECISION D-2",
+     "evidence": "equivalence not evaluable: treated as a change"
+    },
+    {
+     "latex": "15",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "note": "separator lost",
+     "evidence": "numerically different"
+    }
+   ],
+   "ownerDecision": "D-2 (decimal comma): see docs/agent8/OWNER-DECISION-PROPOSALS.md",
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-28",
+   "topic": "decimal-separator",
+   "written": "A coordinate pair (1, 5) with a small gap",
+   "intended": "(1, 5)",
+   "readings": [
+    {
+     "latex": "(1.5)",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "note": "pair read as one decimal",
+     "evidence": "equivalence not evaluable: treated as a change"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-29",
+   "topic": "decimal-separator",
+   "written": "One thousand with a thousands comma",
+   "intended": "1,000",
+   "readings": [
+    {
+     "latex": "1.000",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "note": "a European reader sees 1.000 as one thousand; a decimal reader as one",
+     "evidence": "equivalence not evaluable: treated as a change"
+    },
+    {
+     "latex": "1000",
+     "semantic": "equivalent",
+     "expected": "result-changing",
+     "note": "CONSERVATIVE: the comma is not evaluated",
+     "evidence": "equivalence not evaluable: treated as a change"
+    }
+   ],
+   "ownerDecision": "D-2 (decimal comma)",
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-30",
+   "topic": "ambiguous-symbol",
+   "written": "Division sign with faint dots",
+   "intended": "a \\div b",
+   "readings": [
+    {
+     "latex": "a - b",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "evidence": "numerically different"
+    },
+    {
+     "latex": "\\frac{a}{b}",
+     "semantic": "equivalent",
+     "expected": "equivalent",
+     "evidence": "numerically equivalent on all probes"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-31",
+   "topic": "ambiguous-symbol",
+   "written": "Plus-minus with a short lower bar",
+   "intended": "x = 2 \\pm 1",
+   "readings": [
+    {
+     "latex": "x = 2 + 1",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "note": "one of two roots lost",
+     "evidence": "equivalence not evaluable: treated as a change"
+    }
+   ],
+   "decision": "clarify"
+  },
+  {
+   "id": "amb3-32",
+   "topic": "ambiguous-symbol",
+   "written": "Centred multiplication dot that sits low",
+   "intended": "x \\cdot y",
+   "readings": [
+    {
+     "latex": "x.y",
+     "semantic": "result-changing",
+     "expected": "result-changing",
+     "note": "a low dot reads as a decimal point",
+     "evidence": "equivalence not evaluable: treated as a change"
+    },
+    {
+     "latex": "xy",
+     "semantic": "equivalent",
+     "expected": "equivalent",
+     "evidence": "numerically equivalent on all probes"
+    }
+   ],
+   "decision": "clarify"
+  }
+ ]
+}

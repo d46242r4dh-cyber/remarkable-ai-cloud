@@ -1,0 +1,178 @@
+{
+ "generatedAt": "2026-12-15T07:11:21.350Z",
+ "node": "v22.23.5",
+ "equivalence": {
+  "steps": 1500,
+  "cap": 8,
+  "ops": {
+   "advance": 113,
+   "record": 1195,
+   "deleteTopic": 80,
+   "deleteScope": 32,
+   "setRetention": 80
+  },
+  "mismatches": 0,
+  "first": null,
+  "finalEvents": 10
+ },
+ "cost": [
+  {
+   "existingEvents": 100,
+   "a4": {
+    "bytesWrittenPerRecord": 18945,
+    "putsPerRecord": 1,
+    "getsPerRecord": 2.02,
+    "msPerRecord": 0.74,
+    "readAllMs": 0.49,
+    "events": 150,
+    "storedBytes": 22640,
+    "keys": 2
+   },
+   "model": {
+    "bytesWrittenPerRecord": 5430,
+    "putsPerRecord": 2,
+    "getsPerRecord": 5.06,
+    "msPerRecord": 0.24,
+    "readAllMs": 0.43,
+    "events": 150,
+    "storedBytes": 23118,
+    "keys": 5
+   }
+  },
+  {
+   "existingEvents": 500,
+   "a4": {
+    "bytesWrittenPerRecord": 78811,
+    "putsPerRecord": 1,
+    "getsPerRecord": 2.02,
+    "msPerRecord": 1.87,
+    "readAllMs": 0.98,
+    "events": 550,
+    "storedBytes": 82506,
+    "keys": 2
+   },
+   "model": {
+    "bytesWrittenPerRecord": 5523,
+    "putsPerRecord": 2,
+    "getsPerRecord": 5.18,
+    "msPerRecord": 0.15,
+    "readAllMs": 0.75,
+    "events": 550,
+    "storedBytes": 84098,
+    "keys": 11
+   }
+  },
+  {
+   "existingEvents": 2000,
+   "a4": {
+    "bytesWrittenPerRecord": 299495,
+    "putsPerRecord": 1,
+    "getsPerRecord": 2.02,
+    "msPerRecord": 8.68,
+    "readAllMs": 6.11,
+    "events": 2000,
+    "storedBytes": 299523,
+    "keys": 2
+   },
+   "model": {
+    "bytesWrittenPerRecord": 15731,
+    "putsPerRecord": 3,
+    "getsPerRecord": 6.66,
+    "msPerRecord": 0.46,
+    "readAllMs": 2.8,
+    "events": 2000,
+    "storedBytes": 305635,
+    "keys": 35
+   }
+  }
+ ],
+ "scenarios": {
+  "staleWriterAfterDeleteScope": {
+   "writer": "CONFLICT",
+   "eventsAfter": 0,
+   "segmentKeysLeft": 0,
+   "pass": true
+  },
+  "abaAfterCleanup": {
+   "writer": "CONFLICT",
+   "events": 12,
+   "staleEventVisible": false,
+   "pass": true
+  },
+  "staleWriterAfterDeleteAll": {
+   "writer": "CONFLICT",
+   "events": 0,
+   "keysLeft": 1,
+   "pass": true
+  },
+  "failedWrites": {
+   "rows": [
+    {
+     "failAtWrite": 0,
+     "first": "STORAGE_REJECTED",
+     "stateUnchanged": true,
+     "retry": "ok",
+     "eventsAfter": 11,
+     "manifests": 1,
+     "segments": 3
+    },
+    {
+     "failAtWrite": 1,
+     "first": "STORAGE_REJECTED",
+     "stateUnchanged": true,
+     "retry": "ok",
+     "eventsAfter": 11,
+     "manifests": 1,
+     "segments": 3
+    },
+    {
+     "failAtWrite": 2,
+     "first": "ok",
+     "stateUnchanged": null,
+     "retry": "n/a",
+     "eventsAfter": 11,
+     "manifests": 1,
+     "segments": 3
+    },
+    {
+     "failAtWrite": 3,
+     "first": "ok",
+     "stateUnchanged": null,
+     "retry": "n/a",
+     "eventsAfter": 11,
+     "manifests": 1,
+     "segments": 3
+    }
+   ],
+   "pass": true
+  },
+  "memoryOff": {
+   "result": "disabled",
+   "storeWrites": 0,
+   "keys": 0,
+   "pass": true
+  },
+  "corruption": {
+   "rows": [
+    {
+     "record": "segment",
+     "flips": 2920,
+     "silentlyAccepted": 0
+    },
+    {
+     "record": "manifest",
+     "flips": 3456,
+     "silentlyAccepted": 0
+    }
+   ],
+   "note": "Accepted = read returned 10 events; a flip that renames a field to an equal JSON value can still pass (same as Agent 4 envelope control)."
+  },
+  "agent4StaleWriterAfterDeleteScope": {
+   "writer": "committed",
+   "eventsAfterDelete": 0,
+   "eventsAfterStaleWrite": 11,
+   "deletedEventsRestored": true,
+   "note": "Agent 4 documents single-process use (storage.ts:13-14); this shows why the cross-process requirement matters before a second writer exists."
+  }
+ }
+}

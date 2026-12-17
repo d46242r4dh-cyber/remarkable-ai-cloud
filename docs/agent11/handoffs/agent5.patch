@@ -1,0 +1,90 @@
+diff --git a/src/contracts/store.ts b/src/contracts/store.ts
+index 46c526f..3d7d63d 100644
+--- a/src/contracts/store.ts
++++ b/src/contracts/store.ts
+@@ -1,7 +1,8 @@
+ // Shared contract (owner: Agent 1). Types only. The production implementation lives under the
+ // private data root outside the repository (SECURITY.md §4); cloud agents use the in-memory store
+ // in tests/mocks/memoryStore.ts. Keys are opaque and namespaced per agent area.
+-export type StoreNamespace = 'recognition' | 'activation' | 'ledger' | 'lock' | 'subjects' | 'study' | 'learning-memory';
++/** search: derived notebook-search index (Agent 11, OD-12). It can be rebuilt from the recognition namespace and is never authoritative. */
++export type StoreNamespace = 'recognition' | 'activation' | 'ledger' | 'lock' | 'subjects' | 'study' | 'learning-memory' | 'search';
+ export interface PrivateStore {
+   get(ns: StoreNamespace, key: string): Promise<Uint8Array | null>;
+   /** Atomic replace. */
+diff --git a/tests/agent5/compat/a11search.compat.test.ts b/tests/agent5/compat/a11search.compat.test.ts
+new file mode 100644
+index 0000000..04bfc7f
+--- /dev/null
++++ b/tests/agent5/compat/a11search.compat.test.ts
+@@ -0,0 +1,70 @@
++// Agent 5 compatibility: Agent 11 search persistence (OD-12, proposed 'search' namespace) on the current
++// PrivateStore (memory mock) and on the K-1 versioned-store REFERENCE MODEL (64 KiB values, Windows-safe keys,
++// crash injection). Synthetic only. The index is derived data: any damage means "rebuild", never a partial index.
++import { describe, test } from 'node:test';
++import assert from 'node:assert/strict';
++import { createMemoryStore } from '../../mocks/memoryStore.ts';
++import { CrashError, SimFs, VersionedStoreModel, MAX_VALUE_BYTES, isWindowsSafeKey } from '../models/versionedStore.ts';
++import { SearchServiceV3 } from '../../../src/agent11/searchV3.ts';
++import { loadSearch, saveSearch, SEARCH_NAMESPACE, type KvStore } from '../../../src/agent11/searchStore.ts';
++
++function service(pages: number): SearchServiceV3 {
++  const s = new SearchServiceV3();
++  s.optIn('nb_phys');
++  for (let i = 0; i < pages; i++) s.upsert({ notebook: 'nb_phys', pageKey: `pk_${i}`, pageIndex: i, snapshot: 'snap_1', date: '2026-12-01', source: 'note', subject: 'physics', topics: [], blocks: [{ kind: 'text', content: `synthetic page ${i} momentum impulse ${'word '.repeat(40)}`, confidence: 0.9 }] });
++  return s;
++}
++const ALL = { principal: 'owner', notebooks: ['nb_phys'] };
++
++/** KvStore over one VersionedStoreModel per namespace (the model has no namespaces and no key listing). */
++function modelStore(fs: SimFs, fault?: { key: RegExp; kind: 'crash-after-temp-write' | 'torn-publish' }): KvStore {
++  const models = new Map<string, VersionedStoreModel>();
++  const m = (ns: string) => { let x = models.get(ns); if (x === undefined) { x = new VersionedStoreModel(fs, `w-${ns}`); models.set(ns, x); } return x; };
++  const rev = (ns: string, key: string) => { const r = m(ns).read(key); return r.status === 'absent' ? 0 : r.revision; };
++  return {
++    async get(ns, key) { const r = m(ns).read(key); if (r.status === 'corrupt') throw new Error('CORRUPT'); return r.status === 'ok' ? r.value : null; },
++    async put(ns, key, value) {
++      const f = fault !== undefined && fault.key.test(key) ? { fault: fault.kind } : {};
++      if (!m(ns).compareAndSet(key, rev(ns, key), value, f)) throw new Error('CONFLICT');
++    },
++    async delete(ns, key) { m(ns).delete(key, rev(ns, key)); },
++    async keys(ns) {
++      const keys = [...new Set(fs.list('v/').map((p) => p.split('/')[1]!))];
++      return keys.filter((k) => m(ns).read(k).status === 'ok').sort();
++    },
++  };
++}
++
++describe('Agent 11 search persistence on the store contract', () => {
++  test('memory mock with the proposed namespace: round trip', async () => {
++    const st = createMemoryStore();
++    const s = service(300);
++    await saveSearch(st, s, 'search');
++    const { service: r, report } = await loadSearch(st, 'search');
++    assert.equal(report.rebuildRequired, false);
++    assert.deepEqual(r.search('impulse', {}, ALL).length, s.search('impulse', {}, ALL).length);
++    assert.equal(SEARCH_NAMESPACE, 'search');
++  });
++  test('reference model: every key is Windows-safe and every value within 64 KiB; round trip', async () => {
++    const fs = new SimFs(), st = modelStore(fs);
++    const saved = await saveSearch(st, service(400));
++    assert.ok(saved.parts > 1);
++    for (const k of await st.keys(SEARCH_NAMESPACE)) { assert.ok(isWindowsSafeKey(k), k); assert.ok((await st.get(SEARCH_NAMESPACE, k))!.length <= MAX_VALUE_BYTES); }
++    assert.equal((await loadSearch(st)).service.stats().records, 400);
++  });
++  test('reference model: a crash while publishing the manifest keeps the previous generation', async () => {
++    const fs = new SimFs();
++    await saveSearch(modelStore(fs), service(50));
++    await assert.rejects(saveSearch(modelStore(fs, { key: /^search-manifest$/, kind: 'crash-after-temp-write' }), service(120)), CrashError);
++    const { service: r, report } = await loadSearch(modelStore(fs));
++    assert.deepEqual([report.rebuildRequired, r.stats().records], [false, 50]);
++  });
++  test('reference model: a torn manifest publish fails closed (rebuild), never a partial index', async () => {
++    const fs = new SimFs();
++    await saveSearch(modelStore(fs), service(50));
++    await saveSearch(modelStore(fs, { key: /^search-manifest$/, kind: 'torn-publish' }), service(120)).catch(() => undefined);
++    const { service: r, report } = await loadSearch(modelStore(fs));
++    assert.equal(report.rebuildRequired, true);
++    assert.equal(r.search('impulse', {}, ALL).length, 0);
++  });
++});

@@ -1,0 +1,77 @@
+{
+ "generatedAt": "2026-12-15T06:32:50.092Z",
+ "a2": "a945a1b3f3b526b8d8802b03760d311f39bbaaa9",
+ "env": {
+  "node": "v22.23.5",
+  "platform": "linux",
+  "osRelease": "redacted (S6-K05)",
+  "note": "Cloud container, synthetic data. NOT a laptop measurement."
+ },
+ "base64": {
+  "cases": 68,
+  "mismatches": 0,
+  "rows": [
+   {
+    "side": 256,
+    "pureJsMs": 0.7,
+    "bufferMs": 0.039,
+    "identical": true,
+    "encodeRequestMs": 0.025
+   },
+   {
+    "side": 1024,
+    "pureJsMs": 71.522,
+    "bufferMs": 0.702,
+    "identical": true,
+    "encodeRequestMs": 0.058
+   },
+   {
+    "side": 2048,
+    "pureJsMs": 389.577,
+    "bufferMs": 2.914,
+    "identical": true,
+    "encodeRequestMs": 0.079
+   }
+  ]
+ },
+ "abandonedGeneration": [
+  {
+   "ignoreMs": 1500,
+   "abortAfterMs": 100,
+   "flow": "done",
+   "outcomes": "abandoned:cancelled",
+   "returnAfterAbortMs": 0.534,
+   "totalMs": 104.609,
+   "providerFinishedAfterReturnMs": 1401.586,
+   "timersPendingAtReturn": 1,
+   "timersNote": "includes the harness stub provider own sleep timer (1); 0 after it finishes means the chatbot timer was cleared",
+   "timersPendingAfterLate": 0,
+   "lateResultStored": false,
+   "uploadsAfterLate": 0
+  },
+  {
+   "ignoreMs": 4000,
+   "abortAfterMs": 100,
+   "flow": "done",
+   "outcomes": "abandoned:cancelled",
+   "returnAfterAbortMs": 0.445,
+   "totalMs": 101.252,
+   "providerFinishedAfterReturnMs": 3902.534,
+   "timersPendingAtReturn": 1,
+   "timersNote": "includes the harness stub provider own sleep timer (1); 0 after it finishes means the chatbot timer was cleared",
+   "timersPendingAfterLate": 0,
+   "lateResultStored": false,
+   "uploadsAfterLate": 0
+  }
+ ],
+ "unchanged": {
+  "repeats": 5,
+  "newResponses": 0,
+  "uploads": 0,
+  "recognitions": 5,
+  "medianMs": 0.262,
+  "flows": [
+   "done|"
+  ]
+ }
+}

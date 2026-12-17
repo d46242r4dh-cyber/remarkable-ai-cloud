@@ -1,0 +1,180 @@
+{
+  "$comment": "Agent 10 synthetic renderer-remediation fixture (UX10.3 B). Not engine output.",
+  "synthetic": true,
+  "id": "rem10-command-title-before",
+  "finding": "F-R8 part 2 (Codex 2 audit §3: title and repeated header)",
+  "priority": "P1",
+  "variant": "before",
+  "afterKind": null,
+  "requirement": "Neither the page-1 title nor the running header repeated on later pages reads as an activation command on its own: apply the same command-line check to the title as to body blocks.",
+  "acceptance": [
+    {
+      "check": "no-standalone-command-line"
+    },
+    {
+      "check": "min-pages",
+      "min": 2
+    }
+  ],
+  "expect": "fail-until-fixed",
+  "note": "Two pages, so the running header is exercised as well as the title. The text alternative is a descriptive title.",
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-rem-10a",
+    "title": "UNLOCK AI",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged."
+      },
+      {
+        "type": "heading",
+        "text": "Turning the AI back on"
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 1. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 2. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 3. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 4. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 5. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 6. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 7. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 8. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 9. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 10. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 11. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 12. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 13. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 14. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 15. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 16. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 17. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 18. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 19. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 20. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 21. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 22. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 23. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 24. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 25. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 26. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 27. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 28. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 29. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 30. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 31. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 32. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 33. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      },
+      {
+        "type": "paragraph",
+        "text": "Step 34. Check the page lock status before writing; the AI reads only unlocked notebooks."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": true
+    }
+  }
+}

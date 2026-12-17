@@ -1,0 +1,199 @@
+{
+ "generatedAt": "2026-12-15T22:14:11.393Z",
+ "a3": "c6ecef8",
+ "env": {
+  "node": "v22.23.5",
+  "platform": "linux",
+  "arch": "x64",
+  "logicalCpus": 4,
+  "totalMemGB": 16,
+  "note": "Cloud container, synthetic questions. NOT a laptop measurement."
+ },
+ "resourcePolicy": {
+  "floorMB": 300,
+  "settleSeconds": 30,
+  "sampleMs": 1000,
+  "sequentialOnly": true,
+  "automaticRetries": 0,
+  "source": "owner general laptop policy (P7.3 Part B); supersedes 1,000 MB start / 500 MB stop",
+  "preflight": {
+   "ok": true,
+   "reason": "stable",
+   "requiredMB": 856,
+   "samples": 31,
+   "minMB": 15596,
+   "maxMB": 15682,
+   "pagingDelta": {
+    "in": 0,
+    "out": 0
+   },
+   "pagingUnobservedAck": false
+  }
+ },
+ "inProcessTimeLimit": [
+  {
+   "case": "sqrt-graph-19-terms",
+   "noLimitMs": 2003.9,
+   "timeLimit100Ms": 115.5,
+   "timeLimited": true
+  },
+  {
+   "case": "sqrt-graph-6-terms",
+   "noLimitMs": 732.3,
+   "timeLimit100Ms": 100.6,
+   "timeLimited": true
+  },
+  {
+   "case": "factor-composite-constant",
+   "noLimitMs": 27.4,
+   "timeLimit100Ms": 25.4,
+   "timeLimited": false
+  },
+  {
+   "case": "rational-roots-d8-composite",
+   "noLimitMs": 18.1,
+   "timeLimit100Ms": 17,
+   "timeLimited": false
+  },
+  {
+   "case": "expand-multivariate-8",
+   "noLimitMs": 1.9,
+   "timeLimit100Ms": 1.4,
+   "timeLimited": false
+  }
+ ],
+ "startup": {
+  "coldStartMs": 201,
+  "controlSolveInWorkerMedianMs": 1.3,
+  "controlSolveInProcessMedianMs": 0.4,
+  "messagingOverheadMs": 0.9
+ },
+ "cancel": [
+  {
+   "case": "sqrt-graph-19-terms",
+   "callerAbort100": {
+    "outcome": "cancelled",
+    "settleMs": 102.3,
+    "stopAfterFlagMs": 1.1,
+    "terminated": false
+   },
+   "softDeadline100": {
+    "outcome": "deadline",
+    "settleMs": 100.1,
+    "terminated": false
+   },
+   "a3TimeLimit100InWorker": {
+    "outcome": "result",
+    "settleMs": 106.8,
+    "timeLimited": true
+   }
+  },
+  {
+   "case": "sqrt-graph-6-terms",
+   "callerAbort100": {
+    "outcome": "cancelled",
+    "settleMs": 100.1,
+    "stopAfterFlagMs": 0.6,
+    "terminated": false
+   },
+   "softDeadline100": {
+    "outcome": "deadline",
+    "settleMs": 100.6,
+    "terminated": false
+   },
+   "a3TimeLimit100InWorker": {
+    "outcome": "result",
+    "settleMs": 113.9,
+    "timeLimited": true
+   }
+  },
+  {
+   "case": "factor-composite-constant",
+   "callerAbort100": {
+    "outcome": "result",
+    "settleMs": 33.7,
+    "stopAfterFlagMs": null,
+    "terminated": false
+   },
+   "softDeadline100": {
+    "outcome": "result",
+    "settleMs": 25,
+    "terminated": false
+   },
+   "a3TimeLimit100InWorker": {
+    "outcome": "result",
+    "settleMs": 38.5,
+    "timeLimited": false
+   }
+  },
+  {
+   "case": "rational-roots-d8-composite",
+   "callerAbort100": {
+    "outcome": "result",
+    "settleMs": 33.6,
+    "stopAfterFlagMs": null,
+    "terminated": false
+   },
+   "softDeadline100": {
+    "outcome": "result",
+    "settleMs": 23.3,
+    "terminated": false
+   },
+   "a3TimeLimit100InWorker": {
+    "outcome": "result",
+    "settleMs": 15.9,
+    "timeLimited": false
+   }
+  },
+  {
+   "case": "expand-multivariate-8",
+   "callerAbort100": {
+    "outcome": "result",
+    "settleMs": 3.3,
+    "stopAfterFlagMs": null,
+    "terminated": false
+   },
+   "softDeadline100": {
+    "outcome": "result",
+    "settleMs": 1.8,
+    "terminated": false
+   },
+   "a3TimeLimit100InWorker": {
+    "outcome": "result",
+    "settleMs": 1.8,
+    "timeLimited": false
+   }
+  }
+ ],
+ "termination": {
+  "terminateMsMedian": 4.2,
+  "terminateMsMax": 5.4,
+  "respawnMsMedian": 219
+ },
+ "memory": {
+  "beforeStart": {
+   "rssMB": 120,
+   "heapMB": 10.5
+  },
+  "afterStart": {
+   "rssMB": 144.1,
+   "heapMB": 10.6
+  },
+  "workerStartRssMB": 24.1,
+  "afterHostile": {
+   "rssMB": 182.5,
+   "heapMB": 10.6
+  },
+  "afterClose": {
+   "rssMB": 128.3,
+   "heapMB": 10.6
+  },
+  "after20Cycles": {
+   "rssMB": 128.6,
+   "heapMB": 10.6
+  },
+  "rssDrift20CyclesMB": 0.3,
+  "activeHandlesBefore": 2,
+  "activeHandlesAfter": 2
+ }
+}

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/GRAYSCALE-DESIGN-SYSTEM.md -->
+<title>Prototype 10 · Flashcard sheet, answer side</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<g font-family="Helvetica, Arial, sans-serif" fill="#000000">
+<text x="36" y="34" font-size="8" fill="#595959" letter-spacing="0.6">STUDY CENTRE · FLASHCARD ANSWERS</text>
+<text x="411.3" y="34" font-size="8" fill="#595959" text-anchor="end">Page 2 of 2</text>
+<text x="36" y="62" font-size="8.5" fill="#595959" letter-spacing="0.6">STUDY CENTRE · FLASHCARD ANSWERS</text>
+<text x="36" y="81" font-size="15" font-weight="bold">Answers: Unit review cards (synthetic)</text>
+<text x="36" y="96" font-size="8" fill="#595959">Deck: Unit review · Cards 1–6 of 6 · Answer side · keep separate while self-testing</text>
+<line x1="223.65" y1="110" x2="223.65" y2="554" stroke="#999999" stroke-width="0.5" stroke-dasharray="4 3"/>
+<line x1="30" y1="259" x2="417.3" y2="259" stroke="#999999" stroke-width="0.5" stroke-dasharray="4 3"/>
+<line x1="30" y1="405" x2="417.3" y2="405" stroke="#999999" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text x="411.3" y="256" font-size="8" fill="#595959" text-anchor="end">cut</text>
+<rect x="229.7" y="118" width="181.6" height="136" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="237.7" y="132" font-size="8" font-weight="bold" letter-spacing="0.4">01 · VOCABULARY</text>
+<text x="403.29999999999995" y="132" font-size="8" font-style="italic" text-anchor="end">Cells</text>
+<line x1="237.7" y1="138" x2="403.29999999999995" y2="138" stroke="#999999" stroke-width="0.5"/>
+<text x="239.7" y="158" font-size="10.5">Net movement of water across a</text>
+<text x="239.7" y="172.5" font-size="10.5">partially permeable membrane,</text>
+<text x="239.7" y="187.0" font-size="10.5">from higher to lower water</text>
+<text x="239.7" y="201.5" font-size="10.5">potential.</text>
+<rect x="36" y="118" width="181.6" height="136" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="44" y="132" font-size="8" font-weight="bold" letter-spacing="0.4">02 · FORMULA</text>
+<text x="209.6" y="132" font-size="8" font-style="italic" text-anchor="end">Kinematics</text>
+<line x1="44" y1="138" x2="209.6" y2="138" stroke="#999999" stroke-width="0.5"/>
+<text x="46" y="158" font-size="10.5">v = u + at</text>
+<text x="46" y="172.5" font-size="10.5">u = initial velocity (m/s)</text>
+<text x="46" y="187.0" font-size="10.5">a = acceleration (m/s²)</text>
+<text x="46" y="201.5" font-size="10.5">t = time (s)</text>
+<rect x="229.7" y="264" width="181.6" height="136" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="237.7" y="278" font-size="8" font-weight="bold" letter-spacing="0.4">03 · CONCEPT</text>
+<text x="403.29999999999995" y="278" font-size="8" font-style="italic" text-anchor="end">Enzymes</text>
+<line x1="237.7" y1="284" x2="403.29999999999995" y2="284" stroke="#999999" stroke-width="0.5"/>
+<text x="239.7" y="304" font-size="10.5">Heat changes the active site</text>
+<text x="239.7" y="318.5" font-size="10.5">shape (denaturation), so the</text>
+<text x="239.7" y="333.0" font-size="10.5">substrate no longer fits.</text>
+<rect x="36" y="264" width="181.6" height="136" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="44" y="278" font-size="8" font-weight="bold" letter-spacing="0.4">04 · DIAGRAM</text>
+<text x="209.6" y="278" font-size="8" font-style="italic" text-anchor="end">Cell transport</text>
+<line x1="44" y1="284" x2="209.6" y2="284" stroke="#999999" stroke-width="0.5"/>
+<text x="46" y="304" font-size="10.5">Osmosis. Water moves from the</text>
+<text x="46" y="318.5" font-size="10.5">dilute side to the concentrated</text>
+<text x="46" y="333.0" font-size="10.5">side, across the membrane.</text>
+<rect x="229.7" y="410" width="181.6" height="136" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="237.7" y="424" font-size="8" font-weight="bold" letter-spacing="0.4">05 · VOCABULARY</text>
+<text x="403.29999999999995" y="424" font-size="8" font-style="italic" text-anchor="end">Genetics</text>
+<line x1="237.7" y1="430" x2="403.29999999999995" y2="430" stroke="#999999" stroke-width="0.5"/>
+<text x="239.7" y="450" font-size="10.5">One of two or more versions</text>
+<text x="239.7" y="464.5" font-size="10.5">of a gene at the same locus.</text>
+<rect x="36" y="410" width="181.6" height="136" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="44" y="424" font-size="8" font-weight="bold" letter-spacing="0.4">06 · FORMULA</text>
+<text x="209.6" y="424" font-size="8" font-style="italic" text-anchor="end">Forces</text>
+<line x1="44" y1="430" x2="209.6" y2="430" stroke="#999999" stroke-width="0.5"/>
+<text x="46" y="450" font-size="10.5">F = ma</text>
+<text x="46" y="464.5" font-size="10.5">F in newtons (N), m in kg,</text>
+<text x="46" y="479.0" font-size="10.5">a in m/s².</text>
+<text x="36" y="560" font-size="8" fill="#595959">Answer side. Columns are mirrored so card numbers line up when printed back-to-back.</text>
+<text x="36" y="574" font-size="8" fill="#595959">AI-generated · your notebook is unchanged · Page 2 of 2</text>
+</g>
+</svg>

@@ -1,0 +1,384 @@
+{
+ "generatedAt": "2026-12-15T06:47:21.937Z",
+ "node": "v22.23.5",
+ "platform": "linux",
+ "note": "Cloud Linux file system, reference model of the proposed K-1 store. NOT the laptop (NTFS, antivirus scanning, no directory fsync).",
+ "resourcePolicy": {
+  "floorMB": 300,
+  "settleSeconds": 30,
+  "sampleMs": 1000,
+  "sequentialOnly": true,
+  "automaticRetries": 0,
+  "source": "owner general laptop policy (P7.3 Part B); supersedes 1,000 MB start / 500 MB stop",
+  "preflight": {
+   "ok": true,
+   "reason": "stable",
+   "requiredMB": 500,
+   "samples": 6,
+   "minMB": 15682,
+   "maxMB": 15684,
+   "pagingDelta": {
+    "in": 0,
+    "out": 0
+   }
+  }
+ },
+ "putCost": [
+  {
+   "valueKiB": 1,
+   "medianMs": 0.437,
+   "p95Ms": 1.215
+  },
+  {
+   "valueKiB": 16,
+   "medianMs": 0.846,
+   "p95Ms": 2.097
+  },
+  {
+   "valueKiB": 64,
+   "medianMs": 0.612,
+   "p95Ms": 0.933
+  },
+  {
+   "valueKiB": 300,
+   "medianMs": 1.109,
+   "p95Ms": 1.525
+  },
+  {
+   "valueKiB": 1024,
+   "medianMs": 2.272,
+   "p95Ms": 2.575
+  }
+ ],
+ "semantics": {
+  "twoWritersSameExpected": [
+   true,
+   false
+  ],
+  "staleWriteRefused": true,
+  "staleRestoreAfterDeleteRefused": true,
+  "oversizeRefusedBeforeWrite": true,
+  "corruptTopNoFallback": true,
+  "writeAfterCorruptRefusedUntilRepair": "policy: reference model leaves it to the caller (SA-03 per-class fail closed)",
+  "retentionFilesPerKey": 4,
+  "pass": true
+ },
+ "crashMono": {
+  "layout": "mono",
+  "rows": [
+   {
+    "op": "append",
+    "point": "mid-temp",
+    "state": "old",
+    "sweptFiles": 1,
+    "tempLeftovers": 0,
+    "nextWriteOk": true,
+    "pass": true
+   },
+   {
+    "op": "append",
+    "point": "after-temp",
+    "state": "old",
+    "sweptFiles": 1,
+    "tempLeftovers": 0,
+    "nextWriteOk": true,
+    "pass": true
+   },
+   {
+    "op": "append",
+    "point": "after-link",
+    "state": "new",
+    "sweptFiles": 1,
+    "tempLeftovers": 0,
+    "nextWriteOk": true,
+    "pass": true
+   },
+   {
+    "op": "update",
+    "point": "mid-temp",
+    "state": "old",
+    "sweptFiles": 1,
+    "tempLeftovers": 0,
+    "nextWriteOk": true,
+    "pass": true
+   },
+   {
+    "op": "update",
+    "point": "after-temp",
+    "state": "old",
+    "sweptFiles": 1,
+    "tempLeftovers": 0,
+    "nextWriteOk": true,
+    "pass": true
+   },
+   {
+    "op": "update",
+    "point": "after-link",
+    "state": "new",
+    "sweptFiles": 1,
+    "tempLeftovers": 0,
+    "nextWriteOk": true,
+    "pass": true
+   }
+  ],
+  "pass": true
+ },
+ "crashSeg": {
+  "layout": "seg",
+  "rows": [
+   {
+    "op": "append",
+    "point": "mid-temp",
+    "state": "old",
+    "sweptFiles": 1,
+    "tempLeftovers": 0,
+    "nextWriteOk": true,
+    "pass": true
+   },
+   {
+    "op": "append",
+    "point": "after-temp",
+    "state": "old",
+    "sweptFiles": 1,
+    "tempLeftovers": 0,
+    "nextWriteOk": true,
+    "pass": true
+   },
+   {
+    "op": "append",
+    "point": "between-segment-and-manifest",
+    "state": "old",
+    "sweptFiles": 1,
+    "tempLeftovers": 0,
+    "nextWriteOk": true,
+    "pass": true
+   },
+   {
+    "op": "append",
+    "point": "after-link",
+    "state": "new",
+    "sweptFiles": 2,
+    "tempLeftovers": 0,
+    "nextWriteOk": true,
+    "pass": true
+   },
+   {
+    "op": "update",
+    "point": "mid-temp",
+    "state": "old",
+    "sweptFiles": 1,
+    "tempLeftovers": 0,
+    "nextWriteOk": true,
+    "pass": true
+   },
+   {
+    "op": "update",
+    "point": "after-temp",
+    "state": "old",
+    "sweptFiles": 1,
+    "tempLeftovers": 0,
+    "nextWriteOk": true,
+    "pass": true
+   },
+   {
+    "op": "update",
+    "point": "between-segment-and-manifest",
+    "state": "old",
+    "sweptFiles": 1,
+    "tempLeftovers": 0,
+    "nextWriteOk": true,
+    "pass": true
+   },
+   {
+    "op": "update",
+    "point": "after-link",
+    "state": "new",
+    "sweptFiles": 2,
+    "tempLeftovers": 0,
+    "nextWriteOk": true,
+    "pass": true
+   }
+  ],
+  "pass": true
+ },
+ "growth-events-mono-64-0": {
+  "kind": "events",
+  "layout": "monolithic",
+  "limitKiB": 64,
+  "retain": 4,
+  "items": 428,
+  "refusedAtItem": 428,
+  "appendLastDecileMedianMs": 0.695,
+  "updateMedianMs": null,
+  "updateBytesWrittenPerOp": null,
+  "updatePutsPerOp": null,
+  "readAllMs": 0.108,
+  "readAllOk": true,
+  "recoverMs": 0.011,
+  "diskBytes": 261522,
+  "files": 4,
+  "logicalBytes": 64200
+ },
+ "growth-events-mono-1024-0": {
+  "kind": "events",
+  "layout": "monolithic",
+  "limitKiB": 1024,
+  "retain": 4,
+  "items": 2000,
+  "refusedAtItem": null,
+  "appendLastDecileMedianMs": 2.05,
+  "updateMedianMs": 2.895,
+  "updateBytesWrittenPerOp": 306129,
+  "updatePutsPerOp": 1,
+  "readAllMs": 0.6,
+  "readAllOk": true,
+  "recoverMs": 0.04,
+  "diskBytes": 1224516,
+  "files": 4,
+  "logicalBytes": 300000
+ },
+ "growth-events-seg-64-64": {
+  "kind": "events",
+  "layout": "segmented(64)",
+  "limitKiB": 64,
+  "retain": 4,
+  "items": 2000,
+  "refusedAtItem": null,
+  "appendLastDecileMedianMs": 1.024,
+  "updateMedianMs": 1.444,
+  "updateBytesWrittenPerOp": 13519,
+  "updatePutsPerOp": 2,
+  "readAllMs": 4.539,
+  "readAllOk": true,
+  "recoverMs": 0.128,
+  "diskBytes": 324688,
+  "files": 36,
+  "logicalBytes": 300000
+ },
+ "growth-events-seg-64-128": {
+  "kind": "events",
+  "layout": "segmented(128)",
+  "limitKiB": 64,
+  "retain": 4,
+  "items": 2000,
+  "refusedAtItem": null,
+  "appendLastDecileMedianMs": 0.99,
+  "updateMedianMs": 1.079,
+  "updateBytesWrittenPerOp": 21452,
+  "updatePutsPerOp": 2,
+  "readAllMs": 0.977,
+  "readAllOk": true,
+  "recoverMs": 0.062,
+  "diskBytes": 315692,
+  "files": 20,
+  "logicalBytes": 300000
+ },
+ "growth-events-mono-1024-retain1": {
+  "kind": "events",
+  "layout": "monolithic",
+  "limitKiB": 1024,
+  "retain": 1,
+  "items": 2000,
+  "refusedAtItem": null,
+  "appendLastDecileMedianMs": 2.132,
+  "updateMedianMs": 2.39,
+  "updateBytesWrittenPerOp": 306129,
+  "updatePutsPerOp": 1,
+  "readAllMs": 0.778,
+  "readAllOk": true,
+  "recoverMs": 0.027,
+  "diskBytes": 306129,
+  "files": 1,
+  "logicalBytes": 300000
+ },
+ "growth-cards-mono-64-0": {
+  "kind": "cards",
+  "layout": "monolithic",
+  "limitKiB": 64,
+  "retain": 4,
+  "items": 180,
+  "refusedAtItem": 180,
+  "appendLastDecileMedianMs": 0.841,
+  "updateMedianMs": null,
+  "updateBytesWrittenPerOp": null,
+  "updatePutsPerOp": null,
+  "readAllMs": 0.114,
+  "readAllOk": true,
+  "recoverMs": 0.014,
+  "diskBytes": 259686,
+  "files": 4,
+  "logicalBytes": 64800
+ },
+ "growth-cards-mono-1024-0": {
+  "kind": "cards",
+  "layout": "monolithic",
+  "limitKiB": 1024,
+  "retain": 4,
+  "items": 2000,
+  "refusedAtItem": null,
+  "appendLastDecileMedianMs": 4.908,
+  "updateMedianMs": 4.992,
+  "updateBytesWrittenPerOp": 726129,
+  "updatePutsPerOp": 1,
+  "readAllMs": 1.377,
+  "readAllOk": true,
+  "recoverMs": 0.023,
+  "diskBytes": 2904516,
+  "files": 4,
+  "logicalBytes": 720000
+ },
+ "growth-cards-seg-64-64": {
+  "kind": "cards",
+  "layout": "segmented(64)",
+  "limitKiB": 64,
+  "retain": 4,
+  "items": 2000,
+  "refusedAtItem": null,
+  "appendLastDecileMedianMs": 1.21,
+  "updateMedianMs": 1.451,
+  "updateBytesWrittenPerOp": 26960,
+  "updatePutsPerOp": 2,
+  "readAllMs": 4.779,
+  "readAllOk": true,
+  "recoverMs": 0.07,
+  "diskBytes": 744719,
+  "files": 36,
+  "logicalBytes": 720000
+ },
+ "growth-cards-seg-64-128": {
+  "kind": "cards",
+  "layout": "segmented(128)",
+  "limitKiB": 64,
+  "retain": 4,
+  "items": 2000,
+  "refusedAtItem": null,
+  "appendLastDecileMedianMs": 1.195,
+  "updateMedianMs": 1.234,
+  "updateBytesWrittenPerOp": 48131,
+  "updatePutsPerOp": 2,
+  "readAllMs": 1.885,
+  "readAllOk": true,
+  "recoverMs": 0.061,
+  "diskBytes": 735692,
+  "files": 20,
+  "logicalBytes": 720000
+ },
+ "growth-cards-mono-1024-retain1": {
+  "kind": "cards",
+  "layout": "monolithic",
+  "limitKiB": 1024,
+  "retain": 1,
+  "items": 2000,
+  "refusedAtItem": null,
+  "appendLastDecileMedianMs": 4.424,
+  "updateMedianMs": 4.701,
+  "updateBytesWrittenPerOp": 726129,
+  "updatePutsPerOp": 1,
+  "readAllMs": 1.751,
+  "readAllOk": true,
+  "recoverMs": 0.034,
+  "diskBytes": 726129,
+  "files": 1,
+  "logicalBytes": 720000
+ }
+}

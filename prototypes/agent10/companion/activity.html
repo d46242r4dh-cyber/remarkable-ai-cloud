@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/PC-COMPANION-UX10.3.md -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC companion · Activity (static illustration, UX10.3)</title>
+<link rel="stylesheet" href="companion.css">
+</head>
+<body>
+<div class="banner">Static design prototype (Agent 10, UX10.3). Synthetic data. Nothing on this page works or connects to anything; controls are pictures.</div>
+<div class="shell">
+<nav class="areas" aria-label="Areas">
+<div class="product">AI Bridge</div>
+<div class="status" role="status"><b>&#9679; Ready</b><br><span class="muted">manual · checked 14:36</span></div>
+<ul>
+<li>Overview</li>
+<li>Device<span class="sub">connection, tablet</span></li>
+<li>Notebooks<span class="sub">what the AI may read</span></li>
+<li>Review<span class="sub">recognition review</span></li>
+<li class="current" aria-current="page">Activity<span class="sub">requests, pending responses</span></li>
+<li>Delivery<span class="sub">sent, check needed</span></li>
+<li>Security<span class="sub">locks, exam lock, backup</span></li>
+<li>Study<span class="sub">dashboard, cards, exams, planner</span></li>
+<li>Materials<span class="sub">saved study materials</span></li>
+<li>Privacy<span class="sub">memory, deletion</span></li>
+<li>Resources<span class="sub">memory, local model</span></li>
+<li>Help & diagnostics<span class="sub">setup, diagnostics, accessibility</span></li>
+</ul>
+</nav>
+<main>
+<div class="subnav"><span class="here">All activity</span><span>Pending</span></div>
+<h1>Activity</h1>
+<div class="meta">Every request, newest first · times are when it started</div>
+<table><tr><th>Started</th><th>Where</th><th>Stage</th><th>Outcome</th></tr>
+<tr><td>14:32</td><td>page 3</td><td>reading · checking · writing · sending</td><td><b>Check needed</b>: may or may not have arrived</td></tr>
+<tr><td>14:20</td><td>page 2</td><td>reading</td><td><b>Waiting</b> for free memory · starts only when you choose</td></tr>
+<tr><td>13:58</td><td>page 1</td><td>all done</td><td><b>Sent</b> 14:01 · AI · Chat · Answer · p1</td></tr>
+<tr><td>09:13</td><td>page 7</td><td>—</td><td><b>Not answered</b>: written while the AI was locked</td></tr>
+<tr><td>09:11</td><td>page 4</td><td>writing</td><td><b>Not sent</b>: the AI was locked while it was being prepared</td></tr></table>
+<h2>Working now</h2>
+<div class="card"><p><span class="state">Working</span> &nbsp;Page 6 · reading handwriting (step 1 of 4) · since 14:36</p><p class="muted">No time estimate is shown until timings have been measured.</p></div>
+<h2>Other states</h2>
+<div class="grid2">
+<div class="card quiet"><p><span class="state quiet">Nothing here yet</span></p><p>No requests yet.</p></div>
+<div class="card quiet"><p><span class="state quiet">Locked</span></p><p>The AI is locked, so no requests are processed. Earlier results stay listed.</p></div>
+</div>
+<footer>PC companion prototype · each page is a separate file · Activity</footer>
+</main>
+</div>
+</body>
+</html>

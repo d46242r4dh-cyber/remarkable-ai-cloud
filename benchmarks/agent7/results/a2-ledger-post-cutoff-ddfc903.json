@@ -1,0 +1,104 @@
+{
+ "generatedAt": "2026-12-15T07:00:34.220Z",
+ "a2": "ddfc903f616a5102f7f9d720c04c351c38943a63",
+ "a2LedgerSha256": null,
+ "variantUnavailable": "anchor token found 0 times in Agent 2's ledger.ts: the variant must be re-derived",
+ "env": {
+  "node": "v22.23.5",
+  "platform": "linux",
+  "osRelease": "redacted (S6-K05)",
+  "cpu": "redacted (S6-K05)",
+  "note": "Cloud container, synthetic in-memory store. NOT a laptop measurement."
+ },
+ "race": [
+  {
+   "implementation": "A2",
+   "collector": "none",
+   "staleWriterResult": false,
+   "stateBefore": "delivered",
+   "stateAfter": "delivered",
+   "revAfter": 4,
+   "terminalOverwritten": false,
+   "collected": null,
+   "ledgerKeys": 1
+  }
+ ],
+ "fuzz": [
+  {
+   "implementation": "A2",
+   "steps": 3000,
+   "seed": 1,
+   "races": 477,
+   "crashes": 43,
+   "compactions": 276,
+   "entries": 4,
+   "ledgerKeys": 4,
+   "violations": 0,
+   "examples": []
+  },
+  {
+   "implementation": "A2",
+   "steps": 3000,
+   "seed": 2,
+   "races": 460,
+   "crashes": 39,
+   "compactions": 234,
+   "entries": 4,
+   "ledgerKeys": 4,
+   "violations": 0,
+   "examples": []
+  },
+  {
+   "implementation": "A2",
+   "steps": 3000,
+   "seed": 3,
+   "races": 496,
+   "crashes": 24,
+   "compactions": 255,
+   "entries": 4,
+   "ledgerKeys": 4,
+   "violations": 0,
+   "examples": []
+  }
+ ],
+ "crashPoints": [
+  {
+   "implementation": "A2",
+   "crashPoints": 30,
+   "missedEntries": 0,
+   "examples": []
+  }
+ ],
+ "growth": [
+  {
+   "implementation": "A2",
+   "answers": 1000,
+   "ledgerKeys": 5025,
+   "keysPerAnswer": 5.025,
+   "bytes": 1191210,
+   "bytesPerAnswer": 1191.21,
+   "listMedianMs": 0.698,
+   "entryReadsPerList": 5
+  },
+  {
+   "implementation": "A2",
+   "answers": 5000,
+   "ledgerKeys": 25025,
+   "keysPerAnswer": 5.005,
+   "bytes": 5935210,
+   "bytesPerAnswer": 1187.042,
+   "listMedianMs": 4.223,
+   "entryReadsPerList": 5
+  },
+  {
+   "implementation": "A2",
+   "answers": 10000,
+   "ledgerKeys": 50025,
+   "keysPerAnswer": 5.003,
+   "bytes": 11865210,
+   "bytesPerAnswer": 1186.521,
+   "listMedianMs": 7.744,
+   "entryReadsPerList": 5
+  }
+ ]
+}

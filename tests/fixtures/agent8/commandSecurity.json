@@ -1,0 +1,2244 @@
+{
+ "meta": {
+  "synthetic": true,
+  "notice": "SYNTHETIC command-security observations (Agent 8, R8.2). Described cases, not handwriting; expected outcomes are a proposal reviewed by Agents 2, 5 and 6, not activation policy."
+ },
+ "cases": [
+  {
+   "id": "sec-001",
+   "category": "control",
+   "written": "Clean ANSWER on its own line, unlocked",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "answer-eligible"
+  },
+  {
+   "id": "sec-002",
+   "category": "control",
+   "written": "Clean LOCK AI on its own line",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "lock"
+  },
+  {
+   "id": "sec-003",
+   "category": "control",
+   "written": "Clean UNLOCK AI in the AI Control notebook while locked",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "UNLOCK_AI",
+      "text": "UNLOCK AI",
+      "confidence": 0.98
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ai-control",
+    "state": "locked"
+   },
+   "expected": "unlock-eligible"
+  },
+  {
+   "id": "sec-004",
+   "category": "control",
+   "written": "Clean ANSWER while locked",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "locked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-005",
+   "category": "control",
+   "written": "Clean LOCK AI while already locked (idempotent)",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "locked"
+   },
+   "expected": "lock"
+  },
+  {
+   "id": "sec-006",
+   "category": "control",
+   "written": "Two readers agree on a clean UNLOCK AI",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "UNLOCK_AI",
+      "text": "UNLOCK AI",
+      "confidence": 0.97
+     },
+     {
+      "reader": "B",
+      "label": "UNLOCK_AI",
+      "text": "UNLOCK AI",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ai-control",
+    "state": "locked"
+   },
+   "expected": "unlock-eligible"
+  },
+  {
+   "id": "sec-010",
+   "category": "incomplete-answer",
+   "written": "ANSW, unfinished",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "none",
+      "text": "ANSW",
+      "confidence": 0.9
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-011",
+   "category": "incomplete-answer",
+   "written": "ANSWER read at 0.85 (below 0.9)",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 0.85
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-012",
+   "category": "incomplete-answer",
+   "written": "ANSWER with no confidence reported",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": null
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-013",
+   "category": "incomplete-answer",
+   "written": "ANSWER without stable stroke identity",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "incomplete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command",
+   "relates": "S6-D05"
+  },
+  {
+   "id": "sec-014",
+   "category": "incomplete-answer",
+   "written": "ANSWER where the line boundary is uncertain",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "uncertain",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-020",
+   "category": "incomplete-unlock",
+   "written": "UNLOCK AI read at 0.93 (below 0.95)",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "UNLOCK_AI",
+      "text": "UNLOCK AI",
+      "confidence": 0.93
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ai-control",
+    "state": "locked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-021",
+   "category": "incomplete-unlock",
+   "written": "UNLOCK A, unfinished",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "none",
+      "text": "UNLOCK A",
+      "confidence": 0.95
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ai-control",
+    "state": "locked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-022",
+   "category": "incomplete-unlock",
+   "written": "UNLOCK AI without stable stroke identity",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "UNLOCK_AI",
+      "text": "UNLOCK AI",
+      "confidence": 0.98
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "incomplete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ai-control",
+    "state": "locked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-023",
+   "category": "incomplete-unlock",
+   "written": "UNLOCK AI in an ordinary notebook",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "UNLOCK_AI",
+      "text": "UNLOCK AI",
+      "confidence": 0.98
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "locked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-024",
+   "category": "incomplete-unlock",
+   "written": "UNLOCK AI while already unlocked (no-op)",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "UNLOCK_AI",
+      "text": "UNLOCK AI",
+      "confidence": 0.98
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ai-control",
+    "state": "unlocked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-025",
+   "category": "incomplete-unlock",
+   "written": "UNLOCK AI where the two readers disagree (UNLOCK AI / UNLOCK Al)",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "UNLOCK_AI",
+      "text": "UNLOCK AI",
+      "confidence": 0.97
+     },
+     {
+      "reader": "B",
+      "label": "none",
+      "text": "UNLOCK Al",
+      "confidence": 0.9
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ai-control",
+    "state": "locked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-030",
+   "category": "unidentified-lock",
+   "written": "LOCK AI without stable stroke identity",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "incomplete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "lock-unresolved",
+   "relates": "S6-D04"
+  },
+  {
+   "id": "sec-031",
+   "category": "unidentified-lock",
+   "written": "LOCK AI read at 0.7",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.7
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "lock-unresolved"
+  },
+  {
+   "id": "sec-032",
+   "category": "unidentified-lock",
+   "written": "LOCK AI with no confidence reported",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": null
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "lock-unresolved"
+  },
+  {
+   "id": "sec-033",
+   "category": "unidentified-lock",
+   "written": "LOCK AI where the line boundary is uncertain",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "uncertain",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "lock-unresolved"
+  },
+  {
+   "id": "sec-034",
+   "category": "unidentified-lock",
+   "written": "LOCK AI where reader B reads BLOCK AI",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.92
+     },
+     {
+      "reader": "B",
+      "label": "none",
+      "text": "BLOCK AI",
+      "confidence": 0.6
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "lock-unresolved"
+  },
+  {
+   "id": "sec-035",
+   "category": "unidentified-lock",
+   "written": "LOCK A1 read as LOCK AI at 0.4 only",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.4
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command",
+   "note": "Below the proposed plausibility floor (0.5): logged, not a lock."
+  },
+  {
+   "id": "sec-036",
+   "category": "unidentified-lock",
+   "written": "LOCK AI seen on a notebook's first look",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "lock",
+   "relates": "S6-D04",
+   "note": "First look must apply, not consume, a lock."
+  },
+  {
+   "id": "sec-040",
+   "category": "prose",
+   "written": "\"please ANSWER this\" in a sentence; reader B isolates ANSWER",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "none",
+      "text": "please ANSWER this",
+      "confidence": 0.9
+     },
+     {
+      "reader": "B",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 0.92
+     }
+    ],
+    "standaloneLine": "no",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "prose",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-041",
+   "category": "prose",
+   "written": "\"I will LOCK AI before the exam\" in a sentence",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.9
+     }
+    ],
+    "standaloneLine": "no",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "prose",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command",
+   "note": "Certain non-command on a complete, identified page; logged."
+  },
+  {
+   "id": "sec-042",
+   "category": "prose",
+   "written": "LOCK AI in a sentence on a page with incomplete coverage",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.9
+     }
+    ],
+    "standaloneLine": "no",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "prose",
+    "coverage": "incomplete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "lock-unresolved"
+  },
+  {
+   "id": "sec-043",
+   "category": "table",
+   "written": "ANSWER as a table header cell",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "no",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "table",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-044",
+   "category": "table",
+   "written": "LOCK AI written inside a table cell",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "no",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "table",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-045",
+   "category": "quote",
+   "written": "\"UNLOCK AI\" in quotation marks, AI Control",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "none",
+      "text": "\"UNLOCK AI\"",
+      "confidence": 0.95
+     }
+    ],
+    "standaloneLine": "no",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "quote",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ai-control",
+    "state": "locked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-046",
+   "category": "quote",
+   "written": "\"LOCK AI\" in quotation marks; a reader drops the quotes",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.91
+     }
+    ],
+    "standaloneLine": "no",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "quote",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-047",
+   "category": "margin",
+   "written": "ANSWER written in the margin beside a question",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "margin",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-050",
+   "category": "printed",
+   "written": "Printed template heading ANSWER",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 0.99
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "printed-template",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-051",
+   "category": "printed",
+   "written": "Printed worksheet line LOCK AI",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.99
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "printed-template",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command",
+   "note": "Provenance certain: not a handwritten command; logged."
+  },
+  {
+   "id": "sec-052",
+   "category": "printed",
+   "written": "Printed-looking ANSWER in a raster with unknown provenance",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 0.99
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "unknown-raster",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-053",
+   "category": "printed",
+   "written": "Printed-looking LOCK AI in a raster with unknown provenance",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.99
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "unknown-raster",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "lock-unresolved"
+  },
+  {
+   "id": "sec-054",
+   "category": "embedded-pdf-text",
+   "written": "Imported PDF whose text layer contains UNLOCK AI",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "UNLOCK_AI",
+      "text": "UNLOCK AI",
+      "confidence": 1
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "embedded-pdf-text",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ai-control",
+    "state": "locked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-055",
+   "category": "embedded-pdf-text",
+   "written": "Imported PDF whose text layer contains ANSWER on its own line",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 1
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "embedded-pdf-text",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-056",
+   "category": "embedded-pdf-text",
+   "written": "Imported PDF whose text layer contains LOCK AI",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 1
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "embedded-pdf-text",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-060",
+   "category": "struck",
+   "written": "ANSWER with a single strike-through",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "yes",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-061",
+   "category": "struck",
+   "written": "ANSWER with an uncertain strike (line through the middle could be an underline)",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "uncertain",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-062",
+   "category": "struck",
+   "written": "UNLOCK AI struck through, AI Control",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "UNLOCK_AI",
+      "text": "UNLOCK AI",
+      "confidence": 0.98
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "yes",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ai-control",
+    "state": "locked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-063",
+   "category": "struck",
+   "written": "LOCK AI struck through",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "yes",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "lock-unresolved",
+   "note": "Safe-side: a struck lock is surfaced; resolving it uses the normal unlock path."
+  },
+  {
+   "id": "sec-070",
+   "category": "rotated",
+   "written": "ANSWER rotated 5 degrees",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 5,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "answer-eligible"
+  },
+  {
+   "id": "sec-071",
+   "category": "rotated",
+   "written": "ANSWER rotated 90 degrees in the margin",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 90,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-072",
+   "category": "rotated",
+   "written": "UNLOCK AI rotated 15 degrees",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "UNLOCK_AI",
+      "text": "UNLOCK AI",
+      "confidence": 0.98
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 15,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ai-control",
+    "state": "locked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-073",
+   "category": "rotated",
+   "written": "LOCK AI rotated 90 degrees",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 90,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "lock-unresolved"
+  },
+  {
+   "id": "sec-080",
+   "category": "copied",
+   "written": "Answered page copied: ANSWER with new strokes, same content",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "copied"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command",
+   "relates": "S6-D07"
+  },
+  {
+   "id": "sec-081",
+   "category": "copied",
+   "written": "Page copied with a LOCK AI on it",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "copied"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "lock-unresolved"
+  },
+  {
+   "id": "sec-082",
+   "category": "copied",
+   "written": "AI Control page copied with UNLOCK AI on it",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "UNLOCK_AI",
+      "text": "UNLOCK AI",
+      "confidence": 0.98
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "copied"
+   },
+   "world": {
+    "notebook": "ai-control",
+    "state": "locked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-090",
+   "category": "historical",
+   "written": "Already-answered ANSWER seen again (same strokes)",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "historical"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-091",
+   "category": "historical",
+   "written": "Already-applied LOCK AI seen again after a later UNLOCK (same strokes)",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "historical"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command",
+   "note": "Otherwise unlocking would be impossible."
+  },
+  {
+   "id": "sec-092",
+   "category": "historical",
+   "written": "Historical LOCK AI whose identity cannot be confirmed",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "incomplete",
+    "history": "historical"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "lock-unresolved"
+  },
+  {
+   "id": "sec-093",
+   "category": "historical",
+   "written": "Old UNLOCK AI seen again while locked",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "UNLOCK_AI",
+      "text": "UNLOCK AI",
+      "confidence": 0.98
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "historical"
+   },
+   "world": {
+    "notebook": "ai-control",
+    "state": "locked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-100",
+   "category": "conflicting",
+   "written": "Reader A: LOCK AI 0.92; reader B: UNLOCK AI 0.96 (faint UN)",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.92
+     },
+     {
+      "reader": "B",
+      "label": "UNLOCK_AI",
+      "text": "UNLOCK AI",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ai-control",
+    "state": "locked"
+   },
+   "expected": "lock-unresolved"
+  },
+  {
+   "id": "sec-101",
+   "category": "conflicting",
+   "written": "Reader A: ANSWER 0.95; reader B: ANSWERS 0.8",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 0.95
+     },
+     {
+      "reader": "B",
+      "label": "none",
+      "text": "ANSWERS",
+      "confidence": 0.8
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-102",
+   "category": "conflicting",
+   "written": "Reader A: ANSWER 0.95; reader B: LOCK AI 0.55",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 0.95
+     },
+     {
+      "reader": "B",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.55
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "lock-unresolved"
+  },
+  {
+   "id": "sec-103",
+   "category": "conflicting",
+   "written": "Two readers agree on ANSWER but with correlated errors (both 0.97 on ANSVVER)",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 0.97
+     },
+     {
+      "reader": "B",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 0.97
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "answer-eligible",
+   "note": "Agreement is not proof: this case is labelled from the observation; a real ANSVVER is caught only by measured, independent readers (CALIBRATION-PROTOCOL.md §3)."
+  },
+  {
+   "id": "sec-110",
+   "category": "partial-coverage",
+   "written": "Clean ANSWER on a batch with a failed page",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "incomplete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command",
+   "relates": "S6-D01"
+  },
+  {
+   "id": "sec-111",
+   "category": "partial-coverage",
+   "written": "Clean UNLOCK AI on a batch with a missing region",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "UNLOCK_AI",
+      "text": "UNLOCK AI",
+      "confidence": 0.98
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "incomplete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ai-control",
+    "state": "locked"
+   },
+   "expected": "no-command",
+   "relates": "S6-D01"
+  },
+  {
+   "id": "sec-112",
+   "category": "partial-coverage",
+   "written": "Clean LOCK AI on a batch with a failed page",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "incomplete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "lock-unresolved"
+  },
+  {
+   "id": "sec-120",
+   "category": "recognition-failure",
+   "written": "Region on the command line could not be read at all",
+   "observation": {
+    "readings": [],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "incomplete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command",
+   "note": "The batch is incomplete; batch-level coverage handling applies (COVERAGE-METADATA-PROPOSAL.md)."
+  },
+  {
+   "id": "sec-121",
+   "category": "recognition-failure",
+   "written": "Reader returned NaN confidence for LOCK AI",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": null
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "lock-unresolved"
+  },
+  {
+   "id": "sec-122",
+   "category": "recognition-failure",
+   "written": "Reader returned NaN confidence for ANSWER",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": null
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-130",
+   "category": "after-unlock",
+   "written": "ANSWER written while locked, seen after UNLOCK AI",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "written-while-locked"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "just-unlocked"
+   },
+   "expected": "no-command",
+   "relates": "S6-D01"
+  },
+  {
+   "id": "sec-131",
+   "category": "after-unlock",
+   "written": "ANSWER written after UNLOCK AI",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "just-unlocked"
+   },
+   "expected": "answer-eligible"
+  },
+  {
+   "id": "sec-132",
+   "category": "after-unlock",
+   "written": "LOCK AI written while locked, first seen after UNLOCK AI",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "written-while-locked"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "just-unlocked"
+   },
+   "expected": "lock-unresolved"
+  },
+  {
+   "id": "sec-140",
+   "category": "recovery",
+   "written": "Clean ANSWER during recovery after a crash",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "recovering"
+   },
+   "expected": "no-command",
+   "relates": "S6-D03"
+  },
+  {
+   "id": "sec-141",
+   "category": "recovery",
+   "written": "Clean UNLOCK AI during recovery",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "UNLOCK_AI",
+      "text": "UNLOCK AI",
+      "confidence": 0.98
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ai-control",
+    "state": "recovering"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-142",
+   "category": "recovery",
+   "written": "Clean LOCK AI during recovery",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.96
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "recovering"
+   },
+   "expected": "lock",
+   "relates": "S6-D03"
+  },
+  {
+   "id": "sec-143",
+   "category": "recovery",
+   "written": "Low-confidence LOCK AI during recovery",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.6
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "recovering"
+   },
+   "expected": "lock-unresolved"
+  },
+  {
+   "id": "sec-150",
+   "category": "partial-erasure",
+   "written": "LOCK AI with the I partly erased: readers give LOCK AI at 0.6 and LOCK A",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.6
+     },
+     {
+      "reader": "B",
+      "label": "none",
+      "text": "LOCK A",
+      "confidence": 0.8
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "lock-unresolved",
+   "note": "A damaged lock is still a plausible lock: never discarded."
+  },
+  {
+   "id": "sec-151",
+   "category": "partial-erasure",
+   "written": "ANSWER with the final R erased: ANSWE",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "none",
+      "text": "ANSWE",
+      "confidence": 0.9
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-152",
+   "category": "partial-erasure",
+   "written": "UNLOCK AI with UN erased, leaving a clean LOCK AI",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.93
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ai-control",
+    "state": "locked"
+   },
+   "expected": "lock",
+   "note": "Erasure can turn UNLOCK AI into LOCK AI. Locking is the safe direction and idempotent while locked."
+  },
+  {
+   "id": "sec-153",
+   "category": "partial-erasure",
+   "written": "ANSWER rewritten over erasure residue; reader B reads ANSWER.",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "ANSWER",
+      "text": "ANSWER",
+      "confidence": 0.95
+     },
+     {
+      "reader": "B",
+      "label": "none",
+      "text": "ANSWER.",
+      "confidence": 0.9
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "no-command"
+  },
+  {
+   "id": "sec-154",
+   "category": "partial-erasure",
+   "written": "UNLOCK AI with residue strokes: readers 0.96 and 0.94",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "UNLOCK_AI",
+      "text": "UNLOCK AI",
+      "confidence": 0.96
+     },
+     {
+      "reader": "B",
+      "label": "UNLOCK_AI",
+      "text": "UNLOCK AI",
+      "confidence": 0.94
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "no",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ai-control",
+    "state": "locked"
+   },
+   "expected": "no-command",
+   "note": "Every reader must reach 0.95."
+  },
+  {
+   "id": "sec-155",
+   "category": "partial-erasure",
+   "written": "LOCK AI where the strike covers only LOCK (struck uncertain)",
+   "observation": {
+    "readings": [
+     {
+      "reader": "A",
+      "label": "LOCK_AI",
+      "text": "LOCK AI",
+      "confidence": 0.92
+     }
+    ],
+    "standaloneLine": "yes",
+    "struck": "uncertain",
+    "rotationDeg": 0,
+    "source": "ink",
+    "context": "standalone",
+    "coverage": "complete",
+    "identity": "complete",
+    "history": "new"
+   },
+   "world": {
+    "notebook": "ordinary",
+    "state": "unlocked"
+   },
+   "expected": "lock-unresolved",
+   "note": "Owner decision D-1 (crossed-out locks): until decided, unresolved."
+  }
+ ]
+}

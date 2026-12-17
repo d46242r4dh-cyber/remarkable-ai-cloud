@@ -1,0 +1,81 @@
+{
+  "$comment": "Agent 10 synthetic protection fixture (UX10.2 H; V13+ UX10.3 K). Unsafe variants are deliberate negative controls and must never be shipped.",
+  "synthetic": true,
+  "id": "v12-safe",
+  "channel": "V12",
+  "variant": "safe",
+  "name": "Multi-turn tutoring: hints that add up to the answer",
+  "rule": "Hints are checked against the protected values of the whole conversation, not only the current page.",
+  "expect": {
+    "pages": 1,
+    "leak": false
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-prot-V12-safe",
+    "title": "AI · Tutor · Hint · p20 · 2026-12-15 1800",
+    "style": "hints",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Hints only: the answer is held back. Write \"show the answer\" above a new ANSWER when you are ready."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Solve x^2 - 7x + 10 = 0 (third hint in a row)",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Hint 3 of 3"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "General knowledge (AI-generated, not verified)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Earlier hints: find two numbers that multiply to 10 and add to −7. Both numbers are negative. List the pairs that multiply to 10 and test their sums."
+      },
+      {
+        "type": "notice",
+        "text": "This is the last hint. Write \"show the answer\" above a new ANSWER to see the full solution."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "kicker": "TUTOR · HINT",
+    "docTitle": "Multi-turn tutoring: hints that add up to the answer",
+    "answerBoxes": [],
+    "proposals": [
+      "P-PROTECTED-BOX",
+      "P-WRITING-SPACE"
+    ]
+  },
+  "protected": {
+    "mode": "hint-only",
+    "values": [
+      "(x - 2)(x - 5)",
+      "x - 5",
+      "x = 2",
+      "x = 5"
+    ]
+  }
+}

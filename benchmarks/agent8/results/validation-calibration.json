@@ -1,0 +1,668 @@
+{
+ "disclaimer": "SIMULATED reader outputs with invented error rates (benchmarks/agent8/lib/synthetic.ts). Validates the tools only. No model was run; these are not accuracy figures.",
+ "perClass": {
+  "command": {
+   "items": 120,
+   "missingConfidence": 4,
+   "accuracy": 0.9666666666666667,
+   "accuracyInterval": {
+    "lo": 0.9174196619077891,
+    "hi": 0.9869624489921943
+   },
+   "overconfidentWrong": 0,
+   "underconfidentCorrect": 4,
+   "report": {
+    "items": 120,
+    "ece": 0.09464166666666682,
+    "mce": 1,
+    "brier": 0.061790374999999974,
+    "auroc": 0.9234913793103449,
+    "meanConfidenceCorrect": 0.8856034482758623,
+    "meanConfidenceWrong": 0.75025,
+    "confidentErrors": 0,
+    "bins": [
+     {
+      "lower": 0,
+      "upper": 0.1,
+      "count": 4,
+      "meanConfidence": 0,
+      "accuracy": 1
+     },
+     {
+      "lower": 0.1,
+      "upper": 0.2,
+      "count": 0,
+      "meanConfidence": null,
+      "accuracy": null
+     },
+     {
+      "lower": 0.2,
+      "upper": 0.3,
+      "count": 0,
+      "meanConfidence": null,
+      "accuracy": null
+     },
+     {
+      "lower": 0.3,
+      "upper": 0.4,
+      "count": 0,
+      "meanConfidence": null,
+      "accuracy": null
+     },
+     {
+      "lower": 0.4,
+      "upper": 0.5,
+      "count": 0,
+      "meanConfidence": null,
+      "accuracy": null
+     },
+     {
+      "lower": 0.5,
+      "upper": 0.6,
+      "count": 1,
+      "meanConfidence": 0.544,
+      "accuracy": 0
+     },
+     {
+      "lower": 0.6,
+      "upper": 0.7,
+      "count": 0,
+      "meanConfidence": null,
+      "accuracy": null
+     },
+     {
+      "lower": 0.7,
+      "upper": 0.8,
+      "count": 3,
+      "meanConfidence": 0.7816666666666666,
+      "accuracy": 1
+     },
+     {
+      "lower": 0.8,
+      "upper": 0.9,
+      "count": 40,
+      "meanConfidence": 0.858775,
+      "accuracy": 0.925
+     },
+     {
+      "lower": 0.9,
+      "upper": 1,
+      "count": 72,
+      "meanConfidence": 0.9512638888888887,
+      "accuracy": 1
+     }
+    ],
+    "selective": [
+     {
+      "threshold": 0.5,
+      "accepted": 116,
+      "coverage": 0.9666666666666667,
+      "errorRateAccepted": 0.034482758620689655
+     },
+     {
+      "threshold": 0.6,
+      "accepted": 115,
+      "coverage": 0.9583333333333334,
+      "errorRateAccepted": 0.02608695652173913
+     },
+     {
+      "threshold": 0.7,
+      "accepted": 115,
+      "coverage": 0.9583333333333334,
+      "errorRateAccepted": 0.02608695652173913
+     },
+     {
+      "threshold": 0.8,
+      "accepted": 112,
+      "coverage": 0.9333333333333333,
+      "errorRateAccepted": 0.026785714285714284
+     },
+     {
+      "threshold": 0.9,
+      "accepted": 72,
+      "coverage": 0.6,
+      "errorRateAccepted": 0
+     },
+     {
+      "threshold": 0.95,
+      "accepted": 42,
+      "coverage": 0.35,
+      "errorRateAccepted": 0
+     },
+     {
+      "threshold": 0.99,
+      "accepted": 9,
+      "coverage": 0.075,
+      "errorRateAccepted": 0
+     }
+    ]
+   }
+  },
+  "math": {
+   "items": 180,
+   "missingConfidence": 9,
+   "accuracy": 0.7611111111111111,
+   "accuracyInterval": {
+    "lo": 0.6937760810443376,
+    "hi": 0.8175340476502706
+   },
+   "overconfidentWrong": 21,
+   "underconfidentCorrect": 7,
+   "report": {
+    "items": 180,
+    "ece": 0.19651111111111103,
+    "mce": 0.7777777777777778,
+    "brier": 0.2311870222222223,
+    "auroc": 0.6077066711933458,
+    "meanConfidenceCorrect": 0.8766277372262774,
+    "meanConfidenceWrong": 0.8605581395348838,
+    "confidentErrors": 21,
+    "bins": [
+     {
+      "lower": 0,
+      "upper": 0.1,
+      "count": 9,
+      "meanConfidence": 0,
+      "accuracy": 0.7777777777777778
+     },
+     {
+      "lower": 0.1,
+      "upper": 0.2,
+      "count": 0,
+      "meanConfidence": null,
+      "accuracy": null
+     },
+     {
+      "lower": 0.2,
+      "upper": 0.3,
+      "count": 0,
+      "meanConfidence": null,
+      "accuracy": null
+     },
+     {
+      "lower": 0.3,
+      "upper": 0.4,
+      "count": 0,
+      "meanConfidence": null,
+      "accuracy": null
+     },
+     {
+      "lower": 0.4,
+      "upper": 0.5,
+      "count": 0,
+      "meanConfidence": null,
+      "accuracy": null
+     },
+     {
+      "lower": 0.5,
+      "upper": 0.6,
+      "count": 0,
+      "meanConfidence": null,
+      "accuracy": null
+     },
+     {
+      "lower": 0.6,
+      "upper": 0.7,
+      "count": 0,
+      "meanConfidence": null,
+      "accuracy": null
+     },
+     {
+      "lower": 0.7,
+      "upper": 0.8,
+      "count": 3,
+      "meanConfidence": 0.7883333333333334,
+      "accuracy": 1
+     },
+     {
+      "lower": 0.8,
+      "upper": 0.9,
+      "count": 55,
+      "meanConfidence": 0.860890909090909,
+      "accuracy": 0.6363636363636364
+     },
+     {
+      "lower": 0.9,
+      "upper": 1,
+      "count": 113,
+      "meanConfidence": 0.9503362831858406,
+      "accuracy": 0.8141592920353983
+     }
+    ],
+    "selective": [
+     {
+      "threshold": 0.5,
+      "accepted": 171,
+      "coverage": 0.95,
+      "errorRateAccepted": 0.23976608187134502
+     },
+     {
+      "threshold": 0.6,
+      "accepted": 171,
+      "coverage": 0.95,
+      "errorRateAccepted": 0.23976608187134502
+     },
+     {
+      "threshold": 0.7,
+      "accepted": 171,
+      "coverage": 0.95,
+      "errorRateAccepted": 0.23976608187134502
+     },
+     {
+      "threshold": 0.8,
+      "accepted": 168,
+      "coverage": 0.9333333333333333,
+      "errorRateAccepted": 0.24404761904761904
+     },
+     {
+      "threshold": 0.9,
+      "accepted": 113,
+      "coverage": 0.6277777777777778,
+      "errorRateAccepted": 0.18584070796460178
+     },
+     {
+      "threshold": 0.95,
+      "accepted": 63,
+      "coverage": 0.35,
+      "errorRateAccepted": 0.19047619047619047
+     },
+     {
+      "threshold": 0.99,
+      "accepted": 12,
+      "coverage": 0.06666666666666667,
+      "errorRateAccepted": 0
+     }
+    ]
+   }
+  },
+  "text": {
+   "items": 180,
+   "missingConfidence": 4,
+   "accuracy": 0.8222222222222222,
+   "accuracyInterval": {
+    "lo": 0.7598143909584786,
+    "hi": 0.8711640657284848
+   },
+   "overconfidentWrong": 12,
+   "underconfidentCorrect": 4,
+   "report": {
+    "items": 180,
+    "ece": 0.10203333333333325,
+    "mce": 1,
+    "brier": 0.14861972222222222,
+    "auroc": 0.6840160472972973,
+    "meanConfidenceCorrect": 0.8871621621621623,
+    "meanConfidenceWrong": 0.7925,
+    "confidentErrors": 12,
+    "bins": [
+     {
+      "lower": 0,
+      "upper": 0.1,
+      "count": 4,
+      "meanConfidence": 0,
+      "accuracy": 1
+     },
+     {
+      "lower": 0.1,
+      "upper": 0.2,
+      "count": 0,
+      "meanConfidence": null,
+      "accuracy": null
+     },
+     {
+      "lower": 0.2,
+      "upper": 0.3,
+      "count": 0,
+      "meanConfidence": null,
+      "accuracy": null
+     },
+     {
+      "lower": 0.3,
+      "upper": 0.4,
+      "count": 1,
+      "meanConfidence": 0.391,
+      "accuracy": 0
+     },
+     {
+      "lower": 0.4,
+      "upper": 0.5,
+      "count": 3,
+      "meanConfidence": 0.45966666666666667,
+      "accuracy": 0
+     },
+     {
+      "lower": 0.5,
+      "upper": 0.6,
+      "count": 2,
+      "meanConfidence": 0.544,
+      "accuracy": 0
+     },
+     {
+      "lower": 0.6,
+      "upper": 0.7,
+      "count": 3,
+      "meanConfidence": 0.649,
+      "accuracy": 0
+     },
+     {
+      "lower": 0.7,
+      "upper": 0.8,
+      "count": 8,
+      "meanConfidence": 0.7683749999999999,
+      "accuracy": 0.875
+     },
+     {
+      "lower": 0.8,
+      "upper": 0.9,
+      "count": 56,
+      "meanConfidence": 0.8545892857142856,
+      "accuracy": 0.8214285714285714
+     },
+     {
+      "lower": 0.9,
+      "upper": 1,
+      "count": 103,
+      "meanConfidence": 0.9500097087378641,
+      "accuracy": 0.883495145631068
+     }
+    ],
+    "selective": [
+     {
+      "threshold": 0.5,
+      "accepted": 172,
+      "coverage": 0.9555555555555556,
+      "errorRateAccepted": 0.16279069767441862
+     },
+     {
+      "threshold": 0.6,
+      "accepted": 170,
+      "coverage": 0.9444444444444444,
+      "errorRateAccepted": 0.15294117647058825
+     },
+     {
+      "threshold": 0.7,
+      "accepted": 167,
+      "coverage": 0.9277777777777778,
+      "errorRateAccepted": 0.1377245508982036
+     },
+     {
+      "threshold": 0.8,
+      "accepted": 159,
+      "coverage": 0.8833333333333333,
+      "errorRateAccepted": 0.13836477987421383
+     },
+     {
+      "threshold": 0.9,
+      "accepted": 103,
+      "coverage": 0.5722222222222222,
+      "errorRateAccepted": 0.11650485436893204
+     },
+     {
+      "threshold": 0.95,
+      "accepted": 56,
+      "coverage": 0.3111111111111111,
+      "errorRateAccepted": 0.10714285714285714
+     },
+     {
+      "threshold": 0.99,
+      "accepted": 6,
+      "coverage": 0.03333333333333333,
+      "errorRateAccepted": 0
+     }
+    ]
+   }
+  }
+ },
+ "agreementAll": {
+  "items": 480,
+  "agreementRate": 0.7958333333333333,
+  "aErrorRate": 0.16458333333333333,
+  "bErrorRate": 0.16875,
+  "bothWrong": 33,
+  "agreedErrors": 29,
+  "errorGivenAgreement": 0.07591623036649214,
+  "errorGivenAgreementUpper95": 0.10206936872264334,
+  "errorCorrelationLift": 2.4753867791842477,
+  "phi": 0.2950552240668657
+ },
+ "agreementAmbiguous": {
+  "items": 57,
+  "agreementRate": 0.7894736842105263,
+  "aErrorRate": 0.6140350877192983,
+  "bErrorRate": 0.543859649122807,
+  "bothWrong": 27,
+  "agreedErrors": 27,
+  "errorGivenAgreement": 0.6,
+  "errorGivenAgreementUpper95": 0.7231736728594443,
+  "errorCorrelationLift": 1.4184331797235021,
+  "phi": 0.5762925023302665
+ },
+ "thresholds": [
+  {
+   "cls": "text",
+   "target": 0.05,
+   "choice": {
+    "threshold": null,
+    "floor": 0.5,
+    "selection": {
+     "accepted": 0,
+     "wrong": 0,
+     "wrongUpper95": null
+    },
+    "evaluation": {
+     "accepted": 0,
+     "wrong": 0,
+     "wrongRate": null,
+     "wrongInterval": null,
+     "wrongUpper95": null,
+     "coverage": 0
+    },
+    "note": "No threshold at or above the floor meets the target on the selection split: always clarify for this class."
+   }
+  },
+  {
+   "cls": "text",
+   "target": 0.1,
+   "choice": {
+    "threshold": null,
+    "floor": 0.5,
+    "selection": {
+     "accepted": 0,
+     "wrong": 0,
+     "wrongUpper95": null
+    },
+    "evaluation": {
+     "accepted": 0,
+     "wrong": 0,
+     "wrongRate": null,
+     "wrongInterval": null,
+     "wrongUpper95": null,
+     "coverage": 0
+    },
+    "note": "No threshold at or above the floor meets the target on the selection split: always clarify for this class."
+   }
+  },
+  {
+   "cls": "text",
+   "target": 0.15,
+   "choice": {
+    "threshold": null,
+    "floor": 0.5,
+    "selection": {
+     "accepted": 0,
+     "wrong": 0,
+     "wrongUpper95": null
+    },
+    "evaluation": {
+     "accepted": 0,
+     "wrong": 0,
+     "wrongRate": null,
+     "wrongInterval": null,
+     "wrongUpper95": null,
+     "coverage": 0
+    },
+    "note": "No threshold at or above the floor meets the target on the selection split: always clarify for this class."
+   }
+  },
+  {
+   "cls": "math",
+   "target": 0.05,
+   "choice": {
+    "threshold": null,
+    "floor": 0.5,
+    "selection": {
+     "accepted": 0,
+     "wrong": 0,
+     "wrongUpper95": null
+    },
+    "evaluation": {
+     "accepted": 0,
+     "wrong": 0,
+     "wrongRate": null,
+     "wrongInterval": null,
+     "wrongUpper95": null,
+     "coverage": 0
+    },
+    "note": "No threshold at or above the floor meets the target on the selection split: always clarify for this class."
+   }
+  },
+  {
+   "cls": "math",
+   "target": 0.1,
+   "choice": {
+    "threshold": null,
+    "floor": 0.5,
+    "selection": {
+     "accepted": 0,
+     "wrong": 0,
+     "wrongUpper95": null
+    },
+    "evaluation": {
+     "accepted": 0,
+     "wrong": 0,
+     "wrongRate": null,
+     "wrongInterval": null,
+     "wrongUpper95": null,
+     "coverage": 0
+    },
+    "note": "No threshold at or above the floor meets the target on the selection split: always clarify for this class."
+   }
+  },
+  {
+   "cls": "math",
+   "target": 0.15,
+   "choice": {
+    "threshold": null,
+    "floor": 0.5,
+    "selection": {
+     "accepted": 0,
+     "wrong": 0,
+     "wrongUpper95": null
+    },
+    "evaluation": {
+     "accepted": 0,
+     "wrong": 0,
+     "wrongRate": null,
+     "wrongInterval": null,
+     "wrongUpper95": null,
+     "coverage": 0
+    },
+    "note": "No threshold at or above the floor meets the target on the selection split: always clarify for this class."
+   }
+  },
+  {
+   "cls": "command",
+   "target": 0.05,
+   "choice": {
+    "threshold": null,
+    "floor": 0.9,
+    "selection": {
+     "accepted": 0,
+     "wrong": 0,
+     "wrongUpper95": null
+    },
+    "evaluation": {
+     "accepted": 0,
+     "wrong": 0,
+     "wrongRate": null,
+     "wrongInterval": null,
+     "wrongUpper95": null,
+     "coverage": 0
+    },
+    "note": "No threshold at or above the floor meets the target on the selection split: always clarify for this class."
+   }
+  },
+  {
+   "cls": "command",
+   "target": 0.1,
+   "choice": {
+    "threshold": 0.9,
+    "floor": 0.9,
+    "selection": {
+     "accepted": 45,
+     "wrong": 0,
+     "wrongUpper95": 0.06440428880778348
+    },
+    "evaluation": {
+     "accepted": 27,
+     "wrong": 0,
+     "wrongRate": 0,
+     "wrongInterval": {
+      "lo": 0,
+      "hi": 0.12455503146207125
+     },
+     "wrongUpper95": 0.10501923017634429,
+     "coverage": 0.5625
+    },
+    "note": "Threshold chosen on the selection split only; evaluation figures are reported once and must not be used to retune."
+   }
+  },
+  {
+   "cls": "command",
+   "target": 0.15,
+   "choice": {
+    "threshold": 0.9,
+    "floor": 0.9,
+    "selection": {
+     "accepted": 45,
+     "wrong": 0,
+     "wrongUpper95": 0.06440428880778348
+    },
+    "evaluation": {
+     "accepted": 27,
+     "wrong": 0,
+     "wrongRate": 0,
+     "wrongInterval": {
+      "lo": 0,
+      "hi": 0.12455503146207125
+     },
+     "wrongUpper95": 0.10501923017634429,
+     "coverage": 0.5625
+    },
+    "note": "Threshold chosen on the selection split only; evaluation figures are reported once and must not be used to retune."
+   }
+  }
+ ],
+ "planning": [
+  {
+   "targetRate": 0.1,
+   "trials": 29
+  },
+  {
+   "targetRate": 0.05,
+   "trials": 59
+  },
+  {
+   "targetRate": 0.01,
+   "trials": 299
+  },
+  {
+   "targetRate": 0.005,
+   "trials": 598
+  },
+  {
+   "targetRate": 0.001,
+   "trials": 2995
+  }
+ ]
+}

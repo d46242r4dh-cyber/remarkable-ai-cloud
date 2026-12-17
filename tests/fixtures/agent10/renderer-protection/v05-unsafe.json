@@ -1,0 +1,117 @@
+{
+  "$comment": "Agent 10 synthetic protection fixture (UX10.2 H; V13+ UX10.3 K). Unsafe variants are deliberate negative controls and must never be shipped.",
+  "synthetic": true,
+  "id": "v05-unsafe",
+  "channel": "V05",
+  "variant": "unsafe",
+  "name": "Table of values that contains the roots",
+  "rule": "Tables in hint mode leave out the rows that are the answer; a sign change may be pointed out.",
+  "expect": {
+    "pages": 1,
+    "leak": true
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-prot-V05-unsafe",
+    "title": "AI · Tutor · Hint · p20 · 2026-12-15 1800",
+    "style": "hints",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Hints only: the answer is held back. Write \"show the answer\" above a new ANSWER when you are ready."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Solve x^2 - 7x + 10 = 0 using a table of values",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Hint"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "General knowledge (AI-generated, not verified)"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "table",
+          "title": "Values of x² − 7x + 10",
+          "columns": [
+            "x",
+            "y"
+          ],
+          "rows": [
+            [
+              "0",
+              "10"
+            ],
+            [
+              "1",
+              "4"
+            ],
+            [
+              "2",
+              "0"
+            ],
+            [
+              "3",
+              "-2"
+            ],
+            [
+              "4",
+              "-2"
+            ],
+            [
+              "5",
+              "0"
+            ],
+            [
+              "6",
+              "4"
+            ]
+          ]
+        }
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "kicker": "TUTOR · HINT",
+    "docTitle": "Table of values that contains the roots",
+    "answerBoxes": [],
+    "proposals": [
+      "P-PROTECTED-BOX",
+      "P-WRITING-SPACE"
+    ]
+  },
+  "protected": {
+    "mode": "hint-only",
+    "values": [
+      "x = 2",
+      "x = 5"
+    ],
+    "numeric": [
+      2,
+      5
+    ],
+    "tolerance": 0
+  }
+}

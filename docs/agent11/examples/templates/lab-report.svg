@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4" font-family="Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="447.3" height="596.4" fill="#fff"/>
+<text x="36" y="44" font-size="11" fill="rgb(0,0,0)" font-weight="bold">Laboratory report</text>
+<text x="371.3" y="44" font-size="8" fill="rgb(153,153,153)">p 1/3</text>
+<line x1="36" y1="49" x2="411.3" y2="49" stroke="rgb(89,89,89)" stroke-width="0.6"/>
+<text x="36" y="578" font-size="8" fill="rgb(153,153,153)">tpl2:lab-report:4bcb004b</text>
+<text x="36" y="68" font-size="8" fill="rgb(89,89,89)">Experiment</text>
+<line x1="36" y1="84" x2="151.1" y2="84" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<text x="161.1" y="68" font-size="8" fill="rgb(89,89,89)">Date</text>
+<line x1="161.1" y1="84" x2="276.2" y2="84" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<text x="286.2" y="68" font-size="8" fill="rgb(89,89,89)">Partner(s)</text>
+<line x1="286.2" y1="84" x2="401.3" y2="84" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<text x="36" y="106" font-size="10" fill="rgb(0,0,0)" font-weight="bold">Aim</text>
+<line x1="36" y1="129.84" x2="411.3" y2="129.84" stroke="rgb(204,204,204)" stroke-width="0.4"/>
+<text x="36" y="164" font-size="10" fill="rgb(0,0,0)" font-weight="bold">Hypothesis</text>
+<line x1="36" y1="187.84" x2="411.3" y2="187.84" stroke="rgb(204,204,204)" stroke-width="0.4"/>
+<text x="36" y="222" font-size="10" fill="rgb(0,0,0)" font-weight="bold">Variables</text>
+<text x="36" y="240" font-size="8" fill="rgb(89,89,89)">Independent</text>
+<line x1="106" y1="242" x2="411.3" y2="242" stroke="rgb(153,153,153)" stroke-width="0.4"/>
+<text x="36" y="257" font-size="8" fill="rgb(89,89,89)">Dependent</text>
+<line x1="106" y1="259" x2="411.3" y2="259" stroke="rgb(153,153,153)" stroke-width="0.4"/>
+<text x="36" y="274" font-size="8" fill="rgb(89,89,89)">Controlled</text>
+<line x1="106" y1="276" x2="411.3" y2="276" stroke="rgb(153,153,153)" stroke-width="0.4"/>
+<text x="36" y="300" font-size="10" fill="rgb(0,0,0)" font-weight="bold">Materials</text>
+<line x1="36" y1="323.84" x2="411.3" y2="323.84" stroke="rgb(204,204,204)" stroke-width="0.4"/>
+<line x1="36" y1="343.69" x2="411.3" y2="343.69" stroke="rgb(204,204,204)" stroke-width="0.4"/>
+<text x="36" y="368" font-size="10" fill="rgb(0,0,0)" font-weight="bold">Method</text>
+<text x="36" y="386" font-size="9" fill="rgb(89,89,89)">1.</text>
+<line x1="54" y1="390" x2="411.3" y2="390" stroke="rgb(153,153,153)" stroke-width="0.4"/>
+<text x="36" y="404" font-size="9" fill="rgb(89,89,89)">2.</text>
+<line x1="54" y1="408" x2="411.3" y2="408" stroke="rgb(153,153,153)" stroke-width="0.4"/>
+<text x="36" y="422" font-size="9" fill="rgb(89,89,89)">3.</text>
+<line x1="54" y1="426" x2="411.3" y2="426" stroke="rgb(153,153,153)" stroke-width="0.4"/>
+<text x="36" y="440" font-size="9" fill="rgb(89,89,89)">4.</text>
+<line x1="54" y1="444" x2="411.3" y2="444" stroke="rgb(153,153,153)" stroke-width="0.4"/>
+<text x="36" y="458" font-size="9" fill="rgb(89,89,89)">5.</text>
+<line x1="54" y1="462" x2="411.3" y2="462" stroke="rgb(153,153,153)" stroke-width="0.4"/>
+<text x="36" y="476" font-size="9" fill="rgb(89,89,89)">6.</text>
+<line x1="54" y1="480" x2="411.3" y2="480" stroke="rgb(153,153,153)" stroke-width="0.4"/>
+</svg>

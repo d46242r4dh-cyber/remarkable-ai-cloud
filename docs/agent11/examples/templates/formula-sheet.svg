@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4" font-family="Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="447.3" height="596.4" fill="#fff"/>
+<text x="36" y="44" font-size="11" fill="rgb(0,0,0)" font-weight="bold">Formula sheet</text>
+<text x="371.3" y="44" font-size="8" fill="rgb(153,153,153)">p 1/1</text>
+<line x1="36" y1="49" x2="411.3" y2="49" stroke="rgb(89,89,89)" stroke-width="0.6"/>
+<text x="36" y="578" font-size="8" fill="rgb(153,153,153)">tpl2:formula-sheet:3b973ad2</text>
+<text x="36" y="68" font-size="9" fill="rgb(0,0,0)" font-weight="bold">Subject: general</text>
+<rect x="36" y="76" width="183.65" height="37.53" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="168.23" y1="76" x2="168.23" y2="113.53" stroke="rgb(204,204,204)" stroke-width="0.4" stroke-dasharray="2 2"/>
+<text x="39" y="74" font-size="8" fill="rgb(89,89,89)">Formula / name</text>
+<text x="171.23" y="74" font-size="8" fill="rgb(89,89,89)">Units</text>
+<rect x="36" y="115.53" width="183.65" height="37.53" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="168.23" y1="115.53" x2="168.23" y2="153.07" stroke="rgb(204,204,204)" stroke-width="0.4" stroke-dasharray="2 2"/>
+<rect x="36" y="155.07" width="183.65" height="37.53" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="168.23" y1="155.07" x2="168.23" y2="192.6" stroke="rgb(204,204,204)" stroke-width="0.4" stroke-dasharray="2 2"/>
+<rect x="36" y="194.6" width="183.65" height="37.53" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="168.23" y1="194.6" x2="168.23" y2="232.13" stroke="rgb(204,204,204)" stroke-width="0.4" stroke-dasharray="2 2"/>
+<rect x="36" y="234.13" width="183.65" height="37.53" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="168.23" y1="234.13" x2="168.23" y2="271.67" stroke="rgb(204,204,204)" stroke-width="0.4" stroke-dasharray="2 2"/>
+<rect x="36" y="273.67" width="183.65" height="37.53" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="168.23" y1="273.67" x2="168.23" y2="311.2" stroke="rgb(204,204,204)" stroke-width="0.4" stroke-dasharray="2 2"/>
+<rect x="36" y="313.2" width="183.65" height="37.53" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="168.23" y1="313.2" x2="168.23" y2="350.73" stroke="rgb(204,204,204)" stroke-width="0.4" stroke-dasharray="2 2"/>
+<rect x="36" y="352.73" width="183.65" height="37.53" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="168.23" y1="352.73" x2="168.23" y2="390.27" stroke="rgb(204,204,204)" stroke-width="0.4" stroke-dasharray="2 2"/>
+<rect x="36" y="392.27" width="183.65" height="37.53" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="168.23" y1="392.27" x2="168.23" y2="429.8" stroke="rgb(204,204,204)" stroke-width="0.4" stroke-dasharray="2 2"/>
+<rect x="36" y="431.8" width="183.65" height="37.53" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="168.23" y1="431.8" x2="168.23" y2="469.33" stroke="rgb(204,204,204)" stroke-width="0.4" stroke-dasharray="2 2"/>
+<rect x="36" y="471.33" width="183.65" height="37.53" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="168.23" y1="471.33" x2="168.23" y2="508.87" stroke="rgb(204,204,204)" stroke-width="0.4" stroke-dasharray="2 2"/>
+<rect x="36" y="510.87" width="183.65" height="37.53" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="168.23" y1="510.87" x2="168.23" y2="548.4" stroke="rgb(204,204,204)" stroke-width="0.4" stroke-dasharray="2 2"/>
+<rect x="227.65" y="76" width="183.65" height="37.53" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="359.88" y1="76" x2="359.88" y2="113.53" stroke="rgb(204,204,204)" stroke-width="0.4" stroke-dasharray="2 2"/>
+<text x="230.65" y="74" font-size="8" fill="rgb(89,89,89)">Formula / name</text>
+<text x="362.88" y="74" font-size="8" fill="rgb(89,89,89)">Units</text>
+<rect x="227.65" y="115.53" width="183.65" height="37.53" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="359.88" y1="115.53" x2="359.88" y2="153.07" stroke="rgb(204,204,204)" stroke-width="0.4" stroke-dasharray="2 2"/>
+<rect x="227.65" y="155.07" width="183.65" height="37.53" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="359.88" y1="155.07" x2="359.88" y2="192.6" stroke="rgb(204,204,204)" stroke-width="0.4" stroke-dasharray="2 2"/>
+<rect x="227.65" y="194.6" width="183.65" height="37.53" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="359.88" y1="194.6" x2="359.88" y2="232.13" stroke="rgb(204,204,204)" stroke-width="0.4" stroke-dasharray="2 2"/>
+<rect x="227.65" y="234.13" width="183.65" height="37.53" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="359.88" y1="234.13" x2="359.88" y2="271.67" stroke="rgb(204,204,204)" stroke-width="0.4" stroke-dasharray="2 2"/>
+<rect x="227.65" y="273.67" width="183.65" height="37.53" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="359.88" y1="273.67" x2="359.88" y2="311.2" stroke="rgb(204,204,204)" stroke-width="0.4" stroke-dasharray="2 2"/>
+<rect x="227.65" y="313.2" width="183.65" height="37.53" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="359.88" y1="313.2" x2="359.88" y2="350.73" stroke="rgb(204,204,204)" stroke-width="0.4" stroke-dasharray="2 2"/>
+<rect x="227.65" y="352.73" width="183.65" height="37.53" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="359.88" y1="352.73" x2="359.88" y2="390.27" stroke="rgb(204,204,204)" stroke-width="0.4" stroke-dasharray="2 2"/>
+<rect x="227.65" y="392.27" width="183.65" height="37.53" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="359.88" y1="392.27" x2="359.88" y2="429.8" stroke="rgb(204,204,204)" stroke-width="0.4" stroke-dasharray="2 2"/>
+<rect x="227.65" y="431.8" width="183.65" height="37.53" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="359.88" y1="431.8" x2="359.88" y2="469.33" stroke="rgb(204,204,204)" stroke-width="0.4" stroke-dasharray="2 2"/>
+<rect x="227.65" y="471.33" width="183.65" height="37.53" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="359.88" y1="471.33" x2="359.88" y2="508.87" stroke="rgb(204,204,204)" stroke-width="0.4" stroke-dasharray="2 2"/>
+<rect x="227.65" y="510.87" width="183.65" height="37.53" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="359.88" y1="510.87" x2="359.88" y2="548.4" stroke="rgb(204,204,204)" stroke-width="0.4" stroke-dasharray="2 2"/>
+</svg>

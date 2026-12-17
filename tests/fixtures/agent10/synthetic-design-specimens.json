@@ -1,0 +1,61 @@
+{
+  "$comment": "Agent 10 synthetic design specimens (UX10.1). Invented educational content used by the static prototypes and proposed for presentation checks by Agents 2 and 9. Not real notebook content. Not imported by any test today.",
+  "synthetic": true,
+  "specimens": [
+    {
+      "id": "chat-seasons",
+      "prototype": "01",
+      "mode": "adaptive",
+      "subject": "general",
+      "questionAsRead": ["Why do we have seasons?"],
+      "expectedTitle": "AI · Chat · Answer · p1 · 2026-12-15 0915",
+      "mustContain": ["YOUR QUESTION (AS READ)", "AI-generated"],
+      "mustNotContain": ["confidence", "ledger", "model:"]
+    },
+    {
+      "id": "math-quadratic-detailed",
+      "prototype": "02",
+      "mode": "full-explanation",
+      "subject": "mathematics",
+      "questionAsRead": ["x² − 5x + 6 = 0", "solve for x"],
+      "expectedTitle": "AI · Math · Solution · p3 · 2026-12-15 1432",
+      "mustContain": ["ANSWER", "x = 2 or x = 3", "Verification"]
+    },
+    {
+      "id": "math-quadratic-hint",
+      "prototype": "03",
+      "mode": "hint",
+      "subject": "mathematics",
+      "questionAsRead": ["x² − 5x + 6 = 0", "give me a hint"],
+      "expectedTitle": "AI · Math · Hint · p3 · 2026-12-15 1440",
+      "protectedValues": ["x = 2", "x = 3", "(x − 2)(x − 3)", "2 or 3", "(2, 0)", "(3, 0)"],
+      "mustContain": ["HINT 1 OF 3", "ANSWER HELD BACK"],
+      "graphAllowed": false
+    },
+    {
+      "id": "physics-car-acceleration",
+      "prototype": "04",
+      "mode": "full-explanation",
+      "subject": "physics",
+      "questionAsRead": ["A 1200 kg car accelerates from rest to 24 m/s in 8.0 s.", "(a) acceleration (b) net force"],
+      "mustContain": ["Given", "Substitution", "ASSUMPTION", "3.0 m/s²"]
+    },
+    {
+      "id": "clarify-5-or-s",
+      "prototype": "15",
+      "mode": "adaptive",
+      "subject": "mathematics",
+      "questionAsRead": ["solve for x", "[5|s] = x² − 4"],
+      "uncertainLine": 2,
+      "candidates": ["5 = x² − 4", "s = x² − 4"],
+      "mustContain": ["no answer was generated", "Nothing was guessed", "Your page is unchanged"],
+      "mustNotContain": ["x = 3", "x = ±3"]
+    },
+    {
+      "id": "exam-kinematics",
+      "prototype": "11",
+      "documents": ["Study · Physics · Exam · Kinematics · 2026-12-15", "Study · Physics · Key · Kinematics · 2026-12-15"],
+      "rule": "the exam document must contain no answer key content; the key is a separate document"
+    }
+  ]
+}

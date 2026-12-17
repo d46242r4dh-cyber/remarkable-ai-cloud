@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/GRAYSCALE-DESIGN-SYSTEM.md -->
+<title>Prototype 15 · Recognition clarification response</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<g font-family="Helvetica, Arial, sans-serif" fill="#000000">
+<text x="36" y="34" font-size="8" fill="#595959" letter-spacing="0.6">AI RESPONSE · CHECK YOUR QUESTION</text>
+<text x="411.3" y="34" font-size="8" fill="#595959" text-anchor="end">Page 1 of 1</text>
+<text x="36" y="62" font-size="8.5" fill="#595959" letter-spacing="0.6">AI RESPONSE · CHECK YOUR QUESTION</text>
+<text x="36" y="81" font-size="15" font-weight="bold">Please check one part of your question</text>
+<text x="36" y="96" font-size="8" fill="#595959">Response to page 2 · 15 Dec 2026, 16:05</text>
+<line x1="36" y1="104" x2="411.3" y2="104" stroke="#000000" stroke-width="1"/>
+<text x="36" y="124" font-size="10.5" font-weight="bold">We could not read part of your question reliably, so no answer</text>
+<text x="36" y="139" font-size="10.5" font-weight="bold">was generated.</text>
+<line x1="36" y1="154" x2="411.3" y2="154" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="172" font-size="8" font-weight="bold" letter-spacing="0.4">YOUR QUESTION (AS READ)</text>
+<text x="36" y="190" font-size="8" fill="#595959">line 1</text>
+<text x="76" y="190" font-size="9.5" font-family="Courier, 'Courier New', monospace">Find the value of x if</text>
+<text x="36" y="208" font-size="8" fill="#595959">line 2</text>
+<text x="92" y="208" font-size="9.5" font-family="Courier, 'Courier New', monospace">= x² − 4</text>
+<rect x="72.5" y="197" width="13" height="17" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="76" y="208" font-size="9.5" font-family="Courier, 'Courier New', monospace" font-weight="bold">?</text>
+<text x="36" y="226" font-size="8" fill="#595959">line 3</text>
+<text x="76" y="226" font-size="9.5" font-family="Courier, 'Courier New', monospace">and x is positive</text>
+<rect x="36" y="240" width="375.3" height="36" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="46" y="254" font-size="8" font-weight="bold" letter-spacing="0.4">? CHECK THIS READING</text>
+<text x="46" y="268" font-size="9.5">Line 2, first symbol: it could be read two ways.</text>
+<text x="36" y="302" font-size="8" font-weight="bold" letter-spacing="0.4">DID YOU MEAN</text>
+<line x1="36" y1="307" x2="411.3" y2="307" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="326" font-size="10.5" font-weight="bold">1</text>
+<text x="56" y="326" font-size="12">5 = x² − 4</text>
+<text x="180" y="326" font-size="9" font-style="italic">the first symbol is the number five</text>
+<text x="36" y="348" font-size="10.5" font-weight="bold">2</text>
+<text x="56" y="348" font-size="12">s = x² − 4</text>
+<text x="180" y="348" font-size="9" font-style="italic">the first symbol is the letter s</text>
+<line x1="36" y1="362" x2="411.3" y2="362" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="384" font-size="8" font-weight="bold" letter-spacing="0.4">HOW TO REPLY</text>
+<text x="36" y="402" font-size="10.5">On your page, below your question, either:</text>
+<text x="46" y="420" font-size="10.5">•  rewrite line 2 clearly, or</text>
+<text x="46" y="436" font-size="10.5">•  write “I meant option 1” (or option 2),</text>
+<text x="36" y="454" font-size="10.5">then write ANSWER on its own line underneath.</text>
+<rect x="56" y="466" width="180" height="40" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="66" y="482" font-size="10.5" font-family="Courier, 'Courier New', monospace">I meant option 1</text>
+<text x="66" y="498" font-size="10.5" font-family="Courier, 'Courier New', monospace" font-weight="bold">ANSWER</text>
+<text x="246" y="490" font-size="8.5" font-style="italic" fill="#595959">example of a reply</text>
+<rect x="36" y="522" width="3" height="28" fill="#999999"/>
+<text x="47" y="532" font-size="9.5">Your page is unchanged. Nothing was guessed and no answer</text>
+<text x="47" y="545" font-size="9.5">was calculated.</text>
+<text x="36" y="574" font-size="8" fill="#595959">AI-generated · your notebook is unchanged · Page 1 of 1</text>
+</g>
+</svg>

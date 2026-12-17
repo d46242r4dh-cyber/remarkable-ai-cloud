@@ -1,0 +1,113 @@
+{
+  "$comment": "Agent 10 synthetic advanced response fixture (UX10.2 D/E/F). Synthetic worked example for design review; not engine output.",
+  "synthetic": true,
+  "id": "p08-circuit",
+  "area": "physics",
+  "capability": "supported (series and parallel)",
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-adv-p08-circuit",
+    "title": "AI · Physics · Diagram · p13 · 2026-12-15 1645",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "6 V cell, 4 ohm resistor in series with two 6 ohm lamps in parallel. Draw it.",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Circuit diagram"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "circuit",
+          "title": "Figure 1 · Series resistor with two lamps in parallel",
+          "elements": [
+            {
+              "type": "cell",
+              "label": "cell",
+              "value": 6,
+              "unit": "V"
+            },
+            {
+              "type": "resistor",
+              "label": "$R_1$",
+              "value": 4,
+              "unit": "Ω"
+            },
+            {
+              "parallel": [
+                [
+                  {
+                    "type": "lamp",
+                    "label": "$L_1$",
+                    "value": 6,
+                    "unit": "Ω"
+                  }
+                ],
+                [
+                  {
+                    "type": "lamp",
+                    "label": "$L_2$",
+                    "value": 6,
+                    "unit": "Ω"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "ammeter",
+              "label": "A"
+            }
+          ]
+        }
+      },
+      {
+        "type": "latex",
+        "latex": "R_{total} = 4 + \\frac{6 \\times 6}{6 + 6} = 7\\,\\Omega, \\quad I = \\frac{6\\,\\mathrm{V}}{7\\,\\Omega} \\approx 0.857\\,\\mathrm{A}"
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": true
+    }
+  },
+  "design": {
+    "kicker": "SMART PHYSICS · DIAGRAM",
+    "docTitle": "A series–parallel circuit",
+    "answerBoxes": [
+      "I ≈ 0.857 A"
+    ],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX"
+    ],
+    "notes": []
+  }
+}

@@ -1,0 +1,370 @@
+{
+ "generatedAt": "2026-12-15T06:30:57.238Z",
+ "a2": "a945a1b3f3b526b8d8802b03760d311f39bbaaa9",
+ "a2LedgerSha256": "f9108edd43431fee9b1fcacb3d684d9de21616ef47eb1b1fa0608dab3d61b9df",
+ "env": {
+  "node": "v22.23.5",
+  "platform": "linux",
+  "osRelease": "redacted (S6-K05)",
+  "cpu": "redacted (S6-K05)",
+  "note": "Cloud container, synthetic in-memory store. NOT a laptop measurement."
+ },
+ "race": [
+  {
+   "implementation": "A2",
+   "collector": "none",
+   "staleWriterResult": false,
+   "stateBefore": "delivered",
+   "stateAfter": "delivered",
+   "revAfter": 4,
+   "terminalOverwritten": false,
+   "collected": null,
+   "ledgerKeys": 5
+  },
+  {
+   "implementation": "A2",
+   "collector": "naive",
+   "staleWriterResult": true,
+   "stateBefore": "delivered",
+   "stateAfter": "delivery-pending",
+   "revAfter": 3,
+   "terminalOverwritten": true,
+   "collected": {
+    "tokensDeleted": 4
+   },
+   "ledgerKeys": 2
+  },
+  {
+   "implementation": "variant",
+   "collector": "floor",
+   "staleWriterResult": false,
+   "stateBefore": "delivered",
+   "stateAfter": "delivered",
+   "revAfter": 4,
+   "terminalOverwritten": false,
+   "collected": {
+    "floors": 1,
+    "deleted": 4
+   },
+   "ledgerKeys": 3
+  }
+ ],
+ "fuzz": [
+  {
+   "implementation": "A2",
+   "steps": 3000,
+   "seed": 1,
+   "races": 477,
+   "crashes": 26,
+   "compactions": 276,
+   "entries": 4,
+   "ledgerKeys": 14,
+   "violations": 0,
+   "examples": []
+  },
+  {
+   "implementation": "A2+naive",
+   "steps": 3000,
+   "seed": 1,
+   "races": 477,
+   "crashes": 26,
+   "compactions": 276,
+   "entries": 4,
+   "ledgerKeys": 4,
+   "violations": 2,
+   "examples": [
+    "0000: terminal failed -> composed",
+    "0000: terminal abandoned -> composed"
+   ]
+  },
+  {
+   "implementation": "variant",
+   "steps": 3000,
+   "seed": 1,
+   "races": 477,
+   "crashes": 43,
+   "compactions": 276,
+   "entries": 4,
+   "ledgerKeys": 13,
+   "violations": 0,
+   "examples": []
+  },
+  {
+   "implementation": "MUTANT variant: pending marker ordering reversed",
+   "steps": 3000,
+   "seed": 1,
+   "races": 477,
+   "crashes": 43,
+   "compactions": 276,
+   "entries": 4,
+   "ledgerKeys": 13,
+   "violations": 0,
+   "examples": []
+  },
+  {
+   "implementation": "MUTANT variant: no floor re-read",
+   "steps": 3000,
+   "seed": 1,
+   "races": 477,
+   "crashes": 43,
+   "compactions": 276,
+   "entries": 4,
+   "ledgerKeys": 17,
+   "violations": 1,
+   "examples": [
+    "0000: terminal failed -> composed"
+   ]
+  },
+  {
+   "implementation": "A2",
+   "steps": 3000,
+   "seed": 2,
+   "races": 460,
+   "crashes": 18,
+   "compactions": 234,
+   "entries": 4,
+   "ledgerKeys": 12,
+   "violations": 0,
+   "examples": []
+  },
+  {
+   "implementation": "A2+naive",
+   "steps": 3000,
+   "seed": 2,
+   "races": 460,
+   "crashes": 18,
+   "compactions": 234,
+   "entries": 4,
+   "ledgerKeys": 4,
+   "violations": 1,
+   "examples": [
+    "0001: terminal failed -> abandoned"
+   ]
+  },
+  {
+   "implementation": "variant",
+   "steps": 3000,
+   "seed": 2,
+   "races": 460,
+   "crashes": 39,
+   "compactions": 234,
+   "entries": 4,
+   "ledgerKeys": 13,
+   "violations": 0,
+   "examples": []
+  },
+  {
+   "implementation": "MUTANT variant: pending marker ordering reversed",
+   "steps": 3000,
+   "seed": 2,
+   "races": 460,
+   "crashes": 39,
+   "compactions": 234,
+   "entries": 4,
+   "ledgerKeys": 13,
+   "violations": 0,
+   "examples": []
+  },
+  {
+   "implementation": "MUTANT variant: no floor re-read",
+   "steps": 3000,
+   "seed": 2,
+   "races": 460,
+   "crashes": 39,
+   "compactions": 234,
+   "entries": 4,
+   "ledgerKeys": 15,
+   "violations": 1,
+   "examples": [
+    "0001: terminal failed -> abandoned"
+   ]
+  },
+  {
+   "implementation": "A2",
+   "steps": 3000,
+   "seed": 3,
+   "races": 496,
+   "crashes": 16,
+   "compactions": 255,
+   "entries": 4,
+   "ledgerKeys": 12,
+   "violations": 0,
+   "examples": []
+  },
+  {
+   "implementation": "A2+naive",
+   "steps": 3000,
+   "seed": 3,
+   "races": 496,
+   "crashes": 17,
+   "compactions": 255,
+   "entries": 4,
+   "ledgerKeys": 4,
+   "violations": 2,
+   "examples": [
+    "0001: terminal abandoned -> processing",
+    "0002: terminal abandoned -> failed"
+   ]
+  },
+  {
+   "implementation": "variant",
+   "steps": 3000,
+   "seed": 3,
+   "races": 496,
+   "crashes": 25,
+   "compactions": 255,
+   "entries": 4,
+   "ledgerKeys": 13,
+   "violations": 0,
+   "examples": []
+  },
+  {
+   "implementation": "MUTANT variant: pending marker ordering reversed",
+   "steps": 3000,
+   "seed": 3,
+   "races": 496,
+   "crashes": 25,
+   "compactions": 255,
+   "entries": 4,
+   "ledgerKeys": 13,
+   "violations": 0,
+   "examples": []
+  },
+  {
+   "implementation": "MUTANT variant: no floor re-read",
+   "steps": 3000,
+   "seed": 3,
+   "races": 496,
+   "crashes": 25,
+   "compactions": 255,
+   "entries": 4,
+   "ledgerKeys": 14,
+   "violations": 2,
+   "examples": [
+    "0001: terminal abandoned -> processing",
+    "0002: terminal abandoned -> failed"
+   ]
+  }
+ ],
+ "crashPoints": [
+  {
+   "implementation": "A2",
+   "crashPoints": 30,
+   "missedEntries": 0,
+   "examples": []
+  },
+  {
+   "implementation": "variant",
+   "crashPoints": 30,
+   "missedEntries": 0,
+   "examples": []
+  },
+  {
+   "implementation": "MUTANT variant: pending marker ordering reversed",
+   "crashPoints": 30,
+   "missedEntries": 2,
+   "examples": [
+    "reserve crash after 1 writes: reserved entry not found",
+    "advance->delivered crash after 2 writes: delivery-pending entry not found"
+   ]
+  },
+  {
+   "implementation": "MUTANT variant: no floor re-read",
+   "crashPoints": 30,
+   "missedEntries": 0,
+   "examples": []
+  }
+ ],
+ "growth": [
+  {
+   "implementation": "A2",
+   "answers": 1000,
+   "ledgerKeys": 5020,
+   "keysPerAnswer": 5.02,
+   "bytes": 969900,
+   "bytesPerAnswer": 969.9,
+   "listMedianMs": 2.318,
+   "entryReadsPerList": 1005
+  },
+  {
+   "implementation": "variant (index only)",
+   "answers": 1000,
+   "ledgerKeys": 5026,
+   "keysPerAnswer": 5.026,
+   "bytes": 970335,
+   "bytesPerAnswer": 970.335,
+   "listMedianMs": 0.491,
+   "entryReadsPerList": 7
+  },
+  {
+   "implementation": "variant (index + compaction)",
+   "answers": 1000,
+   "ledgerKeys": 2026,
+   "keysPerAnswer": 2.026,
+   "bytes": 276335,
+   "bytesPerAnswer": 276.335,
+   "listMedianMs": 0.181,
+   "entryReadsPerList": 7
+  },
+  {
+   "implementation": "A2",
+   "answers": 5000,
+   "ledgerKeys": 25020,
+   "keysPerAnswer": 5.004,
+   "bytes": 4833900,
+   "bytesPerAnswer": 966.78,
+   "listMedianMs": 18.32,
+   "entryReadsPerList": 5005
+  },
+  {
+   "implementation": "variant (index only)",
+   "answers": 5000,
+   "ledgerKeys": 25026,
+   "keysPerAnswer": 5.005,
+   "bytes": 4834335,
+   "bytesPerAnswer": 966.867,
+   "listMedianMs": 2.888,
+   "entryReadsPerList": 7
+  },
+  {
+   "implementation": "variant (index + compaction)",
+   "answers": 5000,
+   "ledgerKeys": 10026,
+   "keysPerAnswer": 2.005,
+   "bytes": 1364335,
+   "bytesPerAnswer": 272.867,
+   "listMedianMs": 0.715,
+   "entryReadsPerList": 7
+  },
+  {
+   "implementation": "A2",
+   "answers": 10000,
+   "ledgerKeys": 50020,
+   "keysPerAnswer": 5.002,
+   "bytes": 9663900,
+   "bytesPerAnswer": 966.39,
+   "listMedianMs": 40.408,
+   "entryReadsPerList": 10005
+  },
+  {
+   "implementation": "variant (index only)",
+   "answers": 10000,
+   "ledgerKeys": 50026,
+   "keysPerAnswer": 5.003,
+   "bytes": 9664335,
+   "bytesPerAnswer": 966.434,
+   "listMedianMs": 4.951,
+   "entryReadsPerList": 7
+  },
+  {
+   "implementation": "variant (index + compaction)",
+   "answers": 10000,
+   "ledgerKeys": 20026,
+   "keysPerAnswer": 2.003,
+   "bytes": 2724335,
+   "bytesPerAnswer": 272.434,
+   "listMedianMs": 1.771,
+   "entryReadsPerList": 7
+  }
+ ]
+}

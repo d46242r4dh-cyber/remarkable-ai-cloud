@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/GRAYSCALE-DESIGN-SYSTEM.md -->
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<title>Smart Biology explanation prototype</title>
+<style>
+text{font-family:Helvetica, Arial, sans-serif;fill:#000000}
+.f{font-size:8px;fill:#595959}
+.k{font-size:8.5px;fill:#595959;letter-spacing:0.6px}
+.t{font-size:15px;font-weight:bold}
+.h1{font-size:12px;font-weight:bold}
+.h2{font-size:10.5px;font-weight:bold}
+.b{font-size:10.5px}
+.bb{font-size:10.5px;font-weight:bold}
+.m{font-size:12px}
+.mb{font-size:12px;font-weight:bold}
+.l{font-size:8.5px;font-style:italic}
+.g{font-size:8px;font-weight:bold;letter-spacing:0.4px}
+.tr{font-family:Courier, 'Courier New', monospace;font-size:9.5px}
+.n{font-size:9px;font-style:italic}
+.ax{font-size:8px}
+.tb{font-size:9.5px}
+.tbb{font-size:9.5px;font-weight:bold}
+</style>
+<text x="36" y="34" class="f">SMART BIOLOGY · EXPLANATION</text><text x="411.3" y="34" class="f" text-anchor="end">Page 1 of 1</text>
+<text x="36" y="58" class="k">SMART BIOLOGY · EXPLANATION</text>
+<text x="36" y="77" class="t">Mitosis and meiosis compared</text>
+<text x="36" y="91" class="f">Response to page 1 · 15 Dec 2026, 11:40</text>
+<line x1="36" y1="100" x2="411.3" y2="100" stroke="#000000" stroke-width="1"/>
+<text x="36" y="116" class="g">YOUR QUESTION (AS READ)</text>
+<text x="48" y="129" class="tr">Compare mitosis and meiosis</text>
+<line x1="36" y1="148" x2="411.3" y2="148" stroke="#999999" stroke-width="0.5"/>
+<rect x="36.2" y="158.2" width="5.6" height="5.6" fill="none" stroke="#000000" stroke-width="0.8"/><text x="46" y="164" class="l">Reference summary</text>
+<text x="36" y="178" class="h2">Definitions</text>
+<text x="50" y="192" class="b">Mitosis: one division giving two identical diploid cells.</text>
+<text x="50" y="210.5" class="b">Meiosis: two divisions giving four varied haploid gametes.</text>
+<text x="36" y="229" class="h2">Comparison</text>
+<text x="36" y="243" class="tbb">Feature</text>
+<text x="156" y="243" class="tbb">Mitosis</text>
+<text x="286" y="243" class="tbb">Meiosis</text>
+<line x1="36" y1="248" x2="411.3" y2="248" stroke="#000000" stroke-width="0.75"/>
+<line x1="150" y1="234" x2="150" y2="350" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="260" class="tb">Divisions</text>
+<text x="156" y="260" class="tb">1</text>
+<text x="286" y="260" class="tb">2</text>
+<line x1="36" y1="265" x2="411.3" y2="265" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="277" class="tb">Cells produced</text>
+<text x="156" y="277" class="tb">2</text>
+<text x="286" y="277" class="tb">4</text>
+<line x1="36" y1="282" x2="411.3" y2="282" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="294" class="tb">Chromosome number</text>
+<text x="156" y="294" class="tb">Diploid (2n)</text>
+<text x="286" y="294" class="tb">Haploid (n)</text>
+<line x1="36" y1="299" x2="411.3" y2="299" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="311" class="tb">Genetic make-up</text>
+<text x="156" y="311" class="tb">Identical</text>
+<text x="286" y="311" class="tb">Different</text>
+<line x1="36" y1="316" x2="411.3" y2="316" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="328" class="tb">Crossing over</text>
+<text x="156" y="328" class="tb">No</text>
+<text x="286" y="328" class="tb">Yes (prophase I)</text>
+<line x1="36" y1="333" x2="411.3" y2="333" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="345" class="tb">Purpose</text>
+<text x="156" y="345" class="tb">Growth, repair</text>
+<text x="286" y="345" class="tb">Gametes</text>
+<line x1="36" y1="350" x2="411.3" y2="350" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="366" class="h2">Similarities</text>
+<text x="50" y="380" class="b">Both follow DNA replication and use spindle fibres to separate</text>
+<text x="50" y="394.5" class="b">chromosomes.</text>
+<text x="47" y="413" class="g">!  COMMON MISTAKE</text>
+<text x="47" y="427" class="b">Meiosis halves the chromosome number in division I, not division</text>
+<text x="47" y="441.5" class="b">II.</text>
+<rect x="36" y="403" width="3" height="45" fill="#000000"/>
+<line x1="36" y1="466" x2="411.3" y2="466" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="480" class="g">EXAM-STYLE SUMMARY</text>
+<text x="50" y="493" class="b">Mitosis makes two identical diploid cells for growth and repair;</text>
+<text x="50" y="507.5" class="b">meiosis makes four genetically varied haploid gametes through two</text>
+<text x="50" y="522" class="b">divisions.</text>
+<text x="36" y="574" class="f">AI-generated · your notebook is unchanged · Page 1 of 1</text>
+</svg>

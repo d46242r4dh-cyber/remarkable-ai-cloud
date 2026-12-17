@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/GRAYSCALE-DESIGN-SYSTEM.md -->
+<title>Prototype 12 · Separate answer key</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<g font-family="Helvetica, Arial, sans-serif" fill="#000000">
+<text x="36" y="34" font-size="8" fill="#595959" letter-spacing="0.6">ANSWER KEY · PRACTICE EXAM</text>
+<text x="411.3" y="34" font-size="8" fill="#595959" text-anchor="end">Page 1 of 1</text>
+<text x="36" y="62" font-size="8.5" fill="#595959" letter-spacing="0.6">ANSWER KEY · PRACTICE EXAM</text>
+<text x="36" y="81" font-size="15" font-weight="bold">Answer key: Kinematics practice exam (synthetic)</text>
+<text x="36" y="96" font-size="8" fill="#595959">Matches the practice booklet of 15 Dec 2026 · 5 questions · 20 marks</text>
+<line x1="36" y1="104" x2="411.3" y2="104" stroke="#000000" stroke-width="1"/>
+<rect x="36" y="112" width="375.3" height="36" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="1 2"/>
+<text x="46" y="126" font-size="8" font-weight="bold" letter-spacing="0.4">ANSWER KEY — KEEP SEPARATE FROM THE EXAM BOOKLET</text>
+<text x="46" y="140" font-size="9" font-style="italic">For marking after the attempt. Not shown in hint, tutor or exam modes.</text>
+<text x="36" y="168" font-size="8" font-weight="bold" fill="#595959">Q</text>
+<text x="66" y="168" font-size="8" font-weight="bold" fill="#595959">Answer and marking guide</text>
+<text x="411.3" y="168" font-size="8" font-weight="bold" fill="#595959" text-anchor="end">Marks</text>
+<line x1="36" y1="172" x2="411.3" y2="172" stroke="#000000" stroke-width="0.75"/>
+<text x="36" y="186" font-size="10.5" font-weight="bold">1–2</text>
+<text x="411.3" y="186" font-size="9.5" text-anchor="end">[2]</text>
+<text x="66" y="186" font-size="10.5">1: B (line through origin) · 2: C (displacement)</text>
+<text x="66" y="200" font-size="9.5">Accept one clear letter each. Reject two filled circles.</text>
+<line x1="36" y1="210" x2="411.3" y2="210" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="226" font-size="10.5" font-weight="bold">3a</text>
+<text x="411.3" y="226" font-size="9.5" text-anchor="end">[2]</text>
+<text x="66" y="226" font-size="10.5">a = (8.0 − 2.0) / 4.0 = 1.5 m/s²</text>
+<text x="66" y="240" font-size="9.5">1 mark: correct substitution. 1 mark: answer with unit.</text>
+<rect x="66" y="245" width="3" height="11" fill="#000000"/>
+<text x="75" y="254" font-size="8" font-weight="bold" letter-spacing="0.4">COMMON MISTAKE</text>
+<text x="162" y="254" font-size="9.5">unit written as m/s</text>
+<line x1="36" y1="266" x2="411.3" y2="266" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="282" font-size="10.5" font-weight="bold">3b</text>
+<text x="411.3" y="282" font-size="9.5" text-anchor="end">[2]</text>
+<text x="66" y="282" font-size="10.5">s = (2.0 + 8.0) / 2 × 4.0 = 20 m</text>
+<text x="66" y="296" font-size="9.5">1 mark: method (average velocity, or s = ut + ½at²).</text>
+<text x="66" y="308" font-size="9.5">1 mark: 20 m. Accept 20.0 m.</text>
+<line x1="36" y1="318" x2="411.3" y2="318" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="334" font-size="10.5" font-weight="bold">4a</text>
+<text x="411.3" y="334" font-size="9.5" text-anchor="end">[3]</text>
+<text x="66" y="334" font-size="10.5">t = √(2 × 20 / 9.81) ≈ 2.0 s</text>
+<text x="66" y="348" font-size="9.5">1: s = ½gt². 1: rearranged. 1: answer to 2 s.f. Accept 2.02 s.</text>
+<rect x="66" y="353" width="3" height="11" fill="#000000"/>
+<text x="75" y="362" font-size="8" font-weight="bold" letter-spacing="0.4">COMMON MISTAKE</text>
+<text x="162" y="362" font-size="9.5">forgetting the ½</text>
+<line x1="36" y1="374" x2="411.3" y2="374" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="390" font-size="10.5" font-weight="bold">4b</text>
+<text x="411.3" y="390" font-size="9.5" text-anchor="end">[3]</text>
+<text x="66" y="390" font-size="10.5">v = gt ≈ 19.8 m/s (accept 20 m/s)</text>
+<text x="66" y="404" font-size="9.5">Or v² = 2gs. Allow follow-through from 4a.</text>
+<line x1="36" y1="414" x2="411.3" y2="414" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="430" font-size="10.5" font-weight="bold">5a</text>
+<text x="411.3" y="430" font-size="9.5" text-anchor="end">[1]</text>
+<text x="66" y="430" font-size="10.5">Constant velocity of 6 m/s</text>
+<text x="66" y="444" font-size="9.5">Accept “steady speed, not accelerating”.</text>
+<line x1="36" y1="454" x2="411.3" y2="454" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="470" font-size="10.5" font-weight="bold">5b</text>
+<text x="411.3" y="470" font-size="9.5" text-anchor="end">[3]</text>
+<text x="66" y="470" font-size="10.5">Area = ½ × 4 × 6 + 4 × 6 = 36 m</text>
+<text x="66" y="484" font-size="9.5">1: triangle area. 1: rectangle area. 1: total with unit.</text>
+<rect x="66" y="489" width="3" height="11" fill="#000000"/>
+<text x="75" y="498" font-size="8" font-weight="bold" letter-spacing="0.4">COMMON MISTAKE</text>
+<text x="162" y="498" font-size="9.5">using the gradient, not the area</text>
+<line x1="36" y1="510" x2="411.3" y2="510" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="532" font-size="9" font-style="italic">Total 20 marks. Short answers that do not match exactly are marked</text>
+<text x="36" y="544" font-size="9" font-style="italic">“review needed”, not wrong. ● Calculated answers were checked by the engine.</text>
+<text x="36" y="574" font-size="8" fill="#595959">AI-generated answer key · keep apart from the student booklet · Page 1 of 1</text>
+</g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/ACADEMIC-EXPERIENCE-UX10.3.md -->
+<title>G07 · Maths: rejected solution and check my work</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<text x="36" y="34" font-size="8" fill="#595959" letter-spacing="0.6">SMART MATHS · CHECK MY WORK</text>
+<text x="411.3" y="34" font-size="8" fill="#595959" text-anchor="end">Page 1 of 1</text>
+<text x="36" y="60" font-size="8.5" fill="#595959" letter-spacing="0.6">SMART MATHS · CHECK MY WORK</text>
+<text x="36" y="79" font-size="15" font-weight="bold">Checking your working</text>
+<text x="36" y="94" font-size="8.5" fill="#595959">Response to page 6 · 15 Dec 2026, 15:02</text>
+<line x1="36" y1="103" x2="411.3" y2="103" stroke="#000000" stroke-width="1"/>
+<text x="36" y="123" font-size="8" font-weight="bold" letter-spacing="0.4">YOUR WORKING (AS READ)</text>
+<text x="36" y="144" font-size="8" fill="#595959">line 1</text>
+<text x="80" y="144" font-size="9.5" font-family="Courier, 'Courier New', monospace">x/(x − 2) = 2/(x − 2) + 1</text>
+<text x="306" y="144" font-size="9">check passed</text>
+<text x="36" y="162" font-size="8" fill="#595959">line 2</text>
+<text x="80" y="162" font-size="9.5" font-family="Courier, 'Courier New', monospace">x = 2 + (x − 2)</text>
+<text x="306" y="162" font-size="9">check passed</text>
+<text x="36" y="180" font-size="8" fill="#595959">line 3</text>
+<text x="80" y="180" font-size="9.5" font-family="Courier, 'Courier New', monospace">x = 2 + x − 2 = x</text>
+<text x="306" y="180" font-size="9" font-weight="bold">problem</text>
+<text x="36" y="198" font-size="8" fill="#595959">line 4</text>
+<text x="80" y="198" font-size="9.5" font-family="Courier, 'Courier New', monospace">so every x works</text>
+<text x="306" y="198" font-size="9">not checked yet</text>
+<text x="46" y="218" font-size="8" font-weight="bold" letter-spacing="0.4">FIRST PROBLEM FOUND · LINE 4</text>
+<text x="46" y="231.8" font-size="10">Line 3 is right, but the conclusion on line 4 forgets that x = 2 is not</text>
+<text x="46" y="245.6" font-size="10">allowed: it makes the denominators 0.</text>
+<text x="46" y="261.4" font-size="10" font-style="italic">Hint: before you finish, check each value against the original equation.</text>
+<rect x="36" y="204" width="375.3" height="67.4" fill="none" stroke="#000000" stroke-width="1.25"/>
+<text x="36" y="285.82" font-size="9" fill="#595959">Lines after the first problem are not checked yet.</text>
+<text x="36" y="301.82" font-size="8" font-weight="bold" letter-spacing="0.4">RESULT OF THE EQUATION</text>
+<text x="36" y="318.82" font-size="8.5" font-style="italic">Verified by the calculation engine</text>
+<text x="48" y="348.82" font-size="12" font-weight="bold">every x except x = 2</text>
+<rect x="36" y="326.82" width="375.3" height="31" fill="none" stroke="#000000" stroke-width="1.25"/>
+<text x="46" y="379.82" font-size="8" font-weight="bold" letter-spacing="0.4">REJECTED VALUE</text>
+<text x="46" y="393.62" font-size="10">Rejected: x = 2 (makes a denominator 0). It is not a solution.</text>
+<rect x="36" y="365.82" width="375.3" height="37.8" fill="none" stroke="#595959" stroke-width="1" stroke-dasharray="6 2"/>
+<line x1="36" y1="560.4" x2="411.3" y2="560.4" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="574.4" font-size="8" fill="#595959">AI-generated · your notebook is unchanged · Page 1 of 1</text>
+</g>
+</svg>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/ADAPTIVE-LEARNING-UX.md -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC companion · Flashcards (static illustration, UX10.3)</title>
+<link rel="stylesheet" href="companion.css">
+</head>
+<body>
+<div class="banner">Static design prototype (Agent 10, UX10.3). Synthetic data. Nothing on this page works or connects to anything; controls are pictures.</div>
+<div class="shell">
+<nav class="areas" aria-label="Areas">
+<div class="product">AI Bridge</div>
+<div class="status" role="status"><b>&#9679; Ready</b><br><span class="muted">manual · checked 14:36</span></div>
+<ul>
+<li>Overview</li>
+<li>Device<span class="sub">connection, tablet</span></li>
+<li>Notebooks<span class="sub">what the AI may read</span></li>
+<li>Review<span class="sub">recognition review</span></li>
+<li>Activity<span class="sub">requests, pending responses</span></li>
+<li>Delivery<span class="sub">sent, check needed</span></li>
+<li>Security<span class="sub">locks, exam lock, backup</span></li>
+<li class="current" aria-current="page">Study<span class="sub">dashboard, cards, exams, planner</span></li>
+<li>Materials<span class="sub">saved study materials</span></li>
+<li>Privacy<span class="sub">memory, deletion</span></li>
+<li>Resources<span class="sub">memory, local model</span></li>
+<li>Help & diagnostics<span class="sub">setup, diagnostics, accessibility</span></li>
+</ul>
+</nav>
+<main>
+<div class="subnav"><span>Dashboard</span><span class="here">Flashcards</span><span>Practice exams</span><span>Planner</span></div>
+<h1>Flashcards</h1>
+<div class="meta">Saved decks · cards and answers are separate documents on the tablet</div>
+<table><tr><th>Deck</th><th>Cards</th><th>Due</th><th>Last changed</th></tr>
+<tr><td>Cell transport</td><td>24</td><td>3 likely to need review by Friday</td><td>15 Dec</td></tr>
+<tr><td>Quadratics</td><td>18</td><td>none due</td><td>12 Dec</td></tr></table>
+<h2>Corrected cards</h2>
+<div class="card"><p><b>Cell transport, card 2</b> was corrected on 15 Dec.</p><p>Before: "Diffusion needs energy." · Now: "Diffusion does not need energy from the cell."</p><p class="muted">Your earlier answer to this card is not counted against you.</p></div>
+<p><span class="ctl">Make daily review <small>· illustration</small></span><span class="ctl secondary">Export to tablet <small>· illustration</small></span></p>
+<h2>Other states</h2>
+<div class="grid2">
+<div class="card quiet"><p><span class="state quiet">Nothing here yet</span></p><p>No saved decks. Ask for flashcards with ANSWER, then save them here.</p></div>
+<div class="card quiet"><p><span class="state quiet">Locked · exam</span></p><p>Decks are kept; making new review documents waits until the exam lock ends.</p></div>
+</div>
+<footer>PC companion prototype · each page is a separate file · Flashcards</footer>
+</main>
+</div>
+</body>
+</html>

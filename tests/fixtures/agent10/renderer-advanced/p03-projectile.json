@@ -1,0 +1,225 @@
+{
+  "$comment": "Agent 10 synthetic advanced response fixture (UX10.2 D/E/F). Synthetic worked example for design review; not engine output.",
+  "synthetic": true,
+  "id": "p03-projectile",
+  "area": "physics",
+  "capability": "supported (projectile, landing at launch height)",
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-adv-p03-projectile",
+    "title": "AI · Physics · Solution · p11 · 2026-12-15 1620",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "Ball launched at 20 m/s, 30 degrees above horizontal. Range and maximum height?",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Results"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine · includes rounded or approximate values"
+      },
+      {
+        "type": "latex",
+        "latex": "t = \\frac{2u\\sin\\theta}{g} \\approx 2.04\\,\\mathrm{s}, \\quad R = u\\cos\\theta \\cdot t \\approx 35.3\\,\\mathrm{m}, \\quad H = \\frac{u^2\\sin^2\\theta}{2g} \\approx 5.10\\,\\mathrm{m}"
+      },
+      {
+        "type": "heading",
+        "text": "Trajectory"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine · includes rounded or approximate values"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "graph",
+          "title": "Figure 1 · Path of the ball (equal scale not used)",
+          "x": {
+            "label": "horizontal distance",
+            "unit": "m",
+            "min": 0,
+            "max": 40
+          },
+          "y": {
+            "label": "height",
+            "unit": "m",
+            "min": 0,
+            "max": 8
+          },
+          "series": [
+            {
+              "label": "path",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1.4713,
+                  0.8141
+                ],
+                [
+                  2.9427,
+                  1.5574
+                ],
+                [
+                  4.414,
+                  2.2299
+                ],
+                [
+                  5.8853,
+                  2.8316
+                ],
+                [
+                  7.3567,
+                  3.3625
+                ],
+                [
+                  8.828,
+                  3.8226
+                ],
+                [
+                  10.2993,
+                  4.212
+                ],
+                [
+                  11.7706,
+                  4.5305
+                ],
+                [
+                  13.242,
+                  4.7783
+                ],
+                [
+                  14.7133,
+                  4.9553
+                ],
+                [
+                  16.1846,
+                  5.0614
+                ],
+                [
+                  17.656,
+                  5.0968
+                ],
+                [
+                  19.1273,
+                  5.0614
+                ],
+                [
+                  20.5986,
+                  4.9553
+                ],
+                [
+                  22.07,
+                  4.7783
+                ],
+                [
+                  23.5413,
+                  4.5305
+                ],
+                [
+                  25.0126,
+                  4.212
+                ],
+                [
+                  26.484,
+                  3.8226
+                ],
+                [
+                  27.9553,
+                  3.3625
+                ],
+                [
+                  29.4266,
+                  2.8316
+                ],
+                [
+                  30.898,
+                  2.2299
+                ],
+                [
+                  32.3693,
+                  1.5574
+                ],
+                [
+                  33.8406,
+                  0.8141
+                ],
+                [
+                  35.3119,
+                  0
+                ]
+              ]
+            }
+          ],
+          "marks": [
+            {
+              "x": 0,
+              "y": 0,
+              "label": "launch"
+            },
+            {
+              "x": 17.65,
+              "y": 5.1,
+              "label": "peak (17.7 m, 5.10 m)"
+            },
+            {
+              "x": 35.31,
+              "y": 0,
+              "label": "lands (35.3 m)"
+            }
+          ]
+        }
+      },
+      {
+        "type": "notice",
+        "text": "Assumptions: no air resistance; lands at launch height; g = 9.81 m/s²."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": true
+    }
+  },
+  "design": {
+    "kicker": "SMART PHYSICS · SOLUTION",
+    "docTitle": "Range and height of a projectile",
+    "answerBoxes": [
+      "R ≈ 35.3 m",
+      "H ≈ 5.10 m"
+    ],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX"
+    ],
+    "notes": []
+  }
+}

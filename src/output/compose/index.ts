@@ -1,0 +1,24 @@
+// Public entry points of response composition (Agent 2).
+export type { ComposeOptions, ComposedBlock, ComposedResponse, ResponseStyle } from './compose.ts';
+export type { PaperQuestion } from './compose.ts';
+export { COMMAND_WARNING, GENERATED_KINDS, INTERIM_NOTICE, OWNER_CONFIRMED_WARNING, ownerConfirmedNotice, SOURCE_LABELS, STANDARD_HINT_HEADING, STANDARD_HINT_LABEL, chooseStyle, composeAnswerKey, finishDocument, stampTitle, composeClarification, composePracticePaper, composeResponse, composeUnreadable, renderPlainText, responseTitle } from './compose.ts';
+export type { MathRun, Script } from './pdf/mathText.ts';
+export { linearizeLatex } from './pdf/mathText.ts';
+export { MAX_PAGES, PAGE_HEIGHT, PAGE_WIDTH, pdfString, renderResponsePdf, writePdf } from './pdf/render.ts';
+export type { OverlayItem, OverlayPage, OverlayStyle } from './pdf/overlay.ts';
+export { GENERATED_STYLE, HANDWRITING_STYLE, OVERLAY_LIMITS, measureText, overlayProblems, renderOverlayPdf } from './pdf/overlay.ts';
+export type { MathLayout, MathLine, MathOp, MathSupport } from './pdf/mathLayout.ts';
+export { KNOWN_UNSUPPORTED, MAX_LINE_HEIGHT, layoutMath, mathSupport } from './pdf/mathLayout.ts';
+export type { Axis, CircuitComponent, CircuitElement, CircuitFigure, ComponentType, Figure, FigureCheck, FigureKind, Force, FreeBodyFigure, GraphFigure, MotionGraphFigure, MotionQuantity, ProcessFigure, PunnettFigure, TableFigure, VectorFigure } from './figures/spec.ts';
+export { COMPONENT_TYPES, FIGURE_KINDS, FIGURE_LIMITS, combineGametes, validateFigure } from './figures/spec.ts';
+export type { DrawItem, DrawnFigure, DrawnPart } from './figures/draw.ts';
+export { drawFigure } from './figures/draw.ts';
+export { describeFigure } from './figures/describe.ts';
+export { MAX_FIGURES_PER_SECTION, figuresFromSection, plotAsFigure } from './figures/adapter.ts';
+export type { Dimension } from './figures/units.ts';
+export { parseUnit, unitHas } from './figures/units.ts';
+export type { Evidence, EvidenceContext, EvidenceKind } from './evidence.ts';
+export { CURATED_HEADING, EVIDENCE_LABELS, evidenceContext, hasFailedCheck, sectionEvidence } from './evidence.ts';
+export { commandLine, commandSkeleton, defuseBlocks, defuseCommandText, defuseLatexRows } from './commandSafety.ts';
+export type { DocumentRef, TopicRecord } from './packs.ts';
+export { PACK_LIMITS, annotatedCopyTarget, composeFlashcards, composeLearningReport, composeStudyGuide } from './packs.ts';

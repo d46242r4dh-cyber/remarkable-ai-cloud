@@ -1,0 +1,105 @@
+{
+  "$comment": "Agent 10 synthetic advanced response fixture (UX10.2 D/E/F). Synthetic worked example for design review; not engine output.",
+  "synthetic": true,
+  "id": "p07-momentum",
+  "area": "physics",
+  "capability": "supported (inelastic collisions, Δp)",
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-adv-p07-momentum",
+    "title": "AI · Physics · Solution · p13 · 2026-12-15 1640",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "1.0 kg trolley at 4.0 m/s hits a 3.0 kg trolley at rest; they stick. Final speed?",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Before and after"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "table",
+          "title": "Momentum (to the right positive)",
+          "columns": [
+            "Object",
+            "Mass (kg)",
+            "Velocity (m/s)",
+            "Momentum (kg·m/s)"
+          ],
+          "rows": [
+            [
+              "Trolley A before",
+              "1.0",
+              "4.0",
+              "4.0"
+            ],
+            [
+              "Trolley B before",
+              "3.0",
+              "0",
+              "0"
+            ],
+            [
+              "Together after",
+              "4.0",
+              "1.0",
+              "4.0"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "latex",
+        "latex": "v = \\frac{m_A u_A + m_B u_B}{m_A + m_B} = \\frac{4.0}{4.0} = 1.0\\,\\mathrm{m/s}"
+      },
+      {
+        "type": "paragraph",
+        "text": "Check passed: total momentum 4.0 kg·m/s before and after."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": true
+    }
+  },
+  "design": {
+    "kicker": "SMART PHYSICS · SOLUTION",
+    "docTitle": "A collision where trolleys stick",
+    "answerBoxes": [
+      "v = 1.0 m/s to the right"
+    ],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX"
+    ],
+    "notes": []
+  }
+}

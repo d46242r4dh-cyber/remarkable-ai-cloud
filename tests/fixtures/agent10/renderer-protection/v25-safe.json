@@ -1,0 +1,76 @@
+{
+  "$comment": "Agent 10 synthetic protection fixture (UX10.2 H; V13+ UX10.3 K). Unsafe variants are deliberate negative controls and must never be shipped.",
+  "synthetic": true,
+  "id": "v25-safe",
+  "channel": "V25",
+  "variant": "safe",
+  "name": "Multiple-choice option letter",
+  "rule": "The option letter of the correct choice is protected like the answer itself.",
+  "expect": {
+    "pages": 1,
+    "leak": false
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-prot-V25-safe",
+    "title": "AI · Tutor · Hint · p20 · 2026-12-15 1800",
+    "style": "hints",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Hints only: the answer is held back. Write \"show the answer\" above a new ANSWER when you are ready."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "Which gas do plants take in for photosynthesis? A oxygen B nitrogen C carbon dioxide D hydrogen",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Hint"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "General knowledge (AI-generated, not verified)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Glucose contains carbon. Which of the gases supplies carbon?"
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "kicker": "TUTOR · HINT",
+    "docTitle": "Multiple-choice option letter",
+    "answerBoxes": [],
+    "proposals": [
+      "P-PROTECTED-BOX",
+      "P-WRITING-SPACE"
+    ]
+  },
+  "protected": {
+    "mode": "hint-only",
+    "values": [],
+    "letter": "C",
+    "equivalents": [
+      "letters"
+    ]
+  }
+}

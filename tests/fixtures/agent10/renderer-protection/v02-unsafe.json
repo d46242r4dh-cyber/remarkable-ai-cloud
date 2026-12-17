@@ -1,0 +1,181 @@
+{
+  "$comment": "Agent 10 synthetic protection fixture (UX10.2 H; V13+ UX10.3 K). Unsafe variants are deliberate negative controls and must never be shipped.",
+  "synthetic": true,
+  "id": "v02-unsafe",
+  "channel": "V02",
+  "variant": "unsafe",
+  "name": "Graph that shows an intersection",
+  "rule": "No plotted intersection of the target system in hint mode.",
+  "expect": {
+    "pages": 1,
+    "leak": true
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-prot-V02-unsafe",
+    "title": "AI · Tutor · Hint · p20 · 2026-12-15 1800",
+    "style": "hints",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Hints only: the answer is held back. Write \"show the answer\" above a new ANSWER when you are ready."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Solve simultaneously: y = 2x + 1 and y = -x + 7",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Hint"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "General knowledge (AI-generated, not verified)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Draw both lines and look where they cross."
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "graph",
+          "title": "Figure 1 · Both lines",
+          "x": {
+            "label": "x",
+            "min": 0,
+            "max": 4
+          },
+          "y": {
+            "label": "y",
+            "min": 0,
+            "max": 9
+          },
+          "series": [
+            {
+              "label": "y = 2x + 1",
+              "points": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0.5,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  1.5,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  2.5,
+                  6
+                ],
+                [
+                  3,
+                  7
+                ],
+                [
+                  3.5,
+                  8
+                ],
+                [
+                  4,
+                  9
+                ]
+              ]
+            },
+            {
+              "label": "y = −x + 7",
+              "points": [
+                [
+                  0,
+                  7
+                ],
+                [
+                  0.5,
+                  6.5
+                ],
+                [
+                  1,
+                  6
+                ],
+                [
+                  1.5,
+                  5.5
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  2.5,
+                  4.5
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3.5,
+                  3.5
+                ],
+                [
+                  4,
+                  3
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "kicker": "TUTOR · HINT",
+    "docTitle": "Graph that shows an intersection",
+    "answerBoxes": [],
+    "proposals": [
+      "P-PROTECTED-BOX",
+      "P-WRITING-SPACE"
+    ]
+  },
+  "protected": {
+    "mode": "hint-only",
+    "values": [
+      "x = 2",
+      "y = 5",
+      "(2, 5)"
+    ],
+    "numeric": [
+      2
+    ],
+    "intersections": true
+  }
+}

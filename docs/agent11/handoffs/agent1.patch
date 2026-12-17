@@ -1,0 +1,89 @@
+diff --git a/src/extraction/templateInk.ts b/src/extraction/templateInk.ts
+new file mode 100644
+index 0000000..daa0972
+--- /dev/null
++++ b/src/extraction/templateInk.ts
+@@ -0,0 +1,30 @@
++// Template-ink stage (integration handoff from Agent 11). Pure. Runs on each E3a page extraction BEFORE
++// recognition: E3a reads the printed rules, grids, boxes and dots of bridge templates as ink, which recognition
++// would otherwise treat as handwriting. The printed ink of the matching bridge template page is removed; student
++// ink is kept, including ink inside boxes, across rules, short strokes lying on a rule and dots near grid dots
++// (rules in src/agent11/integrationAdapters.ts: matchTemplatePage, withoutTemplateInk).
++// A page that matches no template is returned unchanged.
++import type { PageExtraction } from './pageExtraction.ts';
++import { matchTemplatePage, withoutTemplateInk } from '../agent11/integrationAdapters.ts';
++import { buildTemplate3, type TemplatePage3 } from '../agent11/templatesV3.ts';
++import { TEMPLATE2_KINDS } from '../agent11/templatesV2.ts';
++
++let defaults: readonly TemplatePage3[] | null = null;
++/** Pages of the twelve default bridge templates (deterministic, built once). */
++export function defaultTemplatePages(): readonly TemplatePage3[] {
++  defaults ??= Object.freeze(TEMPLATE2_KINDS.flatMap((kind) => buildTemplate3({ kind }).pages));
++  return defaults;
++}
++
++export interface MaskedPage {
++  readonly extraction: PageExtraction;
++  readonly template: 'none' | 'bridge-template';
++  readonly removedUnits: number;
++}
++
++export function maskTemplateInk(page: PageExtraction, candidates: readonly TemplatePage3[] = defaultTemplatePages()): MaskedPage {
++  const tpl = matchTemplatePage(page, candidates);
++  if (tpl === null) return { extraction: page, template: 'none', removedUnits: 0 };
++  const { templateUnitsRemoved, ...extraction } = withoutTemplateInk(page, tpl);
++  return { extraction: Object.freeze(extraction), template: 'bridge-template', removedUnits: templateUnitsRemoved };
++}
+diff --git a/tests/unit/templateInk.test.ts b/tests/unit/templateInk.test.ts
+new file mode 100644
+index 0000000..ffe46a0
+--- /dev/null
++++ b/tests/unit/templateInk.test.ts
+@@ -0,0 +1,47 @@
++// Template-ink stage (integration handoff from Agent 11). SYNTHETIC ONLY: a bridge template's printed ink and
++// synthetic handwriting on the same page, built with Agent 1's handwriting fixtures.
++import { describe, test } from 'node:test';
++import assert from 'node:assert/strict';
++import { extractNotebook, type PageExtraction } from '../../src/extraction/pageExtraction.ts';
++import { maskTemplateInk } from '../../src/extraction/templateInk.ts';
++import { buildTemplate3 } from '../../src/agent11/templatesV3.ts';
++import { toPdfContent, type TemplateDoc2 } from '../../src/agent11/templatesV2.ts';
++import { PageBuilder, buildHandwritingPdf } from '../fixtures/syntheticHandwriting.ts';
++import { SIZE, paragraph } from '../fixtures/syntheticLayouts.ts';
++
++const W = 447.3, H = 596.4;
++const tpl = buildTemplate3({ kind: 'cornell-notes' });
++// printed ink only (text needs fonts this synthetic page does not carry; E3a reports printed text as unsupported)
++const printed = toPdfContent({ pages: tpl.pages.map((p, index) => ({ index, prims: p.prims, regions: p.regions })) } as unknown as TemplateDoc2, 0)
++  .split('\n').filter((l) => !l.startsWith('BT')).join('\n') + '\n';
++const rules = tpl.pages[0]!.prims.filter((p) => p.t === 'line' && p.x1 > 190 && p.y1 === p.y2 && p.y1 > 80) as { x1: number; y1: number; x2: number }[];
++
++function page(withTemplate: boolean) {
++  const b = new PageBuilder(W, H);
++  paragraph(b, 210, rules[2]!.y1 - 2, ['lot oz ice']);                                    // words sitting on a rule
++  const r = b.region('math');
++  b.free([[260, rules[4]!.y1 - 10], [262, rules[4]!.y1 + 10]], 1.4, 'base', r);           // a stroke crossing a rule
++  b.free([[300, rules[6]!.y1], [330, rules[6]!.y1]], 1.2, 'fraction-bar', r);            // a fraction bar lying ON a rule
++  b.text('7', 310, rules[6]!.y1 - 4, SIZE, r);
++  const { pdf, truth } = buildHandwritingPdf([{ builder: b, ...(withTemplate ? { extraContent: printed } : {}) }], { scale: 0, orphanPage: false });
++  const pages: PageExtraction[] = [];
++  extractNotebook(pdf, (p) => pages.push(p));
++  return { page: pages[0]!, strokes: truth[0]!.strokes.length };
++}
++
++describe('template-ink stage', () => {
++  test('printed template ink is removed; every handwriting unit is kept (on, across and along the rules)', () => {
++    const { page: p, strokes } = page(true);
++    assert.ok(p.units.length > strokes, 'the finding: template ink is extracted as units');
++    const m = maskTemplateInk(p);
++    assert.equal(m.template, 'bridge-template');
++    assert.equal(m.extraction.units.length, strokes);
++    assert.equal(m.removedUnits, p.units.length - strokes);
++  });
++  test('the same handwriting without a template is returned unchanged', () => {
++    const { page: p, strokes } = page(false);
++    const m = maskTemplateInk(p);
++    assert.deepEqual([m.template, m.removedUnits, m.extraction.units.length], ['none', 0, strokes]);
++    assert.equal(m.extraction, p);
++  });
++});

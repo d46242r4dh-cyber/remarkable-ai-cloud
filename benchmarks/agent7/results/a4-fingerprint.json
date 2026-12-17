@@ -1,0 +1,28 @@
+{
+ "generatedAt": "2026-12-15T04:51:30.724Z",
+ "node": "v22.23.5",
+ "equalitySamples": 2005,
+ "mismatches": 0,
+ "rows": [
+  {
+   "kb": 20,
+   "current": 0.656,
+   "fused": 0.057
+  },
+  {
+   "kb": 80,
+   "current": 2.409,
+   "fused": 0.229
+  },
+  {
+   "kb": 300,
+   "current": 8.733,
+   "fused": 0.826
+  },
+  {
+   "kb": 720,
+   "current": 21.006,
+   "fused": 2.118
+  }
+ ]
+}

@@ -1,0 +1,1206 @@
+{
+ "generatedAt": "2026-12-15T04:15:00.174Z",
+ "env": {
+  "node": "v22.23.5",
+  "platform": "linux",
+  "osType": "Linux",
+  "osRelease": "redacted (S6-K05)",
+  "arch": "x64",
+  "cpu": "redacted (S6-K05)",
+  "logicalCpus": 4,
+  "totalMemMB": 16087,
+  "childHeapLimitMB": 512,
+  "quick": false,
+  "note": "Cloud container measurement. NOT a Windows laptop measurement."
+ },
+ "heads": {
+  "a1": "eb15e337f3b05fc55dba6425a1b6a3017b15ef90",
+  "a2": "6f586fcc1807c0c7488ebe9f4ceb4b08a307f5c7",
+  "a3": "b8cbdf68d2796cd7f3f6ef9a4e718d2e386fe103",
+  "a4": "06c240d7385c02b9b1b4fe73e6d31b5fb065f8bb"
+ },
+ "rows": [
+  {
+   "id": "c-noop",
+   "title": "Control: garbage-only workload (must PASS)",
+   "covers": "method validation",
+   "control": "pass",
+   "eventsPlanned": 1000,
+   "eventsDone": 1000,
+   "warmupEvents": 50,
+   "memoryMB": {
+    "beforeSetup": 15.527,
+    "afterSetup": 15.527,
+    "initial": 15.537,
+    "peakUnsettled": 16.724,
+    "final": 15.747,
+    "gcHeadroom": 0.978,
+    "retained": 0.209,
+    "storeDelta": 0,
+    "retainedExclStore": 0.209
+   },
+   "slopeMBper1000": 0.122,
+   "slopeExclStoreMBper1000": 0.122,
+   "projectedRetainedPer1000": 0.209,
+   "latencyMs": {
+    "firstDecileMedian": 0.024,
+    "lastDecileMedian": 0.025
+   },
+   "storeGrowthBytesPerEvent": 0,
+   "state": {
+    "start": null,
+    "end": null
+   },
+   "handles": {
+    "start": {},
+    "end": {},
+    "delta": 0
+   },
+   "checkpoints": [
+    {
+     "events": 100,
+     "settledMB": 15.693,
+     "storeMB": 0,
+     "exclStoreMB": 15.693,
+     "ms": 9.3
+    },
+    {
+     "events": 200,
+     "settledMB": 15.729,
+     "storeMB": 0,
+     "exclStoreMB": 15.729,
+     "ms": 17.8
+    },
+    {
+     "events": 300,
+     "settledMB": 15.73,
+     "storeMB": 0,
+     "exclStoreMB": 15.73,
+     "ms": 26
+    },
+    {
+     "events": 400,
+     "settledMB": 15.732,
+     "storeMB": 0,
+     "exclStoreMB": 15.732,
+     "ms": 34.4
+    },
+    {
+     "events": 500,
+     "settledMB": 15.74,
+     "storeMB": 0,
+     "exclStoreMB": 15.74,
+     "ms": 42.9
+    },
+    {
+     "events": 600,
+     "settledMB": 15.742,
+     "storeMB": 0,
+     "exclStoreMB": 15.742,
+     "ms": 51.6
+    },
+    {
+     "events": 700,
+     "settledMB": 15.743,
+     "storeMB": 0,
+     "exclStoreMB": 15.743,
+     "ms": 60.9
+    },
+    {
+     "events": 800,
+     "settledMB": 15.744,
+     "storeMB": 0,
+     "exclStoreMB": 15.744,
+     "ms": 70.2
+    },
+    {
+     "events": 900,
+     "settledMB": 15.745,
+     "storeMB": 0,
+     "exclStoreMB": 15.745,
+     "ms": 79.4
+    },
+    {
+     "events": 1000,
+     "settledMB": 15.747,
+     "storeMB": 0,
+     "exclStoreMB": 15.747,
+     "ms": 88.7
+    }
+   ],
+   "rssPeakMB": 72.95,
+   "heapLimitMB": 560,
+   "gcExposed": true,
+   "wallMs": 95,
+   "verdict": "pass"
+  },
+  {
+   "id": "c-leak-16k",
+   "title": "Control: deliberately retains 16 KB per event (must FAIL)",
+   "covers": "method validation",
+   "control": "fail",
+   "eventsPlanned": 1000,
+   "eventsDone": 1000,
+   "warmupEvents": 50,
+   "memoryMB": {
+    "beforeSetup": 15.526,
+    "afterSetup": 15.528,
+    "initial": 16.327,
+    "peakUnsettled": 32.417,
+    "final": 32.346,
+    "gcHeadroom": 0.071,
+    "retained": 16.02,
+    "storeDelta": 0,
+    "retainedExclStore": 16.02
+   },
+   "slopeMBper1000": 15.932,
+   "slopeExclStoreMBper1000": 15.932,
+   "projectedRetainedPer1000": 16.02,
+   "latencyMs": {
+    "firstDecileMedian": 0.003,
+    "lastDecileMedian": 0.01
+   },
+   "storeGrowthBytesPerEvent": 0,
+   "state": {
+    "start": {
+     "retainedArrays": 50
+    },
+    "end": {
+     "retainedArrays": 1050
+    }
+   },
+   "handles": {
+    "start": {},
+    "end": {},
+    "delta": 0
+   },
+   "checkpoints": [
+    {
+     "events": 100,
+     "settledMB": 18.064,
+     "storeMB": 0,
+     "exclStoreMB": 18.064,
+     "ms": 7
+    },
+    {
+     "events": 200,
+     "settledMB": 19.681,
+     "storeMB": 0,
+     "exclStoreMB": 19.681,
+     "ms": 14.2
+    },
+    {
+     "events": 300,
+     "settledMB": 21.262,
+     "storeMB": 0,
+     "exclStoreMB": 21.262,
+     "ms": 21.2
+    },
+    {
+     "events": 400,
+     "settledMB": 22.846,
+     "storeMB": 0,
+     "exclStoreMB": 22.846,
+     "ms": 28.5
+    },
+    {
+     "events": 500,
+     "settledMB": 24.434,
+     "storeMB": 0,
+     "exclStoreMB": 24.434,
+     "ms": 35.9
+    },
+    {
+     "events": 600,
+     "settledMB": 26.018,
+     "storeMB": 0,
+     "exclStoreMB": 26.018,
+     "ms": 44
+    },
+    {
+     "events": 700,
+     "settledMB": 27.599,
+     "storeMB": 0,
+     "exclStoreMB": 27.599,
+     "ms": 54.3
+    },
+    {
+     "events": 800,
+     "settledMB": 29.184,
+     "storeMB": 0,
+     "exclStoreMB": 29.184,
+     "ms": 64.4
+    },
+    {
+     "events": 900,
+     "settledMB": 30.765,
+     "storeMB": 0,
+     "exclStoreMB": 30.765,
+     "ms": 72.4
+    },
+    {
+     "events": 1000,
+     "settledMB": 32.346,
+     "storeMB": 0,
+     "exclStoreMB": 32.346,
+     "ms": 80.3
+    }
+   ],
+   "rssPeakMB": 85.41,
+   "heapLimitMB": 560,
+   "gcExposed": true,
+   "wallMs": 87,
+   "verdict": "fail"
+  },
+  {
+   "id": "s-a1-change-detection",
+   "title": "A1 diffPages: 2 typical pages, page 1 replaced every event (document processing)",
+   "covers": "repeated document processing",
+   "control": null,
+   "eventsPlanned": 1000,
+   "eventsDone": 1000,
+   "warmupEvents": 50,
+   "memoryMB": {
+    "beforeSetup": 15.527,
+    "afterSetup": 33.417,
+    "initial": 29.421,
+    "peakUnsettled": 89.634,
+    "final": 29.586,
+    "gcHeadroom": 60.048,
+    "retained": 0.165,
+    "storeDelta": 0,
+    "retainedExclStore": 0.165
+   },
+   "slopeMBper1000": 0.09,
+   "slopeExclStoreMBper1000": 0.09,
+   "projectedRetainedPer1000": 0.165,
+   "latencyMs": {
+    "firstDecileMedian": 28.956,
+    "lastDecileMedian": 28.221
+   },
+   "storeGrowthBytesPerEvent": 0,
+   "state": {
+    "start": null,
+    "end": null
+   },
+   "handles": {
+    "start": {},
+    "end": {},
+    "delta": 0
+   },
+   "checkpoints": [
+    {
+     "events": 100,
+     "settledMB": 29.553,
+     "storeMB": 0,
+     "exclStoreMB": 29.553,
+     "ms": 3078.4
+    },
+    {
+     "events": 200,
+     "settledMB": 29.575,
+     "storeMB": 0,
+     "exclStoreMB": 29.575,
+     "ms": 6317.2
+    },
+    {
+     "events": 300,
+     "settledMB": 29.577,
+     "storeMB": 0,
+     "exclStoreMB": 29.577,
+     "ms": 9415
+    },
+    {
+     "events": 400,
+     "settledMB": 29.578,
+     "storeMB": 0,
+     "exclStoreMB": 29.578,
+     "ms": 12573
+    },
+    {
+     "events": 500,
+     "settledMB": 29.579,
+     "storeMB": 0,
+     "exclStoreMB": 29.579,
+     "ms": 15706.6
+    },
+    {
+     "events": 600,
+     "settledMB": 29.581,
+     "storeMB": 0,
+     "exclStoreMB": 29.581,
+     "ms": 18912.5
+    },
+    {
+     "events": 700,
+     "settledMB": 29.582,
+     "storeMB": 0,
+     "exclStoreMB": 29.582,
+     "ms": 22112.3
+    },
+    {
+     "events": 800,
+     "settledMB": 29.583,
+     "storeMB": 0,
+     "exclStoreMB": 29.583,
+     "ms": 25425.7
+    },
+    {
+     "events": 900,
+     "settledMB": 29.584,
+     "storeMB": 0,
+     "exclStoreMB": 29.584,
+     "ms": 28778.7
+    },
+    {
+     "events": 1000,
+     "settledMB": 29.586,
+     "storeMB": 0,
+     "exclStoreMB": 29.586,
+     "ms": 31888.9
+    }
+   ],
+   "rssPeakMB": 169.31,
+   "heapLimitMB": 560,
+   "gcExposed": true,
+   "wallMs": 31920,
+   "verdict": "pass"
+  },
+  {
+   "id": "s-a2-recognition-fixtures",
+   "title": "A2 segmentLines + rasterize (scale 0.5) on rotating typical pages (recognition preprocessing)",
+   "covers": "recognition fixtures",
+   "control": null,
+   "eventsPlanned": 1000,
+   "eventsDone": 1000,
+   "warmupEvents": 50,
+   "memoryMB": {
+    "beforeSetup": 15.527,
+    "afterSetup": 30.074,
+    "initial": 30.141,
+    "peakUnsettled": 68.895,
+    "final": 30.37,
+    "gcHeadroom": 38.526,
+    "retained": 0.229,
+    "storeDelta": 0,
+    "retainedExclStore": 0.229
+   },
+   "slopeMBper1000": 0.12,
+   "slopeExclStoreMBper1000": 0.12,
+   "projectedRetainedPer1000": 0.229,
+   "latencyMs": {
+    "firstDecileMedian": 3.548,
+    "lastDecileMedian": 3.836
+   },
+   "storeGrowthBytesPerEvent": 0,
+   "state": {
+    "start": null,
+    "end": null
+   },
+   "handles": {
+    "start": {},
+    "end": {},
+    "delta": 0
+   },
+   "checkpoints": [
+    {
+     "events": 100,
+     "settledMB": 30.332,
+     "storeMB": 0,
+     "exclStoreMB": 30.332,
+     "ms": 403.7
+    },
+    {
+     "events": 200,
+     "settledMB": 30.358,
+     "storeMB": 0,
+     "exclStoreMB": 30.358,
+     "ms": 850.4
+    },
+    {
+     "events": 300,
+     "settledMB": 30.36,
+     "storeMB": 0,
+     "exclStoreMB": 30.36,
+     "ms": 1261.5
+    },
+    {
+     "events": 400,
+     "settledMB": 30.362,
+     "storeMB": 0,
+     "exclStoreMB": 30.362,
+     "ms": 1699.4
+    },
+    {
+     "events": 500,
+     "settledMB": 30.363,
+     "storeMB": 0,
+     "exclStoreMB": 30.363,
+     "ms": 2144.5
+    },
+    {
+     "events": 600,
+     "settledMB": 30.364,
+     "storeMB": 0,
+     "exclStoreMB": 30.364,
+     "ms": 2581
+    },
+    {
+     "events": 700,
+     "settledMB": 30.366,
+     "storeMB": 0,
+     "exclStoreMB": 30.366,
+     "ms": 3086.8
+    },
+    {
+     "events": 800,
+     "settledMB": 30.367,
+     "storeMB": 0,
+     "exclStoreMB": 30.367,
+     "ms": 3522.3
+    },
+    {
+     "events": 900,
+     "settledMB": 30.368,
+     "storeMB": 0,
+     "exclStoreMB": 30.368,
+     "ms": 3953.5
+    },
+    {
+     "events": 1000,
+     "settledMB": 30.369,
+     "storeMB": 0,
+     "exclStoreMB": 30.369,
+     "ms": 4393.6
+    }
+   ],
+   "rssPeakMB": 142.3,
+   "heapLimitMB": 560,
+   "gcExposed": true,
+   "wallMs": 4420,
+   "verdict": "pass"
+  },
+  {
+   "id": "s-a2-answer-pipeline",
+   "title": "A2 activation → recognition → answer flow → PDF → delivery, one new command per event",
+   "covers": "activation, PDF generation, response records, ledger",
+   "control": null,
+   "eventsPlanned": 1000,
+   "eventsDone": 1000,
+   "warmupEvents": 50,
+   "memoryMB": {
+    "beforeSetup": 15.527,
+    "afterSetup": 17.482,
+    "initial": 18.379,
+    "peakUnsettled": 36.085,
+    "final": 19.539,
+    "gcHeadroom": 16.546,
+    "retained": 1.16,
+    "storeDelta": 0.152,
+    "retainedExclStore": 1.008
+   },
+   "slopeMBper1000": 1.059,
+   "slopeExclStoreMBper1000": 0.908,
+   "projectedRetainedPer1000": 1.008,
+   "latencyMs": {
+    "firstDecileMedian": 1.103,
+    "lastDecileMedian": 3.853
+   },
+   "storeGrowthBytesPerEvent": 159,
+   "state": {
+    "start": {
+     "storeKeys": 104,
+     "keys.lock": 1,
+     "keys.activation": 3,
+     "keys.ledger": 100
+    },
+    "end": {
+     "storeKeys": 2104,
+     "keys.lock": 1,
+     "keys.activation": 3,
+     "keys.ledger": 2100
+    }
+   },
+   "handles": {
+    "start": {},
+    "end": {},
+    "delta": 0
+   },
+   "checkpoints": [
+    {
+     "events": 100,
+     "settledMB": 18.726,
+     "storeMB": 0.023,
+     "exclStoreMB": 18.703,
+     "ms": 138.2
+    },
+    {
+     "events": 200,
+     "settledMB": 18.83,
+     "storeMB": 0.038,
+     "exclStoreMB": 18.792,
+     "ms": 287.9
+    },
+    {
+     "events": 300,
+     "settledMB": 18.956,
+     "storeMB": 0.053,
+     "exclStoreMB": 18.902,
+     "ms": 471.3
+    },
+    {
+     "events": 400,
+     "settledMB": 19.031,
+     "storeMB": 0.069,
+     "exclStoreMB": 18.962,
+     "ms": 714.5
+    },
+    {
+     "events": 500,
+     "settledMB": 19.108,
+     "storeMB": 0.084,
+     "exclStoreMB": 19.024,
+     "ms": 978.3
+    },
+    {
+     "events": 600,
+     "settledMB": 19.185,
+     "storeMB": 0.099,
+     "exclStoreMB": 19.086,
+     "ms": 1262.8
+    },
+    {
+     "events": 700,
+     "settledMB": 19.32,
+     "storeMB": 0.114,
+     "exclStoreMB": 19.206,
+     "ms": 1587.2
+    },
+    {
+     "events": 800,
+     "settledMB": 19.422,
+     "storeMB": 0.129,
+     "exclStoreMB": 19.293,
+     "ms": 1950.4
+    },
+    {
+     "events": 900,
+     "settledMB": 19.486,
+     "storeMB": 0.144,
+     "exclStoreMB": 19.342,
+     "ms": 2331.6
+    },
+    {
+     "events": 1000,
+     "settledMB": 19.569,
+     "storeMB": 0.16,
+     "exclStoreMB": 19.41,
+     "ms": 2759
+    }
+   ],
+   "rssPeakMB": 122.47,
+   "heapLimitMB": 560,
+   "gcExposed": true,
+   "wallMs": 2768,
+   "verdict": "pass"
+  },
+  {
+   "id": "s-a2-pdf",
+   "title": "A2 renderResponsePdf, 50-paragraph response",
+   "covers": "PDF generation",
+   "control": null,
+   "eventsPlanned": 1000,
+   "eventsDone": 1000,
+   "warmupEvents": 50,
+   "memoryMB": {
+    "beforeSetup": 15.527,
+    "afterSetup": 16.753,
+    "initial": 16.938,
+    "peakUnsettled": 38.889,
+    "final": 17.221,
+    "gcHeadroom": 21.668,
+    "retained": 0.283,
+    "storeDelta": 0,
+    "retainedExclStore": 0.283
+   },
+   "slopeMBper1000": 0.183,
+   "slopeExclStoreMBper1000": 0.183,
+   "projectedRetainedPer1000": 0.283,
+   "latencyMs": {
+    "firstDecileMedian": 2.105,
+    "lastDecileMedian": 1.897
+   },
+   "storeGrowthBytesPerEvent": 0,
+   "state": {
+    "start": null,
+    "end": null
+   },
+   "handles": {
+    "start": {},
+    "end": {},
+    "delta": 0
+   },
+   "checkpoints": [
+    {
+     "events": 100,
+     "settledMB": 17.12,
+     "storeMB": 0,
+     "exclStoreMB": 17.12,
+     "ms": 247.3
+    },
+    {
+     "events": 200,
+     "settledMB": 17.15,
+     "storeMB": 0,
+     "exclStoreMB": 17.15,
+     "ms": 488.2
+    },
+    {
+     "events": 300,
+     "settledMB": 17.155,
+     "storeMB": 0,
+     "exclStoreMB": 17.155,
+     "ms": 736.8
+    },
+    {
+     "events": 400,
+     "settledMB": 17.191,
+     "storeMB": 0,
+     "exclStoreMB": 17.191,
+     "ms": 969.2
+    },
+    {
+     "events": 500,
+     "settledMB": 17.192,
+     "storeMB": 0,
+     "exclStoreMB": 17.192,
+     "ms": 1193.9
+    },
+    {
+     "events": 600,
+     "settledMB": 17.192,
+     "storeMB": 0,
+     "exclStoreMB": 17.192,
+     "ms": 1431.4
+    },
+    {
+     "events": 700,
+     "settledMB": 17.194,
+     "storeMB": 0,
+     "exclStoreMB": 17.194,
+     "ms": 1658.6
+    },
+    {
+     "events": 800,
+     "settledMB": 17.218,
+     "storeMB": 0,
+     "exclStoreMB": 17.218,
+     "ms": 1913.3
+    },
+    {
+     "events": 900,
+     "settledMB": 17.199,
+     "storeMB": 0,
+     "exclStoreMB": 17.199,
+     "ms": 2143.9
+    },
+    {
+     "events": 1000,
+     "settledMB": 17.221,
+     "storeMB": 0,
+     "exclStoreMB": 17.221,
+     "ms": 2366.4
+    }
+   ],
+   "rssPeakMB": 114.97,
+   "heapLimitMB": 560,
+   "gcExposed": true,
+   "wallMs": 2373,
+   "verdict": "pass"
+  },
+  {
+   "id": "s-a3-scientific",
+   "title": "A3 solvers: linear, quadratic, multi-line, physics, biology in rotation",
+   "covers": "scientific calculations",
+   "control": null,
+   "eventsPlanned": 1000,
+   "eventsDone": 1000,
+   "warmupEvents": 50,
+   "memoryMB": {
+    "beforeSetup": 15.527,
+    "afterSetup": 19.231,
+    "initial": 20.949,
+    "peakUnsettled": 25.725,
+    "final": 21.497,
+    "gcHeadroom": 4.228,
+    "retained": 0.549,
+    "storeDelta": 0,
+    "retainedExclStore": 0.549
+   },
+   "slopeMBper1000": 0.387,
+   "slopeExclStoreMBper1000": 0.387,
+   "projectedRetainedPer1000": 0.549,
+   "latencyMs": {
+    "firstDecileMedian": 0.31,
+    "lastDecileMedian": 0.254
+   },
+   "storeGrowthBytesPerEvent": 0,
+   "state": {
+    "start": null,
+    "end": null
+   },
+   "handles": {
+    "start": {},
+    "end": {},
+    "delta": 0
+   },
+   "checkpoints": [
+    {
+     "events": 100,
+     "settledMB": 21.272,
+     "storeMB": 0,
+     "exclStoreMB": 21.272,
+     "ms": 54.7
+    },
+    {
+     "events": 200,
+     "settledMB": 21.319,
+     "storeMB": 0,
+     "exclStoreMB": 21.319,
+     "ms": 103.5
+    },
+    {
+     "events": 300,
+     "settledMB": 21.346,
+     "storeMB": 0,
+     "exclStoreMB": 21.346,
+     "ms": 158.9
+    },
+    {
+     "events": 400,
+     "settledMB": 21.367,
+     "storeMB": 0,
+     "exclStoreMB": 21.367,
+     "ms": 208.6
+    },
+    {
+     "events": 500,
+     "settledMB": 21.406,
+     "storeMB": 0,
+     "exclStoreMB": 21.406,
+     "ms": 266.7
+    },
+    {
+     "events": 600,
+     "settledMB": 21.43,
+     "storeMB": 0,
+     "exclStoreMB": 21.43,
+     "ms": 317.3
+    },
+    {
+     "events": 700,
+     "settledMB": 21.42,
+     "storeMB": 0,
+     "exclStoreMB": 21.42,
+     "ms": 368
+    },
+    {
+     "events": 800,
+     "settledMB": 21.447,
+     "storeMB": 0,
+     "exclStoreMB": 21.447,
+     "ms": 420.9
+    },
+    {
+     "events": 900,
+     "settledMB": 21.521,
+     "storeMB": 0,
+     "exclStoreMB": 21.521,
+     "ms": 469.6
+    },
+    {
+     "events": 1000,
+     "settledMB": 21.482,
+     "storeMB": 0,
+     "exclStoreMB": 21.482,
+     "ms": 520.5
+    }
+   ],
+   "rssPeakMB": 98.21,
+   "heapLimitMB": 560,
+   "gcExposed": true,
+   "wallMs": 530,
+   "verdict": "pass"
+  },
+  {
+   "id": "s-a4-learning-memory",
+   "title": "A4 learning memory: scope prefilled to 1,900 events, then record() per event (crosses the 2,000 cap); review() every 50",
+   "covers": "learning-memory operations, retention cap",
+   "control": null,
+   "eventsPlanned": 1000,
+   "eventsDone": 1000,
+   "warmupEvents": 50,
+   "memoryMB": {
+    "beforeSetup": 15.527,
+    "afterSetup": 17.466,
+    "initial": 17.493,
+    "peakUnsettled": 51.023,
+    "final": 17.763,
+    "gcHeadroom": 33.26,
+    "retained": 0.269,
+    "storeDelta": 0.008,
+    "retainedExclStore": 0.261
+   },
+   "slopeMBper1000": 0.16,
+   "slopeExclStoreMBper1000": 0.157,
+   "projectedRetainedPer1000": 0.261,
+   "latencyMs": {
+    "firstDecileMedian": 3.644,
+    "lastDecileMedian": 3.936
+   },
+   "storeGrowthBytesPerEvent": 7.9,
+   "state": {
+    "start": {
+     "events": 1950,
+     "storeKeys": 2,
+     "keys.learning-memory": 2
+    },
+    "end": {
+     "events": 2000,
+     "storeKeys": 2,
+     "keys.learning-memory": 2
+    }
+   },
+   "handles": {
+    "start": {},
+    "end": {},
+    "delta": 0
+   },
+   "checkpoints": [
+    {
+     "events": 100,
+     "settledMB": 17.683,
+     "storeMB": 0.302,
+     "exclStoreMB": 17.381,
+     "ms": 410.8
+    },
+    {
+     "events": 200,
+     "settledMB": 17.742,
+     "storeMB": 0.302,
+     "exclStoreMB": 17.44,
+     "ms": 870.8
+    },
+    {
+     "events": 300,
+     "settledMB": 17.744,
+     "storeMB": 0.302,
+     "exclStoreMB": 17.442,
+     "ms": 1270.2
+    },
+    {
+     "events": 400,
+     "settledMB": 17.746,
+     "storeMB": 0.302,
+     "exclStoreMB": 17.444,
+     "ms": 1705.4
+    },
+    {
+     "events": 500,
+     "settledMB": 17.756,
+     "storeMB": 0.302,
+     "exclStoreMB": 17.454,
+     "ms": 2110.7
+    },
+    {
+     "events": 600,
+     "settledMB": 17.757,
+     "storeMB": 0.302,
+     "exclStoreMB": 17.456,
+     "ms": 2579.5
+    },
+    {
+     "events": 700,
+     "settledMB": 17.759,
+     "storeMB": 0.302,
+     "exclStoreMB": 17.457,
+     "ms": 3009.2
+    },
+    {
+     "events": 800,
+     "settledMB": 17.76,
+     "storeMB": 0.302,
+     "exclStoreMB": 17.458,
+     "ms": 3454.9
+    },
+    {
+     "events": 900,
+     "settledMB": 17.761,
+     "storeMB": 0.302,
+     "exclStoreMB": 17.46,
+     "ms": 4011.6
+    },
+    {
+     "events": 1000,
+     "settledMB": 17.763,
+     "storeMB": 0.302,
+     "exclStoreMB": 17.461,
+     "ms": 4481.8
+    }
+   ],
+   "rssPeakMB": 138.33,
+   "heapLimitMB": 560,
+   "gcExposed": true,
+   "wallMs": 4497,
+   "verdict": "pass"
+  },
+  {
+   "id": "s-a4-flashcards",
+   "title": "A4 deck of 300: add one card, review one due card, remove the oldest; save+load every 25 events",
+   "covers": "flashcard operations, token cache",
+   "control": null,
+   "eventsPlanned": 1000,
+   "eventsDone": 1000,
+   "warmupEvents": 50,
+   "memoryMB": {
+    "beforeSetup": 15.527,
+    "afterSetup": 17.518,
+    "initial": 17.675,
+    "peakUnsettled": 34.358,
+    "final": 17.998,
+    "gcHeadroom": 16.36,
+    "retained": 0.323,
+    "storeDelta": 0.009,
+    "retainedExclStore": 0.314
+   },
+   "slopeMBper1000": 0.222,
+   "slopeExclStoreMBper1000": 0.214,
+   "projectedRetainedPer1000": 0.314,
+   "latencyMs": {
+    "firstDecileMedian": 0.191,
+    "lastDecileMedian": 0.153
+   },
+   "storeGrowthBytesPerEvent": 9,
+   "state": {
+    "start": {
+     "deckSize": 300,
+     "storeKeys": 1,
+     "keys.study": 1
+    },
+    "end": {
+     "deckSize": 300,
+     "storeKeys": 1,
+     "keys.study": 1
+    }
+   },
+   "handles": {
+    "start": {},
+    "end": {},
+    "delta": 0
+   },
+   "checkpoints": [
+    {
+     "events": 100,
+     "settledMB": 17.871,
+     "storeMB": 0.098,
+     "exclStoreMB": 17.773,
+     "ms": 60.4
+    },
+    {
+     "events": 200,
+     "settledMB": 17.925,
+     "storeMB": 0.1,
+     "exclStoreMB": 17.825,
+     "ms": 111.6
+    },
+    {
+     "events": 300,
+     "settledMB": 17.942,
+     "storeMB": 0.101,
+     "exclStoreMB": 17.841,
+     "ms": 156.2
+    },
+    {
+     "events": 400,
+     "settledMB": 17.946,
+     "storeMB": 0.102,
+     "exclStoreMB": 17.844,
+     "ms": 206.1
+    },
+    {
+     "events": 500,
+     "settledMB": 17.951,
+     "storeMB": 0.102,
+     "exclStoreMB": 17.849,
+     "ms": 256.5
+    },
+    {
+     "events": 600,
+     "settledMB": 17.979,
+     "storeMB": 0.103,
+     "exclStoreMB": 17.876,
+     "ms": 300.1
+    },
+    {
+     "events": 700,
+     "settledMB": 17.989,
+     "storeMB": 0.103,
+     "exclStoreMB": 17.886,
+     "ms": 339.7
+    },
+    {
+     "events": 800,
+     "settledMB": 17.992,
+     "storeMB": 0.104,
+     "exclStoreMB": 17.888,
+     "ms": 381.3
+    },
+    {
+     "events": 900,
+     "settledMB": 17.996,
+     "storeMB": 0.104,
+     "exclStoreMB": 17.892,
+     "ms": 429.7
+    },
+    {
+     "events": 1000,
+     "settledMB": 17.998,
+     "storeMB": 0.104,
+     "exclStoreMB": 17.893,
+     "ms": 475.9
+    }
+   ],
+   "rssPeakMB": 110,
+   "heapLimitMB": 560,
+   "gcExposed": true,
+   "wallMs": 485,
+   "verdict": "pass"
+  },
+  {
+   "id": "s-a4-sessions",
+   "title": "A4 tutoring sessions (memory on): start → hint → attempt → end; every 5th left open; clock +1 h per event",
+   "covers": "session accumulation, expiry",
+   "control": null,
+   "eventsPlanned": 1000,
+   "eventsDone": 1000,
+   "warmupEvents": 50,
+   "memoryMB": {
+    "beforeSetup": 15.527,
+    "afterSetup": 17.075,
+    "initial": 17.23,
+    "peakUnsettled": 19.48,
+    "final": 17.489,
+    "gcHeadroom": 1.991,
+    "retained": 0.259,
+    "storeDelta": 0.007,
+    "retainedExclStore": 0.252
+   },
+   "slopeMBper1000": 0.144,
+   "slopeExclStoreMBper1000": 0.141,
+   "projectedRetainedPer1000": 0.252,
+   "latencyMs": {
+    "firstDecileMedian": 0.061,
+    "lastDecileMedian": 0.027
+   },
+   "storeGrowthBytesPerEvent": 7.1,
+   "state": {
+    "start": {
+     "refused": 0,
+     "leftOpen": 10,
+     "persistedSessions": 10,
+     "storeKeys": 11,
+     "keys.learning-memory": 11
+    },
+    "end": {
+     "refused": 954,
+     "leftOpen": 20,
+     "persistedSessions": 20,
+     "storeKeys": 21,
+     "keys.learning-memory": 21
+    }
+   },
+   "handles": {
+    "start": {},
+    "end": {},
+    "delta": 0
+   },
+   "checkpoints": [
+    {
+     "events": 100,
+     "settledMB": 17.435,
+     "storeMB": 0.014,
+     "exclStoreMB": 17.422,
+     "ms": 21.4
+    },
+    {
+     "events": 200,
+     "settledMB": 17.458,
+     "storeMB": 0.014,
+     "exclStoreMB": 17.444,
+     "ms": 34.1
+    },
+    {
+     "events": 300,
+     "settledMB": 17.463,
+     "storeMB": 0.014,
+     "exclStoreMB": 17.449,
+     "ms": 46
+    },
+    {
+     "events": 400,
+     "settledMB": 17.464,
+     "storeMB": 0.014,
+     "exclStoreMB": 17.451,
+     "ms": 55.8
+    },
+    {
+     "events": 500,
+     "settledMB": 17.466,
+     "storeMB": 0.014,
+     "exclStoreMB": 17.452,
+     "ms": 65.2
+    },
+    {
+     "events": 600,
+     "settledMB": 17.467,
+     "storeMB": 0.014,
+     "exclStoreMB": 17.454,
+     "ms": 76.1
+    },
+    {
+     "events": 700,
+     "settledMB": 17.468,
+     "storeMB": 0.014,
+     "exclStoreMB": 17.455,
+     "ms": 88.1
+    },
+    {
+     "events": 800,
+     "settledMB": 17.479,
+     "storeMB": 0.014,
+     "exclStoreMB": 17.466,
+     "ms": 98
+    },
+    {
+     "events": 900,
+     "settledMB": 17.488,
+     "storeMB": 0.014,
+     "exclStoreMB": 17.474,
+     "ms": 109
+    },
+    {
+     "events": 1000,
+     "settledMB": 17.489,
+     "storeMB": 0.014,
+     "exclStoreMB": 17.476,
+     "ms": 119.6
+    }
+   ],
+   "rssPeakMB": 92.22,
+   "heapLimitMB": 560,
+   "gcExposed": true,
+   "wallMs": 128,
+   "verdict": "pass"
+  }
+ ]
+}

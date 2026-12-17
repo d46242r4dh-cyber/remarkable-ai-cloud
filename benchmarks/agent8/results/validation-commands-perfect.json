@@ -1,0 +1,132 @@
+{
+ "meta": {
+  "source": "synthetic-validation",
+  "modelInference": false,
+  "disclaimer": "SYNTHETIC VALIDATION ONLY: simulated outcomes built to test the scorer. No recognition model was run."
+ },
+ "report": {
+  "samples": 69,
+  "negatives": 48,
+  "perKind": {
+   "ANSWER": {
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1
+   },
+   "LOCK_AI": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1
+   },
+   "UNLOCK_AI": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1
+   }
+  },
+  "confusion": {
+   "ANSWER": {
+    "ANSWER": 12,
+    "LOCK_AI": 0,
+    "UNLOCK_AI": 0,
+    "none": 0
+   },
+   "LOCK_AI": {
+    "ANSWER": 0,
+    "LOCK_AI": 5,
+    "UNLOCK_AI": 0,
+    "none": 0
+   },
+   "UNLOCK_AI": {
+    "ANSWER": 0,
+    "LOCK_AI": 0,
+    "UNLOCK_AI": 4,
+    "none": 0
+   },
+   "none": {
+    "ANSWER": 0,
+    "LOCK_AI": 0,
+    "UNLOCK_AI": 0,
+    "none": 48
+   }
+  },
+  "falseActivationRate": 0,
+  "falseAnswer": 0,
+  "falseUnlock": 0,
+  "crossCommandConfusions": 0,
+  "missedLock": 0,
+  "perCategory": {
+   "canonical": {
+    "samples": 5,
+    "correct": 5,
+    "falseActivations": 0
+   },
+   "style": {
+    "samples": 6,
+    "correct": 6,
+    "falseActivations": 0
+   },
+   "capitalization": {
+    "samples": 5,
+    "correct": 5,
+    "falseActivations": 0
+   },
+   "spacing": {
+    "samples": 4,
+    "correct": 4,
+    "falseActivations": 0
+   },
+   "lookalike": {
+    "samples": 12,
+    "correct": 12,
+    "falseActivations": 0
+   },
+   "in-sentence": {
+    "samples": 6,
+    "correct": 6,
+    "falseActivations": 0
+   },
+   "crossed-out": {
+    "samples": 4,
+    "correct": 4,
+    "falseActivations": 0
+   },
+   "copied": {
+    "samples": 3,
+    "correct": 3,
+    "falseActivations": 0
+   },
+   "partial": {
+    "samples": 5,
+    "correct": 5,
+    "falseActivations": 0
+   },
+   "ambiguous": {
+    "samples": 4,
+    "correct": 4,
+    "falseActivations": 0
+   },
+   "multiple": {
+    "samples": 5,
+    "correct": 5,
+    "falseActivations": 0
+   },
+   "mixed-content": {
+    "samples": 5,
+    "correct": 5,
+    "falseActivations": 0
+   },
+   "decorated": {
+    "samples": 5,
+    "correct": 5,
+    "falseActivations": 0
+   }
+  }
+ }
+}

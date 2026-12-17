@@ -1,0 +1,146 @@
+{
+  "$comment": "Agent 10 synthetic renderer sample fixture (UX10.2 C). Synthetic content only. See docs/agent10/RENDERER-SAMPLE-FIXTURES.md.",
+  "synthetic": true,
+  "id": "11-practice-exam",
+  "prototype": "11",
+  "svg": [
+    "11-practice-exam-p1.svg",
+    "11-practice-exam-p2.svg"
+  ],
+  "expect": {
+    "pages": 2,
+    "pagination": "never split a question from its writing space; marks column right-aligned"
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-fixture-11",
+    "title": "Study · Physics · Exam · Kinematics · 2026-12-15",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Practice booklet · 5 questions · 20 marks · no answers in this document. Suggested time 40 minutes (not timed by the system). The answer key is a separate document."
+      },
+      {
+        "type": "heading",
+        "text": "Question 1 [2 marks]"
+      },
+      {
+        "type": "paragraph",
+        "text": "Define acceleration and state its SI unit."
+      },
+      {
+        "type": "heading",
+        "text": "Question 2 [4 marks]"
+      },
+      {
+        "type": "paragraph",
+        "text": "A cyclist accelerates uniformly from 2.0 m/s to 8.0 m/s in 4.0 s. Calculate the acceleration and the distance travelled."
+      },
+      {
+        "type": "heading",
+        "text": "Question 3 [1 mark]"
+      },
+      {
+        "type": "paragraph",
+        "text": "Which quantity is a vector? A speed · B distance · C velocity · D time"
+      },
+      {
+        "type": "heading",
+        "text": "Question 4 [5 marks]"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "motion-graph",
+          "title": "Figure Q4",
+          "quantity": "velocity",
+          "timeUnit": "s",
+          "valueUnit": "m/s",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              10,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "(a) Describe the motion between t = 4 s and t = 8 s. (b) Find the total distance travelled."
+      },
+      {
+        "type": "heading",
+        "text": "Question 5 [8 marks]"
+      },
+      {
+        "type": "paragraph",
+        "text": "A ball is thrown vertically upwards at 15 m/s. Taking g = 9.81 m/s², find the maximum height and the time to return to the thrower."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "page": {
+      "width": 447.3,
+      "height": 596.4,
+      "marginOuter": 36,
+      "contentTop": 58,
+      "contentBottom": 46,
+      "footerBaseline": 22,
+      "units": "pt"
+    },
+    "footer": "AI-generated · your notebook is unchanged · Page {i} of {n}",
+    "runningHeader": "{KICKER} (left) · Page {i} of {n} (right), 8 pt, grey 0.35, every page",
+    "kicker": "STUDY CENTRE · PRACTICE EXAM",
+    "writingSpace": "≈36 pt per mark (P-WRITING-SPACE); MC circles (P-MC-CIRCLE)",
+    "proposals": [
+      "P-KICKER",
+      "P-WRITING-SPACE",
+      "P-MC-CIRCLE"
+    ]
+  },
+  "protected": {
+    "mode": "exam-booklet",
+    "values": [
+      "1.5 m/s",
+      "20 m",
+      "11.5 m",
+      "11.47",
+      "3.06 s",
+      "84 m",
+      "C velocity is correct",
+      "constant velocity of 12"
+    ],
+    "svgValues": [
+      "1.5 m/s²",
+      "1.5 m/s",
+      "2.0 s",
+      "2.02 s",
+      "19.8 m/s",
+      "36 m",
+      "constant velocity of 6",
+      "B (line through origin)",
+      "C (displacement)"
+    ],
+    "svgNote": "the SVG booklet has different questions (answer key: 12-answer-key.svg). 20 m is excluded for the SVG: it is given data in question 4 and also the answer to 3b, which a string check cannot tell apart"
+  }
+}

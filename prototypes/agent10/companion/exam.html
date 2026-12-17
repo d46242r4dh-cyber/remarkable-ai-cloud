@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/ACTIVATION-SECURITY-UX.md -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC companion · Exam lock (static illustration, UX10.3)</title>
+<link rel="stylesheet" href="companion.css">
+</head>
+<body>
+<div class="banner">Static design prototype (Agent 10, UX10.3). Synthetic data. Nothing on this page works or connects to anything; controls are pictures.</div>
+<div class="shell">
+<nav class="areas" aria-label="Areas">
+<div class="product">AI Bridge</div>
+<div class="status" role="status"><b>&#9632; Locked · exam</b><br><span class="muted">until 11:30 · only this PC can end it</span></div>
+<ul>
+<li>Overview</li>
+<li>Device<span class="sub">connection, tablet</span></li>
+<li>Notebooks<span class="sub">what the AI may read</span></li>
+<li>Review<span class="sub">recognition review</span></li>
+<li>Activity<span class="sub">requests, pending responses</span></li>
+<li>Delivery<span class="sub">sent, check needed</span></li>
+<li class="current" aria-current="page">Security<span class="sub">locks, exam lock, backup</span></li>
+<li>Study<span class="sub">dashboard, cards, exams, planner</span></li>
+<li>Materials<span class="sub">saved study materials</span></li>
+<li>Privacy<span class="sub">memory, deletion</span></li>
+<li>Resources<span class="sub">memory, local model</span></li>
+<li>Help & diagnostics<span class="sub">setup, diagnostics, accessibility</span></li>
+</ul>
+</nav>
+<main>
+<div class="subnav"><span>Locks</span><span class="here">Exam lock</span><span>Backup and recovery</span></div>
+<h1>Exam lock</h1>
+<div class="meta">Scheduled periods when the AI cannot help · only this computer can end them</div>
+<div class="card attention"><p><span class="state">Locked · exam</span> &nbsp;<b>Exam lock until 11:30.</b> No questions are answered. Practice exams and marking guides are not shown until it ends.</p>
+<p><span class="ctl danger">End exam lock… <small>· illustration</small></span></p>
+<p class="muted">Handwriting cannot end an exam lock, also after 11:30. The AI then stays locked until you unlock it here.</p></div>
+<h2>Schedule (illustration)</h2>
+<table><tr><th>Date</th><th>From</th><th>Until</th><th>Note</th></tr>
+<tr><td>16 Dec</td><td>09:00</td><td>11:30</td><td>Maths mock</td></tr>
+<tr><td>18 Dec</td><td>13:00</td><td>15:00</td><td>Biology</td></tr></table>
+<p><span class="ctl">Add exam lock… <small>· illustration</small></span></p>
+<h2>End exam lock early (confirmation, illustration)</h2>
+<div class="card"><h3>End the exam lock now?</h3><p>The AI stays locked after this. You can unlock it separately.</p><p><span class="ctl danger">End exam lock <small>· illustration</small></span><span class="ctl secondary">Keep exam lock <small>· illustration</small></span></p></div>
+<h2>Other states</h2>
+<div class="grid2">
+<div class="card quiet"><p><span class="state quiet">Nothing here yet</span></p><p>No exam locks scheduled.</p></div>
+<div class="card quiet"><p><span class="state quiet">Locked · exam ended</span></p><p>The exam time has passed. The AI stays locked until you unlock it on this computer.</p></div>
+</div>
+<footer>PC companion prototype · each page is a separate file · Exam lock</footer>
+</main>
+</div>
+</body>
+</html>

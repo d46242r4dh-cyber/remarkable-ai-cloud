@@ -1,0 +1,97 @@
+{
+  "$comment": "Agent 10 synthetic protection fixture (UX10.2 H; V13+ UX10.3 K). Unsafe variants are deliberate negative controls and must never be shipped.",
+  "synthetic": true,
+  "id": "v10-unsafe",
+  "channel": "V10",
+  "variant": "unsafe",
+  "name": "Flashcard front that contains the answer",
+  "rule": "Fronts never contain back content; checked only within the fronts section.",
+  "expect": {
+    "pages": 1,
+    "leak": true
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-prot-V10-unsafe",
+    "title": "AI · Tutor · Hint · p20 · 2026-12-15 1800",
+    "style": "hints",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Hints only: the answer is held back. Write \"show the answer\" above a new ANSWER when you are ready."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "Make flashcards on organelles",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Card fronts"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "General knowledge (AI-generated, not verified)"
+      },
+      {
+        "type": "paragraph",
+        "text": "1. Mitochondrion (aerobic respiration): what does it do?"
+      },
+      {
+        "type": "paragraph",
+        "text": "2. Ribosome (protein synthesis): what does it do?"
+      },
+      {
+        "type": "heading",
+        "text": "Card backs"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "General knowledge (AI-generated, not verified)"
+      },
+      {
+        "type": "paragraph",
+        "text": "1. Aerobic respiration releases energy."
+      },
+      {
+        "type": "paragraph",
+        "text": "2. Protein synthesis."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "kicker": "TUTOR · HINT",
+    "docTitle": "Flashcard front that contains the answer",
+    "answerBoxes": [],
+    "proposals": [
+      "P-PROTECTED-BOX",
+      "P-WRITING-SPACE"
+    ]
+  },
+  "protected": {
+    "mode": "hint-only",
+    "values": [
+      "aerobic respiration",
+      "protein synthesis"
+    ],
+    "scopeHeading": "Card fronts"
+  }
+}

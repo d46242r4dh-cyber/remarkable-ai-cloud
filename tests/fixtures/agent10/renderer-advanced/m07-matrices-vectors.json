@@ -1,0 +1,105 @@
+{
+  "$comment": "Agent 10 synthetic advanced response fixture (UX10.2 D/E/F). Synthetic worked example for design review; not engine output.",
+  "synthetic": true,
+  "id": "m07-matrices-vectors",
+  "area": "math",
+  "capability": "supported (matrices ≤ 4×4, 2D/3D vectors)",
+  "expect": {
+    "pages": 2
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-adv-m07-matrices-vectors",
+    "title": "AI · Math · Solution · p7 · 2026-12-15 1540",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "inverse of A = [[2,1],[5,3]]; angle between a = (3,4) and b = (4,0)",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Inverse matrix"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "latex",
+        "latex": "A = \\begin{pmatrix} 2 & 1 \\\\ 5 & 3 \\end{pmatrix}, \\quad \\det A = 6 - 5 = 1, \\quad A^{-1} = \\begin{pmatrix} 3 & -1 \\\\ -5 & 2 \\end{pmatrix}"
+      },
+      {
+        "type": "paragraph",
+        "text": "Check passed: A × A⁻¹ = I, the identity matrix."
+      },
+      {
+        "type": "heading",
+        "text": "Angle between vectors"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine · includes rounded or approximate values"
+      },
+      {
+        "type": "latex",
+        "latex": "\\cos\\theta = \\frac{\\vec a \\cdot \\vec b}{|\\vec a|\\,|\\vec b|} = \\frac{12}{5 \\times 4} = 0.6, \\quad \\theta \\approx 53.1^\\circ"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "vectors",
+          "title": "Figure 1 · Vectors a and b (equal scale)",
+          "vectors": [
+            {
+              "label": "a",
+              "x": 3,
+              "y": 4
+            },
+            {
+              "label": "b",
+              "x": 4,
+              "y": 0
+            }
+          ]
+        }
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": true
+    }
+  },
+  "design": {
+    "kicker": "SMART MATH · SOLUTION",
+    "docTitle": "An inverse matrix and an angle between vectors",
+    "answerBoxes": [
+      "A⁻¹ = (3 −1; −5 2)",
+      "θ ≈ 53.1°"
+    ],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX"
+    ],
+    "notes": []
+  }
+}

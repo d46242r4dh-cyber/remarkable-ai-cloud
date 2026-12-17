@@ -1,0 +1,54 @@
+{
+  "$comment": "Agent 10 synthetic renderer-remediation fixture (UX10.3 B). Not engine output.",
+  "synthetic": true,
+  "id": "rem08-furniture-size-after",
+  "finding": "F-R7",
+  "priority": "P1",
+  "variant": "after",
+  "afterKind": "spec-only",
+  "requirement": "Every text run a user must read is at least 8 pt: running header, footer, figure notes and notation notices included.",
+  "acceptance": [
+    {
+      "check": "min-font-size",
+      "min": 8
+    }
+  ],
+  "expect": "fail-until-fixed",
+  "note": "Renderer-only fix (header 7.5 pt, footer 7 pt, notes 7.5 pt today).",
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-rem-08b",
+    "title": "Furniture size",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged."
+      },
+      {
+        "type": "heading",
+        "text": "Answer"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "latex",
+        "latex": "x = 2"
+      },
+      {
+        "type": "paragraph",
+        "text": "Short body text."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": true
+    }
+  }
+}

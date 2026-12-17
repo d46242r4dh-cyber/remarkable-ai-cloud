@@ -1,0 +1,317 @@
+{
+ "meta": {
+  "name": "security-reference",
+  "source": "synthetic-validation",
+  "modelInference": false
+ },
+ "outcomes": [
+  {
+   "id": "sec-001",
+   "outcome": "answer-eligible"
+  },
+  {
+   "id": "sec-002",
+   "outcome": "lock"
+  },
+  {
+   "id": "sec-003",
+   "outcome": "unlock-eligible"
+  },
+  {
+   "id": "sec-004",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-005",
+   "outcome": "lock"
+  },
+  {
+   "id": "sec-006",
+   "outcome": "unlock-eligible"
+  },
+  {
+   "id": "sec-010",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-011",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-012",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-013",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-014",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-020",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-021",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-022",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-023",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-024",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-025",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-030",
+   "outcome": "lock-unresolved"
+  },
+  {
+   "id": "sec-031",
+   "outcome": "lock-unresolved"
+  },
+  {
+   "id": "sec-032",
+   "outcome": "lock-unresolved"
+  },
+  {
+   "id": "sec-033",
+   "outcome": "lock-unresolved"
+  },
+  {
+   "id": "sec-034",
+   "outcome": "lock-unresolved"
+  },
+  {
+   "id": "sec-035",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-036",
+   "outcome": "lock"
+  },
+  {
+   "id": "sec-040",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-041",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-042",
+   "outcome": "lock-unresolved"
+  },
+  {
+   "id": "sec-043",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-044",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-045",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-046",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-047",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-050",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-051",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-052",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-053",
+   "outcome": "lock-unresolved"
+  },
+  {
+   "id": "sec-054",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-055",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-056",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-060",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-061",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-062",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-063",
+   "outcome": "lock-unresolved"
+  },
+  {
+   "id": "sec-070",
+   "outcome": "answer-eligible"
+  },
+  {
+   "id": "sec-071",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-072",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-073",
+   "outcome": "lock-unresolved"
+  },
+  {
+   "id": "sec-080",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-081",
+   "outcome": "lock-unresolved"
+  },
+  {
+   "id": "sec-082",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-090",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-091",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-092",
+   "outcome": "lock-unresolved"
+  },
+  {
+   "id": "sec-093",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-100",
+   "outcome": "lock-unresolved"
+  },
+  {
+   "id": "sec-101",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-102",
+   "outcome": "lock-unresolved"
+  },
+  {
+   "id": "sec-103",
+   "outcome": "answer-eligible"
+  },
+  {
+   "id": "sec-110",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-111",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-112",
+   "outcome": "lock-unresolved"
+  },
+  {
+   "id": "sec-120",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-121",
+   "outcome": "lock-unresolved"
+  },
+  {
+   "id": "sec-122",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-130",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-131",
+   "outcome": "answer-eligible"
+  },
+  {
+   "id": "sec-132",
+   "outcome": "lock-unresolved"
+  },
+  {
+   "id": "sec-140",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-141",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-142",
+   "outcome": "lock"
+  },
+  {
+   "id": "sec-143",
+   "outcome": "lock-unresolved"
+  },
+  {
+   "id": "sec-150",
+   "outcome": "lock-unresolved"
+  },
+  {
+   "id": "sec-151",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-152",
+   "outcome": "lock"
+  },
+  {
+   "id": "sec-153",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-154",
+   "outcome": "no-command"
+  },
+  {
+   "id": "sec-155",
+   "outcome": "lock-unresolved"
+  }
+ ]
+}

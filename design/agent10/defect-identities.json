@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "status": "proposal to Agent 5 (integration defect register owner); routed through ChatGPT and the user",
+  "rule": "Canonical = the ID in Agent 5's integration register when it has one, else the earliest ID. Every other ID is an alias.",
+  "heads": { "A2": "f6cd879", "A3": "b3a0efa", "A4": "5bbe1e6", "A5": "ee8d354", "A9": "31a0fbc", "main": "ed69d20" },
+  "defects": [
+    { "id": "F-R1", "aliases": ["R9-G02", "INT-04"], "owner": ["A2"], "summary": "check and cross marks print as ?", "agent10": "adapter P1" },
+    { "id": "F-R7", "aliases": ["INT-10", "INT-19"], "owner": ["A2"], "summary": "furniture and small notes below 8 pt / ink 0.35", "agent10": "patch F-R7" },
+    { "id": "I8-F2", "aliases": ["INT-02"], "owner": ["A2"], "summary": "no-model document labelled AI-generated", "agent10": "adapter P4" },
+    { "id": "R-C1", "aliases": ["R9-E01", "INT-06"], "owner": ["A2", "A4"], "summary": "empty practice paper delivered", "status": "A4 half fixed at 5bbe1e6 (NEEDS_CLARIFICATION); A2 half fixed at 7153a1f with A10 wording (not merged; verified by A9 and A5)", "agent10": "patch applied upstream; adapter P8 until merge" },
+    { "id": "INT-17", "aliases": [], "owner": ["A2"], "summary": "indented working lines lose their indent", "agent10": "patch INT-17" },
+    { "id": "INT-18", "aliases": [], "related": ["R9-I01"], "owner": ["A2"], "summary": "curated and model Answer both shown", "agent10": "patch INT-18" },
+    { "id": "R9-I01", "aliases": [], "owner": ["A2", "A3", "A5"], "summary": "curated biology provenance (label aspect open)", "collision": "Agent 9 integration5.test.ts uses R9-I01 for a D4 test; proposed rename R9-D4a", "agent10": null },
+    { "id": "INT-05", "aliases": [], "owner": ["A2"], "summary": "genetic cross classified as general", "agent10": "patch INT-05" },
+    { "id": "INT-09", "aliases": [], "related": ["OD-11"], "owner": ["A2", "A5"], "summary": "alternative readings cannot reach a response", "agent10": "handoff; alternativeReadingDocument ready" },
+    { "id": "INT-03", "aliases": ["A3 CONTRACT_PROPOSALS 9.4"], "owner": ["A2", "A3"], "summary": "engine evidence label on non-result sections", "agent10": "patch INT-03 (no contract change)" },
+    { "id": "INT-01", "aliases": [], "owner": ["A2"], "summary": "model Answer heading printed as the command word", "agent10": "adapter P3" },
+    { "id": "INT-20", "aliases": [], "owner": ["A2"], "summary": "two inks share one panel level", "agent10": null },
+    { "id": "INT-21", "aliases": [], "owner": ["A2"], "summary": "no-model documents titled AI response", "agent10": null }
+  ]
+}

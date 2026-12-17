@@ -1,0 +1,318 @@
+{
+  "$comment": "Agent 10 synthetic renderer sample fixture (UX10.2 C). Synthetic content only. See docs/agent10/RENDERER-SAMPLE-FIXTURES.md.",
+  "synthetic": true,
+  "id": "02-math-detailed-solution",
+  "prototype": "02",
+  "svg": [
+    "02-math-detailed-solution-p1.svg",
+    "02-math-detailed-solution-p2.svg"
+  ],
+  "expect": {
+    "pages": 2,
+    "pagination": "graph and its caption stay together; never split an aligned step block",
+    "overflow": "alternative method may move to page 2"
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-fixture-02",
+    "title": "AI · Math · Solution · p3 · 2026-12-15 1432",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "x^2 - 5x + 6 = 0",
+            "uncertain": false
+          },
+          {
+            "kind": "text",
+            "text": "solve for x",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Given and required"
+      },
+      {
+        "type": "paragraph",
+        "text": "Given: x² − 5x + 6 = 0. Find: all values of x."
+      },
+      {
+        "type": "heading",
+        "text": "Solution by factoring"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "latex",
+        "latex": "\\begin{aligned} x^2 - 5x + 6 &= 0 \\\\ (x - 2)(x - 3) &= 0 \\\\ x - 2 = 0 \\quad &\\text{or} \\quad x - 3 = 0 \\end{aligned}"
+      },
+      {
+        "type": "paragraph",
+        "text": "Find two numbers whose product is 6 and whose sum is −5: they are −2 and −3. A product is zero only if one factor is zero."
+      },
+      {
+        "type": "heading",
+        "text": "Answer"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "latex",
+        "latex": "x = 2 \\quad \\text{or} \\quad x = 3"
+      },
+      {
+        "type": "heading",
+        "text": "Verification"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "paragraph",
+        "text": "Check passed: x = 2: 4 − 10 + 6 = 0. Check passed: x = 3: 9 − 15 + 6 = 0."
+      },
+      {
+        "type": "heading",
+        "text": "Another way: the quadratic formula"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "latex",
+        "latex": "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} = \\frac{5 \\pm \\sqrt{25 - 24}}{2} = \\frac{5 \\pm 1}{2}"
+      },
+      {
+        "type": "heading",
+        "text": "Graph"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "graph",
+          "title": "Figure 1 · y = x² − 5x + 6",
+          "x": {
+            "label": "x",
+            "min": -1,
+            "max": 6
+          },
+          "y": {
+            "label": "y",
+            "min": -1,
+            "max": 12
+          },
+          "series": [
+            {
+              "label": "y = x² − 5x + 6",
+              "points": [
+                [
+                  -0.5,
+                  8.75
+                ],
+                [
+                  -0.3,
+                  7.59
+                ],
+                [
+                  -0.1,
+                  6.51
+                ],
+                [
+                  0.1,
+                  5.51
+                ],
+                [
+                  0.3,
+                  4.59
+                ],
+                [
+                  0.5,
+                  3.75
+                ],
+                [
+                  0.7,
+                  2.99
+                ],
+                [
+                  0.9,
+                  2.31
+                ],
+                [
+                  1.1,
+                  1.71
+                ],
+                [
+                  1.3,
+                  1.19
+                ],
+                [
+                  1.5,
+                  0.75
+                ],
+                [
+                  1.7,
+                  0.39
+                ],
+                [
+                  1.9,
+                  0.11
+                ],
+                [
+                  2.1,
+                  -0.09
+                ],
+                [
+                  2.3,
+                  -0.21
+                ],
+                [
+                  2.5,
+                  -0.25
+                ],
+                [
+                  2.7,
+                  -0.21
+                ],
+                [
+                  2.9,
+                  -0.09
+                ],
+                [
+                  3.1,
+                  0.11
+                ],
+                [
+                  3.3,
+                  0.39
+                ],
+                [
+                  3.5,
+                  0.75
+                ],
+                [
+                  3.7,
+                  1.19
+                ],
+                [
+                  3.9,
+                  1.71
+                ],
+                [
+                  4.1,
+                  2.31
+                ],
+                [
+                  4.3,
+                  2.99
+                ],
+                [
+                  4.5,
+                  3.75
+                ],
+                [
+                  4.7,
+                  4.59
+                ],
+                [
+                  4.9,
+                  5.51
+                ],
+                [
+                  5.1,
+                  6.51
+                ]
+              ]
+            }
+          ],
+          "marks": [
+            {
+              "x": 2,
+              "y": 0,
+              "label": "(2, 0)"
+            },
+            {
+              "x": 3,
+              "y": 0,
+              "label": "(3, 0)"
+            },
+            {
+              "x": 2.5,
+              "y": -0.25,
+              "label": "vertex (2.5, −0.25)"
+            }
+          ]
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "Next: try x² − 7x + 12 = 0 on your own, then write \"check my work\" above ANSWER."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": true
+    }
+  },
+  "design": {
+    "page": {
+      "width": 447.3,
+      "height": 596.4,
+      "marginOuter": 36,
+      "contentTop": 58,
+      "contentBottom": 46,
+      "footerBaseline": 22,
+      "units": "pt"
+    },
+    "footer": "AI-generated · your notebook is unchanged · Page {i} of {n}",
+    "runningHeader": "{KICKER} (left) · Page {i} of {n} (right), 8 pt, grey 0.35, every page",
+    "kicker": "SMART MATH · DETAILED SOLUTION",
+    "docTitle": "Solving a quadratic equation",
+    "meta": "Response to page 3 · 15 Dec 2026, 14:32",
+    "answerBoxes": [
+      {
+        "section": "Answer",
+        "text": "x = 2 or x = 3",
+        "proposal": "P-ANSWER-BOX"
+      }
+    ],
+    "stepReasons": "reason under each aligned row (P-STEP-REASON)",
+    "proposals": [
+      "P-KICKER",
+      "P-META",
+      "P-ANSWER-BOX",
+      "P-STEP-REASON",
+      "P-DIRECT-LABEL"
+    ]
+  }
+}

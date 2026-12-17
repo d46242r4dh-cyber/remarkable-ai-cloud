@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/GRAYSCALE-DESIGN-SYSTEM.md -->
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<title>Study guide prototype, page 1</title>
+<style>
+text{font-family:Helvetica, Arial, sans-serif;fill:#000000}
+.f{font-size:8px;fill:#595959}
+.k{font-size:8.5px;fill:#595959;letter-spacing:0.6px}
+.t{font-size:15px;font-weight:bold}
+.h1{font-size:12px;font-weight:bold}
+.h2{font-size:10.5px;font-weight:bold}
+.b{font-size:10.5px}
+.bb{font-size:10.5px;font-weight:bold}
+.m{font-size:12px}
+.mb{font-size:12px;font-weight:bold}
+.l{font-size:8.5px;font-style:italic}
+.g{font-size:8px;font-weight:bold;letter-spacing:0.4px}
+.tr{font-family:Courier, 'Courier New', monospace;font-size:9.5px}
+.n{font-size:9px;font-style:italic}
+.ax{font-size:8px}
+.tb{font-size:9.5px}
+.tbb{font-size:9.5px;font-weight:bold}
+</style>
+<text x="36" y="34" class="f">STUDY CENTRE · STUDY GUIDE</text><text x="411.3" y="34" class="f" text-anchor="end">Page 1 of 2</text>
+<text x="36" y="58" class="k">STUDY CENTRE · STUDY GUIDE</text>
+<text x="36" y="77" class="t">Cell transport</text>
+<text x="36" y="91" class="f">Biology · from your notes, pages 1–6 · 15 Dec 2026</text>
+<line x1="36" y1="100" x2="411.3" y2="100" stroke="#000000" stroke-width="1"/>
+<text x="36" y="116" class="g">CONTENTS</text>
+<text x="50" y="129" class="b">1  Key terms</text>
+<text x="50" y="143" class="b">2  Key ideas</text>
+<text x="50" y="157" class="b">3  Worked example</text>
+<text x="50" y="171" class="b">4  Self-check questions</text>
+<text x="50" y="185" class="b">5  Summary</text>
+<line x1="36" y1="205" x2="411.3" y2="205" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="219" class="h1">1  Key terms</text>
+<path d="M39 228.8L42.2 232L39 235.2L35.8 232Z" fill="none" stroke="#000000" stroke-width="0.8"/><text x="46" y="235" class="l">From your course material</text>
+<text x="50" y="249" class="bb">Diffusion</text>
+<text x="64" y="263" class="b">Net movement of particles from higher to lower concentration.</text>
+<text x="64" y="277.5" class="b">Passive: no energy needed.</text>
+<text x="50" y="296" class="bb">Osmosis</text>
+<text x="64" y="310" class="b">Diffusion of water across a partially permeable membrane.</text>
+<text x="50" y="328.5" class="bb">Active transport</text>
+<text x="64" y="342.5" class="b">Movement against a concentration gradient using energy from ATP</text>
+<text x="64" y="357" class="b">and carrier proteins.</text>
+<line x1="36" y1="375.5" x2="411.3" y2="375.5" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="389.5" class="h1">2  Key ideas</text>
+<path d="M39 399.3L42.2 402.5L39 405.7L35.8 402.5Z" fill="none" stroke="#000000" stroke-width="0.8"/><text x="46" y="405.5" class="l">From your course material</text>
+<text x="50" y="419.5" class="b">• Small, non-polar molecules cross the membrane easily; ions and</text>
+<text x="50" y="434" class="b">large molecules need proteins.</text>
+<text x="50" y="452.5" class="b">• A steeper concentration gradient, higher temperature or larger</text>
+<text x="50" y="467" class="b">surface area speeds up diffusion.</text>
+<path d="M39 479.3L42.4 485.1L35.6 485.1Z" fill="none" stroke="#000000" stroke-width="0.8"/><text x="46" y="485.5" class="l">AI explanation — not checked</text>
+<text x="50" y="499.5" class="b">• Linking idea: root hair cells use active transport to take up</text>
+<text x="50" y="514" class="b">minerals that are already more concentrated inside the cell.</text>
+<text x="36" y="574" class="f">AI-generated study material · your notebook is unchanged · Page 1 of 2</text>
+</svg>

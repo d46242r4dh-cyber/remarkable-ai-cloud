@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/ADAPTIVE-LEARNING-UX.md -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC companion · Study dashboard (static illustration, UX10.3)</title>
+<link rel="stylesheet" href="companion.css">
+</head>
+<body>
+<div class="banner">Static design prototype (Agent 10, UX10.3). Synthetic data. Nothing on this page works or connects to anything; controls are pictures.</div>
+<div class="shell">
+<nav class="areas" aria-label="Areas">
+<div class="product">AI Bridge</div>
+<div class="status" role="status"><b>&#9679; Ready</b><br><span class="muted">manual · checked 16:20</span></div>
+<ul>
+<li>Overview</li>
+<li>Device<span class="sub">connection, tablet</span></li>
+<li>Notebooks<span class="sub">what the AI may read</span></li>
+<li>Review<span class="sub">recognition review</span></li>
+<li>Activity<span class="sub">requests, pending responses</span></li>
+<li>Delivery<span class="sub">sent, check needed</span></li>
+<li>Security<span class="sub">locks, exam lock, backup</span></li>
+<li class="current" aria-current="page">Study<span class="sub">dashboard, cards, exams, planner</span></li>
+<li>Materials<span class="sub">saved study materials</span></li>
+<li>Privacy<span class="sub">memory, deletion</span></li>
+<li>Resources<span class="sub">memory, local model</span></li>
+<li>Help & diagnostics<span class="sub">setup, diagnostics, accessibility</span></li>
+</ul>
+</nav>
+<main>
+<div class="subnav"><span class="here">Dashboard</span><span>Flashcards</span><span>Practice exams</span><span>Planner</span></div>
+<h1>Study</h1>
+<div class="meta">Estimates from your answers, not grades · learning memory is on · updated 15 Dec, 16:20</div>
+<div class="card quiet"><p>These estimates never use how long you took. Each one says how many answers it is based on.</p></div>
+
+<h2>Quadratics · estimate based on 14 answers</h2>
+<table><tr><th>Area</th><th>Estimate</th><th>Based on</th><th>Trend</th></tr>
+<tr><td>Understanding the idea</td><td><b>Secure</b> (estimate)</td><td>6 of 7 right</td><td>about the same</td></tr>
+<tr><td>Using the method</td><td><b>Developing</b></td><td>4 of 7 right</td><td>getting better</td></tr>
+<tr><td>Calculating accurately</td><td><b>Needs work</b></td><td>slips in 3 of the last 5</td><td>about the same</td></tr>
+<tr><td>Remembering over time</td><td><b>Not sure yet</b></td><td>fewer than 3 answers</td><td>—</td></tr>
+<tr><td>Using it in new questions</td><td><b>Not sure yet</b></td><td>fewer than 3 answers</td><td>—</td></tr></table>
+
+<h2>Suggestions (at most 3)</h2>
+<div class="card"><h3>Fix a recurring mistake</h3><p class="muted">Why: sign error when moving terms, on page 3 (12 Dec) and page 7 (14 Dec). Happened more than once recently.</p><p><span class="ctl">Practise this <small>· illustration</small></span><span class="ctl secondary">Skip <small>· illustration</small></span></p></div>
+<div class="card"><h3>Practise careful calculation</h3><p class="muted">Why: calculation slips in 3 of the last 5 answers.</p><p><span class="ctl">Practise this <small>· illustration</small></span><span class="ctl secondary">Skip <small>· illustration</small></span></p></div>
+<div class="card"><h3>Answer a few more to get a clearer picture</h3><p class="muted">Why: only 2 answers on remembering over time.</p><p><span class="ctl">Add to plan <small>· illustration</small></span><span class="ctl secondary">Skip <small>· illustration</small></span></p></div>
+
+<h2>Your pathway</h2>
+<table><tr><th>Order</th><th>Step</th><th>Why</th><th>Controls (illustration)</th></tr>
+<tr><td>1</td><td>Review before starting again</td><td>last practised 9 days ago</td><td>Skip · Move later</td></tr>
+<tr><td>2</td><td>Fill a gap: factorising</td><td>needed before quadratics; needs work</td><td>Skip · Move later</td></tr>
+<tr><td>3</td><td>Practise the method, getting harder</td><td>method: developing</td><td>Skip · Move earlier</td></tr>
+<tr><td>—</td><td class="muted">Mixed revision (skipped by you on 14 Dec)</td><td class="muted">you can restore it</td><td>Restore</td></tr></table>
+<p><span class="ctl secondary">Undo last change <small>· illustration</small></span><span class="ctl secondary">Reset pathway… <small>· illustration</small></span></p>
+<p class="muted">Reset pathway: your answers are kept; only the order of steps is reset.</p>
+
+<h2>Confidence</h2>
+<p>You were sure more often than your answers were right: sure on 6, right on 4. <span class="muted">This compares counts; it is not a judgement of you.</span></p>
+
+<h2>Other states</h2>
+<div class="grid2">
+<div class="card quiet"><p><span class="state quiet">Learning memory is off</span></p><p>No estimates or suggestions are made. Your saved study materials are still available in Materials.</p><p><span class="ctl secondary">Turn learning memory on… <small>· illustration</small></span></p></div>
+<div class="card quiet"><p><span class="state quiet">Not sure yet</span></p><p>Answer a few more questions on a topic to see estimates. Nothing is estimated from fewer than 3 answers.</p></div>
+</div>
+<footer>PC companion prototype · each page is a separate file · Study dashboard</footer>
+</main>
+</div>
+</body>
+</html>

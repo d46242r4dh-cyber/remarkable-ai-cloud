@@ -1,0 +1,108 @@
+{
+  "$comment": "Agent 10 synthetic advanced response fixture (UX10.2 D/E/F). Synthetic worked example for design review; not engine output.",
+  "synthetic": true,
+  "id": "b07-ecology",
+  "area": "biology",
+  "capability": "curated",
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-adv-b07-ecology",
+    "title": "AI · Biology · Explanation · p18 · 2026-12-15 1730",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "Food chain and energy transfer",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Reference (curated): a food chain"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "Curated reference (not AI-generated, not your course material, not verified)"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "process",
+          "title": "Figure 1 · Food chain (arrows show energy flow)",
+          "steps": [
+            {
+              "label": "Grass",
+              "detail": "producer"
+            },
+            {
+              "label": "Rabbit",
+              "detail": "primary consumer"
+            },
+            {
+              "label": "Fox",
+              "detail": "secondary consumer"
+            }
+          ]
+        }
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "table",
+          "title": "Energy at each level (synthetic example, about 10 % passed on)",
+          "columns": [
+            "Level",
+            "Energy (kJ)"
+          ],
+          "rows": [
+            [
+              "Grass",
+              "10 000"
+            ],
+            [
+              "Rabbit",
+              "1 000"
+            ],
+            [
+              "Fox",
+              "100"
+            ]
+          ]
+        }
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "kicker": "SMART BIOLOGY · EXPLANATION",
+    "docTitle": "A food chain and energy transfer",
+    "answerBoxes": [],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX"
+    ],
+    "notes": []
+  }
+}

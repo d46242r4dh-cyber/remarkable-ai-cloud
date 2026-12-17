@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/SMART-PHYSICS-ADVANCED-DESIGN.md §2.3 -->
+<title>Prototype E02 · Two masses over a pulley (future capability)</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<text x="36" y="34" font-size="8" fill="#595959" letter-spacing="0.6">SMART PHYSICS · NOT SUPPORTED YET</text>
+<text x="411.3" y="34" font-size="8" fill="#595959" text-anchor="end">Page 1 of 1</text>
+<text x="36" y="58" font-size="8.5" fill="#595959" letter-spacing="0.6">SMART PHYSICS · NOT SUPPORTED YET</text>
+<text x="36" y="78" font-size="15" fill="#000000" font-weight="bold">A pulley system</text>
+<text x="36" y="92" font-size="8.5" fill="#595959">Response to page 10 · 15 Dec 2026, 16:15</text>
+<rect x="36" y="99" width="375.3" height="15" fill="#e6e6e6"/>
+<text x="42" y="109.5" font-size="8" fill="#000000" font-weight="bold">CLASS: Future capability — layout only; the engine does not solve pulleys</text>
+<line x1="36" y1="121" x2="411.3" y2="121" stroke="#000000" stroke-width="1"/>
+<rect x="36" y="130" width="375.3" height="44" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="46" y="146" font-size="8" fill="#000000" font-weight="bold" letter-spacing="0.4">NOT SUPPORTED YET</text>
+<text x="46" y="162" font-size="9.5" fill="#000000">Pulley systems are not solved today. This page shows the planned layout only.</text>
+<line x1="150" y1="186" x2="298" y2="186" stroke="#000000" stroke-width="2"/>
+<line x1="154" y1="186" x2="160" y2="180" stroke="#999999" stroke-width="0.5"/>
+<line x1="164" y1="186" x2="170" y2="180" stroke="#999999" stroke-width="0.5"/>
+<line x1="174" y1="186" x2="180" y2="180" stroke="#999999" stroke-width="0.5"/>
+<line x1="184" y1="186" x2="190" y2="180" stroke="#999999" stroke-width="0.5"/>
+<line x1="194" y1="186" x2="200" y2="180" stroke="#999999" stroke-width="0.5"/>
+<line x1="204" y1="186" x2="210" y2="180" stroke="#999999" stroke-width="0.5"/>
+<line x1="214" y1="186" x2="220" y2="180" stroke="#999999" stroke-width="0.5"/>
+<line x1="224" y1="186" x2="230" y2="180" stroke="#999999" stroke-width="0.5"/>
+<line x1="234" y1="186" x2="240" y2="180" stroke="#999999" stroke-width="0.5"/>
+<line x1="244" y1="186" x2="250" y2="180" stroke="#999999" stroke-width="0.5"/>
+<line x1="254" y1="186" x2="260" y2="180" stroke="#999999" stroke-width="0.5"/>
+<line x1="264" y1="186" x2="270" y2="180" stroke="#999999" stroke-width="0.5"/>
+<line x1="274" y1="186" x2="280" y2="180" stroke="#999999" stroke-width="0.5"/>
+<line x1="284" y1="186" x2="290" y2="180" stroke="#999999" stroke-width="0.5"/>
+<line x1="294" y1="186" x2="300" y2="180" stroke="#999999" stroke-width="0.5"/>
+<line x1="224" y1="186" x2="224" y2="214" stroke="#000000" stroke-width="1.25"/>
+<circle cx="224" cy="214" r="22" fill="#e6e6e6" stroke="#000000" stroke-width="1.25"/>
+<circle cx="224" cy="214" r="2" fill="#000000"/>
+<line x1="202" y1="214" x2="202" y2="340" stroke="#000000" stroke-width="1"/>
+<line x1="246" y1="214" x2="246" y2="300" stroke="#000000" stroke-width="1"/>
+<rect x="177" y="340" width="50" height="50" fill="#ffffff" stroke="#000000" stroke-width="1.25"/>
+<text x="202" y="369" font-size="8.5" fill="#000000" text-anchor="middle">A · 3.0 kg</text>
+<rect x="226" y="300" width="40" height="40" fill="#ffffff" stroke="#000000" stroke-width="1.25"/>
+<text x="246" y="324" font-size="8.5" fill="#000000" text-anchor="middle">B · 2.0 kg</text>
+<line x1="188" y1="340" x2="188" y2="300.8" stroke="#000000" stroke-width="1.25"/>
+<polygon points="188,296 190.7,302 185.3,302" fill="#000000"/>
+<text x="184" y="300" font-size="9.5" fill="#000000" text-anchor="end" font-weight="bold">T</text>
+<line x1="202" y1="390" x2="202" y2="445.2" stroke="#000000" stroke-width="1.25"/>
+<polygon points="202,450 199.3,444 204.7,444" fill="#000000"/>
+<text x="208" y="452" font-size="9" fill="#000000" font-weight="bold">W = 29.4 N</text>
+<line x1="260" y1="300" x2="260" y2="266.8" stroke="#000000" stroke-width="1.25"/>
+<polygon points="260,262 262.7,268 257.3,268" fill="#000000"/>
+<text x="264" y="266" font-size="9.5" fill="#000000" font-weight="bold">T</text>
+<line x1="246" y1="340" x2="246" y2="375.2" stroke="#000000" stroke-width="1.25"/>
+<polygon points="246,380 243.3,374 248.7,374" fill="#000000"/>
+<text x="252" y="384" font-size="9" fill="#000000" font-weight="bold">W = 19.6 N</text>
+<line x1="150" y1="350" x2="150" y2="385.6" stroke="#999999" stroke-width="2.5"/>
+<polygon points="150,392 146.4,384 153.6,384" fill="#999999"/>
+<text x="144" y="376" font-size="10" fill="#595959" text-anchor="end" font-style="italic">a</text>
+<line x1="298" y1="340" x2="298" y2="304.4" stroke="#999999" stroke-width="2.5"/>
+<polygon points="298,298 301.6,306 294.4,306" fill="#999999"/>
+<text x="304" y="322" font-size="10" fill="#595959" font-style="italic">a</text>
+<text x="36" y="480" font-size="8.5" fill="#595959">Black arrows: forces. Thick grey arrows: direction of acceleration (not forces).</text>
+<text x="36" y="492" font-size="8.5" fill="#595959">The rope and pulley are assumed light and frictionless; tension is the same on both sides.</text>
+<text x="36" y="516" font-size="9.5" fill="#000000">What I can do today: one object with forces along a line or on a slope,</text>
+<text x="36" y="529" font-size="9.5" fill="#000000">projectiles, circuits, momentum and energy.</text>
+<text x="36" y="548" font-size="8" fill="#595959" font-style="italic">Calculation engine: no result (nothing was invented)</text>
+<line x1="36" y1="562" x2="411.3" y2="562" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="576" font-size="8" fill="#595959">Page 1 of 1 · Interim AI response; your original notes are unchanged.</text>
+</g>
+</svg>

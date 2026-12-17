@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/ANNOTATED-COPY-SPEC.md -->
+<title>H01 · Annotated copy: maths correction</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<rect x="36" y="18" width="375.3" height="18" fill="#e6e6e6"/>
+<text x="42" y="30.5" font-size="8.5" font-weight="bold" letter-spacing="0.4">ANNOTATED COPY · ORIGINAL PAGE UNCHANGED</text>
+<text x="405.3" y="30.5" font-size="8" text-anchor="end">Page 1 of 1</text>
+<text x="36" y="50" font-size="8.5" fill="#595959">Copy of page 3 · 15 Dec 2026, 14:32 · grey dashed marks are generated</text>
+<rect x="36" y="58" width="375.3" height="470" fill="none" stroke="#999999" stroke-width="0.5"/>
+<text x="407.3" y="523" font-size="8" fill="#595959" text-anchor="end" font-style="italic">copy of your page</text>
+<text x="52" y="100" font-size="13" font-family="cursive">Solve  2(x − 3) = 10</text>
+<text x="52" y="140" font-size="13" font-family="cursive">2x − 3 = 10</text>
+<text x="52" y="180" font-size="13" font-family="cursive">2x = 13</text>
+<text x="52" y="220" font-size="13" font-family="cursive">x = 6.5</text>
+<rect x="46" y="124" width="104" height="24" fill="none" stroke="#595959" stroke-width="1" stroke-dasharray="6 2"/>
+<rect x="236" y="112" width="168" height="68" fill="none" stroke="#595959" stroke-width="1" stroke-dasharray="6 2"/>
+<text x="242" y="123" font-size="8" fill="#595959" font-weight="bold" letter-spacing="0.4">GENERATED</text>
+<text x="242" y="138" font-size="9" fill="#595959">Line 2: 2(x − 3) = 2x − 6,</text>
+<text x="242" y="150" font-size="9" fill="#595959">not 2x − 3. Lines 3 and 4</text>
+<text x="242" y="162" font-size="9" fill="#595959">follow from line 2, so they</text>
+<text x="242" y="174" font-size="9" fill="#595959">change too.</text>
+<line x1="236" y1="146" x2="152" y2="136" stroke="#595959" stroke-width="0.5"/>
+<circle cx="150" cy="136" r="1.4" fill="#595959"/>
+<rect x="52" y="262" width="352" height="44" fill="none" stroke="#595959" stroke-width="1" stroke-dasharray="6 2"/>
+<text x="58" y="273" font-size="8" fill="#595959" font-weight="bold" letter-spacing="0.4">GENERATED · RESULT</text>
+<text x="58" y="288" font-size="9" fill="#595959">Corrected result:  x = 8</text>
+<text x="58" y="300" font-size="9" fill="#595959">Verified by the calculation engine</text>
+<text x="52" y="324" font-size="9" fill="#595959">Nothing on your page was covered or changed. The original is still in your notebook.</text>
+<line x1="36" y1="560.4" x2="411.3" y2="560.4" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="574.4" font-size="8" fill="#595959">Annotated copy ac3-5d0c3e7a/o1 · generated · your notebook is unchanged · Page 1 of 1</text>
+</g>
+</svg>

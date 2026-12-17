@@ -1,0 +1,700 @@
+{
+  "version": 2,
+  "status": "Agent 10 wording for EXISTING application states (integration preparation). It adds no state, changes no shared contract and is not a policy decision. Owner decisions referenced here stay open.",
+  "sourceTree": "A2 a7070af (activation, ai, recognition) and A8 155cff1 (resource guard) in the Agent 10 scratch combined tree; see docs/agent10/RESPONSE-INTEGRATION.md and docs/agent10/INTERFACE-STATES.md; D4 values from A2 cbba702",
+  "classes": {
+    "Ready": {
+      "marker": "●",
+      "meaning": "AI unlocked and able to answer"
+    },
+    "Working": {
+      "marker": "◐",
+      "meaning": "a request is being handled now"
+    },
+    "Waiting": {
+      "marker": "○",
+      "meaning": "will continue without the owner, under the stated condition"
+    },
+    "Done": {
+      "marker": "●",
+      "meaning": "finished; nothing more will happen"
+    },
+    "Needs your attention": {
+      "marker": "▲",
+      "meaning": "nothing more happens until the owner decides"
+    },
+    "Not done": {
+      "marker": "✕",
+      "meaning": "finished without the result; says what was not done"
+    },
+    "Locked": {
+      "marker": "■",
+      "meaning": "the AI does not answer; unknown is always shown as Locked"
+    },
+    "Hidden": {
+      "marker": "",
+      "meaning": "bookkeeping only; not shown in Activity"
+    }
+  },
+  "rules": [
+    "Tablet shows no live status: only complete response documents. Everything below is PC wording unless 'tablet' is given.",
+    "Delivered means the upload was accepted by the transport. It is shown as 'Sent', never 'confirmed on the tablet'.",
+    "A missing, unreadable or uncertain lock state is shown as Locked with '(status could not be confirmed)'.",
+    "Nothing is retried automatically after a model, resource or ambiguous-delivery failure; the wording never promises a retry the system does not make.",
+    "Cancelled is never worded as deleted."
+  ],
+  "types": {
+    "LedgerState": {
+      "file": "src/activation/ledger.ts",
+      "owner": "Agent 2",
+      "values": {
+        "reserved": {
+          "class": "Working",
+          "pc": "Working on page {page} since {time}."
+        },
+        "processing": {
+          "class": "Working",
+          "pc": "Working on page {page} since {time}."
+        },
+        "composed": {
+          "class": "Waiting",
+          "pc": "Ready to send. Sending waits until the tablet is connected."
+        },
+        "delivery-pending": {
+          "class": "Working",
+          "pc": "Sending."
+        },
+        "delivery-unknown": {
+          "class": "Needs your attention",
+          "pc": "Sent, check needed. Look in the AI Responses folder on your tablet. Nothing is sent again unless you choose."
+        },
+        "delivered": {
+          "class": "Done",
+          "pc": "Sent."
+        },
+        "completed": {
+          "class": "Done",
+          "pc": "Done."
+        },
+        "failed": {
+          "class": "Not done",
+          "pc": "Not answered. Nothing was sent to the tablet.",
+          "detailFrom": "ChatErrorCode or RecognitionFailure"
+        },
+        "abandoned": {
+          "class": "Not done",
+          "pc": "Not sent.",
+          "detailFrom": "EventOutcome.abandoned.reason"
+        },
+        "suppressed-by-lock": {
+          "class": "Not done",
+          "pc": "Not sent: the AI was locked."
+        },
+        "no-op": {
+          "class": "Hidden",
+          "pc": ""
+        },
+        "pre-existing": {
+          "class": "Not done",
+          "pc": "Not answered: it was written before the AI was unlocked. Write ANSWER again below the question."
+        },
+        "needs-owner": {
+          "class": "Needs your attention",
+          "pc": "A saved response could not be checked, so it was not sent. Make it again exactly · Abandon it"
+        },
+        "held": {
+          "class": "Needs your attention",
+          "pc": "Waiting for your decision on this PC."
+        }
+      }
+    },
+    "DeliveryStatus": {
+      "file": "src/ai/delivery.ts",
+      "owner": "Agent 2",
+      "values": {
+        "delivered": {
+          "class": "Done",
+          "pc": "Sent."
+        },
+        "already-present": {
+          "class": "Done",
+          "pc": "Sent. It was already on the tablet, so it was not sent again."
+        },
+        "retry-later": {
+          "class": "Waiting",
+          "pc": "Not sent yet. It will be sent when the tablet is connected, if the AI is still unlocked then."
+        },
+        "failed": {
+          "class": "Not done",
+          "pc": "Not sent: the response could not be sent to the tablet."
+        },
+        "abandoned-locked": {
+          "class": "Not done",
+          "pc": "Not sent: the AI was locked."
+        },
+        "abandoned-stale-epoch": {
+          "class": "Not done",
+          "pc": "Not sent: the AI was locked after this question was written."
+        },
+        "held-stale-epoch": {
+          "class": "Needs your attention",
+          "pc": "Sent, check needed. It may have reached the tablet. Look in AI Responses; nothing more will be sent."
+        },
+        "needs-owner": {
+          "class": "Needs your attention",
+          "pc": "Sent, check needed. Look in the AI Responses folder on your tablet. Nothing is sent again unless you choose."
+        },
+        "owned-elsewhere": {
+          "class": "Working",
+          "pc": "Sending."
+        },
+        "needs-reconciliation": {
+          "class": "Needs your attention",
+          "pc": "Sent, check needed. Look in the AI Responses folder on your tablet. Nothing is sent again unless you choose."
+        },
+        "held-locked": {
+          "class": "Locked",
+          "pc": "Sent, check needed. The AI is locked, so nothing is checked or sent until you unlock it."
+        },
+        "abandoned-cancelled": {
+          "class": "Not done",
+          "pc": "Cancelled · not sent."
+        }
+      }
+    },
+    "EventOutcome": {
+      "file": "src/ai/answerFlow.ts",
+      "owner": "Agent 2",
+      "values": {
+        "composed": {
+          "class": "Waiting",
+          "pc": "Ready to send."
+        },
+        "unreadable": {
+          "class": "Not done",
+          "pc": "Not answered: the question could not be read. A note asking you to rewrite it is sent to the tablet.",
+          "tablet": "Could not read the question (response document)"
+        },
+        "clarification": {
+          "class": "Not done",
+          "pc": "Not answered yet: the question needs clarifying. A note saying what to rewrite is sent to the tablet.",
+          "tablet": "Please clarify your question (response document)"
+        },
+        "failed": {
+          "class": "Not done",
+          "pc": "Not answered. Nothing was sent to the tablet.",
+          "detailFrom": "ChatErrorCode"
+        },
+        "abandoned": {
+          "class": "Not done",
+          "pc": "Not sent.",
+          "detailFrom": "reason: cancelled → 'Cancelled · not sent.'; locked → 'Not sent: the AI was locked.'"
+        }
+      }
+    },
+    "FlowStatus": {
+      "file": "src/ai/answerFlow.ts",
+      "owner": "Agent 2",
+      "typeExpr": "FlowResult.status",
+      "values": {
+        "done": {
+          "class": "Hidden",
+          "pc": ""
+        },
+        "locked": {
+          "class": "Locked",
+          "pc": "The AI is locked, so no requests are processed."
+        },
+        "busy": {
+          "class": "Waiting",
+          "pc": "Waiting: another request is being handled. This one follows."
+        }
+      }
+    },
+    "ProcessingScope": {
+      "file": "src/activation/engine.ts",
+      "owner": "Agent 2",
+      "values": {
+        "full": {
+          "class": "Ready",
+          "pc": "Ready."
+        },
+        "unlock-only": {
+          "class": "Locked",
+          "pc": "Locked. Only UNLOCK AI in the AI Control notebook is read."
+        },
+        "none": {
+          "class": "Locked",
+          "pc": "Locked."
+        }
+      }
+    },
+    "RecognitionFailure": {
+      "file": "src/recognition/recognize.ts",
+      "owner": "Agent 2",
+      "values": {
+        "cancelled": {
+          "class": "Not done",
+          "pc": "Cancelled · not sent."
+        },
+        "provider-error": {
+          "class": "Not done",
+          "pc": "Not answered: the page could not be read. Nothing was sent to the tablet."
+        },
+        "invalid-output": {
+          "class": "Not done",
+          "pc": "Not answered: the page could not be read. Nothing was sent to the tablet."
+        },
+        "cloud-provider-refused": {
+          "class": "Not done",
+          "pc": "Not answered: handwriting is only read on this PC, and the reader offered is not local. Nothing was sent."
+        }
+      }
+    },
+    "ChatErrorCode": {
+      "file": "src/ai/chatbot.ts",
+      "owner": "Agent 2",
+      "values": {
+        "cancelled": {
+          "class": "Not done",
+          "pc": "Cancelled · not sent."
+        },
+        "timeout": {
+          "class": "Not done",
+          "pc": "Not answered: the AI took too long. Nothing was sent. Write ANSWER again to try again."
+        },
+        "provider-not-local": {
+          "class": "Not done",
+          "pc": "Not answered: the AI model is not on this PC, so it was not used. Nothing was sent."
+        },
+        "provider-failed": {
+          "class": "Not done",
+          "pc": "Not answered: the AI model did not respond. Nothing was sent. Write ANSWER again to try again."
+        },
+        "invalid-response": {
+          "class": "Not done",
+          "pc": "Not answered: the AI's reply could not be used. Nothing was sent. Write ANSWER again to try again."
+        },
+        "input-too-large": {
+          "class": "Not done",
+          "pc": "Not answered: the question is too long for the AI model. Split it into shorter questions."
+        }
+      }
+    },
+    "LockSource": {
+      "file": "src/activation/lockState.ts",
+      "owner": "Agent 2",
+      "values": {
+        "pc": {
+          "class": "Locked",
+          "pc": "Locked on this PC at {time}."
+        },
+        "handwriting": {
+          "class": "Locked",
+          "pc": "Locked by LOCK AI written on page {page} at {time}."
+        },
+        "exam": {
+          "class": "Locked",
+          "pc": "Exam lock until {examUntil}. Handwriting cannot unlock it."
+        },
+        "unresolved": {
+          "class": "Locked",
+          "pc": "Answering is suspended: a possible LOCK AI could not be resolved. Only this PC can lift it."
+        }
+      }
+    },
+    "BatchNote": {
+      "file": "src/activation/engine.ts",
+      "owner": "Agent 2",
+      "field": "type",
+      "values": {
+        "locked-skip": {
+          "class": "Locked",
+          "pc": "The AI is locked, so no requests are processed."
+        },
+        "lock-applied": {
+          "class": "Locked",
+          "pc": "Locked by LOCK AI written on page {page} at {time}."
+        },
+        "unlock": {
+          "class": "Ready",
+          "pc": "Unlocked by UNLOCK AI in the AI Control notebook.",
+          "detailFrom": "HandwrittenUnlockResult"
+        },
+        "unlock-ignored-outside-ai-control": {
+          "class": "Not done",
+          "pc": "UNLOCK AI was not used: it is only read in the AI Control notebook."
+        },
+        "duplicate": {
+          "class": "Hidden",
+          "pc": ""
+        },
+        "pre-existing": {
+          "class": "Not done",
+          "pc": "Not answered: it was written before the AI was unlocked. Write ANSWER again below the question."
+        },
+        "baseline-incomplete": {
+          "class": "Not done",
+          "pc": "Not answered: this ANSWER could not be checked against the pages seen at unlock. Write ANSWER again below the question."
+        },
+        "suppressed-by-lock": {
+          "class": "Not done",
+          "pc": "Not sent: the AI was locked."
+        },
+        "abandoned-lock-changed": {
+          "class": "Not done",
+          "pc": "Stopped: the lock changed while this request was handled. Nothing was sent."
+        },
+        "baseline-established": {
+          "class": "Hidden",
+          "pc": ""
+        },
+        "baseline-deferred-incomplete": {
+          "class": "Waiting",
+          "pc": "This notebook is paused until all its pages can be read."
+        },
+        "identity-unavailable": {
+          "class": "Not done",
+          "pc": "Not answered: the notebook could not be identified reliably. Nothing was sent."
+        },
+        "rejected": {
+          "class": "Not done",
+          "pc": "A command on page {page} was not acted on.",
+          "detailFrom": "RejectionReason"
+        },
+        "invalid-batch": {
+          "class": "Not done",
+          "pc": "Not answered: the notebook export was incomplete. Nothing was sent."
+        },
+        "historical-lock-ignored": {
+          "class": "Hidden",
+          "pc": "An older LOCK AI line was ignored because it was written before the latest unlock."
+        },
+        "lock-age-unknown": {
+          "class": "Needs your attention",
+          "pc": "The AI is treated as locked: the time of the last lock could not be confirmed. Unlock on this PC if you are sure."
+        },
+        "pages-baselined-late": {
+          "class": "Not done",
+          "pc": "New pages were found late, so ANSWER lines on them will not be answered. Write ANSWER again below the question."
+        },
+        "baseline-deferred": {
+          "class": "Waiting",
+          "pc": "This notebook is paused until all its pages can be read."
+        },
+        "lock-unresolved": {
+          "class": "Needs your attention",
+          "pc": "A possible LOCK AI on page {page} could not be resolved, so the AI stopped answering in every notebook."
+        },
+        "answer-held": {
+          "class": "Needs your attention",
+          "pc": "A possible ANSWER on page {page} was read with low confidence. It is waiting for your decision on this PC.",
+          "reasons": {
+            "new": {
+              "pc": "A possible ANSWER on page {page} was read with low confidence. It is waiting for your decision on this PC."
+            },
+            "changed": {
+              "pc": "Page {page} was read again and the question may have changed. Check it before you decide."
+            }
+          }
+        },
+        "hold-ended": {
+          "class": "Not done",
+          "pc": "The possible ANSWER on page {page} is no longer waiting for your decision.",
+          "reasons": {
+            "gone": {
+              "pc": "The possible ANSWER on page {page} is no longer on the page. Nothing was answered."
+            },
+            "expired": {
+              "pc": "The possible ANSWER on page {page} waited longer than a confirmation is allowed. Nothing was answered. If you still want an answer, write ANSWER again below the question."
+            },
+            "stale": {
+              "pc": "The possible ANSWER on page {page} was read before the AI was last locked or suspended. Nothing was answered. If you still want an answer, write ANSWER again below the question."
+            },
+            "cancelled": {
+              "pc": "The possible ANSWER on page {page} was cancelled. Nothing was answered."
+            },
+            "read-confidently": {
+              "class": "Working",
+              "pc": "ANSWER on page {page} was read clearly this time, so it is handled like any other ANSWER."
+            }
+          }
+        },
+        "answer-confirmed": {
+          "class": "Working",
+          "pc": "Your confirmation was carried out. Working on page {page}."
+        },
+        "confirmation-void": {
+          "class": "Needs your attention",
+          "pc": "Your confirmation for page {page} was not carried out. Nothing was answered.",
+          "reasons": {
+            "changed": {
+              "pc": "Your confirmation for page {page} was not carried out: the page did not read the same as the version you confirmed. Nothing was answered. Check the question as it is now before you decide again."
+            },
+            "expired": {
+              "pc": "Your confirmation for page {page} was not carried out in time. Nothing was answered. You can decide again."
+            },
+            "invalid": {
+              "pc": "Your confirmation for page {page} could not be checked, so it was not carried out. Nothing was answered. You can decide again."
+            }
+          }
+        },
+        "hold-not-created": {
+          "class": "Waiting",
+          "pc": "A possible ANSWER on page {page} could not be held.",
+          "reasons": {
+            "limit": {
+              "pc": "A possible ANSWER on page {page} is not waiting for your decision yet: too many others are already waiting. Decide on those first."
+            },
+            "too-large": {
+              "class": "Not done",
+              "pc": "A possible ANSWER on page {page} could not be held: the page reading is too large. Nothing was answered."
+            }
+          }
+        }
+      }
+    },
+    "RejectionReason": {
+      "file": "src/activation/commands.ts",
+      "owner": "Agent 2",
+      "values": {
+        "low-confidence": {
+          "class": "Not done",
+          "pc": "It was not read clearly enough to act on."
+        },
+        "not-standalone": {
+          "class": "Not done",
+          "pc": "It was not on a line of its own."
+        },
+        "not-uppercase": {
+          "class": "Not done",
+          "pc": "It was not written in capital letters."
+        },
+        "decorated": {
+          "class": "Not done",
+          "pc": "It had extra marks or words around it."
+        },
+        "not-text": {
+          "class": "Not done",
+          "pc": "It was read as a drawing or maths, not as words."
+        },
+        "multi-line": {
+          "class": "Not done",
+          "pc": "It was split over more than one line."
+        }
+      }
+    },
+    "HandwrittenUnlockResult": {
+      "file": "src/activation/lockState.ts",
+      "owner": "Agent 2",
+      "values": {
+        "unlocked": {
+          "class": "Ready",
+          "pc": "Unlocked by UNLOCK AI in the AI Control notebook."
+        },
+        "already-unlocked": {
+          "class": "Hidden",
+          "pc": ""
+        },
+        "refused-pc-lock": {
+          "class": "Locked",
+          "pc": "UNLOCK AI was not used: the AI was locked on this PC, so only this PC can unlock it."
+        },
+        "refused-exam-lock": {
+          "class": "Locked",
+          "pc": "UNLOCK AI was not used: an exam lock is on, and handwriting cannot end it."
+        },
+        "refused-fail-closed": {
+          "class": "Locked",
+          "pc": "UNLOCK AI was not used: the lock status could not be confirmed, so the AI stays locked."
+        },
+        "refused-suspended": {
+          "class": "Locked",
+          "pc": "UNLOCK AI was not used: answering is suspended because of an unclear LOCK AI, and only this PC can lift it."
+        }
+      }
+    },
+    "PcUnlockResult": {
+      "file": "src/activation/lockState.ts",
+      "owner": "Agent 2",
+      "values": {
+        "unlocked": {
+          "class": "Ready",
+          "pc": "Unlocked on this PC."
+        },
+        "already-unlocked": {
+          "class": "Hidden",
+          "pc": ""
+        },
+        "refused-suspended": {
+          "class": "Locked",
+          "pc": "Not unlocked: answering is suspended because of an unclear LOCK AI. Lift it with \"Unlock on this PC\" in the suspension notice."
+        }
+      }
+    },
+    "LiftResult": {
+      "file": "src/activation/lockState.ts",
+      "owner": "Agent 2",
+      "values": {
+        "lifted": {
+          "class": "Ready",
+          "pc": "Answering resumed: you unlocked on this PC."
+        },
+        "not-suspended": {
+          "class": "Hidden",
+          "pc": ""
+        },
+        "refused-not-owner": {
+          "class": "Locked",
+          "pc": "Not lifted: the bridge did not accept this as your action at this PC. Answering stays suspended."
+        }
+      }
+    },
+    "StopReason": {
+      "file": "benchmarks/agent8/lib/resourceGuard.ts",
+      "owner": "Agent 8",
+      "tree": "A8",
+      "values": {
+        "below-owner-floor": {
+          "class": "Not done",
+          "pc": "Stopped: free memory fell below 300 MB. Nothing more is tried until you start it again."
+        },
+        "below-model-requirement": {
+          "class": "Not done",
+          "pc": "Stopped: there is not enough free memory for the AI model. Nothing more is tried until you start it again."
+        },
+        "paging": {
+          "class": "Not done",
+          "pc": "Stopped: the PC started using its disk as memory. Nothing more is tried until you start it again."
+        },
+        "vram-full": {
+          "class": "Not done",
+          "pc": "Stopped: graphics memory is full. Nothing more is tried until you start it again."
+        },
+        "thermal": {
+          "class": "Not done",
+          "pc": "Stopped: the PC reported a temperature warning. Nothing more is tried until you start it again."
+        },
+        "instability": {
+          "class": "Not done",
+          "pc": "Stopped: free memory was not stable. Nothing more is tried until you start it again."
+        },
+        "owner": {
+          "class": "Not done",
+          "pc": "Stopped by you."
+        },
+        "invalid-sample": {
+          "class": "Not done",
+          "pc": "Stopped: free memory could not be measured. Nothing more is tried until you start it again."
+        },
+        "monitoring-gap": {
+          "class": "Not done",
+          "pc": "Stopped: free memory was not measured for a while. Nothing more is tried until you start it again."
+        }
+      }
+    },
+    "HeldAnswerState": {
+      "file": "src/activation/engine.ts",
+      "owner": "Agent 2",
+      "typeExpr": "HeldAnswer.state",
+      "values": {
+        "held": {
+          "class": "Needs your attention",
+          "pc": "Waiting for your decision on this PC."
+        },
+        "confirmed": {
+          "class": "Working",
+          "pc": "Confirmed by you. It is answered only if page {page} still reads the same."
+        },
+        "void-changed": {
+          "class": "Waiting",
+          "pc": "Page {page} changed after this was read. It can be decided once the bridge has read the page again."
+        }
+      }
+    },
+    "ConfirmRefusal": {
+      "file": "src/activation/engine.ts",
+      "owner": "Agent 2",
+      "note": "Interface outcome in brackets (FUNCTIONAL-INTERFACE.md, Agent 2 D4-D5-IMPLEMENTATION.md R6)",
+      "values": {
+        "refused-not-owner": {
+          "class": "Not done",
+          "pc": "The bridge refused this confirmation for page {page}. Nothing was answered.",
+          "outcome": "refused"
+        },
+        "refused-locked": {
+          "class": "Not done",
+          "pc": "The bridge refused this confirmation for page {page}. Nothing was answered.",
+          "outcome": "refused"
+        },
+        "refused-exam": {
+          "class": "Not done",
+          "pc": "The bridge refused this confirmation for page {page}. Nothing was answered.",
+          "outcome": "refused"
+        },
+        "refused-cancelled": {
+          "class": "Not done",
+          "pc": "The bridge refused this confirmation for page {page}. Nothing was answered.",
+          "outcome": "refused"
+        },
+        "refused-suspended": {
+          "class": "Locked",
+          "pc": "Not answered: answering is suspended. A confirmation does not lift the suspension.",
+          "outcome": "refused-suspended"
+        },
+        "refused-unknown": {
+          "class": "Not done",
+          "pc": "The question on page {page} is no longer waiting for confirmation.",
+          "outcome": "unknown-ref"
+        },
+        "refused-mismatch": {
+          "class": "Needs your attention",
+          "pc": "The question on page {page} changed after this was shown. Nothing was confirmed.",
+          "outcome": "changed"
+        },
+        "refused-stale": {
+          "class": "Not done",
+          "pc": "This question on page {page} can no longer be confirmed. Nothing was answered.",
+          "outcome": "expired or changed"
+        },
+        "refused-duplicate": {
+          "class": "Hidden",
+          "pc": "",
+          "outcome": "used"
+        }
+      }
+    },
+    "DeclineResult": {
+      "file": "src/activation/engine.ts",
+      "owner": "Agent 2",
+      "values": {
+        "declined": {
+          "class": "Not done",
+          "pc": "Not answered (you chose not to). Nothing was sent.",
+          "outcome": "declined"
+        },
+        "refused-not-owner": {
+          "class": "Not done",
+          "pc": "The bridge refused this choice for page {page}.",
+          "outcome": "refused"
+        },
+        "refused-unknown": {
+          "class": "Not done",
+          "pc": "The question on page {page} is no longer waiting for confirmation.",
+          "outcome": "unknown-ref"
+        },
+        "refused-duplicate": {
+          "class": "Hidden",
+          "pc": "",
+          "outcome": "used"
+        }
+      }
+    }
+  },
+  "requestedButNotReported": {
+    "recognition-in-progress": "No state exists. Recognition happens inside one flow.handle() call before any ledger entry. The PC can only show 'Working' while the call runs; step detail ('reading handwriting, step 1 of 4' in companion/activity.html) is a static illustration and needs a progress report from Agent 2.",
+    "ai-processing-vs-response-generation": "One ledger state ('processing') covers both. Show 'Working' only.",
+    "delivery-confirmed-on-tablet": "'delivered' means the transport accepted the upload; 'already-present' means it was found there. No state confirms that the owner can see it on the tablet. Show 'Sent'.",
+    "ai-inactive": "Not distinct from Locked in the code (ProcessingScope 'none'). Show Locked."
+  }
+}

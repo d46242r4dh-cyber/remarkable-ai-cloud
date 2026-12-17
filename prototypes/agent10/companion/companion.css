@@ -1,0 +1,60 @@
+/* Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration.
+   Shared style for the UX10.3 PC companion prototype (docs/agent10/PC-COMPANION-UX10.3.md). Grayscale design tokens v2 only. */
+* { box-sizing: border-box; }
+body { margin: 0; background: #ffffff; color: #000000; font: 15px/1.5 Helvetica, Arial, sans-serif; }
+.banner { border-bottom: 1px solid #999999; padding: 8px 24px; font-size: 13px; color: #595959; }
+.shell { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+nav.areas { border-right: 1px solid #999999; padding: 16px 0; font-size: 14px; }
+nav.areas .product { font-weight: bold; padding: 0 16px 12px; font-size: 15px; }
+nav.areas .status { margin: 0 16px 14px; border: 2px solid #000000; padding: 6px 8px; font-size: 13px; }
+nav.areas ul { list-style: none; margin: 0; padding: 0; }
+nav.areas li { padding: 6px 16px 6px 13px; border-left: 3px solid transparent; color: #000000; }
+nav.areas li.current { border-left-color: #000000; font-weight: bold; }
+nav.areas li .sub { display: block; font-weight: normal; font-size: 13px; color: #595959; }
+main { max-width: 1000px; padding: 20px 32px 48px; }
+h1 { font-size: 24px; margin: 0 0 2px; }
+h2 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin: 28px 0 8px; }
+h3 { font-size: 16px; margin: 16px 0 4px; }
+.meta, .muted { color: #595959; }
+.meta { font-size: 13px; }
+.subnav { font-size: 13.5px; margin: 8px 0 4px; }
+.subnav span { margin-right: 14px; }
+.subnav .here { font-weight: bold; border-bottom: 2px solid #000000; }
+.card { border: 1.5px solid #000000; padding: 12px 16px; margin: 10px 0; }
+.card.attention { border-width: 2.5px; }
+.card.quiet { border: 1px solid #999999; }
+.card.dashed { border-style: dashed; }
+.card p { margin: 6px 0; }
+.state { display: inline-block; font-size: 13px; font-weight: bold; letter-spacing: .04em; border: 1px solid #000000; padding: 0 6px; white-space: nowrap; }
+.state.quiet { border-color: #999999; color: #595959; font-weight: normal; }
+.ctl { display: inline-block; border: 1.5px solid #000000; padding: 5px 12px; font-weight: bold; font-size: 14px; margin: 4px 8px 4px 0; }
+.ctl.secondary { border-color: #595959; font-weight: normal; }
+.ctl.danger { border-width: 3px; }
+.ctl small { font-weight: normal; font-size: 13px; color: #595959; }
+.choice { display: block; border: 1px solid #999999; padding: 8px 12px; margin: 6px 0; }
+.choice.selected { border: 2px solid #000000; }
+.mono { font-family: Courier, 'Courier New', monospace; }
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
+.steps > li { border-top: 1px solid #999999; padding: 10px 0 10px 44px; position: relative; }
+.steps > li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 10px; width: 28px; height: 28px; border: 1.5px solid #000000; text-align: center; line-height: 26px; font-weight: bold; }
+.steps > li.done::before { background: #000000; color: #ffffff; }
+.steps > li h3 { margin: 0 0 2px; font-size: 15.5px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; border-bottom: 1.5px solid #000000; padding: 6px 8px 6px 0; }
+td { border-bottom: 1px solid #e6e6e6; padding: 7px 8px 7px 0; vertical-align: top; }
+.crop { border: 1px dashed #595959; padding: 10px 14px; font-family: cursive; font-size: 20px; color: #595959; margin: 6px 0; }
+.typed { display: inline-block; border: 1.5px solid #000000; padding: 2px 10px; min-width: 110px; }
+.unclear { border: 1.5px dashed #000000; padding: 0 3px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+footer { margin-top: 40px; font-size: 13px; color: #595959; border-top: 1px solid #999999; padding-top: 8px; }
+@media (max-width: 720px) {
+  .shell { display: block; }
+  nav.areas { border-right: none; border-bottom: 1px solid #999999; padding: 10px 0; }
+  nav.areas ul { display: flex; flex-wrap: wrap; padding: 0 10px; }
+  nav.areas li { padding: 4px 8px; border-left: none; border-bottom: 3px solid transparent; }
+  nav.areas li.current { border-bottom-color: #000000; }
+  nav.areas li .sub { display: none; }
+  main { padding: 16px; }
+  .grid2 { display: block; }
+  table { font-size: 13px; }
+}

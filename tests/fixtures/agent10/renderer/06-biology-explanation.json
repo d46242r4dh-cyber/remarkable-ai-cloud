@@ -1,0 +1,158 @@
+{
+  "$comment": "Agent 10 synthetic renderer sample fixture (UX10.2 C). Synthetic content only. See docs/agent10/RENDERER-SAMPLE-FIXTURES.md.",
+  "synthetic": true,
+  "id": "06-biology-explanation",
+  "prototype": "06",
+  "svg": [
+    "06-biology-explanation.svg"
+  ],
+  "expect": {
+    "pages": 1,
+    "designTarget": 1,
+    "note": "SVG prototype exceeds the density target; 2 pages expected from the renderer"
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-fixture-06",
+    "title": "AI · Biology · Explanation · p2 · 2026-12-15 1105",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "Compare mitosis and meiosis",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Reference (curated): in one sentence"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "Curated reference (not AI-generated, not your course material, not verified)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Mitosis makes two genetically identical body cells; meiosis makes four genetically different sex cells with half the chromosome number."
+      },
+      {
+        "type": "heading",
+        "text": "Reference (curated): comparison"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "Curated reference (not AI-generated, not your course material, not verified)"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "table",
+          "title": "Mitosis and meiosis compared",
+          "columns": [
+            "Feature",
+            "Mitosis",
+            "Meiosis"
+          ],
+          "rows": [
+            [
+              "Purpose",
+              "growth and repair",
+              "sexual reproduction"
+            ],
+            [
+              "Divisions",
+              "1",
+              "2"
+            ],
+            [
+              "Daughter cells",
+              "2",
+              "4"
+            ],
+            [
+              "Chromosome number",
+              "same as parent (diploid)",
+              "half (haploid)"
+            ],
+            [
+              "Genetic variation",
+              "none (identical)",
+              "yes (crossing over, independent assortment)"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "heading",
+        "text": "Reference (curated): common mistake"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "Curated reference (not AI-generated, not your course material, not verified)"
+      },
+      {
+        "type": "paragraph",
+        "text": "\"Meiosis makes identical cells.\" Not true: crossing over and independent assortment make every gamete genetically different."
+      },
+      {
+        "type": "heading",
+        "text": "Reference (curated): exam-style summary"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "Curated reference (not AI-generated, not your course material, not verified)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Point: the two divisions differ in purpose and outcome. Evidence: mitosis gives 2 diploid identical cells; meiosis gives 4 haploid varied cells. Explanation: variation in gametes increases variation in offspring."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "page": {
+      "width": 447.3,
+      "height": 596.4,
+      "marginOuter": 36,
+      "contentTop": 58,
+      "contentBottom": 46,
+      "footerBaseline": 22,
+      "units": "pt"
+    },
+    "footer": "AI-generated · your notebook is unchanged · Page {i} of {n}",
+    "runningHeader": "{KICKER} (left) · Page {i} of {n} (right), 8 pt, grey 0.35, every page",
+    "kicker": "SMART BIOLOGY · EXPLANATION",
+    "docTitle": "Mitosis and meiosis compared",
+    "callouts": [
+      {
+        "type": "common-mistake"
+      }
+    ],
+    "proposals": [
+      "P-KICKER",
+      "P-CALLOUT-BAR"
+    ]
+  }
+}

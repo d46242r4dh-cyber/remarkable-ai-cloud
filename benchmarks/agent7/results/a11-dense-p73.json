@@ -1,0 +1,130 @@
+{
+ "generatedAt": "2026-12-15T06:45:40.011Z",
+ "node": "v22.23.5",
+ "platform": "linux",
+ "note": "Cloud, synthetic dense class notes. NOT a laptop measurement.",
+ "resourcePolicy": {
+  "floorMB": 300,
+  "settleSeconds": 30,
+  "sampleMs": 1000,
+  "sequentialOnly": true,
+  "automaticRetries": 0,
+  "source": "owner general laptop policy (P7.3 Part B); supersedes 1,000 MB start / 500 MB stop",
+  "preflight": {
+   "ok": true,
+   "reason": "stable",
+   "requiredMB": 1000,
+   "samples": 31,
+   "minMB": 15690,
+   "maxMB": 15698,
+   "pagingDelta": {
+    "in": 0,
+    "out": 0
+   }
+  }
+ },
+ "a11": "45a0e187214d9155bd9e24aecb2e897bc927fa44",
+ "limits": [
+  {
+   "name": "query 2,560 chars (10x)",
+   "result": "refused:INVALID_QUERY",
+   "ms": 0.076
+  },
+  {
+   "name": "query of 52 terms within 256 chars (3.3x maxQueryTerms; truncated to 16 by design, not refused)",
+   "result": "accepted",
+   "ms": 0.08
+  },
+  {
+   "name": "record 2,000,000 chars (10x)",
+   "result": "refused:LIMIT_EXCEEDED",
+   "ms": 0.466
+  },
+  {
+   "name": "record 5,000 blocks (10x)",
+   "result": "refused:LIMIT_EXCEEDED",
+   "ms": 0.661
+  },
+  {
+   "name": "budget 6,000 MiB (10x max)",
+   "result": "refused:INVALID_INPUT",
+   "ms": 0.045
+  }
+ ],
+ "capacity": {
+  "pageWords": "≈ 800 words + 12 maths blocks",
+  "accepted": 412,
+  "refusedAtPage": 412,
+  "postingsPerPage": 1058,
+  "pressure": 0.998,
+  "heapMB": 60.449,
+  "budgetMiB": 50,
+  "heapWithinBudget": false,
+  "buildMs": 819,
+  "refusalMs": 1.312,
+  "refusedPageSearchable": 0,
+  "queries": {
+   "common": {
+    "medianMs": 1.222,
+    "p95Ms": 1.775,
+    "hitsReturned": 50
+   },
+   "rare": {
+    "medianMs": 0.088,
+    "p95Ms": 0.22,
+    "hitsReturned": 23
+   },
+   "phrase": {
+    "medianMs": 0.595,
+    "p95Ms": 2.494,
+    "hitsReturned": 15
+   },
+   "formula": {
+    "medianMs": 0.427,
+    "p95Ms": 2.526,
+    "hitsReturned": 50
+   }
+  },
+  "journalEntries": 432,
+  "journalBytes": 4322127,
+  "indexHeapMBExcludingJournal": 56.327,
+  "bytesPerPostingExcludingJournal": 135
+ },
+ "churn": {
+  "pages": 300,
+  "edits": 9000,
+  "curve": [
+   {
+    "round": 10,
+    "journalEntries": 3320,
+    "journalMB": 32.977,
+    "heapMB": 83.393
+   },
+   {
+    "round": 20,
+    "journalEntries": 6320,
+    "journalMB": 62.962,
+    "heapMB": 113.611
+   },
+   {
+    "round": 30,
+    "journalEntries": 9320,
+    "journalMB": 92.948,
+    "heapMB": 143.843
+   }
+  ],
+  "snapshotMB": 2.986,
+  "heapAfterSnapshotMB": 53.145,
+  "editsUntilJournalFull": 50000,
+  "projectedJournalMBAtLimit": 498.648
+ },
+ "deletion": {
+  "hitsBefore": 1,
+  "hitsAfterDelete": 0,
+  "journalEntriesStillHoldingDeletedText": 1,
+  "deletedTextInJournalUntilSnapshot": true,
+  "hitsAfterRecoveryReplay": 0,
+  "snapshotHoldsDeletedText": false,
+  "journalAfterSnapshot": 0
+ }
+}

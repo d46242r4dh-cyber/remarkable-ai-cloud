@@ -1,0 +1,101 @@
+{
+  "$comment": "Agent 10 synthetic advanced response fixture (UX10.2 D/E/F). Synthetic worked example for design review; not engine output.",
+  "synthetic": true,
+  "id": "p06-energy",
+  "area": "physics",
+  "capability": "supported (energy); energy bar charts are a renderer gap (table used)",
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-adv-p06-energy",
+    "title": "AI · Physics · Solution · p12 · 2026-12-15 1635",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "2.0 kg ball dropped from 5.0 m. Energy at top, middle, bottom?",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Energy stores"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine · includes rounded or approximate values"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "table",
+          "title": "Energy of the ball (no air resistance)",
+          "columns": [
+            "Position",
+            "Height (m)",
+            "Gravitational potential energy (J)",
+            "Kinetic energy (J)"
+          ],
+          "rows": [
+            [
+              "Top",
+              "5.0",
+              "98",
+              "0"
+            ],
+            [
+              "Middle",
+              "2.5",
+              "49",
+              "49"
+            ],
+            [
+              "Bottom",
+              "0",
+              "0",
+              "98"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "The total stays 98 J: energy moves from the gravitational store to the kinetic store."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": true
+    }
+  },
+  "design": {
+    "kicker": "SMART PHYSICS · SOLUTION",
+    "docTitle": "Energy of a falling ball",
+    "answerBoxes": [],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX"
+    ],
+    "notes": [
+      "Energy bar chart with hatch patterns: SMART-PHYSICS-ADVANCED-DESIGN §2.7 (proposal P-BAR-CHART)."
+    ]
+  }
+}

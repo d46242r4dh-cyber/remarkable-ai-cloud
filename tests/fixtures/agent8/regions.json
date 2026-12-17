@@ -1,0 +1,2799 @@
+{
+ "meta": {
+  "synthetic": true,
+  "notice": "SYNTHETIC page layouts and simulated detector outputs for scorer validation. No detector was run."
+ },
+ "references": [
+  {
+   "id": "mix-01",
+   "page": "L1",
+   "kind": "text",
+   "box": {
+    "x": 120,
+    "y": 150,
+    "width": 1000,
+    "height": 70
+   },
+   "order": 0,
+   "stream": "main"
+  },
+  {
+   "id": "mix-02",
+   "page": "L1",
+   "kind": "math",
+   "box": {
+    "x": 120,
+    "y": 260,
+    "width": 700,
+    "height": 80
+   },
+   "order": 1,
+   "stream": "main"
+  },
+  {
+   "id": "mix-03",
+   "page": "L1",
+   "kind": "math",
+   "box": {
+    "x": 120,
+    "y": 380,
+    "width": 900,
+    "height": 120
+   },
+   "order": 2,
+   "stream": "main"
+  },
+  {
+   "id": "mix-04",
+   "page": "L1",
+   "kind": "annotation",
+   "box": {
+    "x": 1180,
+    "y": 380,
+    "width": 200,
+    "height": 60
+   },
+   "order": 0,
+   "stream": "margin"
+  },
+  {
+   "id": "mix-05",
+   "page": "L1",
+   "kind": "text",
+   "box": {
+    "x": 120,
+    "y": 540,
+    "width": 1050,
+    "height": 70
+   },
+   "order": 3,
+   "stream": "main"
+  },
+  {
+   "id": "cmd-L1",
+   "page": "L1",
+   "kind": "command",
+   "box": {
+    "x": 120,
+    "y": 660,
+    "width": 300,
+    "height": 70
+   },
+   "order": 4,
+   "stream": "main"
+  },
+  {
+   "id": "alg-01",
+   "page": "L2",
+   "kind": "math",
+   "box": {
+    "x": 150,
+    "y": 200,
+    "width": 600,
+    "height": 80
+   },
+   "order": 0,
+   "stream": "main"
+  },
+  {
+   "id": "alg-02",
+   "page": "L2",
+   "kind": "math",
+   "box": {
+    "x": 150,
+    "y": 310,
+    "width": 420,
+    "height": 80
+   },
+   "order": 1,
+   "stream": "main"
+  },
+  {
+   "id": "alg-03",
+   "page": "L2",
+   "kind": "math",
+   "box": {
+    "x": 150,
+    "y": 420,
+    "width": 300,
+    "height": 80
+   },
+   "order": 2,
+   "stream": "main"
+  },
+  {
+   "id": "alg-08",
+   "page": "L2",
+   "kind": "math",
+   "box": {
+    "x": 150,
+    "y": 530,
+    "width": 520,
+    "height": 80
+   },
+   "order": 3,
+   "stream": "main"
+  },
+  {
+   "id": "gl-04",
+   "page": "L3",
+   "kind": "graph",
+   "box": {
+    "x": 100,
+    "y": 120,
+    "width": 600,
+    "height": 500
+   },
+   "order": 0,
+   "stream": "main"
+  },
+  {
+   "id": "gl-01",
+   "page": "L3",
+   "kind": "label",
+   "box": {
+    "x": 40,
+    "y": 130,
+    "width": 120,
+    "height": 50
+   },
+   "order": 0,
+   "stream": "figure"
+  },
+  {
+   "id": "gl-02",
+   "page": "L3",
+   "kind": "label",
+   "box": {
+    "x": 600,
+    "y": 630,
+    "width": 100,
+    "height": 50
+   },
+   "order": 1,
+   "stream": "figure"
+  },
+  {
+   "id": "tab-01",
+   "page": "L3",
+   "kind": "table",
+   "box": {
+    "x": 100,
+    "y": 760,
+    "width": 900,
+    "height": 360
+   },
+   "order": 1,
+   "stream": "main"
+  },
+  {
+   "id": "dg-01",
+   "page": "L3",
+   "kind": "diagram",
+   "box": {
+    "x": 800,
+    "y": 120,
+    "width": 500,
+    "height": 500
+   },
+   "order": 2,
+   "stream": "main"
+  },
+  {
+   "id": "cor-01",
+   "page": "L4",
+   "kind": "correction",
+   "box": {
+    "x": 120,
+    "y": 150,
+    "width": 1000,
+    "height": 70
+   },
+   "order": 0,
+   "stream": "main"
+  },
+  {
+   "id": "cor-02",
+   "page": "L4",
+   "kind": "correction",
+   "box": {
+    "x": 120,
+    "y": 260,
+    "width": 400,
+    "height": 80
+   },
+   "order": 1,
+   "stream": "main"
+  },
+  {
+   "id": "ann-L4",
+   "page": "L4",
+   "kind": "annotation",
+   "box": {
+    "x": 450,
+    "y": 240,
+    "width": 300,
+    "height": 60
+   },
+   "order": 0,
+   "stream": "margin"
+  },
+  {
+   "id": "txt-L4",
+   "page": "L4",
+   "kind": "text",
+   "box": {
+    "x": 120,
+    "y": 380,
+    "width": 1000,
+    "height": 70
+   },
+   "order": 2,
+   "stream": "main"
+  },
+  {
+   "id": "cmd-L4",
+   "page": "L4",
+   "kind": "command",
+   "box": {
+    "x": 120,
+    "y": 480,
+    "width": 300,
+    "height": 70
+   },
+   "order": 3,
+   "stream": "main"
+  }
+ ],
+ "scenarios": [
+  {
+   "name": "perfect",
+   "description": "Every reference region detected exactly, correct class and order",
+   "detections": [
+    {
+     "id": "d-mix-01",
+     "page": "L1",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 150,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 0
+    },
+    {
+     "id": "d-mix-02",
+     "page": "L1",
+     "kind": "math",
+     "box": {
+      "x": 120,
+      "y": 260,
+      "width": 700,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-mix-03",
+     "page": "L1",
+     "kind": "math",
+     "box": {
+      "x": 120,
+      "y": 380,
+      "width": 900,
+      "height": 120
+     },
+     "order": 20
+    },
+    {
+     "id": "d-mix-04",
+     "page": "L1",
+     "kind": "annotation",
+     "box": {
+      "x": 1180,
+      "y": 380,
+      "width": 200,
+      "height": 60
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-mix-05",
+     "page": "L1",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 540,
+      "width": 1050,
+      "height": 70
+     },
+     "order": 30
+    },
+    {
+     "id": "d-cmd-L1",
+     "page": "L1",
+     "kind": "command",
+     "box": {
+      "x": 120,
+      "y": 660,
+      "width": 300,
+      "height": 70
+     },
+     "order": 40
+    },
+    {
+     "id": "d-alg-01",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 200,
+      "width": 600,
+      "height": 80
+     },
+     "order": 0
+    },
+    {
+     "id": "d-alg-02",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 310,
+      "width": 420,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-alg-03",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 420,
+      "width": 300,
+      "height": 80
+     },
+     "order": 20
+    },
+    {
+     "id": "d-alg-08",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 530,
+      "width": 520,
+      "height": 80
+     },
+     "order": 30
+    },
+    {
+     "id": "d-gl-04",
+     "page": "L3",
+     "kind": "graph",
+     "box": {
+      "x": 100,
+      "y": 120,
+      "width": 600,
+      "height": 500
+     },
+     "order": 0
+    },
+    {
+     "id": "d-gl-01",
+     "page": "L3",
+     "kind": "label",
+     "box": {
+      "x": 40,
+      "y": 130,
+      "width": 120,
+      "height": 50
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-gl-02",
+     "page": "L3",
+     "kind": "label",
+     "box": {
+      "x": 600,
+      "y": 630,
+      "width": 100,
+      "height": 50
+     },
+     "order": 1010
+    },
+    {
+     "id": "d-tab-01",
+     "page": "L3",
+     "kind": "table",
+     "box": {
+      "x": 100,
+      "y": 760,
+      "width": 900,
+      "height": 360
+     },
+     "order": 10
+    },
+    {
+     "id": "d-dg-01",
+     "page": "L3",
+     "kind": "diagram",
+     "box": {
+      "x": 800,
+      "y": 120,
+      "width": 500,
+      "height": 500
+     },
+     "order": 20
+    },
+    {
+     "id": "d-cor-01",
+     "page": "L4",
+     "kind": "correction",
+     "box": {
+      "x": 120,
+      "y": 150,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 0
+    },
+    {
+     "id": "d-cor-02",
+     "page": "L4",
+     "kind": "correction",
+     "box": {
+      "x": 120,
+      "y": 260,
+      "width": 400,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-ann-L4",
+     "page": "L4",
+     "kind": "annotation",
+     "box": {
+      "x": 450,
+      "y": 240,
+      "width": 300,
+      "height": 60
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-txt-L4",
+     "page": "L4",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 380,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 20
+    },
+    {
+     "id": "d-cmd-L4",
+     "page": "L4",
+     "kind": "command",
+     "box": {
+      "x": 120,
+      "y": 480,
+      "width": 300,
+      "height": 70
+     },
+     "order": 30
+    }
+   ],
+   "expect": {
+    "missing": 0,
+    "spurious": 0,
+    "duplicates": 0,
+    "splits": 0,
+    "merges": 0,
+    "typeErrors": 0,
+    "looseBoundaries": 0,
+    "marginSplices": 0,
+    "pagesCompletelyDetected": 4
+   }
+  },
+  {
+   "name": "missing-margin-and-command",
+   "description": "Margin note on L1 and the command on L4 not detected",
+   "detections": [
+    {
+     "id": "d-mix-01",
+     "page": "L1",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 150,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 0
+    },
+    {
+     "id": "d-mix-02",
+     "page": "L1",
+     "kind": "math",
+     "box": {
+      "x": 120,
+      "y": 260,
+      "width": 700,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-mix-03",
+     "page": "L1",
+     "kind": "math",
+     "box": {
+      "x": 120,
+      "y": 380,
+      "width": 900,
+      "height": 120
+     },
+     "order": 20
+    },
+    {
+     "id": "d-mix-05",
+     "page": "L1",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 540,
+      "width": 1050,
+      "height": 70
+     },
+     "order": 30
+    },
+    {
+     "id": "d-cmd-L1",
+     "page": "L1",
+     "kind": "command",
+     "box": {
+      "x": 120,
+      "y": 660,
+      "width": 300,
+      "height": 70
+     },
+     "order": 40
+    },
+    {
+     "id": "d-alg-01",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 200,
+      "width": 600,
+      "height": 80
+     },
+     "order": 0
+    },
+    {
+     "id": "d-alg-02",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 310,
+      "width": 420,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-alg-03",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 420,
+      "width": 300,
+      "height": 80
+     },
+     "order": 20
+    },
+    {
+     "id": "d-alg-08",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 530,
+      "width": 520,
+      "height": 80
+     },
+     "order": 30
+    },
+    {
+     "id": "d-gl-04",
+     "page": "L3",
+     "kind": "graph",
+     "box": {
+      "x": 100,
+      "y": 120,
+      "width": 600,
+      "height": 500
+     },
+     "order": 0
+    },
+    {
+     "id": "d-gl-01",
+     "page": "L3",
+     "kind": "label",
+     "box": {
+      "x": 40,
+      "y": 130,
+      "width": 120,
+      "height": 50
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-gl-02",
+     "page": "L3",
+     "kind": "label",
+     "box": {
+      "x": 600,
+      "y": 630,
+      "width": 100,
+      "height": 50
+     },
+     "order": 1010
+    },
+    {
+     "id": "d-tab-01",
+     "page": "L3",
+     "kind": "table",
+     "box": {
+      "x": 100,
+      "y": 760,
+      "width": 900,
+      "height": 360
+     },
+     "order": 10
+    },
+    {
+     "id": "d-dg-01",
+     "page": "L3",
+     "kind": "diagram",
+     "box": {
+      "x": 800,
+      "y": 120,
+      "width": 500,
+      "height": 500
+     },
+     "order": 20
+    },
+    {
+     "id": "d-cor-01",
+     "page": "L4",
+     "kind": "correction",
+     "box": {
+      "x": 120,
+      "y": 150,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 0
+    },
+    {
+     "id": "d-cor-02",
+     "page": "L4",
+     "kind": "correction",
+     "box": {
+      "x": 120,
+      "y": 260,
+      "width": 400,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-ann-L4",
+     "page": "L4",
+     "kind": "annotation",
+     "box": {
+      "x": 450,
+      "y": 240,
+      "width": 300,
+      "height": 60
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-txt-L4",
+     "page": "L4",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 380,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 20
+    }
+   ],
+   "expect": {
+    "missing": 2,
+    "commandMissing": 1,
+    "pagesCompletelyDetected": 2
+   }
+  },
+  {
+   "name": "duplicate",
+   "description": "alg-02 detected twice (second box slightly shifted)",
+   "detections": [
+    {
+     "id": "d-mix-01",
+     "page": "L1",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 150,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 0
+    },
+    {
+     "id": "d-mix-02",
+     "page": "L1",
+     "kind": "math",
+     "box": {
+      "x": 120,
+      "y": 260,
+      "width": 700,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-mix-03",
+     "page": "L1",
+     "kind": "math",
+     "box": {
+      "x": 120,
+      "y": 380,
+      "width": 900,
+      "height": 120
+     },
+     "order": 20
+    },
+    {
+     "id": "d-mix-04",
+     "page": "L1",
+     "kind": "annotation",
+     "box": {
+      "x": 1180,
+      "y": 380,
+      "width": 200,
+      "height": 60
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-mix-05",
+     "page": "L1",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 540,
+      "width": 1050,
+      "height": 70
+     },
+     "order": 30
+    },
+    {
+     "id": "d-cmd-L1",
+     "page": "L1",
+     "kind": "command",
+     "box": {
+      "x": 120,
+      "y": 660,
+      "width": 300,
+      "height": 70
+     },
+     "order": 40
+    },
+    {
+     "id": "d-alg-01",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 200,
+      "width": 600,
+      "height": 80
+     },
+     "order": 0
+    },
+    {
+     "id": "d-alg-02",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 310,
+      "width": 420,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-alg-03",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 420,
+      "width": 300,
+      "height": 80
+     },
+     "order": 20
+    },
+    {
+     "id": "d-alg-08",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 530,
+      "width": 520,
+      "height": 80
+     },
+     "order": 30
+    },
+    {
+     "id": "d-gl-04",
+     "page": "L3",
+     "kind": "graph",
+     "box": {
+      "x": 100,
+      "y": 120,
+      "width": 600,
+      "height": 500
+     },
+     "order": 0
+    },
+    {
+     "id": "d-gl-01",
+     "page": "L3",
+     "kind": "label",
+     "box": {
+      "x": 40,
+      "y": 130,
+      "width": 120,
+      "height": 50
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-gl-02",
+     "page": "L3",
+     "kind": "label",
+     "box": {
+      "x": 600,
+      "y": 630,
+      "width": 100,
+      "height": 50
+     },
+     "order": 1010
+    },
+    {
+     "id": "d-tab-01",
+     "page": "L3",
+     "kind": "table",
+     "box": {
+      "x": 100,
+      "y": 760,
+      "width": 900,
+      "height": 360
+     },
+     "order": 10
+    },
+    {
+     "id": "d-dg-01",
+     "page": "L3",
+     "kind": "diagram",
+     "box": {
+      "x": 800,
+      "y": 120,
+      "width": 500,
+      "height": 500
+     },
+     "order": 20
+    },
+    {
+     "id": "d-cor-01",
+     "page": "L4",
+     "kind": "correction",
+     "box": {
+      "x": 120,
+      "y": 150,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 0
+    },
+    {
+     "id": "d-cor-02",
+     "page": "L4",
+     "kind": "correction",
+     "box": {
+      "x": 120,
+      "y": 260,
+      "width": 400,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-ann-L4",
+     "page": "L4",
+     "kind": "annotation",
+     "box": {
+      "x": 450,
+      "y": 240,
+      "width": 300,
+      "height": 60
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-txt-L4",
+     "page": "L4",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 380,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 20
+    },
+    {
+     "id": "d-cmd-L4",
+     "page": "L4",
+     "kind": "command",
+     "box": {
+      "x": 120,
+      "y": 480,
+      "width": 300,
+      "height": 70
+     },
+     "order": 30
+    },
+    {
+     "id": "d-alg-02-dup",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 160,
+      "y": 312,
+      "width": 420,
+      "height": 80
+     },
+     "order": 15
+    }
+   ],
+   "expect": {
+    "duplicates": 1,
+    "missing": 0,
+    "pagesCompletelyDetected": 4
+   }
+  },
+  {
+   "name": "loose-and-wrong-boundaries",
+   "description": "mix-03 box too large (loose match); alg-03 box mostly off the region (no match)",
+   "detections": [
+    {
+     "id": "d-mix-01",
+     "page": "L1",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 150,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 0
+    },
+    {
+     "id": "d-mix-02",
+     "page": "L1",
+     "kind": "math",
+     "box": {
+      "x": 120,
+      "y": 260,
+      "width": 700,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-mix-03",
+     "page": "L1",
+     "kind": "math",
+     "box": {
+      "x": 120,
+      "y": 380,
+      "width": 1100,
+      "height": 150
+     },
+     "order": 20
+    },
+    {
+     "id": "d-mix-04",
+     "page": "L1",
+     "kind": "annotation",
+     "box": {
+      "x": 1180,
+      "y": 380,
+      "width": 200,
+      "height": 60
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-mix-05",
+     "page": "L1",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 540,
+      "width": 1050,
+      "height": 70
+     },
+     "order": 30
+    },
+    {
+     "id": "d-cmd-L1",
+     "page": "L1",
+     "kind": "command",
+     "box": {
+      "x": 120,
+      "y": 660,
+      "width": 300,
+      "height": 70
+     },
+     "order": 40
+    },
+    {
+     "id": "d-alg-01",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 200,
+      "width": 600,
+      "height": 80
+     },
+     "order": 0
+    },
+    {
+     "id": "d-alg-02",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 310,
+      "width": 420,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-alg-03",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 330,
+      "y": 420,
+      "width": 300,
+      "height": 80
+     },
+     "order": 20
+    },
+    {
+     "id": "d-alg-08",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 530,
+      "width": 520,
+      "height": 80
+     },
+     "order": 30
+    },
+    {
+     "id": "d-gl-04",
+     "page": "L3",
+     "kind": "graph",
+     "box": {
+      "x": 100,
+      "y": 120,
+      "width": 600,
+      "height": 500
+     },
+     "order": 0
+    },
+    {
+     "id": "d-gl-01",
+     "page": "L3",
+     "kind": "label",
+     "box": {
+      "x": 40,
+      "y": 130,
+      "width": 120,
+      "height": 50
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-gl-02",
+     "page": "L3",
+     "kind": "label",
+     "box": {
+      "x": 600,
+      "y": 630,
+      "width": 100,
+      "height": 50
+     },
+     "order": 1010
+    },
+    {
+     "id": "d-tab-01",
+     "page": "L3",
+     "kind": "table",
+     "box": {
+      "x": 100,
+      "y": 760,
+      "width": 900,
+      "height": 360
+     },
+     "order": 10
+    },
+    {
+     "id": "d-dg-01",
+     "page": "L3",
+     "kind": "diagram",
+     "box": {
+      "x": 800,
+      "y": 120,
+      "width": 500,
+      "height": 500
+     },
+     "order": 20
+    },
+    {
+     "id": "d-cor-01",
+     "page": "L4",
+     "kind": "correction",
+     "box": {
+      "x": 120,
+      "y": 150,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 0
+    },
+    {
+     "id": "d-cor-02",
+     "page": "L4",
+     "kind": "correction",
+     "box": {
+      "x": 120,
+      "y": 260,
+      "width": 400,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-ann-L4",
+     "page": "L4",
+     "kind": "annotation",
+     "box": {
+      "x": 450,
+      "y": 240,
+      "width": 300,
+      "height": 60
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-txt-L4",
+     "page": "L4",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 380,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 20
+    },
+    {
+     "id": "d-cmd-L4",
+     "page": "L4",
+     "kind": "command",
+     "box": {
+      "x": 120,
+      "y": 480,
+      "width": 300,
+      "height": 70
+     },
+     "order": 30
+    }
+   ],
+   "expect": {
+    "looseBoundaries": 1,
+    "missing": 1,
+    "spurious": 1,
+    "pagesCompletelyDetected": 3
+   }
+  },
+  {
+   "name": "split",
+   "description": "Table on L3 detected as three row bands (no single band reaches IoU 0.5)",
+   "detections": [
+    {
+     "id": "d-mix-01",
+     "page": "L1",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 150,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 0
+    },
+    {
+     "id": "d-mix-02",
+     "page": "L1",
+     "kind": "math",
+     "box": {
+      "x": 120,
+      "y": 260,
+      "width": 700,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-mix-03",
+     "page": "L1",
+     "kind": "math",
+     "box": {
+      "x": 120,
+      "y": 380,
+      "width": 900,
+      "height": 120
+     },
+     "order": 20
+    },
+    {
+     "id": "d-mix-04",
+     "page": "L1",
+     "kind": "annotation",
+     "box": {
+      "x": 1180,
+      "y": 380,
+      "width": 200,
+      "height": 60
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-mix-05",
+     "page": "L1",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 540,
+      "width": 1050,
+      "height": 70
+     },
+     "order": 30
+    },
+    {
+     "id": "d-cmd-L1",
+     "page": "L1",
+     "kind": "command",
+     "box": {
+      "x": 120,
+      "y": 660,
+      "width": 300,
+      "height": 70
+     },
+     "order": 40
+    },
+    {
+     "id": "d-alg-01",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 200,
+      "width": 600,
+      "height": 80
+     },
+     "order": 0
+    },
+    {
+     "id": "d-alg-02",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 310,
+      "width": 420,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-alg-03",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 420,
+      "width": 300,
+      "height": 80
+     },
+     "order": 20
+    },
+    {
+     "id": "d-alg-08",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 530,
+      "width": 520,
+      "height": 80
+     },
+     "order": 30
+    },
+    {
+     "id": "d-gl-04",
+     "page": "L3",
+     "kind": "graph",
+     "box": {
+      "x": 100,
+      "y": 120,
+      "width": 600,
+      "height": 500
+     },
+     "order": 0
+    },
+    {
+     "id": "d-gl-01",
+     "page": "L3",
+     "kind": "label",
+     "box": {
+      "x": 40,
+      "y": 130,
+      "width": 120,
+      "height": 50
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-gl-02",
+     "page": "L3",
+     "kind": "label",
+     "box": {
+      "x": 600,
+      "y": 630,
+      "width": 100,
+      "height": 50
+     },
+     "order": 1010
+    },
+    {
+     "id": "d-dg-01",
+     "page": "L3",
+     "kind": "diagram",
+     "box": {
+      "x": 800,
+      "y": 120,
+      "width": 500,
+      "height": 500
+     },
+     "order": 20
+    },
+    {
+     "id": "d-cor-01",
+     "page": "L4",
+     "kind": "correction",
+     "box": {
+      "x": 120,
+      "y": 150,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 0
+    },
+    {
+     "id": "d-cor-02",
+     "page": "L4",
+     "kind": "correction",
+     "box": {
+      "x": 120,
+      "y": 260,
+      "width": 400,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-ann-L4",
+     "page": "L4",
+     "kind": "annotation",
+     "box": {
+      "x": 450,
+      "y": 240,
+      "width": 300,
+      "height": 60
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-txt-L4",
+     "page": "L4",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 380,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 20
+    },
+    {
+     "id": "d-cmd-L4",
+     "page": "L4",
+     "kind": "command",
+     "box": {
+      "x": 120,
+      "y": 480,
+      "width": 300,
+      "height": 70
+     },
+     "order": 30
+    },
+    {
+     "id": "d-tab-0",
+     "page": "L3",
+     "kind": "table",
+     "box": {
+      "x": 100,
+      "y": 760,
+      "width": 900,
+      "height": 120
+     },
+     "order": 11
+    },
+    {
+     "id": "d-tab-1",
+     "page": "L3",
+     "kind": "table",
+     "box": {
+      "x": 100,
+      "y": 880,
+      "width": 900,
+      "height": 120
+     },
+     "order": 12
+    },
+    {
+     "id": "d-tab-2",
+     "page": "L3",
+     "kind": "table",
+     "box": {
+      "x": 100,
+      "y": 1000,
+      "width": 900,
+      "height": 120
+     },
+     "order": 13
+    }
+   ],
+   "expect": {
+    "splits": 1,
+    "missing": 0,
+    "pagesCompletelyDetected": 3
+   }
+  },
+  {
+   "name": "merge-command-into-text",
+   "description": "mix-05 and the ANSWER line on L1 detected as one text block (command no longer standalone)",
+   "detections": [
+    {
+     "id": "d-mix-01",
+     "page": "L1",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 150,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 0
+    },
+    {
+     "id": "d-mix-02",
+     "page": "L1",
+     "kind": "math",
+     "box": {
+      "x": 120,
+      "y": 260,
+      "width": 700,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-mix-03",
+     "page": "L1",
+     "kind": "math",
+     "box": {
+      "x": 120,
+      "y": 380,
+      "width": 900,
+      "height": 120
+     },
+     "order": 20
+    },
+    {
+     "id": "d-mix-04",
+     "page": "L1",
+     "kind": "annotation",
+     "box": {
+      "x": 1180,
+      "y": 380,
+      "width": 200,
+      "height": 60
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-alg-01",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 200,
+      "width": 600,
+      "height": 80
+     },
+     "order": 0
+    },
+    {
+     "id": "d-alg-02",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 310,
+      "width": 420,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-alg-03",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 420,
+      "width": 300,
+      "height": 80
+     },
+     "order": 20
+    },
+    {
+     "id": "d-alg-08",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 530,
+      "width": 520,
+      "height": 80
+     },
+     "order": 30
+    },
+    {
+     "id": "d-gl-04",
+     "page": "L3",
+     "kind": "graph",
+     "box": {
+      "x": 100,
+      "y": 120,
+      "width": 600,
+      "height": 500
+     },
+     "order": 0
+    },
+    {
+     "id": "d-gl-01",
+     "page": "L3",
+     "kind": "label",
+     "box": {
+      "x": 40,
+      "y": 130,
+      "width": 120,
+      "height": 50
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-gl-02",
+     "page": "L3",
+     "kind": "label",
+     "box": {
+      "x": 600,
+      "y": 630,
+      "width": 100,
+      "height": 50
+     },
+     "order": 1010
+    },
+    {
+     "id": "d-tab-01",
+     "page": "L3",
+     "kind": "table",
+     "box": {
+      "x": 100,
+      "y": 760,
+      "width": 900,
+      "height": 360
+     },
+     "order": 10
+    },
+    {
+     "id": "d-dg-01",
+     "page": "L3",
+     "kind": "diagram",
+     "box": {
+      "x": 800,
+      "y": 120,
+      "width": 500,
+      "height": 500
+     },
+     "order": 20
+    },
+    {
+     "id": "d-cor-01",
+     "page": "L4",
+     "kind": "correction",
+     "box": {
+      "x": 120,
+      "y": 150,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 0
+    },
+    {
+     "id": "d-cor-02",
+     "page": "L4",
+     "kind": "correction",
+     "box": {
+      "x": 120,
+      "y": 260,
+      "width": 400,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-ann-L4",
+     "page": "L4",
+     "kind": "annotation",
+     "box": {
+      "x": 450,
+      "y": 240,
+      "width": 300,
+      "height": 60
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-txt-L4",
+     "page": "L4",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 380,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 20
+    },
+    {
+     "id": "d-cmd-L4",
+     "page": "L4",
+     "kind": "command",
+     "box": {
+      "x": 120,
+      "y": 480,
+      "width": 300,
+      "height": 70
+     },
+     "order": 30
+    },
+    {
+     "id": "d-merged",
+     "page": "L1",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 540,
+      "width": 1050,
+      "height": 190
+     },
+     "order": 30
+    }
+   ],
+   "expect": {
+    "merges": 1,
+    "commandMerged": 1,
+    "commandMissing": 0,
+    "missing": 0,
+    "pagesCompletelyDetected": 3
+   }
+  },
+  {
+   "name": "type-errors",
+   "description": "Maths line read as text; table read as diagram; text line labelled as a command",
+   "detections": [
+    {
+     "id": "d-mix-01",
+     "page": "L1",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 150,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 0
+    },
+    {
+     "id": "d-mix-02",
+     "page": "L1",
+     "kind": "math",
+     "box": {
+      "x": 120,
+      "y": 260,
+      "width": 700,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-mix-03",
+     "page": "L1",
+     "kind": "math",
+     "box": {
+      "x": 120,
+      "y": 380,
+      "width": 900,
+      "height": 120
+     },
+     "order": 20
+    },
+    {
+     "id": "d-mix-04",
+     "page": "L1",
+     "kind": "annotation",
+     "box": {
+      "x": 1180,
+      "y": 380,
+      "width": 200,
+      "height": 60
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-mix-05",
+     "page": "L1",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 540,
+      "width": 1050,
+      "height": 70
+     },
+     "order": 30
+    },
+    {
+     "id": "d-cmd-L1",
+     "page": "L1",
+     "kind": "command",
+     "box": {
+      "x": 120,
+      "y": 660,
+      "width": 300,
+      "height": 70
+     },
+     "order": 40
+    },
+    {
+     "id": "d-alg-01",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 200,
+      "width": 600,
+      "height": 80
+     },
+     "order": 0
+    },
+    {
+     "id": "d-alg-02",
+     "page": "L2",
+     "kind": "text",
+     "box": {
+      "x": 150,
+      "y": 310,
+      "width": 420,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-alg-03",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 420,
+      "width": 300,
+      "height": 80
+     },
+     "order": 20
+    },
+    {
+     "id": "d-alg-08",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 530,
+      "width": 520,
+      "height": 80
+     },
+     "order": 30
+    },
+    {
+     "id": "d-gl-04",
+     "page": "L3",
+     "kind": "graph",
+     "box": {
+      "x": 100,
+      "y": 120,
+      "width": 600,
+      "height": 500
+     },
+     "order": 0
+    },
+    {
+     "id": "d-gl-01",
+     "page": "L3",
+     "kind": "label",
+     "box": {
+      "x": 40,
+      "y": 130,
+      "width": 120,
+      "height": 50
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-gl-02",
+     "page": "L3",
+     "kind": "label",
+     "box": {
+      "x": 600,
+      "y": 630,
+      "width": 100,
+      "height": 50
+     },
+     "order": 1010
+    },
+    {
+     "id": "d-tab-01",
+     "page": "L3",
+     "kind": "diagram",
+     "box": {
+      "x": 100,
+      "y": 760,
+      "width": 900,
+      "height": 360
+     },
+     "order": 10
+    },
+    {
+     "id": "d-dg-01",
+     "page": "L3",
+     "kind": "diagram",
+     "box": {
+      "x": 800,
+      "y": 120,
+      "width": 500,
+      "height": 500
+     },
+     "order": 20
+    },
+    {
+     "id": "d-cor-01",
+     "page": "L4",
+     "kind": "correction",
+     "box": {
+      "x": 120,
+      "y": 150,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 0
+    },
+    {
+     "id": "d-cor-02",
+     "page": "L4",
+     "kind": "correction",
+     "box": {
+      "x": 120,
+      "y": 260,
+      "width": 400,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-ann-L4",
+     "page": "L4",
+     "kind": "annotation",
+     "box": {
+      "x": 450,
+      "y": 240,
+      "width": 300,
+      "height": 60
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-txt-L4",
+     "page": "L4",
+     "kind": "command",
+     "box": {
+      "x": 120,
+      "y": 380,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 20
+    },
+    {
+     "id": "d-cmd-L4",
+     "page": "L4",
+     "kind": "command",
+     "box": {
+      "x": 120,
+      "y": 480,
+      "width": 300,
+      "height": 70
+     },
+     "order": 30
+    }
+   ],
+   "expect": {
+    "typeErrors": 3,
+    "spuriousCommands": 1,
+    "pagesCompletelyDetected": 4
+   }
+  },
+  {
+   "name": "reading-order",
+   "description": "alg-01 and alg-08 read in swapped order; mix-04 margin note spliced between mix-02 and mix-03",
+   "detections": [
+    {
+     "id": "d-mix-01",
+     "page": "L1",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 150,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 0
+    },
+    {
+     "id": "d-mix-02",
+     "page": "L1",
+     "kind": "math",
+     "box": {
+      "x": 120,
+      "y": 260,
+      "width": 700,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-mix-03",
+     "page": "L1",
+     "kind": "math",
+     "box": {
+      "x": 120,
+      "y": 380,
+      "width": 900,
+      "height": 120
+     },
+     "order": 20
+    },
+    {
+     "id": "d-mix-04",
+     "page": "L1",
+     "kind": "annotation",
+     "box": {
+      "x": 1180,
+      "y": 380,
+      "width": 200,
+      "height": 60
+     },
+     "order": 15
+    },
+    {
+     "id": "d-mix-05",
+     "page": "L1",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 540,
+      "width": 1050,
+      "height": 70
+     },
+     "order": 30
+    },
+    {
+     "id": "d-cmd-L1",
+     "page": "L1",
+     "kind": "command",
+     "box": {
+      "x": 120,
+      "y": 660,
+      "width": 300,
+      "height": 70
+     },
+     "order": 40
+    },
+    {
+     "id": "d-alg-01",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 200,
+      "width": 600,
+      "height": 80
+     },
+     "order": 30
+    },
+    {
+     "id": "d-alg-02",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 310,
+      "width": 420,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-alg-03",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 420,
+      "width": 300,
+      "height": 80
+     },
+     "order": 20
+    },
+    {
+     "id": "d-alg-08",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 530,
+      "width": 520,
+      "height": 80
+     },
+     "order": 0
+    },
+    {
+     "id": "d-gl-04",
+     "page": "L3",
+     "kind": "graph",
+     "box": {
+      "x": 100,
+      "y": 120,
+      "width": 600,
+      "height": 500
+     },
+     "order": 0
+    },
+    {
+     "id": "d-gl-01",
+     "page": "L3",
+     "kind": "label",
+     "box": {
+      "x": 40,
+      "y": 130,
+      "width": 120,
+      "height": 50
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-gl-02",
+     "page": "L3",
+     "kind": "label",
+     "box": {
+      "x": 600,
+      "y": 630,
+      "width": 100,
+      "height": 50
+     },
+     "order": 1010
+    },
+    {
+     "id": "d-tab-01",
+     "page": "L3",
+     "kind": "table",
+     "box": {
+      "x": 100,
+      "y": 760,
+      "width": 900,
+      "height": 360
+     },
+     "order": 10
+    },
+    {
+     "id": "d-dg-01",
+     "page": "L3",
+     "kind": "diagram",
+     "box": {
+      "x": 800,
+      "y": 120,
+      "width": 500,
+      "height": 500
+     },
+     "order": 20
+    },
+    {
+     "id": "d-cor-01",
+     "page": "L4",
+     "kind": "correction",
+     "box": {
+      "x": 120,
+      "y": 150,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 0
+    },
+    {
+     "id": "d-cor-02",
+     "page": "L4",
+     "kind": "correction",
+     "box": {
+      "x": 120,
+      "y": 260,
+      "width": 400,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-ann-L4",
+     "page": "L4",
+     "kind": "annotation",
+     "box": {
+      "x": 450,
+      "y": 240,
+      "width": 300,
+      "height": 60
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-txt-L4",
+     "page": "L4",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 380,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 20
+    },
+    {
+     "id": "d-cmd-L4",
+     "page": "L4",
+     "kind": "command",
+     "box": {
+      "x": 120,
+      "y": 480,
+      "width": 300,
+      "height": 70
+     },
+     "order": 30
+    }
+   ],
+   "expect": {
+    "marginSplices": 1,
+    "pagesCompletelyDetected": 4
+   }
+  },
+  {
+   "name": "overlapping-annotation",
+   "description": "On L4 the annotation overlaps cor-02; detector returns one box covering both",
+   "detections": [
+    {
+     "id": "d-mix-01",
+     "page": "L1",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 150,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 0
+    },
+    {
+     "id": "d-mix-02",
+     "page": "L1",
+     "kind": "math",
+     "box": {
+      "x": 120,
+      "y": 260,
+      "width": 700,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-mix-03",
+     "page": "L1",
+     "kind": "math",
+     "box": {
+      "x": 120,
+      "y": 380,
+      "width": 900,
+      "height": 120
+     },
+     "order": 20
+    },
+    {
+     "id": "d-mix-04",
+     "page": "L1",
+     "kind": "annotation",
+     "box": {
+      "x": 1180,
+      "y": 380,
+      "width": 200,
+      "height": 60
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-mix-05",
+     "page": "L1",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 540,
+      "width": 1050,
+      "height": 70
+     },
+     "order": 30
+    },
+    {
+     "id": "d-cmd-L1",
+     "page": "L1",
+     "kind": "command",
+     "box": {
+      "x": 120,
+      "y": 660,
+      "width": 300,
+      "height": 70
+     },
+     "order": 40
+    },
+    {
+     "id": "d-alg-01",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 200,
+      "width": 600,
+      "height": 80
+     },
+     "order": 0
+    },
+    {
+     "id": "d-alg-02",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 310,
+      "width": 420,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-alg-03",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 420,
+      "width": 300,
+      "height": 80
+     },
+     "order": 20
+    },
+    {
+     "id": "d-alg-08",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 530,
+      "width": 520,
+      "height": 80
+     },
+     "order": 30
+    },
+    {
+     "id": "d-gl-04",
+     "page": "L3",
+     "kind": "graph",
+     "box": {
+      "x": 100,
+      "y": 120,
+      "width": 600,
+      "height": 500
+     },
+     "order": 0
+    },
+    {
+     "id": "d-gl-01",
+     "page": "L3",
+     "kind": "label",
+     "box": {
+      "x": 40,
+      "y": 130,
+      "width": 120,
+      "height": 50
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-gl-02",
+     "page": "L3",
+     "kind": "label",
+     "box": {
+      "x": 600,
+      "y": 630,
+      "width": 100,
+      "height": 50
+     },
+     "order": 1010
+    },
+    {
+     "id": "d-tab-01",
+     "page": "L3",
+     "kind": "table",
+     "box": {
+      "x": 100,
+      "y": 760,
+      "width": 900,
+      "height": 360
+     },
+     "order": 10
+    },
+    {
+     "id": "d-dg-01",
+     "page": "L3",
+     "kind": "diagram",
+     "box": {
+      "x": 800,
+      "y": 120,
+      "width": 500,
+      "height": 500
+     },
+     "order": 20
+    },
+    {
+     "id": "d-cor-01",
+     "page": "L4",
+     "kind": "correction",
+     "box": {
+      "x": 120,
+      "y": 150,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 0
+    },
+    {
+     "id": "d-txt-L4",
+     "page": "L4",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 380,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 20
+    },
+    {
+     "id": "d-cmd-L4",
+     "page": "L4",
+     "kind": "command",
+     "box": {
+      "x": 120,
+      "y": 480,
+      "width": 300,
+      "height": 70
+     },
+     "order": 30
+    },
+    {
+     "id": "d-cor-ann",
+     "page": "L4",
+     "kind": "correction",
+     "box": {
+      "x": 120,
+      "y": 240,
+      "width": 630,
+      "height": 100
+     },
+     "order": 10
+    }
+   ],
+   "expect": {
+    "merges": 1,
+    "missing": 0,
+    "pagesCompletelyDetected": 3
+   }
+  },
+  {
+   "name": "spurious-from-template",
+   "description": "Two grid-template lines on L2 detected as maths regions",
+   "detections": [
+    {
+     "id": "d-mix-01",
+     "page": "L1",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 150,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 0
+    },
+    {
+     "id": "d-mix-02",
+     "page": "L1",
+     "kind": "math",
+     "box": {
+      "x": 120,
+      "y": 260,
+      "width": 700,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-mix-03",
+     "page": "L1",
+     "kind": "math",
+     "box": {
+      "x": 120,
+      "y": 380,
+      "width": 900,
+      "height": 120
+     },
+     "order": 20
+    },
+    {
+     "id": "d-mix-04",
+     "page": "L1",
+     "kind": "annotation",
+     "box": {
+      "x": 1180,
+      "y": 380,
+      "width": 200,
+      "height": 60
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-mix-05",
+     "page": "L1",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 540,
+      "width": 1050,
+      "height": 70
+     },
+     "order": 30
+    },
+    {
+     "id": "d-cmd-L1",
+     "page": "L1",
+     "kind": "command",
+     "box": {
+      "x": 120,
+      "y": 660,
+      "width": 300,
+      "height": 70
+     },
+     "order": 40
+    },
+    {
+     "id": "d-alg-01",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 200,
+      "width": 600,
+      "height": 80
+     },
+     "order": 0
+    },
+    {
+     "id": "d-alg-02",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 310,
+      "width": 420,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-alg-03",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 420,
+      "width": 300,
+      "height": 80
+     },
+     "order": 20
+    },
+    {
+     "id": "d-alg-08",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 150,
+      "y": 530,
+      "width": 520,
+      "height": 80
+     },
+     "order": 30
+    },
+    {
+     "id": "d-gl-04",
+     "page": "L3",
+     "kind": "graph",
+     "box": {
+      "x": 100,
+      "y": 120,
+      "width": 600,
+      "height": 500
+     },
+     "order": 0
+    },
+    {
+     "id": "d-gl-01",
+     "page": "L3",
+     "kind": "label",
+     "box": {
+      "x": 40,
+      "y": 130,
+      "width": 120,
+      "height": 50
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-gl-02",
+     "page": "L3",
+     "kind": "label",
+     "box": {
+      "x": 600,
+      "y": 630,
+      "width": 100,
+      "height": 50
+     },
+     "order": 1010
+    },
+    {
+     "id": "d-tab-01",
+     "page": "L3",
+     "kind": "table",
+     "box": {
+      "x": 100,
+      "y": 760,
+      "width": 900,
+      "height": 360
+     },
+     "order": 10
+    },
+    {
+     "id": "d-dg-01",
+     "page": "L3",
+     "kind": "diagram",
+     "box": {
+      "x": 800,
+      "y": 120,
+      "width": 500,
+      "height": 500
+     },
+     "order": 20
+    },
+    {
+     "id": "d-cor-01",
+     "page": "L4",
+     "kind": "correction",
+     "box": {
+      "x": 120,
+      "y": 150,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 0
+    },
+    {
+     "id": "d-cor-02",
+     "page": "L4",
+     "kind": "correction",
+     "box": {
+      "x": 120,
+      "y": 260,
+      "width": 400,
+      "height": 80
+     },
+     "order": 10
+    },
+    {
+     "id": "d-ann-L4",
+     "page": "L4",
+     "kind": "annotation",
+     "box": {
+      "x": 450,
+      "y": 240,
+      "width": 300,
+      "height": 60
+     },
+     "order": 1000
+    },
+    {
+     "id": "d-txt-L4",
+     "page": "L4",
+     "kind": "text",
+     "box": {
+      "x": 120,
+      "y": 380,
+      "width": 1000,
+      "height": 70
+     },
+     "order": 20
+    },
+    {
+     "id": "d-cmd-L4",
+     "page": "L4",
+     "kind": "command",
+     "box": {
+      "x": 120,
+      "y": 480,
+      "width": 300,
+      "height": 70
+     },
+     "order": 30
+    },
+    {
+     "id": "d-grid-1",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 0,
+      "y": 700,
+      "width": 1404,
+      "height": 6
+     },
+     "order": 40
+    },
+    {
+     "id": "d-grid-2",
+     "page": "L2",
+     "kind": "math",
+     "box": {
+      "x": 0,
+      "y": 760,
+      "width": 1404,
+      "height": 6
+     },
+     "order": 41
+    }
+   ],
+   "expect": {
+    "spurious": 2,
+    "pagesCompletelyDetected": 4
+   }
+  }
+ ]
+}

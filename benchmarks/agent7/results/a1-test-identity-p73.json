@@ -1,0 +1,31 @@
+{
+ "generatedAt": "2026-12-15T05:50:47.947Z",
+ "node": "v22.23.5",
+ "platform": "linux",
+ "before": {
+  "id": "a1-be2bd55",
+  "tests": 812,
+  "fail": 114,
+  "leafFailures": 114
+ },
+ "after": {
+  "id": "a1-874e50e",
+  "tests": 873,
+  "fail": 117,
+  "leafFailures": 117
+ },
+ "fixed": [
+  "production data gate > default storage verification (real, read-only) refuses while the data folder does not exist",
+  "production storage root derivation (option S) > the data root is <LocalAppData>\\\\reMarkableAIBridge\\\\data of the signed-in account, outside the project, and is not created",
+  "production store opening (disabled; activation prepared) > a verification made with an injected query never becomes an opening token"
+ ],
+ "introduced": [
+  "production data gate > default storage verification (real derivation, read-only) refuses a query that disagrees with the known folder",
+  "production data gate > default store (activated): a gate that used a substituted storage verification cannot open production storage",
+  "production storage root derivation (option S) > the data root is <LocalAppData>\\\\reMarkableAIBridge\\\\data of the signed-in account, outside the project, and is not created by tests",
+  "production store opening (activated 2026-12-14, owner-authorized) > a verification made with an injected query is refused by the opener, even when ok and present",
+  "production store opening (activated 2026-12-14, owner-authorized) > a verification made with an injected query never becomes an opening token",
+  "production store opening (activated 2026-12-14, owner-authorized) > forged, copied or missing verifications never open production storage"
+ ],
+ "persisting": 111
+}

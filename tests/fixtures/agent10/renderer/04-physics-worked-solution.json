@@ -1,0 +1,196 @@
+{
+  "$comment": "Agent 10 synthetic renderer sample fixture (UX10.2 C). Synthetic content only. See docs/agent10/RENDERER-SAMPLE-FIXTURES.md.",
+  "synthetic": true,
+  "id": "04-physics-worked-solution",
+  "prototype": "04",
+  "svg": [
+    "04-physics-worked-solution.svg"
+  ],
+  "expect": {
+    "pages": 2,
+    "note": "the SVG prototype is denser than the 25 % white-space target; the renderer is expected to paginate to 2 pages",
+    "pagination": "keep each part (a)/(b) heading with its formula"
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-fixture-04",
+    "title": "AI · Physics · Solution · p4 · 2026-12-15 1510",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "A 1200 kg car accelerates from rest to 24 m/s in 8.0 s.",
+            "uncertain": false
+          },
+          {
+            "kind": "text",
+            "text": "Find (a) its acceleration (b) the net force.",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Given"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "table",
+          "title": "Known quantities",
+          "columns": [
+            "Quantity",
+            "Symbol",
+            "Value",
+            "Unit"
+          ],
+          "rows": [
+            [
+              "mass",
+              "m",
+              "1200",
+              "kg"
+            ],
+            [
+              "initial velocity",
+              "u",
+              "0 (from rest, exact)",
+              "m/s"
+            ],
+            [
+              "final velocity",
+              "v",
+              "24",
+              "m/s"
+            ],
+            [
+              "time",
+              "t",
+              "8.0",
+              "s"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "heading",
+        "text": "Part (a): acceleration"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine · includes rounded or approximate values"
+      },
+      {
+        "type": "latex",
+        "latex": "v = u + at \\;\\Rightarrow\\; a = \\frac{v - u}{t} = \\frac{24\\,\\mathrm{m/s} - 0\\,\\mathrm{m/s}}{8.0\\,\\mathrm{s}} = 3.0\\,\\mathrm{m/s^2}"
+      },
+      {
+        "type": "paragraph",
+        "text": "Rounded to 2 significant figures, limited by t = 8.0 s."
+      },
+      {
+        "type": "heading",
+        "text": "Part (b): net force"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine · includes rounded or approximate values"
+      },
+      {
+        "type": "latex",
+        "latex": "F_{net} = ma = 1200\\,\\mathrm{kg} \\times 3.0\\,\\mathrm{m/s^2} = 3.6 \\times 10^{3}\\,\\mathrm{N}"
+      },
+      {
+        "type": "heading",
+        "text": "Verification"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "paragraph",
+        "text": "Check passed: Units: (m/s) ÷ s = m/s². Check passed: kg × m/s² = N. Check passed: Substituting a = 3.0 m/s² back gives v = 24 m/s."
+      },
+      {
+        "type": "heading",
+        "text": "What it means"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "paragraph",
+        "text": "The car gains 3 m/s of speed every second, which needs a constant forward net force of about 3600 N."
+      },
+      {
+        "type": "notice",
+        "text": "Assumptions: constant acceleration; straight-line motion; the net force includes all forces acting (driving force minus resistance)."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": true
+    }
+  },
+  "design": {
+    "page": {
+      "width": 447.3,
+      "height": 596.4,
+      "marginOuter": 36,
+      "contentTop": 58,
+      "contentBottom": 46,
+      "footerBaseline": 22,
+      "units": "pt"
+    },
+    "footer": "AI-generated · your notebook is unchanged · Page {i} of {n}",
+    "runningHeader": "{KICKER} (left) · Page {i} of {n} (right), 8 pt, grey 0.35, every page",
+    "kicker": "SMART PHYSICS · WORKED SOLUTION",
+    "docTitle": "Acceleration and net force of a car",
+    "answerBoxes": [
+      {
+        "section": "Part (a)",
+        "text": "a = 3.0 m/s², forward"
+      },
+      {
+        "section": "Part (b)",
+        "text": "F_net = 3.6 × 10³ N, forward"
+      }
+    ],
+    "callouts": [
+      {
+        "type": "assumption",
+        "text": "from notice"
+      }
+    ],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX",
+      "P-CALLOUT-BAR"
+    ]
+  }
+}

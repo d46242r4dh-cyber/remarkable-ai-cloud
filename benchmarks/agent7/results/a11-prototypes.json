@@ -1,0 +1,502 @@
+{
+ "generatedAt": "2026-12-15T04:58:52.559Z",
+ "node": "v22.23.5",
+ "platform": "linux",
+ "search-cap": {
+  "heapLimitMB": 1024,
+  "curve": [
+   {
+    "records": 2000,
+    "postings": 994243,
+    "settledMB": 74.31,
+    "estimatedMB": 39.6,
+    "bytesPerPosting": 78.4,
+    "batchMs": 800.53
+   },
+   {
+    "records": 4000,
+    "postings": 1988317,
+    "settledMB": 147.91,
+    "estimatedMB": 79.08,
+    "bytesPerPosting": 78,
+    "batchMs": 847.05
+   },
+   {
+    "records": 6000,
+    "postings": 2985063,
+    "settledMB": 225.36,
+    "estimatedMB": 118.62,
+    "bytesPerPosting": 79.2,
+    "batchMs": 958.01
+   },
+   {
+    "records": 8000,
+    "postings": 3977834,
+    "settledMB": 295.23,
+    "estimatedMB": 158.1,
+    "bytesPerPosting": 77.8,
+    "batchMs": 782.05
+   },
+   {
+    "records": 10000,
+    "postings": 4973571,
+    "settledMB": 379.22,
+    "estimatedMB": 197.64,
+    "bytesPerPosting": 80,
+    "batchMs": 787.72
+   },
+   {
+    "records": 12000,
+    "postings": 5969453,
+    "settledMB": 449.69,
+    "estimatedMB": 237.15,
+    "bytesPerPosting": 79,
+    "batchMs": 777.1
+   },
+   {
+    "records": 12061,
+    "postings": 5999943,
+    "settledMB": 463.57,
+    "estimatedMB": 238.36,
+    "bytesPerPosting": 81,
+    "batchMs": 27.25
+   }
+  ],
+  "stoppedAt": {
+   "record": 12000,
+   "code": "INDEX_FULL"
+  },
+  "limits": {
+   "maxRecords": 20000,
+   "maxPostings": 6000000
+  },
+  "keywordQueryAtEndMs": 66.38,
+  "rssPeakMB": 674.66,
+  "wallMs": 11619.68
+ },
+ "search-churn": {
+  "heapLimitMB": 512,
+  "rounds": [
+   {
+    "round": 0,
+    "settledMB": 16.8,
+    "postings": 167807,
+    "terms": 2814
+   },
+   {
+    "round": 1,
+    "settledMB": 20.02,
+    "postings": 160122,
+    "terms": 2797,
+    "roundMs": 189.72
+   },
+   {
+    "round": 2,
+    "settledMB": 20.06,
+    "postings": 160122,
+    "terms": 2797,
+    "roundMs": 173.95
+   },
+   {
+    "round": 3,
+    "settledMB": 20.13,
+    "postings": 160122,
+    "terms": 2798,
+    "roundMs": 183.81
+   },
+   {
+    "round": 4,
+    "settledMB": 20.13,
+    "postings": 160122,
+    "terms": 2798,
+    "roundMs": 186.93
+   },
+   {
+    "round": 5,
+    "settledMB": 20.27,
+    "postings": 160122,
+    "terms": 2797,
+    "roundMs": 181.35
+   },
+   {
+    "round": 6,
+    "settledMB": 20.28,
+    "postings": 160122,
+    "terms": 2797,
+    "roundMs": 174.31
+   },
+   {
+    "round": 7,
+    "settledMB": 20.26,
+    "postings": 160122,
+    "terms": 2798,
+    "roundMs": 173.81
+   },
+   {
+    "round": 8,
+    "settledMB": 20.26,
+    "postings": 160122,
+    "terms": 2798,
+    "roundMs": 193.02
+   },
+   {
+    "round": 9,
+    "settledMB": 20.26,
+    "postings": 160122,
+    "terms": 2798,
+    "roundMs": 202.07
+   },
+   {
+    "round": 10,
+    "settledMB": 20.28,
+    "postings": 160122,
+    "terms": 2798,
+    "roundMs": 176.68
+   }
+  ],
+  "growthRound1to10MB": 0.26,
+  "postingsRound1to10": 0,
+  "termsRound1to10": 1,
+  "rssPeakMB": 153.42,
+  "wallMs": 2325.95
+ },
+ "graph-limits": {
+  "heapLimitMB": 512,
+  "rows": [
+   {
+    "symbols": 50,
+    "tableBuildMs": 4.08,
+    "graphEvalMs": 1.91,
+    "results": 50,
+    "proposeMs": 1.96,
+    "budgetExhausted": false,
+    "recalculated": null
+   },
+   {
+    "symbols": 100,
+    "tableBuildMs": 3.96,
+    "graphEvalMs": 1.14,
+    "results": 100,
+    "proposeMs": 2.36,
+    "budgetExhausted": true,
+    "recalculated": null
+   },
+   {
+    "symbols": 200,
+    "tableBuildMs": 9.15,
+    "graphEvalMs": 3.98,
+    "results": 200,
+    "proposeMs": 7.31,
+    "budgetExhausted": true,
+    "recalculated": null
+   }
+  ],
+  "over200Symbols": "LIMIT_EXCEEDED",
+  "repeated500ProposalsRetainedMB": 0.24,
+  "limits": {
+   "maxNodes": 200,
+   "maxEdges": 1000,
+   "maxRecalcNodes": 64,
+   "maxOperations": 20000
+  },
+  "rssPeakMB": 124.68,
+  "wallMs": 6823.7
+ },
+ "templates-limits": {
+  "heapLimitMB": 512,
+  "rows": [
+   {
+    "kind": "math-working",
+    "variant": "dense",
+    "pages": 3,
+    "maxPrimitivesPerPage": 32,
+    "contentBytes": 4509,
+    "pdfContentChars": 4509,
+    "svgPage0Chars": 3247,
+    "ms": 2.21
+   },
+   {
+    "kind": "math-working",
+    "variant": "sparse",
+    "pages": 1,
+    "maxPrimitivesPerPage": 177,
+    "contentBytes": 6601,
+    "pdfContentChars": 6601,
+    "svgPage0Chars": 12073,
+    "ms": 0.88
+   },
+   {
+    "kind": "physics-problem",
+    "variant": "dense",
+    "pages": 3,
+    "maxPrimitivesPerPage": 210,
+    "contentBytes": 24771,
+    "pdfContentChars": 24771,
+    "svgPage0Chars": 15246,
+    "ms": 1.92
+   },
+   {
+    "kind": "physics-problem",
+    "variant": "sparse",
+    "pages": 1,
+    "maxPrimitivesPerPage": 106,
+    "contentBytes": 4193,
+    "pdfContentChars": 4193,
+    "svgPage0Chars": 7770,
+    "ms": 0.27
+   },
+   {
+    "kind": "biology-notes",
+    "variant": "dense",
+    "pages": 2,
+    "maxPrimitivesPerPage": 42,
+    "contentBytes": 3163,
+    "pdfContentChars": 3163,
+    "svgPage0Chars": 3819,
+    "ms": 0.45
+   },
+   {
+    "kind": "biology-notes",
+    "variant": "sparse",
+    "pages": 1,
+    "maxPrimitivesPerPage": 19,
+    "contentBytes": 871,
+    "pdfContentChars": 871,
+    "svgPage0Chars": 1987,
+    "ms": 0.1
+   },
+   {
+    "kind": "science-diagram",
+    "variant": "dense",
+    "pages": 1,
+    "maxPrimitivesPerPage": 24,
+    "contentBytes": 1103,
+    "pdfContentChars": 1103,
+    "svgPage0Chars": 2362,
+    "ms": 0.35
+   },
+   {
+    "kind": "science-diagram",
+    "variant": "sparse",
+    "pages": 1,
+    "maxPrimitivesPerPage": 7,
+    "contentBytes": 333,
+    "pdfContentChars": 333,
+    "svgPage0Chars": 835,
+    "ms": 0.06
+   },
+   {
+    "kind": "graph-paper",
+    "variant": "dense",
+    "error": "INVALID_PARAM",
+    "ms": 0.08
+   },
+   {
+    "kind": "graph-paper",
+    "variant": "dense-lines",
+    "pages": 1,
+    "maxPrimitivesPerPage": 160,
+    "contentBytes": 7433,
+    "pdfContentChars": 7433,
+    "svgPage0Chars": 15596,
+    "ms": 0.73
+   },
+   {
+    "kind": "graph-paper",
+    "variant": "sparse",
+    "pages": 1,
+    "maxPrimitivesPerPage": 20,
+    "contentBytes": 945,
+    "pdfContentChars": 945,
+    "svgPage0Chars": 2090,
+    "ms": 0.12
+   },
+   {
+    "kind": "cornell-notes",
+    "variant": "dense",
+    "pages": 1,
+    "maxPrimitivesPerPage": 26,
+    "contentBytes": 1283,
+    "pdfContentChars": 1283,
+    "svgPage0Chars": 2662,
+    "ms": 0.22
+   },
+   {
+    "kind": "cornell-notes",
+    "variant": "sparse",
+    "pages": 1,
+    "maxPrimitivesPerPage": 31,
+    "contentBytes": 1502,
+    "pdfContentChars": 1502,
+    "svgPage0Chars": 3138,
+    "ms": 0.19
+   },
+   {
+    "kind": "exam-revision",
+    "variant": "dense",
+    "pages": 3,
+    "maxPrimitivesPerPage": 173,
+    "contentBytes": 17895,
+    "pdfContentChars": 17895,
+    "svgPage0Chars": 17589,
+    "ms": 1.62
+   },
+   {
+    "kind": "exam-revision",
+    "variant": "sparse",
+    "pages": 1,
+    "maxPrimitivesPerPage": 42,
+    "contentBytes": 1941,
+    "pdfContentChars": 1941,
+    "svgPage0Chars": 4245,
+    "ms": 0.36
+   },
+   {
+    "kind": "practice-exam",
+    "variant": "dense",
+    "pages": 5,
+    "maxPrimitivesPerPage": 45,
+    "contentBytes": 7774,
+    "pdfContentChars": 7774,
+    "svgPage0Chars": 3555,
+    "ms": 0.84
+   },
+   {
+    "kind": "practice-exam",
+    "variant": "sparse",
+    "pages": 1,
+    "maxPrimitivesPerPage": 27,
+    "contentBytes": 1271,
+    "pdfContentChars": 1271,
+    "svgPage0Chars": 2647,
+    "ms": 0.18
+   },
+   {
+    "kind": "flashcards",
+    "variant": "dense",
+    "pages": 20,
+    "maxPrimitivesPerPage": 28,
+    "contentBytes": 27973,
+    "pdfContentChars": 27973,
+    "svgPage0Chars": 2964,
+    "ms": 2.1
+   },
+   {
+    "kind": "flashcards",
+    "variant": "sparse",
+    "pages": 1,
+    "maxPrimitivesPerPage": 7,
+    "contentBytes": 349,
+    "pdfContentChars": 349,
+    "svgPage0Chars": 839,
+    "ms": 0.08
+   },
+   {
+    "kind": "daily-planner",
+    "variant": "dense",
+    "pages": 1,
+    "maxPrimitivesPerPage": 61,
+    "contentBytes": 2846,
+    "pdfContentChars": 2846,
+    "svgPage0Chars": 5816,
+    "ms": 0.38
+   },
+   {
+    "kind": "daily-planner",
+    "variant": "sparse",
+    "pages": 1,
+    "maxPrimitivesPerPage": 57,
+    "contentBytes": 2684,
+    "pdfContentChars": 2684,
+    "svgPage0Chars": 5490,
+    "ms": 0.29
+   },
+   {
+    "kind": "formula-sheet",
+    "variant": "dense",
+    "pages": 1,
+    "maxPrimitivesPerPage": 191,
+    "contentBytes": 9929,
+    "pdfContentChars": 9929,
+    "svgPage0Chars": 22450,
+    "ms": 0.61
+   },
+   {
+    "kind": "formula-sheet",
+    "variant": "sparse",
+    "pages": 1,
+    "maxPrimitivesPerPage": 15,
+    "contentBytes": 761,
+    "pdfContentChars": 761,
+    "svgPage0Chars": 1728,
+    "ms": 0.09
+   },
+   {
+    "kind": "lab-report",
+    "variant": "dense",
+    "pages": 5,
+    "maxPrimitivesPerPage": 57,
+    "contentBytes": 7183,
+    "pdfContentChars": 7183,
+    "svgPage0Chars": 2278,
+    "ms": 0.74
+   },
+   {
+    "kind": "lab-report",
+    "variant": "sparse",
+    "pages": 2,
+    "maxPrimitivesPerPage": 38,
+    "contentBytes": 2576,
+    "pdfContentChars": 2576,
+    "svgPage0Chars": 3469,
+    "ms": 0.19
+   }
+  ],
+  "limits": {
+   "maxPages": 20,
+   "maxPrimitivesPerPage": 2500,
+   "maxTitleChars": 60,
+   "maxTextChars": 48,
+   "maxPdfBytesTotal": 4000000
+  },
+  "worstContentBytes": 27973,
+  "worstMs": 2.21,
+  "rssPeakMB": 82.61,
+  "wallMs": 22.3
+ },
+ "context-limits": {
+  "heapLimitMB": 512,
+  "rows": [
+   {
+    "candidates": 50,
+    "medianMs": 0.623,
+    "p95Ms": 2.211,
+    "selected": 4,
+    "chars": 6000
+   },
+   {
+    "candidates": 200,
+    "medianMs": 2.383,
+    "p95Ms": 2.659,
+    "selected": 4,
+    "chars": 6000
+   },
+   {
+    "candidates": 500,
+    "medianMs": 5.849,
+    "p95Ms": 6.786,
+    "selected": 4,
+    "chars": 6000
+   }
+  ],
+  "overMaxCandidates": "LIMIT_EXCEEDED",
+  "limits": {
+   "maxCandidates": 500,
+   "maxSelected": 24,
+   "maxChars": 6000,
+   "maxItemChars": 1500
+  },
+  "rssPeakMB": 84.21,
+  "wallMs": 250.03
+ }
+}

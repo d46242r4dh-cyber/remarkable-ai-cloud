@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/GRAYSCALE-DESIGN-SYSTEM.md -->
+<title>Prototype 09 · Study Centre revision plan</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<g font-family="Helvetica, Arial, sans-serif" fill="#000000">
+  <text x="36" y="34" font-size="8" fill="#595959" letter-spacing="0.6">STUDY CENTRE · REVISION PLAN</text>
+  <text x="411.3" y="34" font-size="8" fill="#595959" text-anchor="end">Page 1 of 1</text>
+
+  <text x="36" y="62" font-size="8.5" fill="#595959" letter-spacing="0.6">STUDY CENTRE · REVISION PLAN</text>
+  <text x="36" y="81" font-size="15" font-weight="bold">Two-week plan: Biology unit test (synthetic)</text>
+  <text x="36" y="96" font-size="8" fill="#595959">Created 15 Dec 2026 · Test date entered on PC: 29 Dec 2026 · About 4 h per week</text>
+  <line x1="36" y1="104" x2="411.3" y2="104" stroke="#000000" stroke-width="1"/>
+
+  <!-- Priority topics -->
+  <text x="36" y="124" font-size="8" font-weight="bold" letter-spacing="0.4">PRIORITY TOPICS</text>
+  <rect x="36" y="130" width="3" height="58" fill="#000000"/>
+  <text x="47" y="139" font-size="8.5" font-style="italic">Based on your saved learning record (learning memory is on)</text>
+  <text x="47" y="155" font-size="10.5"><tspan font-weight="bold">1. Osmosis and water potential</tspan> — 2 mistakes on osmosis questions</text>
+  <text x="47" y="170" font-size="10.5"><tspan font-weight="bold">2. Enzyme activity</tspan> — marked “needs practice” on 8 Dec</text>
+  <text x="47" y="185" font-size="10.5"><tspan font-weight="bold">3. Cell transport</tspan> — not yet reviewed in this unit</text>
+
+  <line x1="36" y1="202" x2="411.3" y2="202" stroke="#999999" stroke-width="0.5"/>
+  <text x="36" y="220" font-size="8" font-weight="bold" letter-spacing="0.4">WEEK 1</text>
+
+  <!-- Table header -->
+  <g font-size="9.5" font-weight="bold">
+    <text x="36" y="238">Day</text><text x="82" y="238">Focus</text><text x="196" y="238">Activity</text><text x="344" y="238">Time</text><text x="411.3" y="238" text-anchor="end">Done</text>
+  </g>
+  <line x1="36" y1="243" x2="411.3" y2="243" stroke="#000000" stroke-width="0.75"/>
+  <g font-size="9.5">
+    <text x="36" y="258">Mon</text><text x="82" y="258">Osmosis</text><text x="196" y="258">Re-read notes; 5 practice Qs</text><text x="344" y="258">40 min</text>
+    <rect x="399" y="249" width="11" height="11" fill="none" stroke="#000000" stroke-width="0.75"/>
+    <line x1="36" y1="265" x2="411.3" y2="265" stroke="#999999" stroke-width="0.5"/>
+    <text x="36" y="280">Wed</text><text x="82" y="280">Enzymes</text><text x="196" y="280">Study guide section 2</text><text x="344" y="280">40 min</text>
+    <rect x="399" y="271" width="11" height="11" fill="none" stroke="#000000" stroke-width="0.75"/>
+    <line x1="36" y1="287" x2="411.3" y2="287" stroke="#999999" stroke-width="0.5"/>
+    <text x="36" y="302">Fri</text><text x="82" y="302">Cell transport</text><text x="196" y="302">Flashcards 1–12</text><text x="344" y="302">30 min</text>
+    <rect x="399" y="293" width="11" height="11" fill="none" stroke="#000000" stroke-width="0.75"/>
+    <line x1="36" y1="309" x2="411.3" y2="309" stroke="#999999" stroke-width="0.5"/>
+    <text x="36" y="324">Sat</text><text x="82" y="324">Mixed review</text><text x="196" y="324">Short practice quiz</text><text x="344" y="324">45 min</text>
+    <rect x="399" y="315" width="11" height="11" fill="none" stroke="#000000" stroke-width="0.75"/>
+  </g>
+
+  <text x="36" y="356" font-size="8" font-weight="bold" letter-spacing="0.4">WEEK 2</text>
+  <g font-size="9.5" font-weight="bold">
+    <text x="36" y="374">Day</text><text x="82" y="374">Focus</text><text x="196" y="374">Activity</text><text x="344" y="374">Time</text><text x="411.3" y="374" text-anchor="end">Done</text>
+  </g>
+  <line x1="36" y1="379" x2="411.3" y2="379" stroke="#000000" stroke-width="0.75"/>
+  <g font-size="9.5">
+    <text x="36" y="394">Mon</text><text x="82" y="394">Osmosis</text><text x="196" y="394">Check-my-work on 3 Qs</text><text x="344" y="394">30 min</text>
+    <rect x="399" y="385" width="11" height="11" fill="none" stroke="#000000" stroke-width="0.75"/>
+    <line x1="36" y1="401" x2="411.3" y2="401" stroke="#999999" stroke-width="0.5"/>
+    <text x="36" y="416">Wed</text><text x="82" y="416">Enzymes</text><text x="196" y="416">Practice questions (hint mode)</text><text x="344" y="416">40 min</text>
+    <rect x="399" y="407" width="11" height="11" fill="none" stroke="#000000" stroke-width="0.75"/>
+    <line x1="36" y1="423" x2="411.3" y2="423" stroke="#999999" stroke-width="0.5"/>
+    <text x="36" y="438">Fri</text><text x="82" y="438">Whole unit</text><text x="196" y="438">Practice exam (timed, advisory)</text><text x="344" y="438">50 min</text>
+    <rect x="399" y="429" width="11" height="11" fill="none" stroke="#000000" stroke-width="0.75"/>
+    <line x1="36" y1="445" x2="411.3" y2="445" stroke="#999999" stroke-width="0.5"/>
+    <text x="36" y="460">Sun</text><text x="82" y="460">Rest / light</text><text x="196" y="460">Flashcards you got wrong</text><text x="344" y="460">20 min</text>
+    <rect x="399" y="451" width="11" height="11" fill="none" stroke="#000000" stroke-width="0.75"/>
+  </g>
+
+  <!-- Workload note -->
+  <rect x="36" y="482" width="3" height="44" fill="#000000"/>
+  <text x="47" y="491" font-size="8" font-weight="bold" letter-spacing="0.4">! WORKLOAD</text>
+  <text x="47" y="505" font-size="10.5">About 4 h in week 1 and 4 h 20 min in week 2. Change the</text>
+  <text x="47" y="519" font-size="10.5">weekly limit on the PC; this page is not updated automatically.</text>
+
+  <text x="36" y="548" font-size="9" font-style="italic">Advisory plan only; no reminders are scheduled. Tick the boxes by hand.</text>
+
+  <text x="36" y="574" font-size="8" fill="#595959">AI-generated · your notebook is unchanged · Page 1 of 1</text>
+</g>
+</svg>

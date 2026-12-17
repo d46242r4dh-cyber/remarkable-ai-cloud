@@ -1,0 +1,16 @@
+{
+  "name": "remarkable-ai-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first companion application connecting a reMarkable 2 to deliberately activated AI assistance.",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 --test-timeout=60000 \"tests/**/*.test.ts\"",
+    "doctor": "node src/cli/bridge.ts doctor",
+    "privacy-scan": "node scripts/privacyScan.ts",
+    "live": "node src/live/main.ts"
+  }
+}

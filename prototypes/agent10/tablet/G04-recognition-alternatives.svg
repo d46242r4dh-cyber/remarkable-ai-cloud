@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/RECOGNITION-REVIEW-UX.md -->
+<title>G04 · Recognition: materially different readings</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<text x="36" y="34" font-size="8" fill="#595959" letter-spacing="0.6">SMART MATHS · CHECK YOUR QUESTION</text>
+<text x="411.3" y="34" font-size="8" fill="#595959" text-anchor="end">Page 1 of 1</text>
+<text x="36" y="60" font-size="8.5" fill="#595959" letter-spacing="0.6">SMART MATHS · CHECK YOUR QUESTION</text>
+<text x="36" y="79" font-size="15" font-weight="bold">Please check one part of your question</text>
+<text x="36" y="94" font-size="8.5" fill="#595959">Response to page 3 · 15 Dec 2026, 16:05</text>
+<line x1="36" y1="103" x2="411.3" y2="103" stroke="#000000" stroke-width="1"/>
+<text x="36" y="123.49" font-size="10.5" font-weight="bold">We could not read part of your question reliably, so no answer was</text>
+<text x="36" y="137.98" font-size="10.5" font-weight="bold">generated.</text>
+<text x="36" y="153.98" font-size="8" font-weight="bold" letter-spacing="0.4">YOUR QUESTION (AS READ)</text>
+<text x="36" y="172.98" font-size="8" fill="#595959">line 1</text>
+<text x="76" y="172.98" font-size="9.5" font-family="Courier, 'Courier New', monospace">Simplify</text>
+<text x="36" y="190.98" font-size="8" fill="#595959">line 2</text>
+<text x="76" y="190.98" font-size="9.5" font-family="Courier, 'Courier New', monospace">1/2x + 1/x</text>
+<rect x="73" y="179.98" width="28.8" height="15" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="36" y="208.09" font-size="9.5">Line 2: it is not clear where the first fraction ends.</text>
+<text x="36" y="224.09" font-size="8" font-weight="bold" letter-spacing="0.4">DID YOU MEAN</text>
+<line x1="36" y1="235.09" x2="411.3" y2="235.09" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="257.09" font-size="10.5" font-weight="bold">1</text>
+<text x="56" y="257.09" font-size="12">(1/2)·x + 1/x</text>
+<text x="186" y="257.09" font-size="9" font-style="italic">one half of x, plus one over x</text>
+<text x="36" y="279.09" font-size="10.5" font-weight="bold">2</text>
+<text x="56" y="279.09" font-size="12">1/(2x) + 1/x</text>
+<text x="186" y="279.09" font-size="9" font-style="italic">one over two x, plus one over x</text>
+<line x1="36" y1="287.09" x2="411.3" y2="287.09" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="300.2" font-size="9.5" fill="#595959">These two readings look similar but mean different things, so the AI does not choose</text>
+<text x="36" y="313.31" font-size="9.5" fill="#595959">for you.</text>
+<text x="36" y="329.31" font-size="8" font-weight="bold" letter-spacing="0.4">HOW TO REPLY</text>
+<text x="36" y="346.11" font-size="10">Below your question, either rewrite line 2 with brackets, or write which option</text>
+<text x="36" y="359.91" font-size="10">you meant. Then write ANSWER on its own line underneath.</text>
+<text x="66" y="389.91" font-size="12" fill="#595959" font-family="cursive">I meant option 2</text>
+<text x="66" y="405.91" font-size="12" fill="#595959" font-family="cursive">ANSWER</text>
+<rect x="56" y="369.91" width="120.24" height="46" fill="none" stroke="#595959" stroke-width="1" stroke-dasharray="6 2"/>
+<text x="186.24" y="383.91" font-size="8.5" fill="#595959" font-style="italic">Example — printed, not a command</text>
+<text x="36" y="437.02" font-size="9.5">Your page is unchanged. Nothing was guessed and no answer was calculated.</text>
+<line x1="36" y1="560.4" x2="411.3" y2="560.4" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="574.4" font-size="8" fill="#595959">AI-generated · your notebook is unchanged · Page 1 of 1</text>
+</g>
+</svg>

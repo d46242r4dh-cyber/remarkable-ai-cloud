@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/RECOGNITION-REVIEW-UX.md -->
+<title>G05 · Recognition: crossed-out, corrected, missing and not-read content</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<text x="36" y="34" font-size="8" fill="#595959" letter-spacing="0.6">SMART PHYSICS · AS READ</text>
+<text x="411.3" y="34" font-size="8" fill="#595959" text-anchor="end">Page 1 of 1</text>
+<text x="36" y="60" font-size="8.5" fill="#595959" letter-spacing="0.6">SMART PHYSICS · AS READ</text>
+<text x="36" y="79" font-size="15" font-weight="bold">How your working was read</text>
+<text x="36" y="94" font-size="8.5" fill="#595959">Response to page 5 · 15 Dec 2026, 10:40</text>
+<line x1="36" y1="103" x2="411.3" y2="103" stroke="#000000" stroke-width="1"/>
+<text x="36" y="122.8" font-size="10">Before the answer, this is how your page was read. Check it if the answer looks</text>
+<text x="36" y="136.6" font-size="10">wrong.</text>
+<text x="36" y="152.6" font-size="8" font-weight="bold" letter-spacing="0.4">YOUR WORKING (AS READ)</text>
+<text x="36" y="173.6" font-size="8" fill="#595959">line 1</text>
+<text x="88" y="173.6" font-size="9.5" font-family="Courier, 'Courier New', monospace">m = 2.0 kg</text>
+<text x="226" y="173.6" font-size="9" font-style="italic">used</text>
+<text x="36" y="191.6" font-size="8" fill="#595959">line 2</text>
+<text x="88" y="191.6" font-size="9.5" font-family="Courier, 'Courier New', monospace">v = 3.0 m/s</text>
+<text x="226" y="191.6" font-size="9" font-style="italic">crossed out, ignored</text>
+<line x1="88" y1="188.6" x2="150.7" y2="188.6" stroke="#000000" stroke-width="0.75"/>
+<text x="36" y="209.6" font-size="8" fill="#595959">line 3</text>
+<text x="88" y="209.6" font-size="9.5" font-family="Courier, 'Courier New', monospace">v = 4.0 m/s</text>
+<text x="226" y="209.6" font-size="9" font-style="italic">you corrected this; used</text>
+<text x="36" y="227.6" font-size="8" fill="#595959">line 4</text>
+<text x="88" y="227.6" font-size="9.5" font-family="Courier, 'Courier New', monospace">[not read]</text>
+<text x="226" y="227.6" font-size="9" font-style="italic">part of the line could not be read</text>
+<rect x="85" y="216.6" width="63" height="15" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="36" y="245.6" font-size="8" fill="#595959">lines 5–9</text>
+<text x="88" y="245.6" font-size="9.5" font-family="Courier, 'Courier New', monospace">[drawing]</text>
+<text x="226" y="245.6" font-size="9" font-style="italic">your drawing was not read</text>
+<rect x="85" y="234.6" width="57.3" height="15" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="3 2"/>
+<line x1="36" y1="253.6" x2="411.3" y2="253.6" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="267.6" font-size="8" font-weight="bold" letter-spacing="0.4">WHAT THIS MEANS FOR THE ANSWER</text>
+<text x="37" y="284.6" font-size="10">•</text>
+<text x="46" y="284.6" font-size="10">The answer uses the corrected speed, 4.0 m/s.</text>
+<text x="37" y="298.6" font-size="10">•</text>
+<text x="46" y="298.6" font-size="10">Line 4 was not used. If it mattered, rewrite it and ask again.</text>
+<text x="37" y="312.6" font-size="10">•</text>
+<text x="46" y="312.6" font-size="10">Your drawing was not used. Describe forces in words if they matter.</text>
+<text x="46" y="335.6" font-size="8" font-weight="bold" letter-spacing="0.4">ABOUT YOUR PAGE</text>
+<text x="46" y="348.71" font-size="9.5">Nothing on your page was changed. Crossed-out values are never used, even if they</text>
+<text x="46" y="361.82" font-size="9.5">could be read.</text>
+<rect x="36" y="321.6" width="375.3" height="50.22" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="3 2"/>
+<line x1="36" y1="560.4" x2="411.3" y2="560.4" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="574.4" font-size="8" fill="#595959">AI-generated · your notebook is unchanged · Page 1 of 1</text>
+</g>
+</svg>

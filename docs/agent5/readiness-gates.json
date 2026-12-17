@@ -1,0 +1,1110 @@
+{
+ "schema": "agent5-readiness-gates/v1",
+ "asOf": "2026-12-15 (I7; fixed review cutoff = I7 heads, docs/agent5/I7-HEADS.md)",
+ "heads": {
+  "main": "ed69d20",
+  "A1": "31604ef",
+  "A2": "73e4584",
+  "A3": "81bf1bb",
+  "A4": "47ec426",
+  "A5": "I7",
+  "A6": "3057d02",
+  "A7": "ffd5964",
+  "A8": "c305a6a",
+  "A9": "1bb8b66",
+  "A10": "54828a8",
+  "A11": "2f8deef"
+ },
+ "statusValues": [
+  "passed",
+  "pending",
+  "blocked",
+  "not-applicable"
+ ],
+ "gates": [
+  {
+   "id": "C-P3",
+   "area": "contract",
+   "title": "P3 identity contract approved and implemented",
+   "owner": "A1/A2",
+   "status": "blocked",
+   "acceptance": "Agent 1 physical evidence of document-id stability; P3 reference and copied-notebook adapters pass at the implementing head",
+   "evidence": [
+    "tests/agent5/contracts.test.ts",
+    "docs/agent5/I4-CONTRACT-FINAL.md"
+   ],
+   "blockedBy": [
+    "Agent 1 B1/B2 evidence",
+    "owner approval"
+   ]
+  },
+  {
+   "id": "C-P2",
+   "area": "contract",
+   "title": "P2 storage and journal",
+   "owner": "A1/A2",
+   "status": "blocked",
+   "acceptance": "13 storage scenarios pass against the production store on Windows; mock store rejects invalid keys and oversize values",
+   "evidence": [
+    "tests/agent5/versionedStore.test.ts",
+    "tests/agent5/compat/store.compat.test.ts"
+   ],
+   "blockedBy": [
+    "C-P3",
+    "Agent 1 VersionedStore (N7-2: snapshot store only at 31604ef)",
+    "Windows publish primitive proof (H1-4)",
+    "owner approval"
+   ]
+  },
+  {
+   "id": "C-P4",
+   "area": "contract",
+   "title": "P4 activation and authorization",
+   "owner": "A2",
+   "status": "blocked",
+   "acceptance": "a2.compat K-7 tests all pass; Agent 6 activation and acceptance suites pass without todo",
+   "evidence": [
+    "tests/agent5/compat/a2.compat.test.ts",
+    "tests/agent5/activation.test.ts"
+   ],
+   "blockedBy": [
+    "C-P3",
+    "C-P2",
+    "owner decision OD-4",
+    "owner decision OD-4b"
+   ],
+   "i7": "D-01 residual (#4) corrected at A2 73e4584"
+  },
+  {
+   "id": "C-P1",
+   "area": "contract",
+   "title": "P1 answer structure (roles, structured items)",
+   "owner": "A2",
+   "status": "pending",
+   "acceptance": "validators accept/refuse per spec; every A3/A4 section carries a role",
+   "evidence": [
+    "docs/agent5/I4-CONTRACT-FINAL.md"
+   ],
+   "blockedBy": [
+    "owner approval"
+   ]
+  },
+  {
+   "id": "C-P5",
+   "area": "contract",
+   "title": "P5 scientific results and verification labels",
+   "owner": "A3",
+   "status": "blocked",
+   "acceptance": "numeric-only checks never labelled verified; trailing '=' evaluated exactly",
+   "evidence": [
+    "tests/agent5/contracts.test.ts",
+    "tests/agent5/compat/authorization.compat.test.ts"
+   ],
+   "blockedBy": [
+    "D-29",
+    "C-P1"
+   ]
+  },
+  {
+   "id": "C-P6",
+   "area": "contract",
+   "title": "P6 structured authorization (single policy)",
+   "owner": "A4",
+   "status": "blocked",
+   "acceptance": "authorization.compat 1, 6, 7, 8 and a2study.compat pass; Agent 6 sign-off",
+   "evidence": [
+    "tests/agent5/contracts.test.ts",
+    "tests/agent5/compat/authorization.compat.test.ts"
+   ],
+   "blockedBy": [
+    "C-P1",
+    "C-P5",
+    "owner decision OD-5"
+   ],
+   "i7": "D-06, D-19, D-24, D-25, D-28 corrected at A2 73e4584 (Agent 5 compat)"
+  },
+  {
+   "id": "C-P7",
+   "area": "contract",
+   "title": "P7 language-model settings",
+   "owner": "A2/A1",
+   "status": "pending",
+   "acceptance": "insufficient-context path tested; context size measured by Agent 7 on the target laptop",
+   "evidence": [
+    "tests/agent5/contracts.test.ts"
+   ],
+   "blockedBy": [
+    "Agent 7 target measurement",
+    "owner approval"
+   ]
+  },
+  {
+   "id": "K-A2-activation",
+   "area": "component",
+   "title": "Agent 2 production activation",
+   "owner": "A2",
+   "status": "passed",
+   "acceptance": "0 failures in a2.compat K-7 at the candidate head",
+   "evidence": [
+    "tests/agent5/compat/a2.compat.test.ts"
+   ],
+   "blockedBy": [],
+   "note": "I5: D-01 (polling/first-look), D-03, D-04, D-22 corrected at A2 bbcd834/29bd121 (compat-verified, not signed off)",
+   "i7": "a2.compat K-7 (#4) passes at A2 73e4584; S6-D08 is tracked in S-lock-epochs"
+  },
+  {
+   "id": "K-A2-delivery",
+   "area": "component",
+   "title": "Agent 2 production delivery",
+   "owner": "A2",
+   "status": "blocked",
+   "acceptance": "0 failures in a2.compat K-4/K-6 at the candidate head",
+   "evidence": [
+    "tests/agent5/compat/a2.compat.test.ts"
+   ],
+   "blockedBy": [
+    "OD-8 decision (a2.compat #36b/#36c vocabulary)",
+    "OD-1 decision incl. cancellation scope (#24b)"
+   ],
+   "note": "I5: D-16 safety, D-20, D-26, D-27 corrected at A2 29bd121 (compat-verified)",
+   "i7": "X-I5-1 and X-I5-2 resolved by Agent 9 1bb8b66"
+  },
+  {
+   "id": "K-A2-render",
+   "area": "component",
+   "title": "Agent 2 production PDF rendering in the mock workflow",
+   "owner": "A2",
+   "status": "passed",
+   "acceptance": "mock E2E passes with A5_IMPL_A2; PDFs pass validatePdfFormat",
+   "evidence": [
+    "tests/integration/agent5/mockEndToEnd.test.ts"
+   ]
+  },
+  {
+   "id": "K-A3-solve",
+   "area": "component",
+   "title": "Agent 3 production solver in the mock workflow",
+   "owner": "A3",
+   "status": "passed",
+   "acceptance": "mock E2E passes with A5_IMPL_A3 (answer states 5, verified)",
+   "evidence": [
+    "tests/integration/agent5/mockEndToEnd.test.ts"
+   ]
+  },
+  {
+   "id": "K-A1-mocks",
+   "area": "component",
+   "title": "Agent 1 mocks: duplicate-capable transport and validating store",
+   "owner": "A1",
+   "status": "blocked",
+   "acceptance": "mock device stores duplicates and offers ambiguous outcomes; mock store rejects invalid keys and oversize values",
+   "evidence": [
+    "tests/agent5/compat/store.compat.test.ts"
+   ],
+   "blockedBy": [
+    "D-10",
+    "D-21"
+   ]
+  },
+  {
+   "id": "K-mock-reference",
+   "area": "component",
+   "title": "Reference mock workflow and adversarial scenarios",
+   "owner": "A5",
+   "status": "passed",
+   "acceptance": "7 readiness + 16 adversarial scenarios pass on Node 22 and 24",
+   "evidence": [
+    "tests/integration/agent5/mockEndToEnd.test.ts",
+    "tests/integration/agent5/adversarialMock.test.ts"
+   ]
+  },
+  {
+   "id": "K-mock-production",
+   "area": "component",
+   "title": "Mock integration verified with production activation and delivery",
+   "owner": "A5/A2",
+   "status": "blocked",
+   "acceptance": "mock workflow switched to Agent 2 createAnswerFlow/createDeliveryCoordinator; 23/23 pass",
+   "evidence": [],
+   "blockedBy": [
+    "K-A2-activation",
+    "K-A2-delivery",
+    "integration branch authorization"
+   ]
+  },
+  {
+   "id": "K-A4-hints",
+   "area": "component",
+   "title": "Agent 4 hint-only guard across LaTeX, plots and unknown answers",
+   "owner": "A4",
+   "status": "passed",
+   "acceptance": "authorization.compat 6, 7, 8 pass at the A4 head with non-empty hints (failed at 06c240d; pass at 3c1cffb); I5: still passes at 0b4ae66, plus hintpolicy [a4] scientific notation, tables, coinciding values, non-empty",
+   "evidence": [
+    "tests/agent5/compat/authorization.compat.test.ts",
+    "docs/agent5/I4-VERIFICATION.md",
+    "tests/agent5/compat/hintpolicy.compat.test.ts"
+   ]
+  },
+  {
+   "id": "K-A2-study-policy",
+   "area": "component",
+   "title": "Agent 2 composition-time study policy",
+   "owner": "A2",
+   "status": "passed",
+   "acceptance": "a2study.compat 22/22 at the A2 head",
+   "evidence": [
+    "tests/agent5/compat/a2study.compat.test.ts",
+    "tests/agent5/compat/hintpolicy.compat.test.ts"
+   ],
+   "blockedBy": [],
+   "i7": "a2study.compat 22/22 at A2 73e4584"
+  },
+  {
+   "id": "S-activation",
+   "area": "security",
+   "title": "Activation security (S6-D01..D04, I01)",
+   "owner": "A6",
+   "status": "blocked",
+   "acceptance": "Agent 6 sign-off; its activation and acceptance suites without todo",
+   "evidence": [
+    "tests/agent5/compat/a2.compat.test.ts"
+   ],
+   "blockedBy": [
+    "Agent 6 confirmation of the D-01/D-03/D-04/D-22 closures",
+    "D-01 residual (page-0 gap)"
+   ]
+  },
+  {
+   "id": "S-delivery",
+   "area": "security",
+   "title": "Delivery safety (S6-I04, I05)",
+   "owner": "A6",
+   "status": "blocked",
+   "acceptance": "Agent 6 delivery suite without todo",
+   "evidence": [
+    "tests/agent5/compat/a2.compat.test.ts"
+   ],
+   "blockedBy": [
+    "D-23 (OD-1)",
+    "Agent 6 confirmation of the D-16/D-20/D-26/D-27 closures"
+   ]
+  },
+  {
+   "id": "S-hints",
+   "area": "security",
+   "title": "Hint protection across all fields",
+   "owner": "A6",
+   "status": "blocked",
+   "acceptance": "structured authorization (P6) in production; authorization.compat, a2study.compat pass; Agent 6 sign-off",
+   "evidence": [
+    "tests/agent5/compat/authorization.compat.test.ts",
+    "tests/agent5/compat/hintpolicy.compat.test.ts",
+    "docs/agent5/I5-HINT-POLICY.md"
+   ],
+   "blockedBy": [
+    "C-P6",
+    "Agent 6 sign-off",
+    "R9-L02 (Agent 9 report, not reproduced by Agent 5)"
+   ]
+  },
+  {
+   "id": "S-cancel",
+   "area": "security",
+   "title": "Provider cancellation (S6-E01)",
+   "owner": "A6",
+   "status": "pending",
+   "acceptance": "Agent 6 E-series regression passes",
+   "evidence": [],
+   "blockedBy": [
+    "Agent 2 fix"
+   ]
+  },
+  {
+   "id": "S-storage",
+   "area": "security",
+   "title": "Storage fails closed; path-safe keys",
+   "owner": "A6",
+   "status": "blocked",
+   "acceptance": "Agent 6 storage suite on the production store",
+   "evidence": [
+    "tests/agent5/versionedStore.test.ts"
+   ],
+   "blockedBy": [
+    "C-P2"
+   ]
+  },
+  {
+   "id": "R-exactly-once",
+   "area": "reliability",
+   "title": "Exactly-once activation and delivery on a duplicate-capable transport",
+   "owner": "A9/A5",
+   "status": "pending",
+   "acceptance": "passes with production components; currently reference only",
+   "evidence": [
+    "tests/integration/agent5/adversarialMock.test.ts"
+   ],
+   "blockedBy": [
+    "K-mock-production"
+   ]
+  },
+  {
+   "id": "R-agent9",
+   "area": "reliability",
+   "title": "Agent 9 reliability suites",
+   "owner": "A9",
+   "status": "pending",
+   "acceptance": "no new failures; known-defect todos closed by fixes",
+   "evidence": [],
+   "blockedBy": [
+    "integration branch"
+   ]
+  },
+  {
+   "id": "R-combined-tree",
+   "area": "reliability",
+   "title": "Combined tree has no integration-induced failures",
+   "owner": "A5/A9",
+   "status": "passed",
+   "acceptance": "scratch merge of all candidate heads: only platform-only failures on Linux",
+   "evidence": [
+    "docs/agent5/I7-VERIFICATION.md"
+   ],
+   "blockedBy": [],
+   "note": "X-I4-1 resolved by Agent 9 at a6ec2e0",
+   "i7": "I7 combined tree: 117/117 failures also fail on the owning branch alone, all platform refusals; 0 combination-induced. Windows remains unverified (W-suite)"
+  },
+  {
+   "id": "V-labels",
+   "area": "scientific",
+   "title": "Verification labels distinguish exact, symbolic, numeric, approximate",
+   "owner": "A3",
+   "status": "pending",
+   "acceptance": "P5 implemented; reference fixture behaviour reproduced",
+   "evidence": [
+    "tests/agent5/contracts.test.ts"
+   ],
+   "blockedBy": [
+    "C-P5"
+   ]
+  },
+  {
+   "id": "V-trailing-equals",
+   "area": "scientific",
+   "title": "Trailing '=' evaluation (F12)",
+   "owner": "A3",
+   "status": "passed",
+   "acceptance": "authorization.compat 4 passes",
+   "evidence": [
+    "tests/agent5/compat/authorization.compat.test.ts",
+    "docs/agent5/I5-HINT-POLICY.md"
+   ],
+   "note": "D-07 corrected at A3 73596a9; failed at 8cf7f09; passes at 03a3231 (compat-verified)"
+  },
+  {
+   "id": "P-scan",
+   "area": "privacy",
+   "title": "Privacy scan",
+   "owner": "A5",
+   "status": "passed",
+   "acceptance": "scripts/privacyScan.ts reports 0 findings on this branch",
+   "evidence": [
+    "scripts/privacyScan.ts"
+   ]
+  },
+  {
+   "id": "P-synthetic",
+   "area": "privacy",
+   "title": "Synthetic data only in Agent 5 tests",
+   "owner": "A5",
+   "status": "passed",
+   "acceptance": "all Agent 5 fixtures are generated; no notebook content",
+   "evidence": [
+    "tests/fixtures/agent5/syntheticPipeline.ts"
+   ]
+  },
+  {
+   "id": "P-memory-default",
+   "area": "privacy",
+   "title": "Learning memory off by default",
+   "owner": "A4",
+   "status": "passed",
+   "acceptance": "authorization.compat 10 passes at the A4 head",
+   "evidence": [
+    "tests/agent5/compat/authorization.compat.test.ts"
+   ]
+  },
+  {
+   "id": "P-delete-all",
+   "area": "privacy",
+   "title": "Delete-all-learning-data without resurrection",
+   "owner": "A4/A6",
+   "status": "blocked",
+   "acceptance": "Agent 6 delete-all resurrection tests pass at the A4 head",
+   "evidence": [
+    "tests/agent5/storeContract.test.ts"
+   ],
+   "blockedBy": [
+    "D-08"
+   ]
+  },
+  {
+   "id": "W-storage",
+   "area": "windows",
+   "title": "13 storage scenarios on Windows",
+   "owner": "A1",
+   "status": "pending",
+   "acceptance": "Agent 1 Windows run report",
+   "evidence": [],
+   "blockedBy": [
+    "C-P2"
+   ]
+  },
+  {
+   "id": "W-suite",
+   "area": "windows",
+   "title": "Windows-only test files pass on Windows",
+   "owner": "A1",
+   "status": "pending",
+   "acceptance": "storageRoot, exportPdf, snapshotStore, remediation1c7a, cliCommands, experimentRun, productionGate, codeLocation pass on Windows",
+   "evidence": [],
+   "i7": "117 identities fail on Linux at the I7 combined tree with platform refusals; Agent 1 reports 842/842 on Windows, not verified by Agent 5. Not harmless until shown on Windows"
+  },
+  {
+   "id": "W-publish",
+   "area": "windows",
+   "title": "Non-overwriting atomic publish primitive proven",
+   "owner": "A1",
+   "status": "pending",
+   "acceptance": "test shows publish onto an existing name fails on Windows",
+   "evidence": []
+  },
+  {
+   "id": "F-memory",
+   "area": "resource",
+   "title": "Peak memory within budget",
+   "owner": "A7",
+   "status": "pending",
+   "acceptance": "measured peak on the target laptop below Agent 1 stop threshold (500 MB free) with sequential stages",
+   "evidence": [],
+   "blockedBy": [
+    "target measurement"
+   ]
+  },
+  {
+   "id": "F-requests",
+   "area": "resource",
+   "title": "Per-answer physical request accounting",
+   "owner": "A1",
+   "status": "pending",
+   "acceptance": "every physical request counted per category; over-budget stops",
+   "evidence": [
+    "docs/agent5/PREREQUISITES-AND-BUDGETS.md"
+   ]
+  },
+  {
+   "id": "F-ollama-first-prototype",
+   "area": "resource",
+   "title": "Local model (Ollama) resources for the first deterministic arithmetic prototype",
+   "owner": "A7/A1",
+   "status": "not-applicable",
+   "acceptance": "not required: the first prototype answers arithmetic deterministically without an LLM (mock workflows run with no model)",
+   "evidence": [
+    "tests/integration/agent5/adversarialMock.test.ts"
+   ]
+  },
+  {
+   "id": "H-identity",
+   "area": "physical",
+   "title": "Document-id stability evidence (B1/B2)",
+   "owner": "A1",
+   "status": "pending",
+   "acceptance": "Agent 1 report",
+   "evidence": [],
+   "i7": "E2: one page; page-tree order only; no evidence of stable original page ids (do not infer). Multi-page export needed"
+  },
+  {
+   "id": "H-upload",
+   "area": "physical",
+   "title": "Upload ambiguity and listing delay behaviour (B3)",
+   "owner": "A1",
+   "status": "pending",
+   "acceptance": "Agent 1 report; requires owner authorization",
+   "evidence": []
+  },
+  {
+   "id": "H-first-answer",
+   "area": "physical",
+   "title": "First physical deterministic arithmetic answer",
+   "owner": "A1/owner",
+   "status": "blocked",
+   "acceptance": "owner-authorized acceptance run",
+   "evidence": [],
+   "blockedBy": [
+    "K-mock-production",
+    "W-storage",
+    "H-identity",
+    "H-upload"
+   ]
+  },
+  {
+   "id": "O-contracts",
+   "area": "owner-decision",
+   "title": "Final approval of P1-P7",
+   "owner": "owner",
+   "status": "pending",
+   "acceptance": "written approval",
+   "evidence": []
+  },
+  {
+   "id": "O-integration",
+   "area": "owner-decision",
+   "title": "Authorize the CP0/CP1 integration branch (name chosen by the owner; see I6-INTEGRATION-BRANCH-PROPOSAL)",
+   "owner": "owner",
+   "status": "pending",
+   "acceptance": "written owner authorization naming the branch, base and source commits (I5-INTEGRATION-BRANCH-PROPOSAL)",
+   "evidence": []
+  },
+  {
+   "id": "O-publish",
+   "area": "owner-decision",
+   "title": "OD-2: storage: exclusive-create publication, current + 3 revisions, learning classes 1, Windows-safe keys",
+   "owner": "owner/A1",
+   "status": "pending",
+   "acceptance": "decision recorded",
+   "evidence": []
+  },
+  {
+   "id": "O-recovery-ux",
+   "area": "owner-decision",
+   "title": "OD-4: unidentified LOCK: conservative lock, PC recovery; recovery user experience (A10)",
+   "owner": "owner/A10",
+   "status": "pending",
+   "acceptance": "decision recorded",
+   "evidence": []
+  },
+  {
+   "id": "O-delivery-cancel",
+   "area": "owner-decision",
+   "title": "OD-1: cancelled delivery: never resume; abandon if not sent; preserve unknown; owner-authorized replacement (D-23)",
+   "owner": "owner",
+   "status": "pending",
+   "acceptance": "decision recorded",
+   "evidence": []
+  },
+  {
+   "id": "O-identity-evidence",
+   "area": "owner-decision",
+   "title": "OD-3: device-backed identity; fingerprints only suppress (P3)",
+   "owner": "owner/A1",
+   "status": "pending",
+   "acceptance": "decision recorded",
+   "evidence": []
+  },
+  {
+   "id": "S-delivery-reservation",
+   "area": "security",
+   "title": "Single-owner delivery reservation across processes (D-26, S6-D06)",
+   "owner": "A2/A1",
+   "status": "blocked",
+   "acceptance": "a2polling [D-26] passes (in-process, met at A2 29bd121) AND two processes racing on the P2 Windows store upload once",
+   "evidence": [
+    "tests/agent5/compat/a2polling.compat.test.ts"
+   ],
+   "blockedBy": [
+    "C-P2",
+    "W-storage",
+    "Agent 6 confirmation"
+   ]
+  },
+  {
+   "id": "S-upload-validation",
+   "area": "security",
+   "title": "Upload results validated before delivered (D-27)",
+   "owner": "A2/A1",
+   "status": "pending",
+   "acceptance": "a2polling [D-27] passes with its positive control (met at A2 29bd121); transport echoes requestKey; Agent 6 confirmation",
+   "evidence": [
+    "tests/agent5/compat/a2polling.compat.test.ts"
+   ]
+  },
+  {
+   "id": "S-windows-keys",
+   "area": "security",
+   "title": "Windows-safe store keys (S6-C05)",
+   "owner": "A1/A6",
+   "status": "blocked",
+   "acceptance": "production store refuses dots, case variants, trailing dots and reserved device names; reference versionedStore I5 key test; Agent 6 S6-C05/C05b pass",
+   "evidence": [
+    "tests/agent5/versionedStore.test.ts"
+   ],
+   "blockedBy": [
+    "C-P2",
+    "owner decision OD-2"
+   ]
+  },
+  {
+   "id": "V-stated-conditions",
+   "area": "scientific",
+   "title": "Stated conditions outside the formula set are refused, never overridden by an assumption (D-29)",
+   "owner": "A3",
+   "status": "blocked",
+   "acceptance": "a3science [D-29] passes; replacement refusals pass",
+   "evidence": [
+    "tests/agent5/compat/a3academic.compat.test.ts",
+    "tests/agent5/compat/a3science.compat.test.ts"
+   ],
+   "blockedBy": [
+    "D-29"
+   ],
+   "i7": "D-29 reproduced at A3 81bf1bb (a3science x1, a3academic x2)"
+  },
+  {
+   "id": "P-learning-revisions",
+   "area": "privacy",
+   "title": "Deleted learning data unreachable through any revision (S6-G10)",
+   "owner": "A1/A4/A6",
+   "status": "blocked",
+   "acceptance": "C5-C7 retain 1 with purgeOlder in the same operation; delete-all leaves C4 byte-identical (A6 case 9)",
+   "evidence": [
+    "tests/agent5/versionedStore.test.ts"
+   ],
+   "blockedBy": [
+    "C-P2",
+    "owner decision OD-2"
+   ]
+  },
+  {
+   "id": "O-tutoring-default",
+   "area": "owner-decision",
+   "title": "OD-5: adaptive default, safe hints first, explicit progression, never auto-reveal",
+   "owner": "owner",
+   "status": "pending",
+   "acceptance": "written owner confirmation",
+   "evidence": [
+    "docs/agent5/I5-OWNER-DECISIONS.md"
+   ]
+  },
+  {
+   "id": "O-context-size",
+   "area": "owner-decision",
+   "title": "OD-6: 4096-token provisional context for Qwen2.5 1.5B",
+   "owner": "owner",
+   "status": "pending",
+   "acceptance": "written owner confirmation after Agent 7 measurement and Agent 1 configuration",
+   "evidence": [
+    "docs/agent5/I5-OWNER-DECISIONS.md"
+   ]
+  },
+  {
+   "id": "S-lock-epochs",
+   "area": "security",
+   "title": "Lock epochs monotonic with a separate high-water mark; rollback fails closed (S6-D08, C-S3-1)",
+   "owner": "A2/A1",
+   "status": "blocked",
+   "acceptance": "a2activation [I6 D-08 rollback] passes with its control; storeContract [I6 lock] semantics implemented in the production lock store",
+   "evidence": [
+    "tests/agent5/compat/a2activation.compat.test.ts",
+    "tests/agent5/storeContract.test.ts"
+   ],
+   "blockedBy": [
+    "OD-4b owner decision",
+    "Agent 2 lock store change"
+   ],
+   "i7": "Still open at A2 73e4584 (a2activation test 6). Reference: durability lock cases and effectiveLockStrict (absent always locks)"
+  },
+  {
+   "id": "S-baseline-lock",
+   "area": "security",
+   "title": "LOCK AI applied whenever seen, including explicit baseline (S6-D04b, R-ACT-4)",
+   "owner": "A2",
+   "status": "passed",
+   "acceptance": "a2activation [I6 D-04b explicit baseline] passes; the polling cases keep passing",
+   "evidence": [
+    "tests/agent5/compat/a2activation.compat.test.ts"
+   ],
+   "blockedBy": [],
+   "i7": "a2activation [I6 D-04b] x3 pass at A2 73e4584; Agent 6 S5 marks S6-D04b IV"
+  },
+  {
+   "id": "S-reconcile-identity",
+   "area": "security",
+   "title": "Reconcile by positive identity (request key, SHA-256, byte length); self-declared idempotency ignored (S6-I08, I05c)",
+   "owner": "A2/A1",
+   "status": "blocked",
+   "acceptance": "deliveryJournal J-3/J-4 semantics in the production coordinator; Agent 6 delivery tests pass",
+   "evidence": [
+    "tests/agent5/deliveryJournal.test.ts",
+    "docs/agent5/I6-CONTRACT-DELIVERY.md"
+   ],
+   "blockedBy": [
+    "Agent 1 document metadata (P-UP-5)",
+    "Agent 2 coordinator change"
+   ]
+  },
+  {
+   "id": "S-regeneration",
+   "area": "security",
+   "title": "Regeneration only with definitive not-sent evidence and an exact checksum match (X-I5-2, J-2)",
+   "owner": "A2/A9",
+   "status": "pending",
+   "acceptance": "owner decision OD-7; then Agent 2 implements or keeps refusing, and Agent 9 aligns recovery.test.ts with the positive and negative controls",
+   "evidence": [
+    "tests/agent5/deliveryJournal.test.ts"
+   ]
+  },
+  {
+   "id": "S-hint-radical",
+   "area": "security",
+   "title": "Equivalent radical notation does not leak a withheld answer (D-30)",
+   "owner": "A2",
+   "status": "passed",
+   "acceptance": "hintpolicy-i6 [I6 notation] sqrt(2) passes; existing hint cases keep passing",
+   "evidence": [
+    "tests/agent5/compat/hintpolicy-i6.compat.test.ts"
+   ],
+   "blockedBy": [],
+   "i7": "hintpolicy-i6.compat 8/8 at A2 73e4584"
+  },
+  {
+   "id": "S-producer-roles",
+   "area": "security",
+   "title": "Producer-side role classification; unknown roles fail closed (I6-HINT-POLICY section 2)",
+   "owner": "A2/A3/A4",
+   "status": "pending",
+   "acceptance": "every producer emits a closed-set role; a section without a role is treated as answer; Agent 6 P6 sign-off",
+   "evidence": [
+    "docs/agent5/I6-HINT-POLICY.md"
+   ]
+  },
+  {
+   "id": "K-generated-exclusion",
+   "area": "component",
+   "title": "Bridge-generated documents excluded from activation (LOCK still applies)",
+   "owner": "A1/A2",
+   "status": "blocked",
+   "acceptance": "origin field set from the upload journal; activation skips bridge-generated documents; a2activation TODO becomes a real test and passes",
+   "evidence": [
+    "docs/agent5/I6-ACTIVATION.md"
+   ],
+   "blockedBy": [
+    "missing interface (P3/P4 proposal)"
+   ]
+  },
+  {
+   "id": "V-evidence-vocabulary",
+   "area": "scientific",
+   "title": "Shared evidence vocabulary (C-S3-5) with check-failed always visible; labels refer to the stated model",
+   "owner": "A3/A2/A6",
+   "status": "pending",
+   "acceptance": "OD-10 decided; a3academic label cases pass; Agent 2 display mapping documented",
+   "evidence": [
+    "tests/agent5/compat/a3academic.compat.test.ts",
+    "docs/agent5/I6-OWNER-DECISIONS.md"
+   ]
+  },
+  {
+   "id": "W-laptop-memory",
+   "area": "windows",
+   "title": "Owner laptop rules: >= 300 MB available RAM, 30 s stability observation, stop below 300 MB or on instability, sequential only, no automatic retries after resource failures",
+   "owner": "A1/owner",
+   "status": "blocked",
+   "acceptance": "every Windows or physical run log records available RAM at start, the 30 s observation and continuous sampling; no parallel heavy operations; no automatic retry after a resource failure; stricter procedure thresholds apply",
+   "evidence": [
+    "docs/agent5/AGENT1-COORDINATION-HANDOFF.md"
+   ],
+   "blockedBy": [
+    "N7-3: Agent 8 guard allows one retry at c305a6a (S6-H02); post-cutoff 9295b15 not reviewed"
+   ]
+  },
+  {
+   "id": "O-delivery-uncertainty",
+   "area": "owner-decision",
+   "title": "OD-7: absent never re-uploads; regeneration only with not-sent evidence and exact checksum",
+   "owner": "owner",
+   "status": "pending",
+   "acceptance": "written owner decision",
+   "evidence": [
+    "docs/agent5/I6-OWNER-DECISIONS.md"
+   ]
+  },
+  {
+   "id": "O-terminal-vocabulary",
+   "area": "owner-decision",
+   "title": "OD-8: D-16 terminal vocabulary (delivered, abandoned, failed, superseded; needs-owner non-terminal)",
+   "owner": "owner",
+   "status": "pending",
+   "acceptance": "written owner decision",
+   "evidence": [
+    "docs/agent5/I6-OWNER-DECISIONS.md"
+   ]
+  },
+  {
+   "id": "O-memory-decks",
+   "area": "owner-decision",
+   "title": "OD-9: memory switch and intentional flashcards (C-S3-4; explicit save only recommended)",
+   "owner": "owner",
+   "status": "pending",
+   "acceptance": "written owner decision",
+   "evidence": [
+    "docs/agent5/I6-OWNER-DECISIONS.md"
+   ]
+  },
+  {
+   "id": "O-lock-epochs",
+   "area": "owner-decision",
+   "title": "OD-4b: monotonic lock epochs with a high-water mark (C-S3-1)",
+   "owner": "owner",
+   "status": "pending",
+   "acceptance": "written owner decision",
+   "evidence": [
+    "docs/agent5/I6-OWNER-DECISIONS.md"
+   ]
+  },
+  {
+   "id": "O-evidence-labels",
+   "area": "owner-decision",
+   "title": "OD-10: shared evidence vocabulary (C-S3-5)",
+   "owner": "owner",
+   "status": "pending",
+   "acceptance": "written owner decision",
+   "evidence": [
+    "docs/agent5/I6-OWNER-DECISIONS.md"
+   ]
+  },
+  {
+   "id": "O-decimal-comma",
+   "area": "owner-decision",
+   "title": "OD-11: result-changing readings such as the decimal comma give a clarification",
+   "owner": "owner",
+   "status": "pending",
+   "acceptance": "written owner decision",
+   "evidence": [
+    "docs/agent5/I6-OWNER-DECISIONS.md"
+   ]
+  },
+  {
+   "id": "O-search-index",
+   "area": "owner-decision",
+   "title": "OD-12: search index as a learning-class namespace keyed by pageKey",
+   "owner": "owner",
+   "status": "pending",
+   "acceptance": "written owner decision",
+   "evidence": [
+    "docs/agent5/I6-OWNER-DECISIONS.md"
+   ]
+  },
+  {
+   "id": "E2-export",
+   "area": "physical",
+   "title": "E2: one synthetic one-page notebook exported (PDF 1.7, vector outlines, no text or images; page tree 1 page plus an orphan page object; owner visual match; snapshot checksum and size; Windows private storage security; recovery checkpoint)",
+   "owner": "A1/owner",
+   "status": "passed",
+   "acceptance": "Agent 1 E2 record, owner-verified",
+   "evidence": [
+    "docs/agent5/I7-CONTRACT-RECOGNITION.md"
+   ],
+   "i7": "Recorded as owner-verified Agent 1 evidence; Agent 5 performed no physical step",
+   "agent1Report": {
+    "commit": "31604ef",
+    "documents": [
+     "docs/B1-B2-DEVICE-BATCH.md",
+     "docs/E2-PROCEDURE.md",
+     "docs/E3-PLAN.md"
+    ],
+    "ownerVerified": true
+   }
+  },
+  {
+   "id": "H-multipage",
+   "area": "physical",
+   "title": "Multi-page export, page ordering and deeper folders",
+   "owner": "A1",
+   "status": "pending",
+   "acceptance": "Agent 1 report under the laptop rules; page-tree order vs tablet order",
+   "evidence": []
+  },
+  {
+   "id": "H-recognition",
+   "area": "physical",
+   "title": "Real handwriting recognition measured (accuracy and calibration)",
+   "owner": "A1/A8",
+   "status": "pending",
+   "acceptance": "A8 measured calibration on owner-authorized data; E3 acceptance (ink IoU, CER)",
+   "evidence": []
+  },
+  {
+   "id": "C-RC",
+   "area": "contract",
+   "title": "Recognition and context additions RC-1..RC-9 approved and implemented",
+   "owner": "A1/A2",
+   "status": "pending",
+   "acceptance": "owner approval; recognitionCoverage properties at the A1 and A2 heads",
+   "evidence": [
+    "docs/agent5/I7-CONTRACT-RECOGNITION.md",
+    "tests/agent5/recognitionCoverage.test.ts"
+   ],
+   "blockedBy": [
+    "owner approval"
+   ]
+  },
+  {
+   "id": "R-expected-pages",
+   "area": "reliability",
+   "title": "Expected page count from a source independent of the PDF (R-PG-1, S6-D01d)",
+   "owner": "A1",
+   "status": "blocked",
+   "acceptance": "recognition results carry expectedPages and observedPages; a mismatch makes coverage incomplete",
+   "evidence": [
+    "tests/agent5/recognitionCoverage.test.ts"
+   ],
+   "blockedBy": [
+    "Agent 1 interface (H1-7)"
+   ]
+  },
+  {
+   "id": "S-reconstructed-provenance",
+   "area": "security",
+   "title": "Reconstructed stroke order, timing or pressure is never presented as original (RC-5)",
+   "owner": "A1/A2",
+   "status": "pending",
+   "acceptance": "structured provenance in results; recognitionCoverage RC-5 cases at the implementing heads",
+   "evidence": [
+    "tests/agent5/recognitionCoverage.test.ts"
+   ]
+  },
+  {
+   "id": "K-A1-versioned-store",
+   "area": "component",
+   "title": "Agent 1 VersionedStore passes storeConformance without skips",
+   "owner": "A1",
+   "status": "blocked",
+   "acceptance": "store.compat 0 skipped, 0 failed against the A1 head; Windows two-process W1-W10",
+   "evidence": [
+    "tests/agent5/compat/store.compat.test.ts"
+   ],
+   "blockedBy": [
+    "N7-2: no CAS store at 31604ef",
+    "C-P2"
+   ]
+  },
+  {
+   "id": "R-durable-publish",
+   "area": "reliability",
+   "title": "Durable publish and deletion (file sync, exclusive link, directory sync) mapped to Windows calls",
+   "owner": "A1",
+   "status": "pending",
+   "acceptance": "Agent 1 fault-injection between steps; the durability model properties hold",
+   "evidence": [
+    "tests/agent5/durability.test.ts",
+    "docs/agent5/I7-STORAGE-DELIVERY-MODELS.md"
+   ]
+  },
+  {
+   "id": "R-journal-model",
+   "area": "reliability",
+   "title": "Delivery journal model: no duplicate, no delivered-without-document, no upload after cancellation (400 schedules, negative controls)",
+   "owner": "A5",
+   "status": "passed",
+   "acceptance": "journalStore.test.ts green, mutation-checked (model only; production verification is S-delivery and R-exactly-once)",
+   "evidence": [
+    "tests/agent5/journalStore.test.ts"
+   ]
+  },
+  {
+   "id": "S-model-reverify",
+   "area": "security",
+   "title": "Agent 6 re-verifies the I7 model fixes for S6-D08e and S6-I04c",
+   "owner": "A6",
+   "status": "pending",
+   "acceptance": "Agent 6 marks D08e and I04c IV",
+   "evidence": [
+    "tests/agent5/i7ModelFixes.test.ts"
+   ]
+  },
+  {
+   "id": "S-cancel-scope",
+   "area": "security",
+   "title": "Cancellation scope: request-level cancel in every process vs pass-level shutdown (#24b)",
+   "owner": "A2/owner",
+   "status": "blocked",
+   "acceptance": "owner decision; a2.compat #24b per the decision; A6 H6-2",
+   "evidence": [
+    "tests/agent5/compat/a2.compat.test.ts",
+    "tests/agent5/journalStore.test.ts"
+   ],
+   "blockedBy": [
+    "owner decision OD-1 scope"
+   ]
+  },
+  {
+   "id": "S-local-declaration",
+   "area": "security",
+   "title": "Self-declared local transport not trusted (Agent 6 S6-E10, release blocker)",
+   "owner": "A2/A1",
+   "status": "pending",
+   "acceptance": "Agent 6 marks S6-E10 independently verified: locality is established by the transport guard, never by a self-declared flag",
+   "evidence": [],
+   "i7": "Reported by Agent 6; not reproduced by Agent 5"
+  },
+  {
+   "id": "V-label-strength",
+   "area": "scientific",
+   "title": "Labels distinguish mathematically verified from numerically consistent and from a simplified-model check (OD-10)",
+   "owner": "A3/A2",
+   "status": "blocked",
+   "acceptance": "a3academic and a3science pass; A9 R9-M10/M11 corrected; label wording test",
+   "evidence": [
+    "tests/agent5/compat/a3academic.compat.test.ts"
+   ],
+   "blockedBy": [
+    "D-29",
+    "owner decision OD-10",
+    "R9-M10, R9-M11 (Agent 9 reports)"
+   ]
+  },
+  {
+   "id": "O-cancel-scope",
+   "area": "owner-decision",
+   "title": "OD-1 attached question: does cancellation apply to the request in every process?",
+   "owner": "owner",
+   "status": "pending",
+   "acceptance": "written owner decision",
+   "evidence": [
+    "docs/agent5/I7-OWNER-DECISIONS.md"
+   ]
+  },
+  {
+   "id": "O-sqlite",
+   "area": "owner-decision",
+   "title": "OD-12 attached: OD-SQL-1 built-in node:sqlite for derived search data",
+   "owner": "owner",
+   "status": "pending",
+   "acceptance": "written owner decision",
+   "evidence": [
+    "docs/agent5/I7-OWNER-DECISIONS.md"
+   ]
+  },
+  {
+   "id": "O-value-size",
+   "area": "owner-decision",
+   "title": "OD-2 attached: per-class maxValueBytes for study and learning-memory (Agent 7)",
+   "owner": "owner",
+   "status": "pending",
+   "acceptance": "written owner decision; Agent 7 Windows measurement",
+   "evidence": [
+    "docs/agent5/I7-OWNER-DECISIONS.md"
+   ]
+  },
+  {
+   "id": "O-integration-sequence",
+   "area": "owner-decision",
+   "title": "Approve the I7 staged integration sequence (15 stages)",
+   "owner": "owner",
+   "status": "pending",
+   "acceptance": "written owner decision; no stage starts without it",
+   "evidence": [
+    "docs/agent5/I7-INTEGRATION-SEQUENCE.md"
+   ]
+  }
+ ]
+}

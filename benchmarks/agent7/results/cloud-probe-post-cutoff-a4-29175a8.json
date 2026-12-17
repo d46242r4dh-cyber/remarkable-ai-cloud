@@ -1,0 +1,800 @@
+{
+ "generatedAt": "2026-12-15T07:11:04.126Z",
+ "env": {
+  "node": "v22.23.5",
+  "platform": "linux",
+  "osType": "Linux",
+  "osRelease": "redacted (S6-K05)",
+  "arch": "x64",
+  "cpu": "redacted (S6-K05)",
+  "logicalCpus": 4,
+  "totalMemMB": 16087,
+  "freeMemAtStartMB": 15465,
+  "childHeapLimitMB": 512,
+  "resourcePolicy": {
+   "floorMB": 300,
+   "settleSeconds": 30,
+   "sampleMs": 1000,
+   "sequentialOnly": true,
+   "automaticRetries": 0,
+   "source": "owner general laptop policy (P7.3 Part B); supersedes 1,000 MB start / 500 MB stop",
+   "preflight": {
+    "ok": true,
+    "reason": "stable",
+    "requiredMB": 962,
+    "samples": 6,
+    "minMB": 15495,
+    "maxMB": 15502,
+    "pagingDelta": {
+     "in": 0,
+     "out": 0
+    }
+   }
+  },
+  "quick": false,
+  "note": "Cloud container measurement. NOT a Windows laptop measurement."
+ },
+ "probeHeads": {
+  "a1": "874e50ee7f38bd7f11f77587e9e46af04b32e036",
+  "a2": "a945a1b3f3b526b8d8802b03760d311f39bbaaa9",
+  "a3": "db1d9ab5114de78d51b9ea9154ea7ad11604a079",
+  "a4": "29175a869bf7e8214f2e5c0b48fe41a2af8773d6"
+ },
+ "unavailable": [],
+ "rows": [
+  {
+   "id": "p-a4-deck-build",
+   "kind": "probe",
+   "size": 100,
+   "sizeUnit": "cards added",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 101.52,
+   "afterSetup": {
+    "rssMB": 101.52,
+    "heapUsedMB": 16.95,
+    "externalMB": 9.62,
+    "arrayBuffersMB": 0.03
+   },
+   "maxRssPeakMB": 104.2,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 3.721,
+    "median": 3.958,
+    "p95": 3.968,
+    "max": 3.968,
+    "mean": 3.883
+   },
+   "cpuMsMean": 6.623,
+   "heapDeltaMBMedian": 0.956,
+   "peakAfterIteration": {
+    "rssMB": 104.2,
+    "heapUsedMB": 15.9,
+    "externalMB": 9.28,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.001,
+   "outputBytes": 100,
+   "outputDigest": "ad57366865126e55"
+  },
+  {
+   "id": "p-a4-deck-build",
+   "kind": "probe",
+   "size": 500,
+   "sizeUnit": "cards added",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 102.67,
+   "afterSetup": {
+    "rssMB": 102.67,
+    "heapUsedMB": 18.97,
+    "externalMB": 9.57,
+    "arrayBuffersMB": 0.32
+   },
+   "maxRssPeakMB": 112.27,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 33.688,
+    "median": 34.483,
+    "p95": 37.651,
+    "max": 37.651,
+    "mean": 35.274
+   },
+   "cpuMsMean": 38.585,
+   "heapDeltaMBMedian": 3.79,
+   "peakAfterIteration": {
+    "rssMB": 112.13,
+    "heapUsedMB": 19.39,
+    "externalMB": 9.29,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": -0.593,
+   "outputBytes": 200,
+   "outputDigest": "27badc983df1780b"
+  },
+  {
+   "id": "p-a4-deck-build",
+   "kind": "probe",
+   "size": 2000,
+   "sizeUnit": "cards added",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 101.77,
+   "afterSetup": {
+    "rssMB": 101.77,
+    "heapUsedMB": 19.14,
+    "externalMB": 9.57,
+    "arrayBuffersMB": 0.32
+   },
+   "maxRssPeakMB": 130.38,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 560.379,
+    "median": 567.752,
+    "p95": 614.92,
+    "max": 614.92,
+    "mean": 581.017
+   },
+   "cpuMsMean": 609.705,
+   "heapDeltaMBMedian": 15.704,
+   "peakAfterIteration": {
+    "rssMB": 130.23,
+    "heapUsedMB": 30.75,
+    "externalMB": 9.27,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.061,
+   "outputBytes": 200,
+   "outputDigest": "27badc983df1780b"
+  },
+  {
+   "id": "p-a4-review-due",
+   "kind": "probe",
+   "size": 100,
+   "sizeUnit": "cards in deck",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 93.02,
+   "afterSetup": {
+    "rssMB": 93.02,
+    "heapUsedMB": 19.05,
+    "externalMB": 9.57,
+    "arrayBuffersMB": 0.32
+   },
+   "maxRssPeakMB": 97.59,
+   "iterations": 5,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 2.612,
+    "median": 2.97,
+    "p95": 6.405,
+    "max": 6.405,
+    "mean": 3.579
+   },
+   "cpuMsMean": 7.586,
+   "heapDeltaMBMedian": 1.05,
+   "peakAfterIteration": {
+    "rssMB": 97.32,
+    "heapUsedMB": 16.03,
+    "externalMB": 9.29,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.01,
+   "outputBytes": 100,
+   "outputDigest": "ad57366865126e55"
+  },
+  {
+   "id": "p-a4-review-due",
+   "kind": "probe",
+   "size": 500,
+   "sizeUnit": "cards in deck",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 102.13,
+   "afterSetup": {
+    "rssMB": 102.13,
+    "heapUsedMB": 18.87,
+    "externalMB": 9.55,
+    "arrayBuffersMB": 0.3
+   },
+   "maxRssPeakMB": 112.17,
+   "iterations": 5,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 31.981,
+    "median": 35.949,
+    "p95": 53.464,
+    "max": 53.464,
+    "mean": 38.707
+   },
+   "cpuMsMean": 45.927,
+   "heapDeltaMBMedian": 4.521,
+   "peakAfterIteration": {
+    "rssMB": 111.9,
+    "heapUsedMB": 20.3,
+    "externalMB": 9.31,
+    "arrayBuffersMB": 0.04
+   },
+   "retainedHeapMB": 0.656,
+   "outputBytes": 200,
+   "outputDigest": "27badc983df1780b"
+  },
+  {
+   "id": "p-a4-review-due",
+   "kind": "probe",
+   "size": 2000,
+   "sizeUnit": "cards in deck",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 102.69,
+   "afterSetup": {
+    "rssMB": 102.69,
+    "heapUsedMB": 18.83,
+    "externalMB": 9.53,
+    "arrayBuffersMB": 0.28
+   },
+   "maxRssPeakMB": 130.55,
+   "iterations": 5,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 480.175,
+    "median": 537.576,
+    "p95": 612.04,
+    "max": 612.04,
+    "mean": 542.815
+   },
+   "cpuMsMean": 559.122,
+   "heapDeltaMBMedian": 14.848,
+   "peakAfterIteration": {
+    "rssMB": 130.55,
+    "heapUsedMB": 32.21,
+    "externalMB": 9.29,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.044,
+   "outputBytes": 200,
+   "outputDigest": "27badc983df1780b"
+  },
+  {
+   "id": "p-a4-dedupe",
+   "kind": "probe",
+   "size": 100,
+   "sizeUnit": "cards in deck",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 102.04,
+   "afterSetup": {
+    "rssMB": 102.71,
+    "heapUsedMB": 18.94,
+    "externalMB": 9.64,
+    "arrayBuffersMB": 0.05
+   },
+   "maxRssPeakMB": 104.14,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 2.043,
+    "median": 2.513,
+    "p95": 2.554,
+    "max": 2.554,
+    "mean": 2.37
+   },
+   "cpuMsMean": 3.812,
+   "heapDeltaMBMedian": 0.309,
+   "peakAfterIteration": {
+    "rssMB": 103.87,
+    "heapUsedMB": 15.29,
+    "externalMB": 9.3,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.024,
+   "outputBytes": 29,
+   "outputDigest": "35135aaa6cc23891"
+  },
+  {
+   "id": "p-a4-dedupe",
+   "kind": "probe",
+   "size": 500,
+   "sizeUnit": "cards in deck",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 101.86,
+   "afterSetup": {
+    "rssMB": 105.66,
+    "heapUsedMB": 22.06,
+    "externalMB": 9.58,
+    "arrayBuffersMB": 0.03
+   },
+   "maxRssPeakMB": 107.34,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 28.784,
+    "median": 29.165,
+    "p95": 31.026,
+    "max": 31.026,
+    "mean": 29.658
+   },
+   "cpuMsMean": 40.53,
+   "heapDeltaMBMedian": 1.522,
+   "peakAfterIteration": {
+    "rssMB": 107.34,
+    "heapUsedMB": 16.96,
+    "externalMB": 9.28,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.004,
+   "outputBytes": 29,
+   "outputDigest": "35135aaa6cc23891"
+  },
+  {
+   "id": "p-a4-dedupe",
+   "kind": "probe",
+   "size": 2000,
+   "sizeUnit": "cards in deck",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 93.58,
+   "afterSetup": {
+    "rssMB": 103.75,
+    "heapUsedMB": 18.26,
+    "externalMB": 9.29,
+    "arrayBuffersMB": 0.05
+   },
+   "maxRssPeakMB": 105.69,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 438.129,
+    "median": 459.015,
+    "p95": 647.284,
+    "max": 647.284,
+    "mean": 514.809
+   },
+   "cpuMsMean": 527.244,
+   "heapDeltaMBMedian": 5.98,
+   "peakAfterIteration": {
+    "rssMB": 105.51,
+    "heapUsedMB": 23.21,
+    "externalMB": 9.29,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.011,
+   "outputBytes": 30,
+   "outputDigest": "624b60c58c9d8bfb"
+  },
+  {
+   "id": "p-a4-deck-persist",
+   "kind": "probe",
+   "size": 100,
+   "sizeUnit": "cards in deck",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 102.82,
+   "afterSetup": {
+    "rssMB": 104.87,
+    "heapUsedMB": 20.85,
+    "externalMB": 9.57,
+    "arrayBuffersMB": 0.32
+   },
+   "maxRssPeakMB": 107.29,
+   "iterations": 5,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 4.229,
+    "median": 4.248,
+    "p95": 4.359,
+    "max": 4.359,
+    "mean": 4.275
+   },
+   "cpuMsMean": 6.609,
+   "heapDeltaMBMedian": 1.427,
+   "peakAfterIteration": {
+    "rssMB": 107.16,
+    "heapUsedMB": 16.41,
+    "externalMB": 9.51,
+    "arrayBuffersMB": 0.24
+   },
+   "retainedHeapMB": 0.016,
+   "outputBytes": 33014,
+   "outputDigest": "058502934778b135"
+  },
+  {
+   "id": "p-a4-deck-persist",
+   "kind": "probe",
+   "size": 500,
+   "sizeUnit": "cards in deck",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 99.79,
+   "afterSetup": {
+    "rssMB": 103.71,
+    "heapUsedMB": 18.43,
+    "externalMB": 9.56,
+    "arrayBuffersMB": 0.03
+   },
+   "maxRssPeakMB": 111.2,
+   "iterations": 5,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 11.689,
+    "median": 12.184,
+    "p95": 13.303,
+    "max": 13.303,
+    "mean": 12.42
+   },
+   "cpuMsMean": 19.704,
+   "heapDeltaMBMedian": 6.804,
+   "peakAfterIteration": {
+    "rssMB": 111.2,
+    "heapUsedMB": 22.51,
+    "externalMB": 10.39,
+    "arrayBuffersMB": 1.14
+   },
+   "retainedHeapMB": 0.273,
+   "outputBytes": 166471,
+   "outputDigest": "927b9462c4ecb134"
+  },
+  {
+   "id": "p-a4-deck-persist",
+   "kind": "probe",
+   "size": 2000,
+   "sizeUnit": "cards in deck",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 100.06,
+   "afterSetup": {
+    "rssMB": 110.11,
+    "heapUsedMB": 18.69,
+    "externalMB": 9.29,
+    "arrayBuffersMB": 0.05
+   },
+   "maxRssPeakMB": 140.12,
+   "iterations": 5,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 47.702,
+    "median": 52.509,
+    "p95": 54.774,
+    "max": 54.774,
+    "mean": 52.036
+   },
+   "cpuMsMean": 62.48,
+   "heapDeltaMBMedian": 6.419,
+   "peakAfterIteration": {
+    "rssMB": 133.03,
+    "heapUsedMB": 24.63,
+    "externalMB": 13.75,
+    "arrayBuffersMB": 2.58
+   },
+   "retainedHeapMB": 0.059,
+   "outputBytes": 670672,
+   "outputDigest": "15c7a2e35f425711"
+  },
+  {
+   "id": "p-a4-revision-plan",
+   "kind": "probe",
+   "size": 4,
+   "sizeUnit": "topics",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 102.54,
+   "afterSetup": {
+    "rssMB": 102.54,
+    "heapUsedMB": 18.8,
+    "externalMB": 9.51,
+    "arrayBuffersMB": 0.26
+   },
+   "maxRssPeakMB": 110.69,
+   "iterations": 10,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 3.568,
+    "median": 4.66,
+    "p95": 5.925,
+    "max": 5.925,
+    "mean": 4.811
+   },
+   "cpuMsMean": 10.639,
+   "heapDeltaMBMedian": 3.873,
+   "peakAfterIteration": {
+    "rssMB": 110.67,
+    "heapUsedMB": 19.47,
+    "externalMB": 9.29,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.023,
+   "outputBytes": 191357,
+   "outputDigest": "6b666cf901e14b6b"
+  },
+  {
+   "id": "p-a4-revision-plan",
+   "kind": "probe",
+   "size": 40,
+   "sizeUnit": "topics",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 93.42,
+   "afterSetup": {
+    "rssMB": 93.42,
+    "heapUsedMB": 18.81,
+    "externalMB": 9.56,
+    "arrayBuffersMB": 0.31
+   },
+   "maxRssPeakMB": 103.41,
+   "iterations": 10,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 21.153,
+    "median": 22.042,
+    "p95": 24.28,
+    "max": 24.28,
+    "mean": 22.361
+   },
+   "cpuMsMean": 32.308,
+   "heapDeltaMBMedian": 3.292,
+   "peakAfterIteration": {
+    "rssMB": 103.41,
+    "heapUsedMB": 18.85,
+    "externalMB": 9.28,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.014,
+   "outputBytes": 185763,
+   "outputDigest": "34b413d5eadf8678"
+  },
+  {
+   "id": "p-a4-memory-record",
+   "kind": "probe",
+   "size": 100,
+   "sizeUnit": "events already in scope (cap 2000)",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 99.11,
+   "afterSetup": {
+    "rssMB": 107.5,
+    "heapUsedMB": 22.78,
+    "externalMB": 11.06,
+    "arrayBuffersMB": 1.81
+   },
+   "maxRssPeakMB": 109.01,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 55.36,
+    "median": 58.799,
+    "p95": 63.961,
+    "max": 63.961,
+    "mean": 59.373
+   },
+   "cpuMsMean": 65.668,
+   "heapDeltaMBMedian": 3.917,
+   "peakAfterIteration": {
+    "rssMB": 108.89,
+    "heapUsedMB": 20.02,
+    "externalMB": 10.78,
+    "arrayBuffersMB": 1.53
+   },
+   "retainedHeapMB": -0.003,
+   "outputBytes": 39710,
+   "outputDigest": "1b61752303d8b31e"
+  },
+  {
+   "id": "p-a4-memory-record",
+   "kind": "probe",
+   "size": 1000,
+   "sizeUnit": "events already in scope (cap 2000)",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 102.16,
+   "afterSetup": {
+    "rssMB": 153.26,
+    "heapUsedMB": 43.57,
+    "externalMB": 17.83,
+    "arrayBuffersMB": 8.58
+   },
+   "maxRssPeakMB": 154.56,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 285.588,
+    "median": 342.939,
+    "p95": 358.137,
+    "max": 358.137,
+    "mean": 328.888
+   },
+   "cpuMsMean": 332.845,
+   "heapDeltaMBMedian": 9.852,
+   "peakAfterIteration": {
+    "rssMB": 145.55,
+    "heapUsedMB": 29.52,
+    "externalMB": 18.1,
+    "arrayBuffersMB": 4.53
+   },
+   "retainedHeapMB": 0.009,
+   "outputBytes": 182031,
+   "outputDigest": "d203284298349639"
+  },
+  {
+   "id": "p-a4-memory-record",
+   "kind": "probe",
+   "size": 2000,
+   "sizeUnit": "events already in scope (cap 2000)",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 102.68,
+   "afterSetup": {
+    "rssMB": 168.61,
+    "heapUsedMB": 59.34,
+    "externalMB": 18.61,
+    "arrayBuffersMB": 9.37
+   },
+   "maxRssPeakMB": 170.43,
+   "iterations": 3,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 511.304,
+    "median": 631.363,
+    "p95": 701.783,
+    "max": 701.783,
+    "mean": 614.817
+   },
+   "cpuMsMean": 610.38,
+   "heapDeltaMBMedian": 20.766,
+   "peakAfterIteration": {
+    "rssMB": 149.8,
+    "heapUsedMB": 35.66,
+    "externalMB": 15.61,
+    "arrayBuffersMB": 6.36
+   },
+   "retainedHeapMB": 0.003,
+   "outputBytes": 316436,
+   "outputDigest": "d59101fe953f28b0"
+  },
+  {
+   "id": "p-a4-memory-disabled",
+   "kind": "probe",
+   "size": 50,
+   "sizeUnit": "record calls",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 101.76,
+   "afterSetup": {
+    "rssMB": 101.88,
+    "heapUsedMB": 18.95,
+    "externalMB": 9.53,
+    "arrayBuffersMB": 0.28
+   },
+   "maxRssPeakMB": 103.19,
+   "iterations": 5,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 0.123,
+    "median": 0.178,
+    "p95": 0.219,
+    "max": 0.219,
+    "mean": 0.175
+   },
+   "cpuMsMean": 0.217,
+   "heapDeltaMBMedian": 0.152,
+   "peakAfterIteration": {
+    "rssMB": 103.19,
+    "heapUsedMB": 14.94,
+    "externalMB": 9.53,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": -0.002,
+   "outputBytes": 0,
+   "outputDigest": "5feceb66ffc86f38"
+  },
+  {
+   "id": "p-a4-exam-build",
+   "kind": "probe",
+   "size": 500,
+   "sizeUnit": "bank questions",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 93.25,
+   "afterSetup": {
+    "rssMB": 95.42,
+    "heapUsedMB": 20.88,
+    "externalMB": 9.53,
+    "arrayBuffersMB": 0.28
+   },
+   "maxRssPeakMB": 99.85,
+   "iterations": 5,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 1.219,
+    "median": 1.251,
+    "p95": 1.302,
+    "max": 1.302,
+    "mean": 1.252
+   },
+   "cpuMsMean": 2.553,
+   "heapDeltaMBMedian": 2.933,
+   "peakAfterIteration": {
+    "rssMB": 99.73,
+    "heapUsedMB": 17.98,
+    "externalMB": 9.29,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.014,
+   "outputBytes": 46767,
+   "outputDigest": "b71c27acc7aa1a41"
+  },
+  {
+   "id": "p-a4-exam-build",
+   "kind": "probe",
+   "size": 5000,
+   "sizeUnit": "bank questions",
+   "gcExposed": true,
+   "heapLimitMB": 560,
+   "maxRssStartMB": 100.55,
+   "afterSetup": {
+    "rssMB": 111.72,
+    "heapUsedMB": 18.45,
+    "externalMB": 9.3,
+    "arrayBuffersMB": 0.05
+   },
+   "maxRssPeakMB": 128.9,
+   "iterations": 5,
+   "stoppedByBudget": false,
+   "wallMs": {
+    "min": 19.182,
+    "median": 20.895,
+    "p95": 27.214,
+    "max": 27.214,
+    "mean": 21.73
+   },
+   "cpuMsMean": 26.352,
+   "heapDeltaMBMedian": 9.598,
+   "peakAfterIteration": {
+    "rssMB": 128.76,
+    "heapUsedMB": 27.59,
+    "externalMB": 9.3,
+    "arrayBuffersMB": 0.02
+   },
+   "retainedHeapMB": 0.001,
+   "outputBytes": 45745,
+   "outputDigest": "9143d774391a52b4"
+  }
+ ],
+ "scaling": [
+  {
+   "id": "p-a4-deck-build",
+   "exponent": 1.66
+  },
+  {
+   "id": "p-a4-review-due",
+   "exponent": 1.74
+  },
+  {
+   "id": "p-a4-dedupe",
+   "exponent": 1.74
+  },
+  {
+   "id": "p-a4-deck-persist",
+   "exponent": 0.84
+  },
+  {
+   "id": "p-a4-revision-plan",
+   "exponent": 0.67
+  },
+  {
+   "id": "p-a4-memory-record",
+   "exponent": 0.79
+  },
+  {
+   "id": "p-a4-memory-disabled",
+   "exponent": null
+  },
+  {
+   "id": "p-a4-exam-build",
+   "exponent": 1.22
+  }
+ ]
+}

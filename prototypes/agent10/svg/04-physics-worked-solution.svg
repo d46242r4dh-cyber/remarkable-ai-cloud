@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/GRAYSCALE-DESIGN-SYSTEM.md -->
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<title>Smart Physics worked solution prototype</title>
+<style>
+text{font-family:Helvetica, Arial, sans-serif;fill:#000000}
+.f{font-size:8px;fill:#595959}
+.k{font-size:8.5px;fill:#595959;letter-spacing:0.6px}
+.t{font-size:15px;font-weight:bold}
+.h1{font-size:12px;font-weight:bold}
+.h2{font-size:10.5px;font-weight:bold}
+.b{font-size:10.5px}
+.bb{font-size:10.5px;font-weight:bold}
+.m{font-size:12px}
+.mb{font-size:12px;font-weight:bold}
+.l{font-size:8.5px;font-style:italic}
+.g{font-size:8px;font-weight:bold;letter-spacing:0.4px}
+.tr{font-family:Courier, 'Courier New', monospace;font-size:9.5px}
+.n{font-size:9px;font-style:italic}
+.ax{font-size:8px}
+.tb{font-size:9.5px}
+.tbb{font-size:9.5px;font-weight:bold}
+</style>
+<text x="36" y="34" class="f">SMART PHYSICS · WORKED SOLUTION</text><text x="411.3" y="34" class="f" text-anchor="end">Page 1 of 1</text>
+<text x="36" y="58" class="k">SMART PHYSICS · WORKED SOLUTION</text>
+<text x="36" y="77" class="t">Acceleration and net force</text>
+<text x="36" y="91" class="f">Response to page 5 · 15 Dec 2026, 16:05</text>
+<line x1="36" y1="100" x2="411.3" y2="100" stroke="#000000" stroke-width="1"/>
+<text x="36" y="116" class="g">YOUR QUESTION (AS READ)</text>
+<text x="48" y="129" class="tr">A 1200 kg car accelerates from rest to 24 m/s</text>
+<text x="48" y="142" class="tr">in 8.0 s. (a) Find a. (b) Find the net force.</text>
+<line x1="36" y1="161" x2="411.3" y2="161" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="175" class="h1">Given</text>
+<circle cx="39" cy="188" r="2.6" fill="#000000"/><text x="46" y="191" class="l">Calculated and checked</text>
+<text x="36" y="205" class="tbb">Quantity</text>
+<text x="176" y="205" class="tbb">Symbol</text>
+<text x="236" y="205" class="tbb">Value</text>
+<text x="326" y="205" class="tbb">Unit</text>
+<line x1="36" y1="208" x2="411.3" y2="208" stroke="#000000" stroke-width="0.75"/>
+<text x="36" y="218" class="tb">Mass</text>
+<text x="176" y="218" class="tb">m</text>
+<text x="236" y="218" class="tb">1200</text>
+<text x="326" y="218" class="tb">kg</text>
+<line x1="36" y1="221" x2="411.3" y2="221" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="231" class="tb">Initial velocity</text>
+<text x="176" y="231" class="tb">u</text>
+<text x="236" y="231" class="tb">0 (from rest)</text>
+<text x="326" y="231" class="tb">m/s</text>
+<line x1="36" y1="234" x2="411.3" y2="234" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="244" class="tb">Final velocity</text>
+<text x="176" y="244" class="tb">v</text>
+<text x="236" y="244" class="tb">24</text>
+<text x="326" y="244" class="tb">m/s</text>
+<line x1="36" y1="247" x2="411.3" y2="247" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="257" class="tb">Time</text>
+<text x="176" y="257" class="tb">t</text>
+<text x="236" y="257" class="tb">8.0</text>
+<text x="326" y="257" class="tb">s</text>
+<line x1="36" y1="260" x2="411.3" y2="260" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="270" class="tbb">Unknown</text><text x="126" y="270" class="b">(a) acceleration a      (b) net force F<tspan baseline-shift="sub" font-size="8">net</tspan></text>
+<text x="36" y="288" class="h2">(a) Acceleration</text>
+<text x="50" y="302" class="l">Formula</text><text x="126" y="302" class="m">v = u + at</text>
+<text x="50" y="317" class="l">Rearranged</text><text x="126" y="317" class="m">a = (v − u) / t</text>
+<text x="50" y="332" class="l">Substituted</text><text x="126" y="332" class="m">a = (24 − 0) / 8.0 = 3.0 m/s²</text>
+<text x="126" y="347" class="l">Rounded to 2 significant figures (24 m/s has the fewest).</text>
+<rect x="36" y="362" width="375.3" height="40" fill="none" stroke="#000000" stroke-width="1.25"/>
+<rect x="45" y="370" width="5" height="5" fill="#000000"/><text x="55" y="375" class="g">ANSWER (a)</text>
+<text x="55" y="393" class="mb">a = 3.0 m/s²</text>
+<text x="36" y="416" class="h2">(b) Net force</text>
+<text x="50" y="430" class="l">Formula</text><text x="126" y="430" class="m">F<tspan baseline-shift="sub" font-size="8">net</tspan> = ma</text>
+<text x="50" y="445" class="l">Substituted</text><text x="126" y="445" class="m">F<tspan baseline-shift="sub" font-size="8">net</tspan> = 1200 kg × 3.0 m/s² = 3600 N</text>
+<rect x="36" y="462" width="375.3" height="40" fill="none" stroke="#000000" stroke-width="1.25"/>
+<rect x="45" y="470" width="5" height="5" fill="#000000"/><text x="55" y="475" class="g">ANSWER (b)</text>
+<text x="55" y="493" class="mb">F<tspan baseline-shift="sub" font-size="8">net</tspan> = 3.6 × 10³ N  (3600 N)</text>
+<text x="47" y="516" class="g">!  ASSUMPTION</text>
+<text x="47" y="530" class="b">Constant acceleration in a straight line.</text>
+<rect x="36" y="506" width="3" height="30.5" fill="#000000"/>
+<text x="36" y="554.5" class="g">MEANING</text>
+<text x="96" y="554.5" class="b">It gains 3.0 m/s each second, driven by about 3.6 kN.</text>
+<text x="36" y="574" class="f">AI-generated · your notebook is unchanged · Page 1 of 1</text>
+</svg>

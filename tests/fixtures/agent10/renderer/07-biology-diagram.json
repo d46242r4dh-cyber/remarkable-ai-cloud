@@ -1,0 +1,133 @@
+{
+  "$comment": "Agent 10 synthetic renderer sample fixture (UX10.2 C). Synthetic content only. See docs/agent10/RENDERER-SAMPLE-FIXTURES.md.",
+  "synthetic": true,
+  "id": "07-biology-diagram",
+  "prototype": "07",
+  "svg": [
+    "07-biology-diagram.svg"
+  ],
+  "expect": {
+    "pages": 2,
+    "designTarget": 1,
+    "finding": "F-R2 orphaned heading before the Punnett square"
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-fixture-07",
+    "title": "AI · Biology · Diagram · p2 · 2026-12-15 1110",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "Stages of mitosis, and cross Bb x Bb",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Reference (curated): stages of mitosis"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "Curated reference (not AI-generated, not your course material, not verified)"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "process",
+          "title": "Figure 1 · Stages of mitosis",
+          "steps": [
+            {
+              "label": "Prophase",
+              "detail": "chromosomes condense"
+            },
+            {
+              "label": "Metaphase",
+              "detail": "line up at the middle"
+            },
+            {
+              "label": "Anaphase",
+              "detail": "chromatids pulled apart"
+            },
+            {
+              "label": "Telophase",
+              "detail": "two nuclei form"
+            }
+          ]
+        }
+      },
+      {
+        "type": "heading",
+        "text": "Punnett square: Bb × Bb"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "punnett",
+          "title": "Figure 2 · Bb × Bb",
+          "parent1": {
+            "label": "Parent 1 (Bb)",
+            "gametes": [
+              "B",
+              "b"
+            ]
+          },
+          "parent2": {
+            "label": "Parent 2 (Bb)",
+            "gametes": [
+              "B",
+              "b"
+            ]
+          }
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "Genotype ratio 1 BB : 2 Bb : 1 bb. If B is dominant: 3 : 1 (75 % : 25 %) dominant to recessive phenotype."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": true
+    }
+  },
+  "design": {
+    "page": {
+      "width": 447.3,
+      "height": 596.4,
+      "marginOuter": 36,
+      "contentTop": 58,
+      "contentBottom": 46,
+      "footerBaseline": 22,
+      "units": "pt"
+    },
+    "footer": "AI-generated · your notebook is unchanged · Page {i} of {n}",
+    "runningHeader": "{KICKER} (left) · Page {i} of {n} (right), 8 pt, grey 0.35, every page",
+    "kicker": "SMART BIOLOGY · DIAGRAM",
+    "docTitle": "Mitosis stages and a monohybrid cross",
+    "proposals": [
+      "P-KICKER"
+    ]
+  }
+}

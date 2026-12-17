@@ -1,0 +1,53 @@
+{
+  "$comment": "Agent 10 synthetic renderer-remediation fixture (UX10.3 B). Not engine output.",
+  "synthetic": true,
+  "id": "rem01-check-glyphs-before",
+  "finding": "F-R1 (= Agent 9 R9-G02, part 1)",
+  "priority": "P1",
+  "variant": "before",
+  "afterKind": null,
+  "requirement": "A verification mark must never print as \"?\" or any substitute character. Either draw ✓/✗ as vector glyphs with the words, or print the words only.",
+  "acceptance": [
+    {
+      "check": "no-new-question-marks"
+    }
+  ],
+  "expect": "fail-until-fixed",
+  "note": "Text alternative is the wording-system rule today (WORDING-SYSTEM §1 rule 7).",
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-rem-01b",
+    "title": "Checking two roots",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged."
+      },
+      {
+        "type": "heading",
+        "text": "Check"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "paragraph",
+        "text": "✓ x = 2: 4 − 10 + 6 = 0"
+      },
+      {
+        "type": "paragraph",
+        "text": "✗ x = −1: rejected, the left side is 1 but the right side is −1"
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": true
+    }
+  }
+}

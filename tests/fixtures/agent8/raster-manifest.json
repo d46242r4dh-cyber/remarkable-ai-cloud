@@ -1,0 +1,1295 @@
+{
+ "meta": {
+  "synthetic": true,
+  "notice": "SYNTHETIC program-generated raster images from a geometric stroke font. NOT human handwriting and NOT the owner's writing. Images are regenerated deterministically (benchmarks/agent8/raster-export.ts); this manifest records parameters, ground truth and FNV-1a fingerprints.",
+  "pageScale": 0.5,
+  "width": 702,
+  "height": 936
+ },
+ "fixtures": [
+  {
+   "id": "rf-width-thin",
+   "conditions": [
+    "stroke-width"
+   ],
+   "description": "ANSWER and a question, 1 px pen",
+   "sources": [
+    "cmd-001",
+    "txt-02"
+   ],
+   "width": 702,
+   "height": 936,
+   "template": {
+    "kind": "lined",
+    "spacing": 40,
+    "gray": 200,
+    "offset": 20
+   },
+   "ink": {
+    "width": 1,
+    "ink": 20,
+    "scale": 0.5
+   },
+   "regions": [
+    {
+     "id": "txt-02",
+     "kind": "text",
+     "text": "Why does ice float",
+     "box": {
+      "x": 60,
+      "y": 90,
+      "width": 247,
+      "height": 25
+     }
+    },
+    {
+     "id": "cmd-001",
+     "kind": "command",
+     "text": "ANSWER",
+     "box": {
+      "x": 60,
+      "y": 166,
+      "width": 126,
+      "height": 24
+     }
+    }
+   ],
+   "commandEligible": true,
+   "stats": {
+    "darkPixels": 931,
+    "meanIntensity": 253.32,
+    "minIntensity": 20,
+    "maxIntensity": 255
+   },
+   "fingerprint": "27821c0aae858c8b"
+  },
+  {
+   "id": "rf-width-thick",
+   "conditions": [
+    "stroke-width"
+   ],
+   "description": "Same content, 6 px pen (letters start to fill in)",
+   "sources": [
+    "cmd-001",
+    "txt-02"
+   ],
+   "width": 702,
+   "height": 936,
+   "template": {
+    "kind": "lined",
+    "spacing": 40,
+    "gray": 200,
+    "offset": 20
+   },
+   "ink": {
+    "width": 6,
+    "ink": 20,
+    "scale": 0.5
+   },
+   "regions": [
+    {
+     "id": "txt-02",
+     "kind": "text",
+     "text": "Why does ice float",
+     "box": {
+      "x": 60,
+      "y": 90,
+      "width": 247,
+      "height": 25
+     }
+    },
+    {
+     "id": "cmd-001",
+     "kind": "command",
+     "text": "ANSWER",
+     "box": {
+      "x": 60,
+      "y": 166,
+      "width": 126,
+      "height": 24
+     }
+    }
+   ],
+   "commandEligible": true,
+   "stats": {
+    "darkPixels": 5698,
+    "meanIntensity": 251.636,
+    "minIntensity": 20,
+    "maxIntensity": 255
+   },
+   "fingerprint": "e537eba53a3187e7"
+  },
+  {
+   "id": "rf-size-small",
+   "conditions": [
+    "writing-size"
+   ],
+   "description": "Equation at about 2.5 mm cap height",
+   "sources": [
+    "alg-01"
+   ],
+   "width": 702,
+   "height": 936,
+   "template": {
+    "kind": "lined",
+    "spacing": 40,
+    "gray": 200,
+    "offset": 20
+   },
+   "ink": {
+    "width": 2.5,
+    "ink": 20,
+    "scale": 0.5
+   },
+   "regions": [
+    {
+     "id": "alg-01",
+     "kind": "math",
+     "text": "3x+7=22",
+     "box": {
+      "x": 61,
+      "y": 99,
+      "width": 64,
+      "height": 11
+     }
+    }
+   ],
+   "commandEligible": null,
+   "stats": {
+    "darkPixels": 395,
+    "meanIntensity": 253.51,
+    "minIntensity": 20,
+    "maxIntensity": 255
+   },
+   "fingerprint": "80501ed05b7f60aa"
+  },
+  {
+   "id": "rf-size-large",
+   "conditions": [
+    "writing-size"
+   ],
+   "description": "Equation at about 12 mm cap height",
+   "sources": [
+    "alg-01"
+   ],
+   "width": 702,
+   "height": 936,
+   "template": {
+    "kind": "lined",
+    "spacing": 40,
+    "gray": 200,
+    "offset": 20
+   },
+   "ink": {
+    "width": 2.5,
+    "ink": 20,
+    "scale": 0.5
+   },
+   "regions": [
+    {
+     "id": "alg-01",
+     "kind": "math",
+     "text": "3x+7=22",
+     "box": {
+      "x": 63,
+      "y": 150,
+      "width": 351,
+      "height": 60
+     }
+    }
+   ],
+   "commandEligible": null,
+   "stats": {
+    "darkPixels": 2135,
+    "meanIntensity": 252.89,
+    "minIntensity": 20,
+    "maxIntensity": 255
+   },
+   "fingerprint": "ea39a0ec55d8d722"
+  },
+  {
+   "id": "rf-low-contrast",
+   "conditions": [
+    "low-contrast"
+   ],
+   "description": "Light grey ink (190) on off-white paper; template nearly as dark as the ink",
+   "sources": [
+    "txt-01",
+    "cmd-002"
+   ],
+   "width": 702,
+   "height": 936,
+   "template": {
+    "kind": "lined",
+    "spacing": 40,
+    "gray": 215,
+    "offset": 20
+   },
+   "ink": {
+    "width": 2.5,
+    "ink": 190,
+    "scale": 0.5
+   },
+   "regions": [
+    {
+     "id": "txt-01",
+     "kind": "text",
+     "text": "speed and velocity",
+     "box": {
+      "x": 60,
+      "y": 90,
+      "width": 247,
+      "height": 25
+     }
+    },
+    {
+     "id": "cmd-002",
+     "kind": "command",
+     "text": "LOCK AI",
+     "box": {
+      "x": 60,
+      "y": 166,
+      "width": 137,
+      "height": 24
+     }
+    }
+   ],
+   "commandEligible": true,
+   "stats": {
+    "darkPixels": 0,
+    "meanIntensity": 253.803,
+    "minIntensity": 190,
+    "maxIntensity": 255
+   },
+   "fingerprint": "9c34d051de7e5af8"
+  },
+  {
+   "id": "rf-rotated-3",
+   "conditions": [
+    "rotation"
+   ],
+   "description": "Whole page rotated 3 degrees (regions: unrotated layout)",
+   "sources": [
+    "alg-02",
+    "alg-03"
+   ],
+   "width": 702,
+   "height": 936,
+   "template": {
+    "kind": "lined",
+    "spacing": 40,
+    "gray": 200,
+    "offset": 20
+   },
+   "ink": {
+    "width": 2.5,
+    "ink": 20,
+    "scale": 0.5
+   },
+   "regions": [
+    {
+     "id": "alg-02",
+     "kind": "math",
+     "text": "3x=15",
+     "box": {
+      "x": 76,
+      "y": 126,
+      "width": 89,
+      "height": 24
+     }
+    },
+    {
+     "id": "alg-03",
+     "kind": "math",
+     "text": "x=5",
+     "box": {
+      "x": 75,
+      "y": 186,
+      "width": 55,
+      "height": 24
+     }
+    }
+   ],
+   "commandEligible": null,
+   "stats": {
+    "darkPixels": 909,
+    "meanIntensity": 253.348,
+    "minIntensity": 20,
+    "maxIntensity": 255
+   },
+   "fingerprint": "509d160b9fc39579"
+  },
+  {
+   "id": "rf-rotated-90",
+   "conditions": [
+    "rotation",
+    "command"
+   ],
+   "description": "ANSWER written then page rotated 90 degrees (rotated command: ineligible)",
+   "sources": [
+    "cmd-102"
+   ],
+   "width": 702,
+   "height": 936,
+   "template": {
+    "kind": "none",
+    "spacing": 1,
+    "gray": 255
+   },
+   "ink": {
+    "width": 2.5,
+    "ink": 20,
+    "scale": 0.5
+   },
+   "regions": [
+    {
+     "id": "cmd-102",
+     "kind": "command",
+     "text": "ANSWER",
+     "box": {
+      "x": 250,
+      "y": 426,
+      "width": 126,
+      "height": 24
+     }
+    }
+   ],
+   "commandEligible": false,
+   "stats": {
+    "darkPixels": 1121,
+    "meanIntensity": 254.599,
+    "minIntensity": 20,
+    "maxIntensity": 255
+   },
+   "fingerprint": "95ad431ea09d6b7b"
+  },
+  {
+   "id": "rf-cropped",
+   "conditions": [
+    "cropping"
+   ],
+   "description": "Region crop that cuts through the last characters of an equation",
+   "sources": [
+    "frac-04"
+   ],
+   "width": 230,
+   "height": 80,
+   "template": {
+    "kind": "grid",
+    "spacing": 24,
+    "gray": 215,
+    "offset": 0
+   },
+   "ink": {
+    "width": 2.5,
+    "ink": 20,
+    "scale": 0.5
+   },
+   "regions": [
+    {
+     "id": "frac-04",
+     "kind": "math",
+     "text": "210=1024",
+     "box": {
+      "x": 60,
+      "y": 126,
+      "width": 152,
+      "height": 24
+     }
+    }
+   ],
+   "commandEligible": null,
+   "stats": {
+    "darkPixels": 1010,
+    "meanIntensity": 239.064,
+    "minIntensity": 20,
+    "maxIntensity": 255
+   },
+   "fingerprint": "6a48f941c3426c15"
+  },
+  {
+   "id": "rf-overlapping-lines",
+   "conditions": [
+    "overlapping-lines"
+   ],
+   "description": "Two lines written too close: descenders touch the next line",
+   "sources": [
+    "txt-03"
+   ],
+   "width": 702,
+   "height": 936,
+   "template": {
+    "kind": "none",
+    "spacing": 1,
+    "gray": 255
+   },
+   "ink": {
+    "width": 2.5,
+    "ink": 20,
+    "scale": 0.5
+   },
+   "regions": [
+    {
+     "id": "l1",
+     "kind": "text",
+     "text": "gravity pulls masses",
+     "box": {
+      "x": 60,
+      "y": 108,
+      "width": 294,
+      "height": 28
+     }
+    },
+    {
+     "id": "l2",
+     "kind": "text",
+     "text": "toward the planet",
+     "box": {
+      "x": 60,
+      "y": 128,
+      "width": 258,
+      "height": 28
+     }
+    }
+   ],
+   "commandEligible": null,
+   "stats": {
+    "darkPixels": 3023,
+    "meanIntensity": 253.919,
+    "minIntensity": 20,
+    "maxIntensity": 255
+   },
+   "fingerprint": "8bbc044f6586043f"
+  },
+  {
+   "id": "rf-template-lined",
+   "conditions": [
+    "template"
+   ],
+   "description": "Text on a lined template (template lines lighter than ink)",
+   "sources": [
+    "bio-02"
+   ],
+   "width": 702,
+   "height": 936,
+   "template": {
+    "kind": "lined",
+    "spacing": 40,
+    "gray": 200,
+    "offset": 20
+   },
+   "ink": {
+    "width": 2.5,
+    "ink": 20,
+    "scale": 0.5
+   },
+   "regions": [
+    {
+     "id": "bio-02",
+     "kind": "text",
+     "text": "chloroplast",
+     "box": {
+      "x": 61,
+      "y": 108,
+      "width": 157,
+      "height": 28
+     }
+    }
+   ],
+   "commandEligible": null,
+   "stats": {
+    "darkPixels": 965,
+    "meanIntensity": 253.303,
+    "minIntensity": 20,
+    "maxIntensity": 255
+   },
+   "fingerprint": "4954b0846ca538fb"
+  },
+  {
+   "id": "rf-graph-paper",
+   "conditions": [
+    "template",
+    "graph-paper",
+    "math"
+   ],
+   "description": "Fraction and minus sign on graph paper: grid lines lie close to the bars",
+   "sources": [
+    "amb-04"
+   ],
+   "width": 702,
+   "height": 936,
+   "template": {
+    "kind": "grid",
+    "spacing": 24,
+    "gray": 215,
+    "offset": 0
+   },
+   "ink": {
+    "width": 2.5,
+    "ink": 20,
+    "scale": 0.5
+   },
+   "regions": [
+    {
+     "id": "frac-n",
+     "kind": "math",
+     "text": "3",
+     "box": {
+      "x": 71,
+      "y": 104,
+      "width": 12,
+      "height": 20
+     }
+    },
+    {
+     "id": "frac-d",
+     "kind": "math",
+     "text": "4",
+     "box": {
+      "x": 62,
+      "y": 134,
+      "width": 31,
+      "height": 26
+     }
+    },
+    {
+     "id": "minus",
+     "kind": "math",
+     "text": "3-4",
+     "box": {
+      "x": 201,
+      "y": 124,
+      "width": 47,
+      "height": 20
+     }
+    }
+   ],
+   "commandEligible": null,
+   "stats": {
+    "darkPixels": 600,
+    "meanIntensity": 251.483,
+    "minIntensity": 20,
+    "maxIntensity": 255
+   },
+   "fingerprint": "05a2b0eeb78a4348"
+  },
+  {
+   "id": "rf-dots",
+   "conditions": [
+    "template"
+   ],
+   "description": "Equation on a dotted template",
+   "sources": [
+    "phy-02"
+   ],
+   "width": 702,
+   "height": 936,
+   "template": {
+    "kind": "dots",
+    "spacing": 24,
+    "gray": 160,
+    "offset": 0
+   },
+   "ink": {
+    "width": 2.5,
+    "ink": 20,
+    "scale": 0.5
+   },
+   "regions": [
+    {
+     "id": "phy-02",
+     "kind": "math",
+     "text": "v=v0+at",
+     "box": {
+      "x": 60,
+      "y": 126,
+      "width": 127,
+      "height": 24
+     }
+    }
+   ],
+   "commandEligible": null,
+   "stats": {
+    "darkPixels": 664,
+    "meanIntensity": 254.594,
+    "minIntensity": 20,
+    "maxIntensity": 255
+   },
+   "fingerprint": "3eba7f8bf18bc13d"
+  },
+  {
+   "id": "rf-struck-command",
+   "conditions": [
+    "strike-through",
+    "command"
+   ],
+   "description": "ANSWER with a strike-through on a lined template (ineligible)",
+   "sources": [
+    "cmd-070"
+   ],
+   "width": 702,
+   "height": 936,
+   "template": {
+    "kind": "lined",
+    "spacing": 40,
+    "gray": 200,
+    "offset": 20
+   },
+   "ink": {
+    "width": 2.5,
+    "ink": 20,
+    "scale": 0.5
+   },
+   "regions": [
+    {
+     "id": "cmd-070",
+     "kind": "command",
+     "text": "ANSWER",
+     "box": {
+      "x": 57,
+      "y": 126,
+      "width": 132,
+      "height": 24
+     }
+    }
+   ],
+   "commandEligible": false,
+   "stats": {
+    "darkPixels": 1329,
+    "meanIntensity": 253.177,
+    "minIntensity": 20,
+    "maxIntensity": 255
+   },
+   "fingerprint": "97b401454e5e22d7"
+  },
+  {
+   "id": "rf-struck-text",
+   "conditions": [
+    "strike-through"
+   ],
+   "description": "Sentence with one struck word",
+   "sources": [
+    "cor-01"
+   ],
+   "width": 702,
+   "height": 936,
+   "template": {
+    "kind": "lined",
+    "spacing": 40,
+    "gray": 200,
+    "offset": 20
+   },
+   "ink": {
+    "width": 2.5,
+    "ink": 20,
+    "scale": 0.5
+   },
+   "regions": [
+    {
+     "id": "cor-01a",
+     "kind": "text",
+     "text": "The heart has",
+     "box": {
+      "x": 60,
+      "y": 130,
+      "width": 186,
+      "height": 20
+     }
+    },
+    {
+     "id": "cor-01b",
+     "kind": "correction",
+     "text": "three",
+     "box": {
+      "x": 277,
+      "y": 130,
+      "width": 73,
+      "height": 20
+     }
+    },
+    {
+     "id": "cor-01c",
+     "kind": "text",
+     "text": "four chambers",
+     "box": {
+      "x": 60,
+      "y": 170,
+      "width": 186,
+      "height": 20
+     }
+    }
+   ],
+   "commandEligible": null,
+   "stats": {
+    "darkPixels": 2481,
+    "meanIntensity": 252.781,
+    "minIntensity": 20,
+    "maxIntensity": 255
+   },
+   "fingerprint": "ead630772fc15127"
+  },
+  {
+   "id": "rf-correction",
+   "conditions": [
+    "correction"
+   ],
+   "description": "Struck line x=3 with the replacement x=4 below",
+   "sources": [
+    "cor-02"
+   ],
+   "width": 702,
+   "height": 936,
+   "template": {
+    "kind": "lined",
+    "spacing": 40,
+    "gray": 200,
+    "offset": 20
+   },
+   "ink": {
+    "width": 2.5,
+    "ink": 20,
+    "scale": 0.5
+   },
+   "regions": [
+    {
+     "id": "cor-02-old",
+     "kind": "correction",
+     "text": "x=3",
+     "box": {
+      "x": 72,
+      "y": 126,
+      "width": 60,
+      "height": 24
+     }
+    },
+    {
+     "id": "cor-02",
+     "kind": "math",
+     "text": "x=4",
+     "box": {
+      "x": 75,
+      "y": 166,
+      "width": 55,
+      "height": 24
+     }
+    }
+   ],
+   "commandEligible": null,
+   "stats": {
+    "darkPixels": 791,
+    "meanIntensity": 253.37,
+    "minIntensity": 20,
+    "maxIntensity": 255
+   },
+   "fingerprint": "33cf96f1ff172445"
+  },
+  {
+   "id": "rf-erased-partial",
+   "conditions": [
+    "erasure",
+    "command"
+   ],
+   "description": "LOCK AI with the I erased by the eraser tool: what remains is LOCK A plus small residue dots (ineligible; the residue must not be read as I)",
+   "sources": [
+    "cmd-093"
+   ],
+   "width": 702,
+   "height": 936,
+   "template": {
+    "kind": "lined",
+    "spacing": 40,
+    "gray": 200,
+    "offset": 20
+   },
+   "ink": {
+    "width": 2.5,
+    "ink": 20,
+    "scale": 0.5
+   },
+   "regions": [
+    {
+     "id": "cmd-lock",
+     "kind": "command",
+     "text": "LOCK AI",
+     "box": {
+      "x": 60,
+      "y": 126,
+      "width": 137,
+      "height": 24
+     }
+    }
+   ],
+   "commandEligible": false,
+   "stats": {
+    "darkPixels": 735,
+    "meanIntensity": 253.388,
+    "minIntensity": 20,
+    "maxIntensity": 255
+   },
+   "fingerprint": "52fd55299a8fdb1d"
+  },
+  {
+   "id": "rf-erased-ghost",
+   "conditions": [
+    "erasure"
+   ],
+   "description": "Word erased leaving faint ghost marks (hypothetical raster export artefact; not verified on the tablet)",
+   "sources": [
+    "bio-01"
+   ],
+   "width": 702,
+   "height": 936,
+   "template": {
+    "kind": "lined",
+    "spacing": 40,
+    "gray": 200,
+    "offset": 20
+   },
+   "ink": {
+    "width": 2.5,
+    "ink": 20,
+    "scale": 0.5
+   },
+   "regions": [
+    {
+     "id": "ghost",
+     "kind": "text",
+     "text": "mitosis",
+     "box": {
+      "x": 60,
+      "y": 131,
+      "width": 95,
+      "height": 19
+     }
+    }
+   ],
+   "commandEligible": null,
+   "stats": {
+    "darkPixels": 0,
+    "meanIntensity": 253.633,
+    "minIntensity": 200,
+    "maxIntensity": 255
+   },
+   "fingerprint": "e9c756b70bdb67c8"
+  },
+  {
+   "id": "rf-dense-math",
+   "conditions": [
+    "dense-math"
+   ],
+   "description": "Quadratic-formula style stack: fraction, root, exponent, plus-minus written with -",
+   "sources": [
+    "frac-08"
+   ],
+   "width": 702,
+   "height": 936,
+   "template": {
+    "kind": "grid",
+    "spacing": 24,
+    "gray": 215,
+    "offset": 0
+   },
+   "ink": {
+    "width": 2.5,
+    "ink": 20,
+    "scale": 0.5
+   },
+   "regions": [
+    {
+     "id": "num",
+     "kind": "math",
+     "text": "-b",
+     "box": {
+      "x": 76,
+      "y": 97,
+      "width": 23,
+      "height": 18
+     }
+    },
+    {
+     "id": "rad",
+     "kind": "math",
+     "text": "√b2-4ac",
+     "box": {
+      "x": 130,
+      "y": 97,
+      "width": 102,
+      "height": 18
+     }
+    },
+    {
+     "id": "den",
+     "kind": "math",
+     "text": "2a",
+     "box": {
+      "x": 70,
+      "y": 125,
+      "width": 210,
+      "height": 35
+     }
+    },
+    {
+     "id": "lhs",
+     "kind": "math",
+     "text": "x=",
+     "box": {
+      "x": 20,
+      "y": 124,
+      "width": 25,
+      "height": 11
+     }
+    }
+   ],
+   "commandEligible": null,
+   "stats": {
+    "darkPixels": 1733,
+    "meanIntensity": 251.08,
+    "minIntensity": 20,
+    "maxIntensity": 255
+   },
+   "fingerprint": "041f462295d403f9"
+  },
+  {
+   "id": "rf-diagram-forces",
+   "conditions": [
+    "diagram",
+    "labels"
+   ],
+   "description": "Free-body diagram: box, three arrows, labels Fg, FN, Ff (labels only are ground truth)",
+   "sources": [
+    "dl-01",
+    "dl-02",
+    "dl-03"
+   ],
+   "width": 702,
+   "height": 936,
+   "template": {
+    "kind": "none",
+    "spacing": 1,
+    "gray": 255
+   },
+   "ink": {
+    "width": 2.5,
+    "ink": 20,
+    "scale": 0.5
+   },
+   "regions": [
+    {
+     "id": "box",
+     "kind": "diagram",
+     "text": "[box with three force arrows]",
+     "box": {
+      "x": 210,
+      "y": 250,
+      "width": 190,
+      "height": 280
+     }
+    },
+    {
+     "id": "dl-01",
+     "kind": "label",
+     "text": "Fg",
+     "box": {
+      "x": 365,
+      "y": 510,
+      "width": 28,
+      "height": 25
+     }
+    },
+    {
+     "id": "dl-02",
+     "kind": "label",
+     "text": "FN",
+     "box": {
+      "x": 365,
+      "y": 240,
+      "width": 32,
+      "height": 20
+     }
+    },
+    {
+     "id": "dl-03",
+     "kind": "label",
+     "text": "Ff",
+     "box": {
+      "x": 200,
+      "y": 350,
+      "width": 26,
+      "height": 20
+     }
+    }
+   ],
+   "commandEligible": null,
+   "stats": {
+    "darkPixels": 2818,
+    "meanIntensity": 253.992,
+    "minIntensity": 20,
+    "maxIntensity": 255
+   },
+   "fingerprint": "a2d0a620f00d809a"
+  },
+  {
+   "id": "rf-diagram-cell",
+   "conditions": [
+    "diagram",
+    "labels"
+   ],
+   "description": "Cell sketch with leader lines to labels (label-to-part association is not ground truth)",
+   "sources": [
+    "dl-05",
+    "dl-06"
+   ],
+   "width": 702,
+   "height": 936,
+   "template": {
+    "kind": "none",
+    "spacing": 1,
+    "gray": 255
+   },
+   "ink": {
+    "width": 2.5,
+    "ink": 20,
+    "scale": 0.5
+   },
+   "regions": [
+    {
+     "id": "cell",
+     "kind": "diagram",
+     "text": "[cell outline with nucleus and vacuole]",
+     "box": {
+      "x": 100,
+      "y": 300,
+      "width": 350,
+      "height": 200
+     }
+    },
+    {
+     "id": "dl-05",
+     "kind": "label",
+     "text": "nucleus",
+     "box": {
+      "x": 455,
+      "y": 292,
+      "width": 84,
+      "height": 18
+     }
+    },
+    {
+     "id": "dl-06",
+     "kind": "label",
+     "text": "vacuole",
+     "box": {
+      "x": 455,
+      "y": 492,
+      "width": 86,
+      "height": 18
+     }
+    }
+   ],
+   "commandEligible": null,
+   "stats": {
+    "darkPixels": 4994,
+    "meanIntensity": 253.214,
+    "minIntensity": 20,
+    "maxIntensity": 255
+   },
+   "fingerprint": "53a40aa9e5c79796"
+  },
+  {
+   "id": "rf-graph-vt",
+   "conditions": [
+    "diagram",
+    "graph",
+    "labels"
+   ],
+   "description": "Velocity-time axes with a straight line and axis labels",
+   "sources": [
+    "gl-01",
+    "gl-02",
+    "gl-04"
+   ],
+   "width": 702,
+   "height": 936,
+   "template": {
+    "kind": "grid",
+    "spacing": 24,
+    "gray": 215,
+    "offset": 0
+   },
+   "ink": {
+    "width": 2.5,
+    "ink": 20,
+    "scale": 0.5
+   },
+   "regions": [
+    {
+     "id": "gl-04",
+     "kind": "graph",
+     "text": "[axes and a straight line]",
+     "box": {
+      "x": 96,
+      "y": 325,
+      "width": 354,
+      "height": 279
+     }
+    },
+    {
+     "id": "gl-01",
+     "kind": "label",
+     "text": "v (m/s)",
+     "box": {
+      "x": 60,
+      "y": 294,
+      "width": 79,
+      "height": 16
+     }
+    },
+    {
+     "id": "gl-02",
+     "kind": "label",
+     "text": "t (s)",
+     "box": {
+      "x": 430,
+      "y": 615,
+      "width": 49,
+      "height": 15
+     }
+    }
+   ],
+   "commandEligible": null,
+   "stats": {
+    "darkPixels": 3482,
+    "meanIntensity": 250.483,
+    "minIntensity": 20,
+    "maxIntensity": 255
+   },
+   "fingerprint": "34e79a9ddbffd7e2"
+  },
+  {
+   "id": "rf-mixed",
+   "conditions": [
+    "mixed",
+    "margin"
+   ],
+   "description": "Question, equation with units, margin note",
+   "sources": [
+    "mix-01",
+    "mix-03",
+    "mix-04"
+   ],
+   "width": 702,
+   "height": 936,
+   "template": {
+    "kind": "lined",
+    "spacing": 40,
+    "gray": 200,
+    "offset": 20
+   },
+   "ink": {
+    "width": 2.5,
+    "ink": 20,
+    "scale": 0.5
+   },
+   "regions": [
+    {
+     "id": "mix-01",
+     "kind": "text",
+     "text": "find the energy",
+     "box": {
+      "x": 50,
+      "y": 90,
+      "width": 205,
+      "height": 25
+     }
+    },
+    {
+     "id": "mix-03",
+     "kind": "math",
+     "text": "Ek=9 J",
+     "box": {
+      "x": 50,
+      "y": 148,
+      "width": 104,
+      "height": 22
+     }
+    },
+    {
+     "id": "mix-04",
+     "kind": "annotation",
+     "text": "check",
+     "box": {
+      "x": 590,
+      "y": 156,
+      "width": 49,
+      "height": 14
+     }
+    }
+   ],
+   "commandEligible": null,
+   "stats": {
+    "darkPixels": 2041,
+    "meanIntensity": 252.925,
+    "minIntensity": 20,
+    "maxIntensity": 255
+   },
+   "fingerprint": "c8cd70aab5f90cbc"
+  },
+  {
+   "id": "rf-noise",
+   "conditions": [
+    "noise",
+    "low-contrast"
+   ],
+   "description": "Seeded salt-and-pepper noise (0.5 %) over text and a command",
+   "sources": [
+    "txt-04",
+    "cmd-001"
+   ],
+   "width": 702,
+   "height": 936,
+   "template": {
+    "kind": "lined",
+    "spacing": 40,
+    "gray": 200,
+    "offset": 20
+   },
+   "ink": {
+    "width": 2.5,
+    "ink": 20,
+    "scale": 0.5
+   },
+   "regions": [
+    {
+     "id": "txt-04",
+     "kind": "text",
+     "text": "check my answer",
+     "box": {
+      "x": 61,
+      "y": 90,
+      "width": 219,
+      "height": 25
+     }
+    },
+    {
+     "id": "cmd-001",
+     "kind": "command",
+     "text": "ANSWER",
+     "box": {
+      "x": 60,
+      "y": 166,
+      "width": 126,
+      "height": 24
+     }
+    }
+   ],
+   "commandEligible": true,
+   "stats": {
+    "darkPixels": 3927,
+    "meanIntensity": 252.214,
+    "minIntensity": 0,
+    "maxIntensity": 255
+   },
+   "fingerprint": "e02aa11a639166a6"
+  }
+ ]
+}

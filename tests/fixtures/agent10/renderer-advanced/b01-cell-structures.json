@@ -1,0 +1,109 @@
+{
+  "$comment": "Agent 10 synthetic advanced response fixture (UX10.2 D/E/F). Synthetic worked example for design review; not engine output.",
+  "synthetic": true,
+  "id": "b01-cell-structures",
+  "area": "biology",
+  "capability": "curated (labelled structures exist in Agent 3 data); cell drawing is a renderer gap",
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-adv-b01-cell-structures",
+    "title": "AI · Biology · Explanation · p15 · 2026-12-15 1700",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "Organelles of an animal cell and what they do",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Reference (curated): organelles"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "Curated reference (not AI-generated, not your course material, not verified)"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "table",
+          "title": "Animal cell organelles",
+          "columns": [
+            "Organelle",
+            "Function"
+          ],
+          "rows": [
+            [
+              "Nucleus",
+              "holds DNA; controls the cell"
+            ],
+            [
+              "Mitochondrion",
+              "aerobic respiration releases energy"
+            ],
+            [
+              "Ribosome",
+              "protein synthesis"
+            ],
+            [
+              "Rough endoplasmic reticulum",
+              "transports proteins made on its ribosomes"
+            ],
+            [
+              "Golgi apparatus",
+              "modifies and packages proteins"
+            ],
+            [
+              "Cell membrane",
+              "controls what enters and leaves"
+            ],
+            [
+              "Cytoplasm",
+              "site of many reactions"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "notice",
+        "text": "A labelled cell drawing is not available in documents yet; see the planned layout in the design prototype."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "kicker": "SMART BIOLOGY · EXPLANATION",
+    "docTitle": "Organelles of an animal cell",
+    "answerBoxes": [],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX"
+    ],
+    "notes": [
+      "SVG prototype prototypes/agent10/advanced-subjects/F01-animal-cell.svg shows the target labelled diagram (P-STRUCTURE)."
+    ]
+  }
+}

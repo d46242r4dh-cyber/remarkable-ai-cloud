@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/ANNOTATED-COPY-SPEC.md -->
+<title>H02 · Annotated copy: continuation notes</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<rect x="36" y="18" width="375.3" height="18" fill="#e6e6e6"/>
+<text x="42" y="30.5" font-size="8.5" font-weight="bold" letter-spacing="0.4">ANNOTATED COPY · ORIGINAL PAGE UNCHANGED</text>
+<text x="405.3" y="30.5" font-size="8" text-anchor="end">Page 2 of 2</text>
+<text x="36" y="50" font-size="8.5" fill="#595959">Notes for the copy of page 5 (continued) · generated</text>
+<rect x="36" y="80" width="375.3" height="44" fill="none" stroke="#595959" stroke-width="1" stroke-dasharray="6 2"/>
+<text x="42" y="91" font-size="8" fill="#595959" font-weight="bold" letter-spacing="0.4">GENERATED · [1] LINE 2</text>
+<text x="42" y="106" font-size="9" fill="#595959">Line 2: you used a = 9.8; with g = 9.81 m/s² the result</text>
+<text x="42" y="118" font-size="9" fill="#595959">rounds the same at 3 significant figures.</text>
+<rect x="36" y="136" width="375.3" height="44" fill="none" stroke="#595959" stroke-width="1" stroke-dasharray="6 2"/>
+<text x="42" y="147" font-size="8" fill="#595959" font-weight="bold" letter-spacing="0.4">GENERATED · [2] LINE 9</text>
+<text x="42" y="162" font-size="9" fill="#595959">Line 9: t = 2.02 s is correct to 3 significant figures.</text>
+<text x="42" y="174" font-size="9" fill="#595959">Checked by an independent calculation (numerical, to a stated tolerance)</text>
+<line x1="36" y1="560.4" x2="411.3" y2="560.4" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="574.4" font-size="8" fill="#595959">Annotated copy ac3-91e2b04c/o2 · generated · your notebook is unchanged · Page 2 of 2</text>
+</g>
+</svg>

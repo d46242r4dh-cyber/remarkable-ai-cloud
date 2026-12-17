@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/ACTIVATION-SECURITY-UX.md -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC companion · Security (static illustration, UX10.3)</title>
+<link rel="stylesheet" href="companion.css">
+</head>
+<body>
+<div class="banner">Static design prototype (Agent 10, UX10.3). Synthetic data. Nothing on this page works or connects to anything; controls are pictures.</div>
+<div class="shell">
+<nav class="areas" aria-label="Areas">
+<div class="product">AI Bridge</div>
+<div class="status" role="status"><b>&#9632; Locked</b><br><span class="muted">since 09:10 · by you on this PC</span></div>
+<ul>
+<li>Overview</li>
+<li>Device<span class="sub">connection, tablet</span></li>
+<li>Notebooks<span class="sub">what the AI may read</span></li>
+<li>Review<span class="sub">recognition review</span></li>
+<li>Activity<span class="sub">requests, pending responses</span></li>
+<li>Delivery<span class="sub">sent, check needed</span></li>
+<li class="current" aria-current="page">Security<span class="sub">locks, exam lock, backup</span></li>
+<li>Study<span class="sub">dashboard, cards, exams, planner</span></li>
+<li>Materials<span class="sub">saved study materials</span></li>
+<li>Privacy<span class="sub">memory, deletion</span></li>
+<li>Resources<span class="sub">memory, local model</span></li>
+<li>Help & diagnostics<span class="sub">setup, diagnostics, accessibility</span></li>
+</ul>
+</nav>
+<main>
+<div class="subnav"><span class="here">Locks</span><span>Exam lock</span><span>Backup and recovery</span></div>
+<h1>Security</h1>
+<div class="meta">AI status, exam lock and what happened to commands · checked 09:14</div>
+<div class="card attention">
+<p><span class="state">Locked</span> &nbsp;<b>The AI is locked.</b> Locked by you on this PC at 09:10. No notebook is read except AI Control, and nothing is sent.</p>
+<p><span class="ctl">Unlock… <small>· illustration</small></span><span class="ctl secondary">Schedule exam lock… <small>· illustration</small></span></p>
+</div>
+
+<h2>Recent commands and what happened</h2>
+<table><tr><th>Time</th><th>Where</th><th>What happened</th></tr>
+<tr><td>09:12</td><td>page 4</td><td>LOCK AI: the AI was locked. 1 response in progress was cancelled and not sent.</td></tr>
+<tr><td>09:13</td><td>page 7</td><td>ANSWER was written while the AI was locked, so it will not be answered, now or later. Write it again after unlocking.</td></tr>
+<tr><td>09:13</td><td>page 2 of another notebook</td><td>UNLOCK AI was ignored. It only counts in the AI Control notebook.</td></tr>
+<tr><td>09:14</td><td>page 3</td><td>A line might be ANSWER, but it could not be read clearly, so nothing was done.</td></tr>
+<tr><td>09:14</td><td>page 6</td><td>Page 6 was missing when the notebook was read, so nothing on it was acted on.</td></tr>
+</table>
+
+<h2>Unlock (confirmation, illustration)</h2>
+<div class="card">
+<h3>Unlock the AI?</h3>
+<p>The AI will read your chosen notebooks again. Questions with ANSWER written <b>before now</b> will not be answered. Only new ANSWER lines count.</p>
+<p><span class="ctl">Unlock <small>· illustration</small></span><span class="ctl secondary">Keep locked <small>· illustration</small></span></p>
+</div>
+
+<h2>After restoring a backup (proposed; owner policy not yet approved)</h2>
+<div class="card dashed">
+<p><span class="state">Locked</span> &nbsp;<b>Data was restored.</b> The AI is locked and nothing will resume on its own. Restoring the whole data folder can bring back older settings, so check them before you unlock.</p>
+<p><span class="ctl">Review settings <small>· illustration</small></span><span class="ctl secondary">Unlock again… <small>· illustration</small></span></p>
+</div>
+
+<h2>How each status is shown</h2>
+<table><tr><th>Headline</th><th>Second line</th><th>Controls (illustration)</th></tr>
+<tr><td><b>&#9679; Ready</b></td><td>Nothing happens until you write ANSWER.</td><td>Lock AI · Schedule exam lock</td></tr>
+<tr><td><b>&#9632; Locked</b></td><td>Locked by you on this PC at 09:10.</td><td>Unlock…</td></tr>
+<tr><td><b>&#9632; Locked</b></td><td>Locked by LOCK AI on page 4 at 09:12.</td><td>Unlock…</td></tr>
+<tr><td><b>&#9632; Locked · exam</b></td><td>Exam lock until 11:30. It can only be ended on this PC.</td><td>End exam lock…</td></tr>
+<tr><td><b>&#9632; Locked · exam ended</b></td><td>The exam time has passed. The AI stays locked until you unlock it here.</td><td>Unlock…</td></tr>
+<tr><td><b>&#9632; Locked</b></td><td>Locked because data was restored on 15 Dec. Nothing will resume on its own.</td><td>Review and unlock…</td></tr>
+<tr><td><b>&#9632; Locked</b></td><td>Status could not be confirmed, so the AI is treated as locked.</td><td>Check again</td></tr>
+<tr><td><b>&#9632; Locked</b></td><td>Unlocking: checking notebooks so earlier ANSWER lines are not answered (3 of 7).</td><td>Cancel</td></tr>
+<tr><td><b>&#9632; Locked for one notebook</b></td><td>Page 5 could not be read, so this notebook is paused.</td><td>Check again</td></tr>
+</table>
+<p class="muted">If the status cannot be confirmed, the stricter state is shown. Exam lock can never be ended from the tablet.</p>
+<footer>PC companion prototype · each page is a separate file · Security</footer>
+</main>
+</div>
+</body>
+</html>

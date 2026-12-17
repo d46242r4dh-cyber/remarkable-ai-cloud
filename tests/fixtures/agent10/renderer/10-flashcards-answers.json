@@ -1,0 +1,87 @@
+{
+  "$comment": "Agent 10 synthetic renderer sample fixture (UX10.2 C). Synthetic content only. See docs/agent10/RENDERER-SAMPLE-FIXTURES.md.",
+  "synthetic": true,
+  "id": "10-flashcards-answers",
+  "prototype": "10",
+  "svg": [
+    "10-flashcards-answers.svg"
+  ],
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-fixture-10a",
+    "title": "Study · Biology · Answers · Cell transport · 2026-12-15",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "heading",
+        "text": "Flashcards: answers"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "table",
+          "title": "Cards 1–6: backs",
+          "columns": [
+            "No.",
+            "Back"
+          ],
+          "rows": [
+            [
+              "1",
+              "Diffusion of water across a partially permeable membrane"
+            ],
+            [
+              "2",
+              "Movement against a concentration gradient using energy"
+            ],
+            [
+              "3",
+              "6L² / L³ = 6/L"
+            ],
+            [
+              "4",
+              "More particles cross per second when the difference is larger"
+            ],
+            [
+              "5",
+              "Water enters by osmosis; it swells and bursts"
+            ],
+            [
+              "6",
+              "A phospholipid bilayer · B channel protein · C carrier protein"
+            ]
+          ]
+        }
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "page": {
+      "width": 447.3,
+      "height": 596.4,
+      "marginOuter": 36,
+      "contentTop": 58,
+      "contentBottom": 46,
+      "footerBaseline": 22,
+      "units": "pt"
+    },
+    "footer": "AI-generated · your notebook is unchanged · Page {i} of {n}",
+    "runningHeader": "{KICKER} (left) · Page {i} of {n} (right), 8 pt, grey 0.35, every page",
+    "kicker": "STUDY CENTRE · FLASHCARD ANSWERS",
+    "mirroring": "card positions mirrored for double-sided printing (P-CARD-GRID)",
+    "proposals": [
+      "P-KICKER",
+      "P-CARD-GRID"
+    ]
+  }
+}

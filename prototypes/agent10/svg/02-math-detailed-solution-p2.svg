@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/GRAYSCALE-DESIGN-SYSTEM.md -->
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<title>Smart Math detailed solution prototype, page 2</title>
+<style>
+text{font-family:Helvetica, Arial, sans-serif;fill:#000000}
+.f{font-size:8px;fill:#595959}
+.k{font-size:8.5px;fill:#595959;letter-spacing:0.6px}
+.t{font-size:15px;font-weight:bold}
+.h1{font-size:12px;font-weight:bold}
+.h2{font-size:10.5px;font-weight:bold}
+.b{font-size:10.5px}
+.bb{font-size:10.5px;font-weight:bold}
+.m{font-size:12px}
+.mb{font-size:12px;font-weight:bold}
+.l{font-size:8.5px;font-style:italic}
+.g{font-size:8px;font-weight:bold;letter-spacing:0.4px}
+.tr{font-family:Courier, 'Courier New', monospace;font-size:9.5px}
+.n{font-size:9px;font-style:italic}
+.ax{font-size:8px}
+.tb{font-size:9.5px}
+.tbb{font-size:9.5px;font-weight:bold}
+</style>
+<text x="36" y="34" class="f">SMART MATH · DETAILED SOLUTION</text><text x="411.3" y="34" class="f" text-anchor="end">Page 2 of 2</text>
+<text x="36" y="56" class="h1">Alternative approach: quadratic formula</text>
+<circle cx="39" cy="69" r="2.6" fill="#000000"/><text x="46" y="72" class="l">Calculated and checked</text>
+<text x="56" y="86" class="m">x = (−b ± √(b² − 4ac)) / (2a),   a = 1, b = −5, c = 6</text>
+<text x="56" y="104" class="m">x = (5 ± √(25 − 24)) / 2 = (5 ± 1) / 2</text>
+<text x="56" y="122" class="m">x = 3   or   x = 2   (same result)</text>
+<line x1="36" y1="146" x2="411.3" y2="146" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="160" class="h1">Graph</text>
+<circle cx="39" cy="173" r="2.6" fill="#000000"/><text x="46" y="176" class="l">Calculated and checked</text>
+<line x1="58.0" y1="190" x2="58.0" y2="400" stroke="#999999" stroke-width="0.5"/>
+<line x1="107.3" y1="190" x2="107.3" y2="400" stroke="#999999" stroke-width="0.5"/>
+<line x1="156.7" y1="190" x2="156.7" y2="400" stroke="#999999" stroke-width="0.5"/>
+<line x1="206.0" y1="190" x2="206.0" y2="400" stroke="#999999" stroke-width="0.5"/>
+<line x1="255.3" y1="190" x2="255.3" y2="400" stroke="#999999" stroke-width="0.5"/>
+<line x1="304.6" y1="190" x2="304.6" y2="400" stroke="#999999" stroke-width="0.5"/>
+<line x1="354.0" y1="190" x2="354.0" y2="400" stroke="#999999" stroke-width="0.5"/>
+<line x1="403.3" y1="190" x2="403.3" y2="400" stroke="#999999" stroke-width="0.5"/>
+<line x1="58" y1="400.0" x2="403.3" y2="400.0" stroke="#999999" stroke-width="0.5"/>
+<line x1="58" y1="373.8" x2="403.3" y2="373.8" stroke="#999999" stroke-width="0.5"/>
+<line x1="58" y1="347.5" x2="403.3" y2="347.5" stroke="#999999" stroke-width="0.5"/>
+<line x1="58" y1="321.3" x2="403.3" y2="321.3" stroke="#999999" stroke-width="0.5"/>
+<line x1="58" y1="295.0" x2="403.3" y2="295.0" stroke="#999999" stroke-width="0.5"/>
+<line x1="58" y1="268.8" x2="403.3" y2="268.8" stroke="#999999" stroke-width="0.5"/>
+<line x1="58" y1="242.5" x2="403.3" y2="242.5" stroke="#999999" stroke-width="0.5"/>
+<line x1="58" y1="216.3" x2="403.3" y2="216.3" stroke="#999999" stroke-width="0.5"/>
+<line x1="58" y1="190.0" x2="403.3" y2="190.0" stroke="#999999" stroke-width="0.5"/>
+<line x1="58" y1="373.8" x2="403.3" y2="373.8" stroke="#000000" stroke-width="1"/>
+<line x1="107.3" y1="190" x2="107.3" y2="400" stroke="#000000" stroke-width="1"/>
+<text x="58.0" y="384.8" class="ax" text-anchor="middle">-1</text>
+<text x="156.7" y="384.8" class="ax" text-anchor="middle">1</text>
+<text x="206.0" y="384.8" class="ax" text-anchor="middle">2</text>
+<text x="255.3" y="384.8" class="ax" text-anchor="middle">3</text>
+<text x="304.6" y="384.8" class="ax" text-anchor="middle">4</text>
+<text x="354.0" y="384.8" class="ax" text-anchor="middle">5</text>
+<text x="403.3" y="384.8" class="ax" text-anchor="middle">6</text>
+<text x="103.3" y="350.5" class="ax" text-anchor="end">1</text>
+<text x="103.3" y="324.3" class="ax" text-anchor="end">2</text>
+<text x="103.3" y="298.0" class="ax" text-anchor="end">3</text>
+<text x="103.3" y="271.8" class="ax" text-anchor="end">4</text>
+<text x="103.3" y="245.5" class="ax" text-anchor="end">5</text>
+<text x="103.3" y="219.3" class="ax" text-anchor="end">6</text>
+<text x="103.3" y="384.8" class="ax" text-anchor="end">0</text>
+<text x="403.3" y="368.8" class="l" text-anchor="end">x</text>
+<text x="112.3" y="198" class="l">y</text>
+<polyline points="98.3,191.3 101.2,199.4 104.0,207.4 106.9,215.2 109.8,222.7 112.7,230.2 115.6,237.4 118.4,244.5 121.3,251.3 124.2,258.0 127.1,264.5 129.9,270.9 132.8,277.1 135.7,283.0 138.6,288.8 141.4,294.5 144.3,299.9 147.2,305.2 150.1,310.3 153.0,315.2 155.8,319.9 158.7,324.5 161.6,328.9 164.5,333.1 167.3,337.1 170.2,340.9 173.1,344.6 176.0,348.1 178.9,351.4 181.7,354.5 184.6,357.4 187.5,360.2 190.4,362.8 193.2,365.2 196.1,367.5 199.0,369.5 201.9,371.4 204.8,373.1 207.6,374.6 210.5,375.9 213.4,377.1 216.3,378.1 219.1,378.9 222.0,379.5 224.9,380.0 227.8,380.2 230.7,380.3 233.5,380.2 236.4,380.0 239.3,379.5 242.2,378.9 245.0,378.1 247.9,377.1 250.8,375.9 253.7,374.6 256.5,373.1 259.4,371.4 262.3,369.5 265.2,367.4 268.1,365.2 270.9,362.8 273.8,360.2 276.7,357.4 279.6,354.5 282.4,351.4 285.3,348.1 288.2,344.6 291.1,340.9 294.0,337.1 296.8,333.1 299.7,328.9 302.6,324.5 305.5,319.9 308.3,315.2 311.2,310.3 314.1,305.2 317.0,299.9 319.9,294.5 322.7,288.8 325.6,283.0 328.5,277.1 331.4,270.9 334.2,264.6 337.1,258.0 340.0,251.3 342.9,244.5 345.8,237.4 348.6,230.2 351.5,222.7 354.4,215.2 357.3,207.4 360.1,199.4 363.0,191.3" fill="none" stroke="#000000" stroke-width="1.5"/>
+<rect x="300.1764285714286" y="254.5" width="70" height="12" fill="#ffffff"/><text x="302.1764285714286" y="263.5" class="l">y = x² − 5x + 6</text>
+<circle cx="206.0" cy="373.8" r="3" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="174.0" y="379.8" width="31" height="11" fill="#ffffff"/><text x="176.0" y="387.8" class="ax">(2, 0)</text>
+<circle cx="255.3" cy="373.8" r="3" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="259.3" y="379.8" width="31" height="11" fill="#ffffff"/><text x="261.3" y="387.8" class="ax">(3, 0)</text>
+<circle cx="230.7" cy="380.3" r="3" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+<rect x="188.7" y="388.3" width="89.5" height="11" fill="#ffffff"/><text x="190.7" y="396.3" class="ax">vertex (2.5, −0.25)</text>
+<text x="36" y="416" class="l">Figure 1. The curve crosses the x-axis at the two solutions. Filled points: roots. Open</text>
+<text x="36" y="427" class="l">point: vertex.</text>
+<line x1="36" y1="446" x2="411.3" y2="446" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="460" class="g">→ NEXT</text>
+<text x="82" y="460" class="b">Try x² − 7x + 12 = 0 on your own, then write "check my</text>
+<text x="82" y="474.5" class="b">work" above ANSWER.</text>
+<text x="36" y="574" class="f">AI-generated · your notebook is unchanged · Page 2 of 2</text>
+</svg>

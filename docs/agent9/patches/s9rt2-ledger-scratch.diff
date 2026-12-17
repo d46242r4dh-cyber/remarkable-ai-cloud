@@ -1,0 +1,70 @@
+--- a/src/activation/ledger.ts
++++ b/src/activation/ledger.ts
+@@ -75,6 +75,8 @@
+ const ENTRY_PREFIX = 'act-v2-';
+ const OPEN_PREFIX = 'open-';
+ const MARKER = new TextEncoder().encode('{"open":1}');
++// SCRATCH S9-RT2 (Agent 6 S9-SECURITY §7; Agent 9 R9.7 evaluation only, never committed): one compact terminal fact per finished request.
++const FACT_PREFIX = 'fin-';
+ export const DEFAULT_FULL_SCAN_EVERY = 64;
+ const isTerminal = (s: LedgerState) => TERMINAL_STATES.includes(s);
+ 
+@@ -160,7 +162,13 @@
+       const fromBytes = await store.get('ledger', key);
+       const existing = fromBytes === null ? null : parse(fromBytes);
+       // An unknown or corrupt entry is left untouched: its presence alone blocks re-triggering.
+-      if (fromBytes === null || existing === null || !canTransition(existing.state, to)) return false;
++      if (fromBytes === null || existing === null) return false;
++      // SCRATCH S9-RT2: the request finished before, so this open record was restored: refuse; hand it to the owner.
++      if (!isTerminal(existing.state) && (await store.get('activation', FACT_PREFIX + key)) !== null) {
++        if (existing.state !== 'needs-owner') { await store.put('ledger', key, encode({ ...existing, state: 'needs-owner', at: now().toISOString(), rev: (existing.rev ?? 0) + 1 })); return false; }
++        if (!isTerminal(to)) return false; // the owner may only close it
++      }
++      if (!canTransition(existing.state, to)) return false;
+       const attempts = to === 'delivery-pending' ? existing.attempts + 1 : existing.attempts;
+       const rev = existing.rev ?? 0;
+       const next: LedgerEntry = { ...existing, state: to, attempts, at: now().toISOString(), rev: rev + 1 };
+@@ -175,6 +183,9 @@
+         await rollForward(key, fromBytes, token);
+         return false;
+       }
++      // SCRATCH TR-2: re-read; withdraw if the entry moved.
++      { const cur = await store.get('ledger', key);
++        if (cur === null || !sameBytes(cur, fromBytes)) { await store.delete('activation', token).catch(() => undefined); return false; } }
+       try {
+         await store.put('ledger', key, encode(next));
+       } catch (e) {
+@@ -186,7 +197,12 @@
+       }
+       // J: the entry is terminal now; its marker is no longer needed (a failure here only leaves
+       // an extra marker, which list() re-checks and removes).
+-      if (isTerminal(to)) await store.delete('activation', OPEN_PREFIX + key).catch(() => undefined);
++      if (isTerminal(to)) {
++        // SCRATCH S9-RT2: the fact first, then TR-1 retires the tokens (a crash between leaves tokens; TR-3 sweeps them).
++        await store.put('activation', FACT_PREFIX + key, new TextEncoder().encode(JSON.stringify({ t: to })));
++        for (const t of await store.keys('activation')) if (t.startsWith('cas-') && t.endsWith('-' + key)) await store.delete('activation', t).catch(() => undefined);
++        await store.delete('activation', OPEN_PREFIX + key).catch(() => undefined);
++      }
+       return true;
+     },
+     get,
+@@ -194,12 +210,19 @@
+       const out: { key: string; entry: LedgerEntry }[] = [];
+       const full = listsSinceFullScan < 0 || listsSinceFullScan + 1 >= fullScanEvery || states.some(isTerminal);
+       if (full) {
++        let tokensByKey: Map<string, string[]> | undefined;
++        const groupTokens = async () => { const m = new Map<string, string[]>(); for (const t of await store.keys('activation')) { const k = /^cas-\d+-[0-9a-f]+-(.+)$/.exec(t)?.[1]; if (k !== undefined) m.set(k, [...(m.get(k) ?? []), t]); } return m; };
+         for (const key of await store.keys('ledger')) {
+           if (!key.startsWith(ENTRY_PREFIX)) continue;
+           const entry = await get(key);
+           if (entry === null) continue;
+           // Repair: an open entry without a marker (restored, legacy, or interrupted) gets one.
+           if (!isTerminal(entry.state)) await store.putIfAbsent('activation', OPEN_PREFIX + key, MARKER);
++          // SCRATCH TR-3 + S9-RT2: a terminal entry gets its fact and loses its tokens (crash between write and TR-1).
++          else {
++            await store.putIfAbsent('activation', FACT_PREFIX + key, new TextEncoder().encode(JSON.stringify({ t: entry.state })));
++            for (const t of (tokensByKey ??= await groupTokens()).get(key) ?? []) await store.delete('activation', t).catch(() => undefined);
++          }
+           if (states.includes(entry.state)) out.push({ key, entry });
+         }
+         listsSinceFullScan = 0;

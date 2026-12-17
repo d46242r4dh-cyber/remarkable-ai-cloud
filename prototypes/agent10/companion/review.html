@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/RECOGNITION-REVIEW-UX.md -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC companion · Review (static illustration, UX10.3)</title>
+<link rel="stylesheet" href="companion.css">
+</head>
+<body>
+<div class="banner">Static design prototype (Agent 10, UX10.3). Synthetic data. Nothing on this page works or connects to anything; controls are pictures.</div>
+<div class="shell">
+<nav class="areas" aria-label="Areas">
+<div class="product">AI Bridge</div>
+<div class="status" role="status"><b>&#9679; Ready</b><br><span class="muted">manual · checked 16:05</span></div>
+<ul>
+<li>Overview</li>
+<li>Device<span class="sub">connection, tablet</span></li>
+<li>Notebooks<span class="sub">what the AI may read</span></li>
+<li class="current" aria-current="page">Review<span class="sub">recognition review</span></li>
+<li>Activity<span class="sub">requests, pending responses</span></li>
+<li>Delivery<span class="sub">sent, check needed</span></li>
+<li>Security<span class="sub">locks, exam lock, backup</span></li>
+<li>Study<span class="sub">dashboard, cards, exams, planner</span></li>
+<li>Materials<span class="sub">saved study materials</span></li>
+<li>Privacy<span class="sub">memory, deletion</span></li>
+<li>Resources<span class="sub">memory, local model</span></li>
+<li>Help & diagnostics<span class="sub">setup, diagnostics, accessibility</span></li>
+</ul>
+</nav>
+<main>
+
+<h1>Review</h1>
+<div class="meta">How your handwriting was read · 1 question needs your choice · checked 16:05</div>
+<h2>Needs your choice</h2>
+<div class="card attention">
+<p><span class="state">Needs your choice</span> &nbsp;Page 3 · written 16:03 · Smart Maths</p>
+<h3>Picture of your writing (shown only on this computer)</h3>
+<div class="crop" role="img" aria-label="Simulated handwriting: Simplify, then 1/2x + 1/x">Simplify<br>1/2x + 1/x</div>
+<h3>As read</h3>
+<table><tr><th>Line</th><th>Text as read</th><th>Read as</th></tr>
+<tr><td>1</td><td class="mono">Simplify</td><td>a word</td></tr>
+<tr><td>2</td><td class="mono"><span class="unclear">1/2x</span> + 1/x</td><td><b>unclear:</b> where the first fraction ends</td></tr></table>
+<h3>Choose what you meant</h3>
+<span class="choice"><b>Option 1</b> · (1/2)·x + 1/x · <span class="muted">one half of x, plus one over x</span></span>
+<span class="choice selected"><b>Option 2</b> · 1/(2x) + 1/x · <span class="muted">one over two x, plus one over x</span> · <b>chosen (illustration)</b></span>
+<span class="choice"><b>Neither</b> · I will rewrite it on the tablet</span>
+<p>These readings look similar but mean different things. <b>Nothing is answered until you choose</b>, and choosing here does not answer anything by itself: write ANSWER again on the tablet.</p>
+<p><span class="ctl">Use this reading <small>· illustration</small></span><span class="ctl secondary">Rewrite on the tablet instead <small>· illustration</small></span></p>
+</div>
+
+<h2>Read with notes</h2>
+<div class="card quiet">
+<p><span class="state quiet">Done</span> &nbsp;Page 5 · Smart Physics · answered 10:41</p>
+<table><tr><th>Line</th><th>As read</th><th>How it was used</th></tr>
+<tr><td>1</td><td class="mono">m = 2.0 kg</td><td>used</td></tr>
+<tr><td>2</td><td class="mono"><s>v = 3.0 m/s</s></td><td>crossed out, ignored</td></tr>
+<tr><td>3</td><td class="mono">v = 4.0 m/s</td><td>you corrected this; used</td></tr>
+<tr><td>4</td><td class="mono">[not read]</td><td>part of the line could not be read; not used</td></tr>
+<tr><td>5–9</td><td>[drawing]</td><td>drawing not read; not used</td></tr></table>
+</div>
+
+<h2>Other states</h2>
+<div class="grid2">
+<div class="card quiet"><p><span class="state quiet">Nothing here yet</span></p><p>Nothing to review. Questions that could not be read clearly appear here.</p></div>
+<div class="card quiet"><p><span class="state quiet">Expired</span></p><p>Page 2 changed after it was read, so this reading is no longer used. Write ANSWER again if you still want an answer.</p></div>
+</div>
+<footer>PC companion prototype · each page is a separate file · Review</footer>
+</main>
+</div>
+</body>
+</html>

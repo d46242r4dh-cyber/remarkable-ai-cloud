@@ -1,0 +1,620 @@
+{
+ "generatedAt": "2026-12-15T05:09:44.035Z",
+ "env": {
+  "node": "v22.23.5",
+  "platform": "linux",
+  "osType": "Linux",
+  "osRelease": "redacted (S6-K05)",
+  "arch": "x64",
+  "cpu": "redacted (S6-K05)",
+  "logicalCpus": 4,
+  "totalMemMB": 16087,
+  "childHeapLimitMB": 512,
+  "quick": false,
+  "note": "Cloud container measurement. NOT a Windows laptop measurement."
+ },
+ "heads": {
+  "a2": "43cd500baef8dc0891108a2877da37d8837fd9f4",
+  "a3": "d4ac3ea9275dc101536c9bd68360457bbf7a4cd0",
+  "a4": "1590b786f15619dc5300ecc1c4d2814c1e07ac95"
+ },
+ "rows": [
+  {
+   "id": "r01-invalid-input",
+   "title": "A3: malformed expression, then a valid quadratic",
+   "failure": "invalid input",
+   "cycles": 50,
+   "faultOutcomes": {
+    "result:Not supported": 50
+   },
+   "unexpectedFaultOutcomes": 0,
+   "faultMs": {
+    "median": 0.097,
+    "max": 0.562
+   },
+   "laterValid": {
+    "referenceDigest": "38a3e99bf86a9a5c",
+    "mismatches": 0,
+    "errors": 0,
+    "firstMismatch": null
+   },
+   "validLatencyMs": {
+    "beforeMedian": 0.724,
+    "afterMedian": 0.322
+   },
+   "memoryMB": {
+    "initial": 20.662,
+    "peakUnsettled": 24.651,
+    "final": 20.803,
+    "retained": 0.141,
+    "storeDelta": 0,
+    "retainedExclStore": 0.141
+   },
+   "handles": {
+    "start": {},
+    "beforeQuiesce": {},
+    "quiesceMs": 0,
+    "end": {},
+    "delta": 0
+   },
+   "droppedWork": null,
+   "state": {
+    "start": null,
+    "end": null
+   },
+   "rssPeakMB": 96.84,
+   "heapLimitMB": 560,
+   "verdict": "pass"
+  },
+  {
+   "id": "r02-oversized-input",
+   "title": "A3: 3,000-term expression and a 20,000-character line, then a valid quadratic",
+   "failure": "oversized input",
+   "cycles": 50,
+   "faultOutcomes": {
+    "result:Not supported": 50
+   },
+   "unexpectedFaultOutcomes": 0,
+   "faultMs": {
+    "median": 0.03,
+    "max": 0.168
+   },
+   "laterValid": {
+    "referenceDigest": "38a3e99bf86a9a5c",
+    "mismatches": 0,
+    "errors": 0,
+    "firstMismatch": null
+   },
+   "validLatencyMs": {
+    "beforeMedian": 0.705,
+    "afterMedian": 0.335
+   },
+   "memoryMB": {
+    "initial": 20.677,
+    "peakUnsettled": 24.585,
+    "final": 20.794,
+    "retained": 0.116,
+    "storeDelta": 0,
+    "retainedExclStore": 0.116
+   },
+   "handles": {
+    "start": {},
+    "beforeQuiesce": {},
+    "quiesceMs": 0,
+    "end": {},
+    "delta": 0
+   },
+   "droppedWork": null,
+   "state": {
+    "start": null,
+    "end": null
+   },
+   "rssPeakMB": 98.03,
+   "heapLimitMB": 560,
+   "verdict": "pass"
+  },
+  {
+   "id": "r03-recognition-failure",
+   "title": "A2 pipeline: recognizer throws for the page, then a valid command",
+   "failure": "recognition failure",
+   "cycles": 50,
+   "faultOutcomes": {
+    "done+recfail": 50
+   },
+   "unexpectedFaultOutcomes": 0,
+   "faultMs": {
+    "median": 0.089,
+    "max": 0.452
+   },
+   "laterValid": {
+    "referenceDigest": "a919e6a4bad9f6f6",
+    "mismatches": 0,
+    "errors": 0,
+    "firstMismatch": null
+   },
+   "validLatencyMs": {
+    "beforeMedian": 2.362,
+    "afterMedian": 1.802
+   },
+   "memoryMB": {
+    "initial": 18.861,
+    "peakUnsettled": 23.427,
+    "final": 19.048,
+    "retained": 0.187,
+    "storeDelta": 0.012,
+    "retainedExclStore": 0.175
+   },
+   "handles": {
+    "start": {},
+    "beforeQuiesce": {},
+    "quiesceMs": 0,
+    "end": {},
+    "delta": 0
+   },
+   "droppedWork": null,
+   "state": {
+    "start": {
+     "storeKeys": 36,
+     "keys.lock": 1,
+     "keys.activation": 3,
+     "keys.ledger": 32
+    },
+    "end": {
+     "storeKeys": 156,
+     "keys.lock": 1,
+     "keys.activation": 3,
+     "keys.ledger": 152
+    }
+   },
+   "rssPeakMB": 97.26,
+   "heapLimitMB": 560,
+   "verdict": "pass"
+  },
+  {
+   "id": "r04-calculation-failure",
+   "title": "A3: budget-exceeding power tower and 100000!, then a valid quadratic",
+   "failure": "scientific calculation failure",
+   "cycles": 50,
+   "faultOutcomes": {
+    "result:Not supported": 50
+   },
+   "unexpectedFaultOutcomes": 0,
+   "faultMs": {
+    "median": 0.13,
+    "max": 0.533
+   },
+   "laterValid": {
+    "referenceDigest": "38a3e99bf86a9a5c",
+    "mismatches": 0,
+    "errors": 0,
+    "firstMismatch": null
+   },
+   "validLatencyMs": {
+    "beforeMedian": 0.646,
+    "afterMedian": 0.269
+   },
+   "memoryMB": {
+    "initial": 20.665,
+    "peakUnsettled": 24.63,
+    "final": 20.743,
+    "retained": 0.078,
+    "storeDelta": 0,
+    "retainedExclStore": 0.078
+   },
+   "handles": {
+    "start": {},
+    "beforeQuiesce": {},
+    "quiesceMs": 0,
+    "end": {},
+    "delta": 0
+   },
+   "droppedWork": null,
+   "state": {
+    "start": null,
+    "end": null
+   },
+   "rssPeakMB": 98.41,
+   "heapLimitMB": 560,
+   "verdict": "pass"
+  },
+  {
+   "id": "r05-cancellation",
+   "title": "A2 pipeline: the request is aborted while the model is generating, then a valid command",
+   "failure": "cancellation",
+   "cycles": 50,
+   "faultOutcomes": {
+    "abandoned:cancelled": 50
+   },
+   "unexpectedFaultOutcomes": 0,
+   "faultMs": {
+    "median": 0.531,
+    "max": 2.211
+   },
+   "laterValid": {
+    "referenceDigest": "a919e6a4bad9f6f6",
+    "mismatches": 0,
+    "errors": 0,
+    "firstMismatch": null
+   },
+   "validLatencyMs": {
+    "beforeMedian": 2.001,
+    "afterMedian": 1.62
+   },
+   "memoryMB": {
+    "initial": 18.898,
+    "peakUnsettled": 23.689,
+    "final": 19.165,
+    "retained": 0.267,
+    "storeDelta": 0.022,
+    "retainedExclStore": 0.245
+   },
+   "handles": {
+    "start": {},
+    "beforeQuiesce": {},
+    "quiesceMs": 0,
+    "end": {},
+    "delta": 0
+   },
+   "droppedWork": null,
+   "state": {
+    "start": {
+     "storeKeys": 46,
+     "keys.lock": 1,
+     "keys.activation": 3,
+     "keys.ledger": 42
+    },
+    "end": {
+     "storeKeys": 266,
+     "keys.lock": 1,
+     "keys.activation": 3,
+     "keys.ledger": 262
+    }
+   },
+   "rssPeakMB": 97.64,
+   "heapLimitMB": 560,
+   "verdict": "pass"
+  },
+  {
+   "id": "r06-pdf-failure",
+   "title": "A2 pipeline: PDF rendering throws during delivery, then a valid command",
+   "failure": "PDF generation failure",
+   "cycles": 50,
+   "faultOutcomes": {
+    "failed": 50
+   },
+   "unexpectedFaultOutcomes": 0,
+   "faultMs": {
+    "median": 0.883,
+    "max": 2.002
+   },
+   "laterValid": {
+    "referenceDigest": "a919e6a4bad9f6f6",
+    "mismatches": 0,
+    "errors": 0,
+    "firstMismatch": null
+   },
+   "validLatencyMs": {
+    "beforeMedian": 2.011,
+    "afterMedian": 2.001
+   },
+   "memoryMB": {
+    "initial": 18.872,
+    "peakUnsettled": 23.363,
+    "final": 19.107,
+    "retained": 0.235,
+    "storeDelta": 0.022,
+    "retainedExclStore": 0.213
+   },
+   "handles": {
+    "start": {},
+    "beforeQuiesce": {},
+    "quiesceMs": 0,
+    "end": {},
+    "delta": 0
+   },
+   "droppedWork": null,
+   "state": {
+    "start": {
+     "storeKeys": 46,
+     "keys.lock": 1,
+     "keys.activation": 3,
+     "keys.ledger": 42
+    },
+    "end": {
+     "storeKeys": 266,
+     "keys.lock": 1,
+     "keys.activation": 3,
+     "keys.ledger": 262
+    }
+   },
+   "rssPeakMB": 96.7,
+   "heapLimitMB": 560,
+   "verdict": "pass"
+  },
+  {
+   "id": "r07-storage-refusal",
+   "title": "A2 pipeline: every store write refused for one event, then a valid command",
+   "failure": "storage refusal",
+   "cycles": 50,
+   "faultOutcomes": {
+    "threw:STORAGE_REJECTED": 50
+   },
+   "unexpectedFaultOutcomes": 0,
+   "faultMs": {
+    "median": 0.261,
+    "max": 0.575
+   },
+   "laterValid": {
+    "referenceDigest": "a919e6a4bad9f6f6",
+    "mismatches": 0,
+    "errors": 0,
+    "firstMismatch": null
+   },
+   "validLatencyMs": {
+    "beforeMedian": 2.391,
+    "afterMedian": 2.113
+   },
+   "memoryMB": {
+    "initial": 18.867,
+    "peakUnsettled": 23.485,
+    "final": 19.051,
+    "retained": 0.184,
+    "storeDelta": 0.012,
+    "retainedExclStore": 0.172
+   },
+   "handles": {
+    "start": {},
+    "beforeQuiesce": {},
+    "quiesceMs": 0,
+    "end": {},
+    "delta": 0
+   },
+   "droppedWork": null,
+   "state": {
+    "start": {
+     "storeKeys": 36,
+     "keys.lock": 1,
+     "keys.activation": 3,
+     "keys.ledger": 32
+    },
+    "end": {
+     "storeKeys": 156,
+     "keys.lock": 1,
+     "keys.activation": 3,
+     "keys.ledger": 152
+    }
+   },
+   "rssPeakMB": 98.99,
+   "heapLimitMB": 560,
+   "verdict": "pass"
+  },
+  {
+   "id": "r08-revision-conflict",
+   "title": "A4: writeRecord with a stale revision (CONFLICT), then a fresh read-modify-write",
+   "failure": "revision conflict",
+   "cycles": 50,
+   "faultOutcomes": {
+    "threw:CONFLICT": 50
+   },
+   "unexpectedFaultOutcomes": 0,
+   "faultMs": {
+    "median": 0.014,
+    "max": 0.075
+   },
+   "laterValid": {
+    "referenceDigest": "ccc0e8da6b80e08e",
+    "mismatches": 0,
+    "errors": 0,
+    "firstMismatch": null
+   },
+   "validLatencyMs": {
+    "beforeMedian": 0.075,
+    "afterMedian": 0.014
+   },
+   "memoryMB": {
+    "initial": 18.23,
+    "peakUnsettled": 19.087,
+    "final": 18.262,
+    "retained": 0.032,
+    "storeDelta": 0,
+    "retainedExclStore": 0.032
+   },
+   "handles": {
+    "start": {},
+    "beforeQuiesce": {},
+    "quiesceMs": 0,
+    "end": {},
+    "delta": 0
+   },
+   "droppedWork": null,
+   "state": {
+    "start": {
+     "storeKeys": 1,
+     "keys.study": 1
+    },
+    "end": {
+     "storeKeys": 1,
+     "keys.study": 1
+    }
+   },
+   "rssPeakMB": 91.96,
+   "heapLimitMB": 560,
+   "verdict": "pass"
+  },
+  {
+   "id": "r09-interrupted-processing",
+   "title": "A2 pipeline: processing abandoned mid-generation WITHOUT cancellation (instances dropped, restart over the same store; chatbot timeout 200 ms), then a valid command",
+   "failure": "interrupted processing",
+   "cycles": 50,
+   "faultOutcomes": {
+    "abandoned-and-restarted": 50
+   },
+   "unexpectedFaultOutcomes": 0,
+   "faultMs": {
+    "median": 0.435,
+    "max": 1.799
+   },
+   "laterValid": {
+    "referenceDigest": "a919e6a4bad9f6f6",
+    "mismatches": 0,
+    "errors": 0,
+    "firstMismatch": null
+   },
+   "validLatencyMs": {
+    "beforeMedian": 2.139,
+    "afterMedian": 1.737
+   },
+   "memoryMB": {
+    "initial": 18.905,
+    "peakUnsettled": 24.188,
+    "final": 19.169,
+    "retained": 0.264,
+    "storeDelta": 0.022,
+    "retainedExclStore": 0.242
+   },
+   "handles": {
+    "start": {},
+    "beforeQuiesce": {
+     "Timeout": 50
+    },
+    "quiesceMs": 500,
+    "end": {},
+    "delta": 0
+   },
+   "droppedWork": {
+    "dropped": 110,
+    "collected": 110
+   },
+   "state": {
+    "start": {
+     "storeKeys": 46,
+     "keys.lock": 1,
+     "keys.activation": 3,
+     "keys.ledger": 42
+    },
+    "end": {
+     "storeKeys": 266,
+     "keys.lock": 1,
+     "keys.activation": 3,
+     "keys.ledger": 262
+    }
+   },
+   "rssPeakMB": 93.84,
+   "heapLimitMB": 560,
+   "verdict": "pass"
+  },
+  {
+   "id": "r10-corrupted-records",
+   "title": "A4 deck record and A2 response record: one bit flipped (position varies per cycle), detected, deck deleted (documented recovery), then valid save/load",
+   "failure": "corrupted response records",
+   "cycles": 50,
+   "faultOutcomes": {
+    "deck:STORAGE_CORRUPT|resp:garbled": 23,
+    "deck:STORAGE_CORRUPT|resp:null": 27
+   },
+   "unexpectedFaultOutcomes": 23,
+   "faultMs": {
+    "median": 2.82,
+    "max": 5.423
+   },
+   "laterValid": {
+    "referenceDigest": "d723edd6006aeee1",
+    "mismatches": 0,
+    "errors": 0,
+    "firstMismatch": null
+   },
+   "validLatencyMs": {
+    "beforeMedian": 4.104,
+    "afterMedian": 3.072
+   },
+   "memoryMB": {
+    "initial": 20.108,
+    "peakUnsettled": 43.875,
+    "final": 20.182,
+    "retained": 0.075,
+    "storeDelta": 0,
+    "retainedExclStore": 0.075
+   },
+   "handles": {
+    "start": {},
+    "beforeQuiesce": {},
+    "quiesceMs": 0,
+    "end": {},
+    "delta": 0
+   },
+   "droppedWork": null,
+   "state": {
+    "start": {
+     "storeKeys": 2,
+     "keys.activation": 1,
+     "keys.study": 1
+    },
+    "end": {
+     "storeKeys": 2,
+     "keys.activation": 1,
+     "keys.study": 1
+    }
+   },
+   "rssPeakMB": 128.17,
+   "heapLimitMB": 560,
+   "verdict": "pass-resources (fault outcome differs from expected: see faultOutcomes)"
+  },
+  {
+   "id": "r11-budget-exhaustion",
+   "title": "A2 pipeline: model never answers; chatbot time budget (50 ms) exhausted, then a valid command",
+   "failure": "resource-budget exhaustion",
+   "cycles": 50,
+   "faultOutcomes": {
+    "failed:timeout": 50
+   },
+   "unexpectedFaultOutcomes": 0,
+   "faultMs": {
+    "median": 51.073,
+    "max": 51.881
+   },
+   "laterValid": {
+    "referenceDigest": "a919e6a4bad9f6f6",
+    "mismatches": 0,
+    "errors": 0,
+    "firstMismatch": null
+   },
+   "validLatencyMs": {
+    "beforeMedian": 2.053,
+    "afterMedian": 1.768
+   },
+   "memoryMB": {
+    "initial": 18.907,
+    "peakUnsettled": 23.628,
+    "final": 19.127,
+    "retained": 0.22,
+    "storeDelta": 0.022,
+    "retainedExclStore": 0.198
+   },
+   "handles": {
+    "start": {},
+    "beforeQuiesce": {},
+    "quiesceMs": 0,
+    "end": {},
+    "delta": 0
+   },
+   "droppedWork": null,
+   "state": {
+    "start": {
+     "storeKeys": 46,
+     "keys.lock": 1,
+     "keys.activation": 3,
+     "keys.ledger": 42
+    },
+    "end": {
+     "storeKeys": 266,
+     "keys.lock": 1,
+     "keys.activation": 3,
+     "keys.ledger": 262
+    }
+   },
+   "rssPeakMB": 93.09,
+   "heapLimitMB": 560,
+   "verdict": "pass"
+  }
+ ]
+}

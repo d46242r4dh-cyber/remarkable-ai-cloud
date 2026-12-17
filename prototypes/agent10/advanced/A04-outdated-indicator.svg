@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/ADVANCED-FEATURE-EXPERIENCE.md -->
+<title>Prototype A04 · Replacement notice on a new response (future)</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<text x="36" y="34" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#595959">SMART PHYSICS · UPDATED ANSWER</text>
+<text x="411.3" y="34" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#595959" text-anchor="end">Page 1 of 1</text>
+<text x="36" y="58" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#595959" letter-spacing="0.6">SMART PHYSICS · UPDATED ANSWER</text>
+<text x="36" y="78" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#000000" font-weight="bold">Net force on the trolley (updated)</text>
+<text x="36" y="92" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#595959">Response to page 5 · 15 Dec 2026, 15:24 · replaces 14:32</text>
+<rect x="36" y="99" width="375.3" height="15" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text x="42" y="109.5" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#000000" font-weight="bold">CLASS: Future capability — prototype only</text>
+<line x1="36" y1="121" x2="411.3" y2="121" stroke="#000000" stroke-width="1"/>
+<rect x="36" y="134" width="375.3" height="58" fill="none" stroke="#000000" stroke-width="1.25"/>
+<text x="46" y="149" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#000000" font-weight="bold" letter-spacing="0.4">REPLACES AN EARLIER ANSWER</text>
+<text x="46" y="165" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#000000">This replaces the answer from 14:32, which used m = 2 kg.</text>
+<text x="46" y="180" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#595959" font-style="italic">The earlier document is unchanged; it is now out of date.</text>
+<text x="36" y="210" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#000000" font-weight="bold" letter-spacing="0.4">YOUR QUESTION (AS READ)</text>
+<text x="48" y="224" font-family="Courier, 'Courier New', monospace" font-size="9.5" fill="#000000">m = 3 kg   (correction, page 5)</text>
+<text x="48" y="237" font-family="Courier, 'Courier New', monospace" font-size="9.5" fill="#000000">a = 2 m/s²</text>
+<text x="48" y="250" font-family="Courier, 'Courier New', monospace" font-size="9.5" fill="#000000">F = ?</text>
+<line x1="36" y1="263" x2="411.3" y2="263" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="283" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" font-weight="bold">Solution</text>
+<text x="36" y="299" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#000000" font-style="italic">● Calculated and checked</text>
+<text x="56" y="315" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000">F = m a = 3 kg × 2 m/s² = 6 N</text>
+<rect x="36" y="337" width="375.3" height="42" fill="none" stroke="#000000" stroke-width="1.25"/>
+<rect x="46" y="346" width="5" height="5" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="56" y="351.5" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#000000" font-weight="bold" letter-spacing="0.4">FINAL ANSWER</text>
+<text x="56" y="369" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" font-weight="bold">F = 6 N</text>
+<text x="36" y="401" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" font-weight="bold">What changed</text>
+<text x="36" y="417" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#000000" font-weight="bold"></text>
+<text x="140" y="417" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#000000" font-weight="bold">Earlier (14:32)</text>
+<text x="240" y="417" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#000000" font-weight="bold">Now</text>
+<line x1="36" y1="422" x2="411.3" y2="422" stroke="#000000" stroke-width="0.75"/>
+<text x="36" y="436" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#000000">mass m</text>
+<text x="140" y="436" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#000000">2 kg</text>
+<text x="240" y="436" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#000000">3 kg</text>
+<line x1="36" y1="442" x2="411.3" y2="442" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="456" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#000000">net force F</text>
+<text x="140" y="456" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#000000">4 N</text>
+<text x="240" y="456" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#000000">6 N</text>
+<line x1="36" y1="462" x2="411.3" y2="462" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="482" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#000000" font-weight="bold">How out-of-date answers are shown</text>
+<text x="36" y="497" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#595959" font-style="italic">Old documents are never edited, renamed or deleted. Only a new document</text>
+<text x="36" y="509.5" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#595959" font-style="italic">says which answer it replaces. The PC list also marks the old one “Out of date”.</text>
+<text x="36" y="574" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#595959">AI-generated · your notebook is unchanged · Page 1 of 1</text>
+</svg>

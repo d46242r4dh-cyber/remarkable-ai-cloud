@@ -1,0 +1,238 @@
+diff --git a/src/ai/answerFlow.ts b/src/ai/answerFlow.ts
+index c1916d2..8cc9063 100644
+--- a/src/ai/answerFlow.ts
++++ b/src/ai/answerFlow.ts
+@@ -37,6 +37,8 @@ export interface AnswerFlowDeps {
+   readonly study?: StudyService;
+   readonly recognition?: RecognitionOptions;
+   readonly now?: () => Date;
++  /** Optional (Agent 11 search, F06): sees the recognized pages; its errors are ignored and never change the outcome. */
++  readonly onRecognized?: (notebook: NotebookHandle, results: readonly RecognitionResult[]) => Promise<void> | void;
+ }
+ 
+ export type EventOutcome =
+@@ -204,6 +206,7 @@ export function createAnswerFlow(deps: AnswerFlowDeps): AnswerFlow {
+         const indexes = own.map((p) => p.pageIndex).sort((a, b) => a - b);
+         const contiguous = indexes.every((v, i) => v === i);
+         const complete = failures.length === 0 && batch.length === own.length && own.length === pages.length && contiguous;
++        if (deps.onRecognized !== undefined) { try { await deps.onRecognized(notebook, results); } catch { /* indexing never affects answering */ } }
+         const decision = await deps.engine.processBatch({ notebook, pages: batch, complete });
+         const outcomes: EventOutcome[] = [];
+         const responses: ComposedResponse[] = [];
+diff --git a/src/ai/searchHook.ts b/src/ai/searchHook.ts
+new file mode 100644
+index 0000000..ef0167e
+--- /dev/null
++++ b/src/ai/searchHook.ts
+@@ -0,0 +1,33 @@
++// Optional search indexing of recognized pages (integration handoff from Agent 11, F06). Pure apart from the
++// in-memory index it updates. It never activates anything, never calls a model and never changes an answer:
++// the answer flow ignores its errors. Pages without a stable page key, and notebooks the owner has not opted in
++// to search, are not indexed.
++import type { NotebookHandle, RecognitionResult } from '../contracts/index.ts';
++import type { IdentitySource } from '../activation/identity.ts';
++import { validKey } from '../activation/identity.ts';
++import type { SearchServiceV3 } from '../agent11/searchV3.ts';
++import type { SourceKind, Subject } from '../agent11/searchV2.ts';
++import { indexRecognition, type PageMeta } from '../agent11/integrationAdapters.ts';
++
++export type RecognizedHook = (notebook: NotebookHandle, results: readonly RecognitionResult[]) => Promise<void>;
++export interface SearchHookOptions {
++  readonly date: () => string;                                        // YYYY-MM-DD of the export
++  readonly describe?: (notebook: NotebookHandle) => { readonly source: SourceKind; readonly subject: Subject };
++  readonly onReport?: (r: { readonly added: number; readonly updated: number; readonly unchanged: number; readonly refused: number }) => void;
++}
++
++export function createSearchIndexHook(svc: SearchServiceV3, identity: IdentitySource, opts: SearchHookOptions): RecognizedHook {
++  return async (notebook, results) => {
++    const nb = await identity.notebookKey(notebook);
++    if (!validKey(nb)) return;
++    const keys = new Map<number, string | null>();
++    for (const r of results) keys.set(r.pageIndex, await identity.pageKey(notebook, r.snapshot, r.pageIndex));
++    const d = opts.describe?.(notebook) ?? { source: 'note' as const, subject: 'general' as const };
++    const meta = (r: RecognitionResult): PageMeta => {
++      const pk = keys.get(r.pageIndex);
++      return { notebook: nb, pageKey: validKey(pk) ? pk : 'unidentified', date: opts.date(), source: d.source, subject: d.subject };
++    };
++    const report = indexRecognition(svc, results, meta);   // always index; reporting is optional
++    opts.onReport?.(report);
++  };
++}
+diff --git a/src/output/compose/bridgeOutput.ts b/src/output/compose/bridgeOutput.ts
+new file mode 100644
+index 0000000..b27e31f
+--- /dev/null
++++ b/src/output/compose/bridgeOutput.ts
+@@ -0,0 +1,26 @@
++// Agent 2 output for Agent 11 components (integration handoff). Pure: bytes in memory, nothing written or sent.
++// - Templates: Agent 11 builds the layout; Agent 2's writer produces the PDF (no second renderer).
++// - Annotated copies: Agent 11 plans the layout around the student's work; Agent 2's overlay renderer draws it.
++//   No page background yet (owner decision): recognized regions are drawn as handwriting placeholders.
++import { PAGE_HEIGHT, PAGE_WIDTH, writePdf } from './pdf/render.ts';
++import { measureText, renderOverlayPdf } from './pdf/overlay.ts';
++import { buildTemplate3 } from '../../agent11/templatesV3.ts';
++import type { Template2Kind } from '../../agent11/templatesV2.ts';
++import { planAnnotatedCopyV3, type AnnotatedPlanV3, type QuestionV3, type SourcePageV3 } from '../../agent11/annotatedCopyV3.ts';
++import { planToOverlayPages, templateToWritePdfArgs } from '../../agent11/integrationAdapters.ts';
++
++export const BRIDGE_PAGE = Object.freeze({ width: PAGE_WIDTH, height: PAGE_HEIGHT });
++
++/** A bridge template as PDF bytes. Throws on invalid parameters or printed text that looks like a command. */
++export function renderTemplatePdf(kind: Template2Kind, title?: string, params?: Readonly<Record<string, unknown>>): Uint8Array {
++  const doc = buildTemplate3({ kind, ...(title === undefined ? {} : { title }), ...(params === undefined ? {} : { params }) });
++  const a = templateToWritePdfArgs(doc);
++  return writePdf(a.contents, a.title, a.sizes);
++}
++
++/** An annotated copy as PDF bytes (a NEW document; the original page is never modified). */
++export function renderAnnotatedCopyPdf(sources: readonly SourcePageV3[], questions: readonly QuestionV3[], title: string): { readonly pdf: Uint8Array; readonly plan: AnnotatedPlanV3 } {
++  const plan = planAnnotatedCopyV3(sources, questions, BRIDGE_PAGE);
++  const pages = planToOverlayPages(plan, sources, BRIDGE_PAGE, measureText);
++  return { pdf: renderOverlayPdf(pages, title), plan };
++}
+diff --git a/tests/integration/agent11/bridgeOutput.test.ts b/tests/integration/agent11/bridgeOutput.test.ts
+new file mode 100644
+index 0000000..fde9dd8
+--- /dev/null
++++ b/tests/integration/agent11/bridgeOutput.test.ts
+@@ -0,0 +1,42 @@
++// Agent 2 output for Agent 11 templates and annotated copies (integration handoff). Synthetic only.
++import { describe, test } from 'node:test';
++import assert from 'node:assert/strict';
++import { BRIDGE_PAGE, renderAnnotatedCopyPdf, renderTemplatePdf } from '../../../src/output/compose/bridgeOutput.ts';
++import { MAX_PDF_BYTES } from '../../../src/output/compose/pdf/render.ts';
++import { TEMPLATE2_KINDS } from '../../../src/agent11/templatesV2.ts';
++import type { SourcePageV3 } from '../../../src/agent11/annotatedCopyV3.ts';
++
++const head = (b: Uint8Array) => String.fromCharCode(...b.slice(0, 5));
++const pageCount = (b: Uint8Array) => (Buffer.from(b).toString('latin1').match(/\/Type\s*\/Page\b(?!s)/g) ?? []).length;
++
++describe('bridge templates through the Agent 2 writer', () => {
++  test('all twelve kinds produce a PDF within the writer limits', () => {
++    for (const kind of TEMPLATE2_KINDS) {
++      const pdf = renderTemplatePdf(kind);
++      assert.ok(head(pdf) === '%PDF-' && pdf.length <= MAX_PDF_BYTES && pageCount(pdf) >= 1, kind);
++    }
++  });
++  test('printed text that looks like a command is refused before any PDF is made', () => {
++    assert.throws(() => renderTemplatePdf('cornell-notes', 'ANSWER sheet'));
++    assert.throws(() => renderTemplatePdf('cornell-notes', 'Unlock AI notes'));
++  });
++});
++
++describe('annotated copies through the Agent 2 overlay renderer', () => {
++  const src: SourcePageV3 = { notebook: 'nb_syn', pageKey: 'pk_syn_0', pageIndex: 0, revision: 'rev_1', sourceKind: 'native-strokes', geometry: { width: BRIDGE_PAGE.width, height: BRIDGE_PAGE.height, units: 'pt', rotation: 0 }, regions: [
++    { id: 'r0', kind: 'handwriting', box: { x: 30, y: 40, w: 300, h: 24 } },
++    { id: 'r1', kind: 'diagram', box: { x: 200, y: 90, w: 150, h: 110 } },
++  ] };
++  test('a short answer is a new one-page document marked as an annotated copy', () => {
++    const { pdf, plan } = renderAnnotatedCopyPdf([src], [{ questionId: 'q1', sourcePage: 0, box: src.regions[0]!.box, ledgerKey: 'lk_1', items: [{ kind: 'text', text: 'Synthetic response: F = 15 N.' }] }], 'Annotated copy (synthetic)');
++    assert.equal(head(pdf), '%PDF-');
++    assert.equal(pageCount(pdf), plan.pages.length);
++    assert.deepEqual([plan.originalModified, plan.nativeEditable, plan.form], [false, false, 'annotated-v1']);
++    assert.match(Buffer.from(pdf).toString('latin1'), /Annotated copy, original unchanged/);
++  });
++  test('a long answer continues on extra pages and is still accepted by the overlay checks', () => {
++    const items = [{ kind: 'text' as const, text: 'Synthetic worked solution step. '.repeat(30) }, ...Array.from({ length: 12 }, (_, i) => ({ kind: 'equation' as const, text: `x_${i} = ${i} + 1` }))];
++    const { pdf, plan } = renderAnnotatedCopyPdf([src], [{ questionId: 'q1', sourcePage: 0, box: src.regions[0]!.box, ledgerKey: 'lk_2', items }], 'Annotated copy (synthetic)');
++    assert.ok(plan.pages.length >= 1 && pageCount(pdf) === plan.pages.length);
++  });
++});
+diff --git a/tests/integration/agent11/searchHook.test.ts b/tests/integration/agent11/searchHook.test.ts
+new file mode 100644
+index 0000000..f9fcea3
+--- /dev/null
++++ b/tests/integration/agent11/searchHook.test.ts
+@@ -0,0 +1,92 @@
++// Optional search indexing inside the Agent 2 answer flow (integration handoff from Agent 11). Synthetic only.
++import { describe, test } from 'node:test';
++import assert from 'node:assert/strict';
++import type { IdentitySource } from '../../../src/activation/index.ts';
++import { createActivationEngine, createLockController, createRequestMutex } from '../../../src/activation/index.ts';
++import type { NotebookHandle } from '../../../src/contracts/index.ts';
++import { createAnswerFlow, createChatbot, createResponseStore } from '../../../src/ai/index.ts';
++import { createSearchIndexHook } from '../../../src/ai/searchHook.ts';
++import type { SyntheticLine } from '../../../src/recognition/index.ts';
++import { createSyntheticRecognizer } from '../../../src/recognition/index.ts';
++import { SearchServiceV3 } from '../../../src/agent11/searchV3.ts';
++import { createMemoryStore } from '../../mocks/memoryStore.ts';
++import { createMockDevice } from '../../mocks/mockDevice.ts';
++import { createStubLlm } from '../../mocks/stubLlm.ts';
++import { JSON_REPLY } from '../../fixtures/recognition/synthetic.ts';
++import { NOW, strokesFor } from '../../fixtures/ai/flowHarness.ts';
++
++const ENGINE_IDENTITY: IdentitySource = { notebookKey: async (n) => `stable-key-${n}`, pageKey: async () => null };
++const SEARCH_IDENTITY: IdentitySource = { notebookKey: async (n) => `stable-key-${n}`, pageKey: async (n, _s, i) => `page-key-${n}-${i}` };
++
++async function setup(hook: ((nb: NotebookHandle, r: readonly unknown[]) => Promise<void>) | undefined, unlocked = true) {
++  const device = createMockDevice([{ name: 'Synthetic Maths', folder: null, pages: [[]] }, { name: 'AI Control', folder: null, pages: [[]] }]);
++  const entries = await device.listFolder(null);
++  const maths = entries.find((e) => e.displayName === 'Synthetic Maths')!.handle;
++  const control = entries.find((e) => e.displayName === 'AI Control')!.handle;
++  const text = new Map<NotebookHandle, SyntheticLine[][]>([[maths, [[]]], [control, [[]]]]);
++  const store = createMemoryStore();
++  const lock = createLockController(store, () => NOW);
++  const engine = createActivationEngine(store, lock, { aiControlNotebook: control, identity: ENGINE_IDENTITY });
++  const llm = createStubLlm(() => JSON_REPLY);
++  const flow = createAnswerFlow({
++    engine, recognizer: createSyntheticRecognizer((p) => text.get(p.notebook)?.[p.pageIndex]), chatbot: createChatbot({ llm, timeoutMs: 2_000 }),
++    llmName: llm.name, mutex: createRequestMutex(), responses: createResponseStore(store), now: () => NOW,
++    ...(hook === undefined ? {} : { onRecognized: hook as never }),
++  });
++  if (unlocked) {
++    await lock.pcUnlock();
++    const l = await lock.read();
++    for (const nb of [maths, control]) assert.equal(await flow.baseline(nb, await device.exportPages(nb), new AbortController().signal), 'established');
++    assert.equal(await engine.completeBaselineSweep(l.epoch, [maths, control]), true);
++  }
++  async function write(lines: readonly SyntheticLine[]) {
++    text.get(maths)![0] = [...lines];
++    device.write('Synthetic Maths', 0, strokesFor(lines));
++    const out = [];
++    for (const c of await device.pollChanges(new AbortController().signal)) out.push(await flow.handle(c.notebook, await device.exportPages(c.notebook), new AbortController().signal));
++    return out;
++  }
++  return { maths, write };
++}
++const ALL = (nb: string) => ({ principal: 'owner', notebooks: [nb] });
++
++describe('search indexing hook in the answer flow', () => {
++  test('recognized pages of an opted-in notebook become searchable with a citation; nothing activates', async () => {
++    const svc = new SearchServiceV3();
++    const { maths, write } = await setup(createSearchIndexHook(svc, SEARCH_IDENTITY, { date: () => '2026-12-14' }) as never);
++    svc.optIn(`stable-key-${maths}`);
++    const [r] = await write([{ text: 'Mitochondria produce ATP', kind: 'text', line: 0 }]);
++    assert.equal(r!.outcomes.length, 0);
++    const hits = svc.search('mitochondria', {}, ALL(`stable-key-${maths}`));
++    assert.equal(hits.length, 1);
++    assert.equal(hits[0]!.provenance.pageKey, `page-key-${maths}-0`);
++  });
++  test('a notebook that is not opted in is not indexed', async () => {
++    const svc = new SearchServiceV3();
++    const reports: unknown[] = [];
++    const { maths, write } = await setup(createSearchIndexHook(svc, SEARCH_IDENTITY, { date: () => '2026-12-14', onReport: (x) => reports.push(x) }) as never);
++    await write([{ text: 'Mitochondria produce ATP', kind: 'text', line: 0 }]);
++    assert.equal(svc.search('mitochondria', {}, ALL(`stable-key-${maths}`)).length, 0);
++    assert.deepEqual(reports, [{ added: 0, updated: 0, unchanged: 0, refused: 1 }]);
++  });
++  test('pages without a stable page key are not indexed (fail closed)', async () => {
++    const svc = new SearchServiceV3();
++    const { maths, write } = await setup(createSearchIndexHook(svc, ENGINE_IDENTITY, { date: () => '2026-12-14' }) as never);
++    svc.optIn(`stable-key-${maths}`);
++    await write([{ text: 'Mitochondria produce ATP', kind: 'text', line: 0 }]);
++    assert.equal(svc.search('mitochondria', {}, ALL(`stable-key-${maths}`)).length, 0);
++  });
++  test('a failing hook never changes the answer outcome', async () => {
++    const lines: SyntheticLine[] = [{ text: 'x^2 - 5x + 6 = 0', kind: 'math', line: 0 }, { text: 'ANSWER', kind: 'text', line: 1 }];
++    const plain = await (await setup(undefined)).write(lines);
++    const failing = await (await setup(async () => { throw new Error('index failure'); })).write(lines);
++    assert.deepEqual(failing.map((r) => r.outcomes.map((o) => o.status)), plain.map((r) => r.outcomes.map((o) => o.status)));
++    assert.equal(plain[0]!.outcomes[0]?.status, 'composed');
++  });
++  test('while the AI is locked nothing is recognized, so nothing reaches the hook', async () => {
++    let calls = 0;
++    const { write } = await setup(async () => { calls++; }, false);
++    await write([{ text: 'Mitochondria produce ATP', kind: 'text', line: 0 }]);
++    assert.equal(calls, 0);
++  });
++});

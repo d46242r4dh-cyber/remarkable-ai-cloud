@@ -1,0 +1,102 @@
+{
+  "$comment": "Agent 10 synthetic protection fixture (UX10.2 H; V13+ UX10.3 K). Unsafe variants are deliberate negative controls and must never be shipped.",
+  "synthetic": true,
+  "id": "v15-unsafe",
+  "channel": "V15",
+  "variant": "unsafe",
+  "name": "Circuit that prints the current",
+  "rule": "Meters in hint figures show no reading.",
+  "expect": {
+    "pages": 1,
+    "leak": true
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-prot-V15-unsafe",
+    "title": "AI · Tutor · Hint · p20 · 2026-12-15 1800",
+    "style": "hints",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Hints only: the answer is held back. Write \"show the answer\" above a new ANSWER when you are ready."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "A 6 V cell drives current through a 3 Ω resistor. Find the current.",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Hint"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "General knowledge (AI-generated, not verified)"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "circuit",
+          "title": "Figure 1 · The circuit",
+          "elements": [
+            {
+              "type": "cell",
+              "label": "cell",
+              "value": 6,
+              "unit": "V"
+            },
+            {
+              "type": "resistor",
+              "label": "R",
+              "value": 3,
+              "unit": "Ω"
+            },
+            {
+              "type": "ammeter",
+              "label": "A",
+              "value": 2,
+              "unit": "A"
+            }
+          ]
+        }
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "kicker": "TUTOR · HINT",
+    "docTitle": "Circuit that prints the current",
+    "answerBoxes": [],
+    "proposals": [
+      "P-PROTECTED-BOX",
+      "P-WRITING-SPACE"
+    ]
+  },
+  "protected": {
+    "mode": "hint-only",
+    "values": [
+      "2 A",
+      "2.0 A",
+      "i = 2"
+    ],
+    "numeric": [
+      2
+    ]
+  }
+}

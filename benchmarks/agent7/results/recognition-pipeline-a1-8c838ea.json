@@ -1,0 +1,749 @@
+{
+ "generatedAt": "2026-12-15T19:09:17.985Z",
+ "env": {
+  "node": "v22.23.5",
+  "platform": "linux",
+  "arch": "x64",
+  "logicalCpus": 4,
+  "totalMemGB": 16,
+  "note": "Cloud container, synthetic pages, no recognizer. NOT a laptop measurement."
+ },
+ "resourcePolicy": {
+  "floorMB": 300,
+  "settleSeconds": 30,
+  "sampleMs": 1000,
+  "sequentialOnly": true,
+  "automaticRetries": 0,
+  "source": "owner general laptop policy (P7.3 Part B); supersedes 1,000 MB start / 500 MB stop",
+  "preflight": {
+   "ok": true,
+   "reason": "stable",
+   "requiredMB": 700,
+   "samples": 31,
+   "minMB": 15716,
+   "maxMB": 15726,
+   "pagingDelta": {
+    "in": 0,
+    "out": 0
+   },
+   "pagingUnobservedAck": false
+  }
+ },
+ "rssPeakMB": 171.746,
+ "rows": [
+  {
+   "source": "corpus-neat",
+   "page": "0",
+   "skeleton": "true",
+   "stagesMs": {
+    "vectors": 27.432,
+    "reconstruction": 576.053,
+    "segmentation": 15.742,
+    "output": 2.965
+   },
+   "extractMs": 622.192,
+   "units": 197,
+   "jobs": 34,
+   "engineStrokes": 394,
+   "enginePoints": 10744,
+   "payloadBytes": 145637,
+   "planMs": 3.205,
+   "composeMs": 2.028,
+   "lines": 8,
+   "heapAfterMB": 22.064
+  },
+  {
+   "source": "corpus-neat",
+   "page": "1",
+   "skeleton": "true",
+   "stagesMs": {
+    "vectors": 5.169,
+    "reconstruction": 110.819,
+    "segmentation": 1.725,
+    "output": 0.938
+   },
+   "extractMs": 118.651,
+   "units": 43,
+   "jobs": 17,
+   "engineStrokes": 68,
+   "enginePoints": 2808,
+   "payloadBytes": 37228,
+   "planMs": 0.255,
+   "composeMs": 0.238,
+   "lines": 8,
+   "heapAfterMB": 20.129
+  },
+  {
+   "source": "corpus-neat",
+   "page": "2",
+   "skeleton": "true",
+   "stagesMs": {
+    "vectors": 9.848,
+    "reconstruction": 342.368,
+    "segmentation": 10.079,
+    "output": 3.384
+   },
+   "extractMs": 365.679,
+   "units": 159,
+   "jobs": 37,
+   "engineStrokes": 318,
+   "enginePoints": 8080,
+   "payloadBytes": 110186,
+   "planMs": 1.373,
+   "composeMs": 0.257,
+   "lines": 8,
+   "heapAfterMB": 20.239
+  },
+  {
+   "source": "corpus-neat",
+   "page": "3",
+   "skeleton": "true",
+   "stagesMs": {
+    "vectors": 5.687,
+    "reconstruction": 186.192,
+    "segmentation": 2.213,
+    "output": 0.737
+   },
+   "extractMs": 194.829,
+   "units": 69,
+   "jobs": 48,
+   "engineStrokes": 138,
+   "enginePoints": 3604,
+   "payloadBytes": 49733,
+   "planMs": 0.386,
+   "composeMs": 0.451,
+   "lines": 8,
+   "heapAfterMB": 20.164
+  },
+  {
+   "source": "corpus-neat",
+   "page": "4",
+   "skeleton": "true",
+   "stagesMs": {
+    "vectors": 2.274,
+    "reconstruction": 135.699,
+    "segmentation": 1.049,
+    "output": 0.958
+   },
+   "extractMs": 139.98,
+   "units": 52,
+   "jobs": 34,
+   "engineStrokes": 64,
+   "enginePoints": 1823,
+   "payloadBytes": 24990,
+   "planMs": 0.507,
+   "composeMs": 0.194,
+   "lines": 8,
+   "heapAfterMB": 20.12
+  },
+  {
+   "source": "corpus-neat",
+   "page": "5",
+   "skeleton": "true",
+   "stagesMs": {
+    "vectors": 2.942,
+    "reconstruction": 160.437,
+    "segmentation": 1.505,
+    "output": 0.65
+   },
+   "extractMs": 165.534,
+   "units": 63,
+   "jobs": 48,
+   "engineStrokes": 101,
+   "enginePoints": 2575,
+   "payloadBytes": 35671,
+   "planMs": 0.614,
+   "composeMs": 0.312,
+   "lines": 8,
+   "heapAfterMB": 20.149
+  },
+  {
+   "source": "corpus-neat",
+   "page": "6",
+   "skeleton": "true",
+   "stagesMs": {
+    "vectors": 1.833,
+    "reconstruction": 130.6,
+    "segmentation": 1.21,
+    "output": 0.629
+   },
+   "extractMs": 134.272,
+   "units": 62,
+   "jobs": 44,
+   "engineStrokes": 124,
+   "enginePoints": 3296,
+   "payloadBytes": 45433,
+   "planMs": 0.358,
+   "composeMs": 0.189,
+   "lines": 8,
+   "heapAfterMB": 20.16
+  },
+  {
+   "source": "corpus-neat",
+   "page": "7",
+   "skeleton": "true",
+   "stagesMs": {
+    "vectors": 2.432,
+    "reconstruction": 297.232,
+    "segmentation": 1.545,
+    "output": 1.313
+   },
+   "extractMs": 302.522,
+   "units": 86,
+   "jobs": 12,
+   "engineStrokes": 106,
+   "enginePoints": 4730,
+   "payloadBytes": 63037,
+   "planMs": 0.513,
+   "composeMs": 0.102,
+   "lines": 8,
+   "heapAfterMB": 20.175
+  },
+  {
+   "source": "corpus-slanted",
+   "page": "0",
+   "skeleton": "true",
+   "stagesMs": {
+    "vectors": 23.275,
+    "reconstruction": 488.704,
+    "segmentation": 8.755,
+    "output": 2.12
+   },
+   "extractMs": 522.854,
+   "units": 197,
+   "jobs": 34,
+   "engineStrokes": 394,
+   "enginePoints": 10840,
+   "payloadBytes": 147131,
+   "planMs": 0.764,
+   "composeMs": 0.282,
+   "lines": 8,
+   "heapAfterMB": 22.576
+  },
+  {
+   "source": "corpus-slanted",
+   "page": "1",
+   "skeleton": "true",
+   "stagesMs": {
+    "vectors": 1.855,
+    "reconstruction": 111.646,
+    "segmentation": 1.249,
+    "output": 1.253
+   },
+   "extractMs": 116.003,
+   "units": 43,
+   "jobs": 17,
+   "engineStrokes": 68,
+   "enginePoints": 2904,
+   "payloadBytes": 38625,
+   "planMs": 0.135,
+   "composeMs": 0.105,
+   "lines": 8,
+   "heapAfterMB": 20.458
+  },
+  {
+   "source": "corpus-slanted",
+   "page": "2",
+   "skeleton": "true",
+   "stagesMs": {
+    "vectors": 11.598,
+    "reconstruction": 369.678,
+    "segmentation": 7.072,
+    "output": 2.663
+   },
+   "extractMs": 391.011,
+   "units": 159,
+   "jobs": 37,
+   "engineStrokes": 318,
+   "enginePoints": 8146,
+   "payloadBytes": 110982,
+   "planMs": 0.355,
+   "composeMs": 0.241,
+   "lines": 8,
+   "heapAfterMB": 20.572
+  },
+  {
+   "source": "corpus-slanted",
+   "page": "3",
+   "skeleton": "true",
+   "stagesMs": {
+    "vectors": 3.586,
+    "reconstruction": 201.459,
+    "segmentation": 1.483,
+    "output": 0.775
+   },
+   "extractMs": 207.303,
+   "units": 69,
+   "jobs": 48,
+   "engineStrokes": 138,
+   "enginePoints": 3702,
+   "payloadBytes": 51113,
+   "planMs": 0.192,
+   "composeMs": 0.335,
+   "lines": 8,
+   "heapAfterMB": 20.494
+  },
+  {
+   "source": "corpus-slanted",
+   "page": "4",
+   "skeleton": "true",
+   "stagesMs": {
+    "vectors": 1.581,
+    "reconstruction": 119.664,
+    "segmentation": 1.132,
+    "output": 0.614
+   },
+   "extractMs": 122.991,
+   "units": 52,
+   "jobs": 34,
+   "engineStrokes": 64,
+   "enginePoints": 1877,
+   "payloadBytes": 25760,
+   "planMs": 0.299,
+   "composeMs": 0.121,
+   "lines": 8,
+   "heapAfterMB": 20.449
+  },
+  {
+   "source": "corpus-slanted",
+   "page": "5",
+   "skeleton": "true",
+   "stagesMs": {
+    "vectors": 1.959,
+    "reconstruction": 132.453,
+    "segmentation": 0.96,
+    "output": 1.356
+   },
+   "extractMs": 136.728,
+   "units": 63,
+   "jobs": 48,
+   "engineStrokes": 101,
+   "enginePoints": 2615,
+   "payloadBytes": 36214,
+   "planMs": 0.329,
+   "composeMs": 0.187,
+   "lines": 8,
+   "heapAfterMB": 20.448
+  },
+  {
+   "source": "corpus-slanted",
+   "page": "6",
+   "skeleton": "true",
+   "stagesMs": {
+    "vectors": 2.941,
+    "reconstruction": 133.358,
+    "segmentation": 1.334,
+    "output": 0.644
+   },
+   "extractMs": 138.277,
+   "units": 62,
+   "jobs": 44,
+   "engineStrokes": 124,
+   "enginePoints": 3358,
+   "payloadBytes": 46309,
+   "planMs": 0.379,
+   "composeMs": 0.194,
+   "lines": 8,
+   "heapAfterMB": 20.459
+  },
+  {
+   "source": "corpus-slanted",
+   "page": "7",
+   "skeleton": "true",
+   "stagesMs": {
+    "vectors": 2.887,
+    "reconstruction": 279.463,
+    "segmentation": 1.402,
+    "output": 1.419
+   },
+   "extractMs": 285.171,
+   "units": 86,
+   "jobs": 12,
+   "engineStrokes": 106,
+   "enginePoints": 4752,
+   "payloadBytes": 63525,
+   "planMs": 0.431,
+   "composeMs": 0.08,
+   "lines": 8,
+   "heapAfterMB": 20.446
+  },
+  {
+   "source": "dense-text-30-lines",
+   "page": "0",
+   "skeleton": "true",
+   "stagesMs": {
+    "vectors": 56.445,
+    "reconstruction": 2705.476,
+    "segmentation": 99.141,
+    "output": 14.648
+   },
+   "extractMs": 2875.71,
+   "units": 1147,
+   "jobs": 240,
+   "engineStrokes": 2294,
+   "enginePoints": 75248,
+   "payloadBytes": 1019631,
+   "planMs": 8.48,
+   "composeMs": 0,
+   "lines": 0,
+   "heapAfterMB": 26.521
+  },
+  {
+   "source": "corpus-neat",
+   "page": "0",
+   "skeleton": "false",
+   "stagesMs": {
+    "vectors": 18.983,
+    "reconstruction": 511.113,
+    "segmentation": 9.913,
+    "output": 3.14
+   },
+   "extractMs": 543.149,
+   "units": 197,
+   "jobs": 34,
+   "engineStrokes": 394,
+   "enginePoints": 10744,
+   "payloadBytes": 145637,
+   "planMs": 2.137,
+   "composeMs": 0.259,
+   "lines": 8,
+   "heapAfterMB": 22.166
+  },
+  {
+   "source": "corpus-neat",
+   "page": "1",
+   "skeleton": "false",
+   "stagesMs": {
+    "vectors": 3.108,
+    "reconstruction": 133.212,
+    "segmentation": 1.465,
+    "output": 1.741
+   },
+   "extractMs": 139.526,
+   "units": 43,
+   "jobs": 17,
+   "engineStrokes": 68,
+   "enginePoints": 2808,
+   "payloadBytes": 37228,
+   "planMs": 0.226,
+   "composeMs": 0.13,
+   "lines": 8,
+   "heapAfterMB": 20.402
+  },
+  {
+   "source": "corpus-neat",
+   "page": "2",
+   "skeleton": "false",
+   "stagesMs": {
+    "vectors": 13.87,
+    "reconstruction": 373.632,
+    "segmentation": 4.907,
+    "output": 1.768
+   },
+   "extractMs": 394.177,
+   "units": 159,
+   "jobs": 37,
+   "engineStrokes": 318,
+   "enginePoints": 8080,
+   "payloadBytes": 110186,
+   "planMs": 1.457,
+   "composeMs": 0.233,
+   "lines": 8,
+   "heapAfterMB": 20.504
+  },
+  {
+   "source": "corpus-neat",
+   "page": "3",
+   "skeleton": "false",
+   "stagesMs": {
+    "vectors": 2.159,
+    "reconstruction": 174.692,
+    "segmentation": 2.319,
+    "output": 1.414
+   },
+   "extractMs": 180.584,
+   "units": 69,
+   "jobs": 48,
+   "engineStrokes": 138,
+   "enginePoints": 3604,
+   "payloadBytes": 49733,
+   "planMs": 0.485,
+   "composeMs": 0.257,
+   "lines": 8,
+   "heapAfterMB": 20.428
+  },
+  {
+   "source": "corpus-neat",
+   "page": "4",
+   "skeleton": "false",
+   "stagesMs": {
+    "vectors": 3.183,
+    "reconstruction": 148.889,
+    "segmentation": 0.899,
+    "output": 0.573
+   },
+   "extractMs": 153.544,
+   "units": 52,
+   "jobs": 34,
+   "engineStrokes": 64,
+   "enginePoints": 1823,
+   "payloadBytes": 24990,
+   "planMs": 0.26,
+   "composeMs": 0.132,
+   "lines": 8,
+   "heapAfterMB": 20.385
+  },
+  {
+   "source": "corpus-neat",
+   "page": "5",
+   "skeleton": "false",
+   "stagesMs": {
+    "vectors": 2.074,
+    "reconstruction": 138.626,
+    "segmentation": 1.921,
+    "output": 0.87
+   },
+   "extractMs": 143.491,
+   "units": 63,
+   "jobs": 48,
+   "engineStrokes": 101,
+   "enginePoints": 2575,
+   "payloadBytes": 35671,
+   "planMs": 0.463,
+   "composeMs": 0.248,
+   "lines": 8,
+   "heapAfterMB": 20.436
+  },
+  {
+   "source": "corpus-neat",
+   "page": "6",
+   "skeleton": "false",
+   "stagesMs": {
+    "vectors": 2.209,
+    "reconstruction": 154.216,
+    "segmentation": 1.045,
+    "output": 0.704
+   },
+   "extractMs": 158.174,
+   "units": 62,
+   "jobs": 44,
+   "engineStrokes": 124,
+   "enginePoints": 3296,
+   "payloadBytes": 45433,
+   "planMs": 0.353,
+   "composeMs": 0.273,
+   "lines": 8,
+   "heapAfterMB": 20.444
+  },
+  {
+   "source": "corpus-neat",
+   "page": "7",
+   "skeleton": "false",
+   "stagesMs": {
+    "vectors": 2.494,
+    "reconstruction": 274.001,
+    "segmentation": 1.477,
+    "output": 1.592
+   },
+   "extractMs": 279.564,
+   "units": 86,
+   "jobs": 12,
+   "engineStrokes": 106,
+   "enginePoints": 4730,
+   "payloadBytes": 63037,
+   "planMs": 0.232,
+   "composeMs": 0.132,
+   "lines": 8,
+   "heapAfterMB": 20.43
+  },
+  {
+   "source": "corpus-slanted",
+   "page": "0",
+   "skeleton": "false",
+   "stagesMs": {
+    "vectors": 15.025,
+    "reconstruction": 461.891,
+    "segmentation": 12.716,
+    "output": 2.255
+   },
+   "extractMs": 491.887,
+   "units": 197,
+   "jobs": 34,
+   "engineStrokes": 394,
+   "enginePoints": 10840,
+   "payloadBytes": 147131,
+   "planMs": 0.431,
+   "composeMs": 0.299,
+   "lines": 8,
+   "heapAfterMB": 22.18
+  },
+  {
+   "source": "corpus-slanted",
+   "page": "1",
+   "skeleton": "false",
+   "stagesMs": {
+    "vectors": 3.731,
+    "reconstruction": 109.119,
+    "segmentation": 0.86,
+    "output": 0.863
+   },
+   "extractMs": 114.573,
+   "units": 43,
+   "jobs": 17,
+   "engineStrokes": 68,
+   "enginePoints": 2904,
+   "payloadBytes": 38625,
+   "planMs": 0.467,
+   "composeMs": 0.116,
+   "lines": 8,
+   "heapAfterMB": 20.535
+  },
+  {
+   "source": "corpus-slanted",
+   "page": "2",
+   "skeleton": "false",
+   "stagesMs": {
+    "vectors": 6.076,
+    "reconstruction": 337.642,
+    "segmentation": 4.187,
+    "output": 1.683
+   },
+   "extractMs": 349.588,
+   "units": 159,
+   "jobs": 37,
+   "engineStrokes": 318,
+   "enginePoints": 8146,
+   "payloadBytes": 110982,
+   "planMs": 0.344,
+   "composeMs": 0.207,
+   "lines": 8,
+   "heapAfterMB": 20.637
+  },
+  {
+   "source": "corpus-slanted",
+   "page": "3",
+   "skeleton": "false",
+   "stagesMs": {
+    "vectors": 2.021,
+    "reconstruction": 195.191,
+    "segmentation": 2.772,
+    "output": 1.496
+   },
+   "extractMs": 201.48,
+   "units": 69,
+   "jobs": 48,
+   "engineStrokes": 138,
+   "enginePoints": 3702,
+   "payloadBytes": 51113,
+   "planMs": 0.237,
+   "composeMs": 0.464,
+   "lines": 8,
+   "heapAfterMB": 20.571
+  },
+  {
+   "source": "corpus-slanted",
+   "page": "4",
+   "skeleton": "false",
+   "stagesMs": {
+    "vectors": 3.985,
+    "reconstruction": 147.634,
+    "segmentation": 0.663,
+    "output": 0.553
+   },
+   "extractMs": 152.835,
+   "units": 52,
+   "jobs": 34,
+   "engineStrokes": 64,
+   "enginePoints": 1877,
+   "payloadBytes": 25760,
+   "planMs": 0.261,
+   "composeMs": 0.292,
+   "lines": 8,
+   "heapAfterMB": 20.514
+  },
+  {
+   "source": "corpus-slanted",
+   "page": "5",
+   "skeleton": "false",
+   "stagesMs": {
+    "vectors": 1.949,
+    "reconstruction": 132.437,
+    "segmentation": 1.161,
+    "output": 0.807
+   },
+   "extractMs": 136.354,
+   "units": 63,
+   "jobs": 48,
+   "engineStrokes": 101,
+   "enginePoints": 2615,
+   "payloadBytes": 36214,
+   "planMs": 0.259,
+   "composeMs": 0.253,
+   "lines": 8,
+   "heapAfterMB": 20.541
+  },
+  {
+   "source": "corpus-slanted",
+   "page": "6",
+   "skeleton": "false",
+   "stagesMs": {
+    "vectors": 2.055,
+    "reconstruction": 132.018,
+    "segmentation": 1.304,
+    "output": 0.705
+   },
+   "extractMs": 136.082,
+   "units": 62,
+   "jobs": 44,
+   "engineStrokes": 124,
+   "enginePoints": 3358,
+   "payloadBytes": 46309,
+   "planMs": 0.362,
+   "composeMs": 0.348,
+   "lines": 8,
+   "heapAfterMB": 20.55
+  },
+  {
+   "source": "corpus-slanted",
+   "page": "7",
+   "skeleton": "false",
+   "stagesMs": {
+    "vectors": 2.64,
+    "reconstruction": 239.899,
+    "segmentation": 1.954,
+    "output": 1.324
+   },
+   "extractMs": 245.817,
+   "units": 86,
+   "jobs": 12,
+   "engineStrokes": 106,
+   "enginePoints": 4752,
+   "payloadBytes": 63525,
+   "planMs": 0.232,
+   "composeMs": 0.115,
+   "lines": 8,
+   "heapAfterMB": 20.54
+  },
+  {
+   "source": "dense-text-30-lines",
+   "page": "0",
+   "skeleton": "false",
+   "stagesMs": {
+    "vectors": 56.616,
+    "reconstruction": 3304.174,
+    "segmentation": 120.816,
+    "output": 16.026
+   },
+   "extractMs": 3497.632,
+   "units": 1147,
+   "jobs": 240,
+   "engineStrokes": 2294,
+   "enginePoints": 76608,
+   "payloadBytes": 1037789,
+   "planMs": 5.623,
+   "composeMs": 0,
+   "lines": 0,
+   "heapAfterMB": 26.608
+  }
+ ]
+}

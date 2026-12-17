@@ -1,0 +1,2478 @@
+{
+ "meta": {
+  "synthetic": true,
+  "notice": "SYNTHETIC science diagram fixtures (Agent 8, R8.3 Parts E and F; R8.4 Part I). Three-layer ground truth; described diagrams, invented values."
+ },
+ "diagrams": [
+  {
+   "id": "dg-phy-01",
+   "subject": "physics",
+   "type": "free-body",
+   "description": "Block on a 30° incline: weight straight down, normal force perpendicular to the slope, friction up the slope.",
+   "text": [
+    "mg",
+    "F_N",
+    "F_f",
+    "30°",
+    "m = 2 kg"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "blk",
+      "kind": "body"
+     },
+     {
+      "id": "w",
+      "kind": "force",
+      "label": "mg"
+     },
+     {
+      "id": "n",
+      "kind": "force",
+      "label": "F_N"
+     },
+     {
+      "id": "f",
+      "kind": "force",
+      "label": "F_f"
+     },
+     {
+      "id": "ang",
+      "kind": "angle",
+      "label": "30°"
+     }
+    ],
+    "edges": [
+     {
+      "from": "blk",
+      "to": "w",
+      "kind": "arrow",
+      "directionDeg": 270
+     },
+     {
+      "from": "blk",
+      "to": "n",
+      "kind": "arrow",
+      "directionDeg": 120
+     },
+     {
+      "from": "blk",
+      "to": "f",
+      "kind": "arrow",
+      "directionDeg": 30
+     },
+     {
+      "from": "ang",
+      "to": "blk",
+      "kind": "annotates"
+     }
+    ]
+   },
+   "interpretation": [
+    "net force along slope = mg sin 30° - F_f",
+    "F_N = mg cos 30°"
+   ],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "arrow direction",
+    "arrow-to-body attachment",
+    "angle reference line"
+   ],
+   "traps": [
+    {
+     "layer": "structure",
+     "misreading": "friction arrow read as pointing down the slope (210°)",
+     "consequence": "sign of friction flips; the net force is wrong"
+    },
+    {
+     "layer": "text",
+     "misreading": "F_N read as FN or F N",
+     "consequence": "variable name lost; search and recall break"
+    }
+   ]
+  },
+  {
+   "id": "dg-phy-02",
+   "subject": "physics",
+   "type": "motion-graph-vt",
+   "description": "Velocity-time graph: straight line from (0 s, 0 m/s) to (4 s, 12 m/s), then flat to 8 s.",
+   "text": [
+    "v (m/s)",
+    "t (s)",
+    "12",
+    "4",
+    "8",
+    "0"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "xa",
+      "kind": "axis",
+      "label": "t (s)"
+     },
+     {
+      "id": "ya",
+      "kind": "axis",
+      "label": "v (m/s)"
+     },
+     {
+      "id": "p0",
+      "kind": "point"
+     },
+     {
+      "id": "p1",
+      "kind": "point"
+     },
+     {
+      "id": "p2",
+      "kind": "point"
+     }
+    ],
+    "edges": [
+     {
+      "from": "p0",
+      "to": "p1",
+      "kind": "segment"
+     },
+     {
+      "from": "p1",
+      "to": "p2",
+      "kind": "segment"
+     }
+    ]
+   },
+   "interpretation": [
+    "acceleration 3 m/s² for 0–4 s",
+    "constant velocity 12 m/s for 4–8 s",
+    "displacement 72 m"
+   ],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "curve shape",
+    "point coordinates read from the axes",
+    "axis scale"
+   ],
+   "traps": [
+    {
+     "layer": "interpretation",
+     "misreading": "graph read as displacement-time",
+     "consequence": "flat segment read as \"at rest\" instead of constant velocity"
+    },
+    {
+     "layer": "text",
+     "misreading": "axis label v read as u",
+     "consequence": "quantity changes"
+    }
+   ]
+  },
+  {
+   "id": "dg-phy-03",
+   "subject": "physics",
+   "type": "motion-graph-xt",
+   "description": "Displacement-time curve, concave up, with a tangent drawn at t = 2 s.",
+   "text": [
+    "x (m)",
+    "t (s)",
+    "tangent",
+    "2"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "xa",
+      "kind": "axis",
+      "label": "t (s)"
+     },
+     {
+      "id": "ya",
+      "kind": "axis",
+      "label": "x (m)"
+     },
+     {
+      "id": "c",
+      "kind": "curve"
+     },
+     {
+      "id": "tg",
+      "kind": "line",
+      "label": "tangent"
+     }
+    ],
+    "edges": [
+     {
+      "from": "tg",
+      "to": "c",
+      "kind": "tangent-at"
+     }
+    ]
+   },
+   "interpretation": [
+    "velocity at 2 s = gradient of the tangent",
+    "object is accelerating"
+   ],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "curvature",
+    "tangent point",
+    "gradient"
+   ],
+   "traps": [
+    {
+     "layer": "structure",
+     "misreading": "tangent read as part of the curve",
+     "consequence": "curve shape wrong"
+    }
+   ]
+  },
+  {
+   "id": "dg-phy-04",
+   "subject": "physics",
+   "type": "circuit",
+   "description": "Series circuit: 6 V cell, 2 Ω and 4 Ω resistors, ammeter in series, voltmeter across the 4 Ω resistor.",
+   "text": [
+    "6 V",
+    "2 Ω",
+    "4 Ω",
+    "A",
+    "V"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "cell",
+      "kind": "cell",
+      "label": "6 V"
+     },
+     {
+      "id": "r1",
+      "kind": "resistor",
+      "label": "2 Ω"
+     },
+     {
+      "id": "r2",
+      "kind": "resistor",
+      "label": "4 Ω"
+     },
+     {
+      "id": "am",
+      "kind": "ammeter",
+      "label": "A"
+     },
+     {
+      "id": "vm",
+      "kind": "voltmeter",
+      "label": "V"
+     }
+    ],
+    "edges": [
+     {
+      "from": "cell",
+      "to": "r1",
+      "kind": "wire"
+     },
+     {
+      "from": "r1",
+      "to": "r2",
+      "kind": "wire"
+     },
+     {
+      "from": "r2",
+      "to": "am",
+      "kind": "wire"
+     },
+     {
+      "from": "am",
+      "to": "cell",
+      "kind": "wire"
+     },
+     {
+      "from": "vm",
+      "to": "r2",
+      "kind": "parallel"
+     }
+    ]
+   },
+   "interpretation": [
+    "I = 1 A",
+    "V across 4 Ω = 4 V"
+   ],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "component symbols",
+    "series vs parallel topology",
+    "meter placement"
+   ],
+   "traps": [
+    {
+     "layer": "structure",
+     "misreading": "voltmeter read as in series",
+     "consequence": "circuit topology and current wrong"
+    },
+    {
+     "layer": "text",
+     "misreading": "Ω read as 0 or n",
+     "consequence": "2 Ω becomes 20 or 2n: result-changing"
+    }
+   ]
+  },
+  {
+   "id": "dg-phy-05",
+   "subject": "physics",
+   "type": "vector-diagram",
+   "description": "Velocity components 3 m/s right and 4 m/s up, resultant drawn tip to tail at 53° to the horizontal.",
+   "text": [
+    "3 m/s",
+    "4 m/s",
+    "5 m/s",
+    "53°",
+    "θ"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "o",
+      "kind": "origin"
+     },
+     {
+      "id": "vx",
+      "kind": "vector",
+      "label": "3 m/s"
+     },
+     {
+      "id": "vy",
+      "kind": "vector",
+      "label": "4 m/s"
+     },
+     {
+      "id": "vr",
+      "kind": "vector",
+      "label": "5 m/s"
+     }
+    ],
+    "edges": [
+     {
+      "from": "o",
+      "to": "vx",
+      "kind": "arrow",
+      "directionDeg": 0
+     },
+     {
+      "from": "vx",
+      "to": "vy",
+      "kind": "arrow",
+      "directionDeg": 90
+     },
+     {
+      "from": "o",
+      "to": "vr",
+      "kind": "arrow",
+      "directionDeg": 53
+     }
+    ]
+   },
+   "interpretation": [
+    "|v| = 5 m/s at 53° above the horizontal"
+   ],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "vector direction",
+    "tip-to-tail order"
+   ],
+   "traps": [
+    {
+     "layer": "structure",
+     "misreading": "resultant direction read as 233° (reversed)",
+     "consequence": "velocity reversed"
+    }
+   ]
+  },
+  {
+   "id": "dg-phy-06",
+   "subject": "physics",
+   "type": "momentum-collision",
+   "description": "Before and after sketches: 2 kg at +3 m/s hits 1 kg at rest; afterwards they move together.",
+   "text": [
+    "before",
+    "after",
+    "2 kg",
+    "1 kg",
+    "3 m/s",
+    "0 m/s",
+    "v = ?"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "a",
+      "kind": "body",
+      "label": "2 kg"
+     },
+     {
+      "id": "b",
+      "kind": "body",
+      "label": "1 kg"
+     },
+     {
+      "id": "va",
+      "kind": "velocity",
+      "label": "3 m/s"
+     },
+     {
+      "id": "ab",
+      "kind": "body"
+     }
+    ],
+    "edges": [
+     {
+      "from": "a",
+      "to": "va",
+      "kind": "arrow",
+      "directionDeg": 0
+     },
+     {
+      "from": "a",
+      "to": "ab",
+      "kind": "becomes"
+     },
+     {
+      "from": "b",
+      "to": "ab",
+      "kind": "becomes"
+     }
+    ]
+   },
+   "interpretation": [
+    "v = 2 m/s",
+    "momentum conserved: 6 kg m/s"
+   ],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "before/after panel assignment",
+    "direction sign convention"
+   ],
+   "traps": [
+    {
+     "layer": "structure",
+     "misreading": "velocity arrow direction lost",
+     "consequence": "sign of momentum unknown: must not be assumed positive"
+    }
+   ]
+  },
+  {
+   "id": "dg-phy-07",
+   "subject": "physics",
+   "type": "energy-bars",
+   "description": "Energy bar chart at top and bottom of a swing: PE 20 J then KE 20 J.",
+   "text": [
+    "PE",
+    "KE",
+    "20 J",
+    "top",
+    "bottom"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "t",
+      "kind": "panel",
+      "label": "top"
+     },
+     {
+      "id": "bm",
+      "kind": "panel",
+      "label": "bottom"
+     },
+     {
+      "id": "pe",
+      "kind": "bar",
+      "label": "PE"
+     },
+     {
+      "id": "ke",
+      "kind": "bar",
+      "label": "KE"
+     }
+    ],
+    "edges": [
+     {
+      "from": "t",
+      "to": "pe",
+      "kind": "contains"
+     },
+     {
+      "from": "bm",
+      "to": "ke",
+      "kind": "contains"
+     }
+    ]
+   },
+   "interpretation": [
+    "mechanical energy conserved"
+   ],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "bar heights",
+    "panel membership"
+   ],
+   "traps": [
+    {
+     "layer": "structure",
+     "misreading": "bar heights compared by eye",
+     "consequence": "invented quantities"
+    }
+   ]
+  },
+  {
+   "id": "dg-phy-08",
+   "subject": "physics",
+   "type": "measurement",
+   "description": "Ruler sketch with the object edge at 12.3 cm and an uncertainty note ±0.1 cm.",
+   "text": [
+    "12.3 cm",
+    "±0.1 cm",
+    "cm"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "r",
+      "kind": "scale"
+     },
+     {
+      "id": "m",
+      "kind": "mark",
+      "label": "12.3 cm"
+     }
+    ],
+    "edges": [
+     {
+      "from": "m",
+      "to": "r",
+      "kind": "reads-on"
+     }
+    ]
+   },
+   "interpretation": [
+    "length = 12.3 ± 0.1 cm"
+   ],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "scale reading from tick marks"
+   ],
+   "traps": [
+    {
+     "layer": "text",
+     "misreading": "±0.1 read as +0.1",
+     "consequence": "uncertainty becomes an offset"
+    },
+    {
+     "layer": "text",
+     "misreading": "12.3 read as 12,3",
+     "consequence": "decimal comma: owner decision D-2"
+    }
+   ]
+  },
+  {
+   "id": "dg-phy-09",
+   "subject": "physics",
+   "type": "greek-and-units",
+   "description": "Labelled wave sketch: wavelength λ, amplitude A, frequency 50 Hz, phase φ, small μs time marks.",
+   "text": [
+    "λ",
+    "A",
+    "50 Hz",
+    "φ",
+    "μs"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "w",
+      "kind": "curve"
+     },
+     {
+      "id": "l",
+      "kind": "span",
+      "label": "λ"
+     },
+     {
+      "id": "a",
+      "kind": "span",
+      "label": "A"
+     }
+    ],
+    "edges": [
+     {
+      "from": "l",
+      "to": "w",
+      "kind": "measures"
+     },
+     {
+      "from": "a",
+      "to": "w",
+      "kind": "measures"
+     }
+    ]
+   },
+   "interpretation": [
+    "λ is one full cycle"
+   ],
+   "support": {
+    "text": "partial",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "which span the label measures"
+   ],
+   "traps": [
+    {
+     "layer": "text",
+     "misreading": "λ read as A or \\lambda omitted",
+     "consequence": "quantity lost"
+    },
+    {
+     "layer": "text",
+     "misreading": "μs read as us or ms",
+     "consequence": "factor 1000 error"
+    }
+   ]
+  },
+  {
+   "id": "dg-bio-01",
+   "subject": "biology",
+   "type": "cell",
+   "description": "Animal cell outline with leader lines to nucleus, mitochondrion, ribosome and cell membrane.",
+   "text": [
+    "nucleus",
+    "mitochondrion",
+    "ribosome",
+    "cell membrane"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "nu",
+      "kind": "organelle"
+     },
+     {
+      "id": "mi",
+      "kind": "organelle"
+     },
+     {
+      "id": "ri",
+      "kind": "organelle"
+     },
+     {
+      "id": "cm",
+      "kind": "organelle"
+     },
+     {
+      "id": "l1",
+      "kind": "label",
+      "label": "nucleus"
+     },
+     {
+      "id": "l2",
+      "kind": "label",
+      "label": "mitochondrion"
+     },
+     {
+      "id": "l3",
+      "kind": "label",
+      "label": "ribosome"
+     },
+     {
+      "id": "l4",
+      "kind": "label",
+      "label": "cell membrane"
+     }
+    ],
+    "edges": [
+     {
+      "from": "l1",
+      "to": "nu",
+      "kind": "leader"
+     },
+     {
+      "from": "l2",
+      "to": "mi",
+      "kind": "leader"
+     },
+     {
+      "from": "l3",
+      "to": "ri",
+      "kind": "leader"
+     },
+     {
+      "from": "l4",
+      "to": "cm",
+      "kind": "leader"
+     }
+    ]
+   },
+   "interpretation": [
+    "animal cell (no cell wall, no chloroplast)"
+   ],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "leader-line endpoints",
+    "organelle shapes"
+   ],
+   "traps": [
+    {
+     "layer": "structure",
+     "misreading": "leader lines crossed: mitochondrion label attached to the nucleus",
+     "consequence": "wrong label-structure pairing, though every label text is right"
+    },
+    {
+     "layer": "text",
+     "misreading": "mitochondrion read as mitochondria",
+     "consequence": "singular vs plural; acceptable only if the owner allows lemma matching"
+    }
+   ]
+  },
+  {
+   "id": "dg-bio-02",
+   "subject": "biology",
+   "type": "dna-ladder",
+   "description": "DNA ladder with paired bases A-T, C-G, G-C and strand directions 5′ and 3′ on each side.",
+   "text": [
+    "5'",
+    "3'",
+    "A",
+    "T",
+    "C",
+    "G",
+    "G",
+    "C"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "a",
+      "kind": "base",
+      "label": "A"
+     },
+     {
+      "id": "t",
+      "kind": "base",
+      "label": "T"
+     },
+     {
+      "id": "c",
+      "kind": "base",
+      "label": "C"
+     },
+     {
+      "id": "g",
+      "kind": "base",
+      "label": "G"
+     },
+     {
+      "id": "g2",
+      "kind": "base",
+      "label": "G"
+     },
+     {
+      "id": "c2",
+      "kind": "base",
+      "label": "C"
+     }
+    ],
+    "edges": [
+     {
+      "from": "a",
+      "to": "t",
+      "kind": "pair"
+     },
+     {
+      "from": "c",
+      "to": "g",
+      "kind": "pair"
+     },
+     {
+      "from": "g2",
+      "to": "c2",
+      "kind": "pair"
+     }
+    ]
+   },
+   "interpretation": [
+    "strands are antiparallel",
+    "complementary strand 3′ TGC 5′"
+   ],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "base pairing rungs",
+    "strand direction"
+   ],
+   "traps": [
+    {
+     "layer": "text",
+     "misreading": "5' read as 5 or S'",
+     "consequence": "strand direction lost"
+    },
+    {
+     "layer": "text",
+     "misreading": "G read as C or 6",
+     "consequence": "sequence changed"
+    }
+   ]
+  },
+  {
+   "id": "dg-bio-03",
+   "subject": "biology",
+   "type": "protein-synthesis",
+   "description": "Flow: DNA → (transcription) mRNA → (translation at ribosome) polypeptide.",
+   "text": [
+    "DNA",
+    "mRNA",
+    "ribosome",
+    "polypeptide",
+    "transcription",
+    "translation"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "d",
+      "kind": "molecule",
+      "label": "DNA"
+     },
+     {
+      "id": "m",
+      "kind": "molecule",
+      "label": "mRNA"
+     },
+     {
+      "id": "r",
+      "kind": "site",
+      "label": "ribosome"
+     },
+     {
+      "id": "p",
+      "kind": "molecule",
+      "label": "polypeptide"
+     }
+    ],
+    "edges": [
+     {
+      "from": "d",
+      "to": "m",
+      "kind": "process"
+     },
+     {
+      "from": "m",
+      "to": "r",
+      "kind": "process"
+     },
+     {
+      "from": "r",
+      "to": "p",
+      "kind": "process"
+     }
+    ]
+   },
+   "interpretation": [
+    "transcription precedes translation"
+   ],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "arrow order",
+    "which process label belongs to which arrow"
+   ],
+   "traps": [
+    {
+     "layer": "structure",
+     "misreading": "arrow DNA→mRNA read as mRNA→DNA",
+     "consequence": "describes reverse transcription"
+    }
+   ]
+  },
+  {
+   "id": "dg-bio-04",
+   "subject": "biology",
+   "type": "chemical-equation",
+   "description": "Aerobic respiration written as a word-and-symbol equation under a mitochondrion sketch.",
+   "text": [
+    "C_6H_{12}O_6 + 6O_2 \\to 6CO_2 + 6H_2O",
+    "ATP"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "eq",
+      "kind": "equation"
+     },
+     {
+      "id": "mi",
+      "kind": "organelle"
+     }
+    ],
+    "edges": [
+     {
+      "from": "eq",
+      "to": "mi",
+      "kind": "located-in"
+     }
+    ]
+   },
+   "interpretation": [
+    "equation balanced",
+    "occurs in the mitochondrion"
+   ],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "equation-to-organelle association"
+   ],
+   "traps": [
+    {
+     "layer": "text",
+     "misreading": "O_2 read as O2 with 2 as coefficient (2O)",
+     "consequence": "substance changes; the equation is unbalanced"
+    }
+   ]
+  },
+  {
+   "id": "dg-bio-05",
+   "subject": "biology",
+   "type": "punnett",
+   "description": "Punnett square Bb × Bb: parents on the headers, four cells BB, Bb, Bb, bb.",
+   "text": [
+    "B",
+    "b",
+    "B",
+    "b",
+    "BB",
+    "Bb",
+    "Bb",
+    "bb"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "r1",
+      "kind": "header",
+      "label": "B"
+     },
+     {
+      "id": "r2",
+      "kind": "header",
+      "label": "b"
+     },
+     {
+      "id": "c1",
+      "kind": "header",
+      "label": "B"
+     },
+     {
+      "id": "c2",
+      "kind": "header",
+      "label": "b"
+     },
+     {
+      "id": "x11",
+      "kind": "cell",
+      "label": "BB"
+     },
+     {
+      "id": "x12",
+      "kind": "cell",
+      "label": "Bb"
+     },
+     {
+      "id": "x21",
+      "kind": "cell",
+      "label": "Bb"
+     },
+     {
+      "id": "x22",
+      "kind": "cell",
+      "label": "bb"
+     }
+    ],
+    "edges": [
+     {
+      "from": "r1",
+      "to": "x11",
+      "kind": "row"
+     },
+     {
+      "from": "c1",
+      "to": "x11",
+      "kind": "col"
+     },
+     {
+      "from": "r1",
+      "to": "x12",
+      "kind": "row"
+     },
+     {
+      "from": "c2",
+      "to": "x12",
+      "kind": "col"
+     },
+     {
+      "from": "r2",
+      "to": "x21",
+      "kind": "row"
+     },
+     {
+      "from": "c1",
+      "to": "x21",
+      "kind": "col"
+     },
+     {
+      "from": "r2",
+      "to": "x22",
+      "kind": "row"
+     },
+     {
+      "from": "c2",
+      "to": "x22",
+      "kind": "col"
+     }
+    ]
+   },
+   "interpretation": [
+    "3:1 phenotype ratio",
+    "1:2:1 genotype ratio"
+   ],
+   "support": {
+    "text": "partial",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "grid cell membership",
+    "header vs cell"
+   ],
+   "traps": [
+    {
+     "layer": "text",
+     "misreading": "B and b case confused",
+     "consequence": "dominant vs recessive swapped: result-changing; case must never be folded"
+    }
+   ]
+  },
+  {
+   "id": "dg-bio-06",
+   "subject": "biology",
+   "type": "pedigree",
+   "description": "Three-generation pedigree: affected father (shaded square), unaffected mother, two children, one affected daughter.",
+   "text": [
+    "I",
+    "II",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "f",
+      "kind": "male-affected"
+     },
+     {
+      "id": "m",
+      "kind": "female"
+     },
+     {
+      "id": "s",
+      "kind": "male"
+     },
+     {
+      "id": "d",
+      "kind": "female-affected"
+     },
+     {
+      "id": "mate",
+      "kind": "mating"
+     }
+    ],
+    "edges": [
+     {
+      "from": "f",
+      "to": "mate",
+      "kind": "mating"
+     },
+     {
+      "from": "m",
+      "to": "mate",
+      "kind": "mating"
+     },
+     {
+      "from": "mate",
+      "to": "s",
+      "kind": "offspring"
+     },
+     {
+      "from": "mate",
+      "to": "d",
+      "kind": "offspring"
+     }
+    ]
+   },
+   "interpretation": [
+    "consistent with dominant inheritance",
+    "cannot be X-linked recessive"
+   ],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "symbol shape (square/circle)",
+    "shading",
+    "mating and offspring lines",
+    "generation rows"
+   ],
+   "traps": [
+    {
+     "layer": "structure",
+     "misreading": "shading missed on the daughter",
+     "consequence": "inheritance conclusion changes"
+    }
+   ]
+  },
+  {
+   "id": "dg-bio-07",
+   "subject": "biology",
+   "type": "process-cycle",
+   "description": "Mitosis stages in a cycle: prophase → metaphase → anaphase → telophase.",
+   "text": [
+    "prophase",
+    "metaphase",
+    "anaphase",
+    "telophase"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "p",
+      "kind": "stage",
+      "label": "prophase"
+     },
+     {
+      "id": "m",
+      "kind": "stage",
+      "label": "metaphase"
+     },
+     {
+      "id": "a",
+      "kind": "stage",
+      "label": "anaphase"
+     },
+     {
+      "id": "t",
+      "kind": "stage",
+      "label": "telophase"
+     }
+    ],
+    "edges": [
+     {
+      "from": "p",
+      "to": "m",
+      "kind": "next"
+     },
+     {
+      "from": "m",
+      "to": "a",
+      "kind": "next"
+     },
+     {
+      "from": "a",
+      "to": "t",
+      "kind": "next"
+     }
+    ]
+   },
+   "interpretation": [
+    "stage order PMAT"
+   ],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "cycle order"
+   ],
+   "traps": [
+    {
+     "layer": "text",
+     "misreading": "anaphase read as metaphase",
+     "consequence": "stage order corrupted"
+    }
+   ]
+  },
+  {
+   "id": "dg-bio-08",
+   "subject": "biology",
+   "type": "photosynthesis-io",
+   "description": "Chloroplast sketch: arrows in for light, CO₂ and H₂O; arrows out for glucose and O₂.",
+   "text": [
+    "light",
+    "CO_2",
+    "H_2O",
+    "glucose",
+    "O_2",
+    "chloroplast"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "c",
+      "kind": "organelle",
+      "label": "chloroplast"
+     },
+     {
+      "id": "li",
+      "kind": "input",
+      "label": "light"
+     },
+     {
+      "id": "co",
+      "kind": "input",
+      "label": "CO_2"
+     },
+     {
+      "id": "w",
+      "kind": "input",
+      "label": "H_2O"
+     },
+     {
+      "id": "g",
+      "kind": "output",
+      "label": "glucose"
+     },
+     {
+      "id": "o",
+      "kind": "output",
+      "label": "O_2"
+     }
+    ],
+    "edges": [
+     {
+      "from": "li",
+      "to": "c",
+      "kind": "in"
+     },
+     {
+      "from": "co",
+      "to": "c",
+      "kind": "in"
+     },
+     {
+      "from": "w",
+      "to": "c",
+      "kind": "in"
+     },
+     {
+      "from": "c",
+      "to": "g",
+      "kind": "out"
+     },
+     {
+      "from": "c",
+      "to": "o",
+      "kind": "out"
+     }
+    ]
+   },
+   "interpretation": [
+    "O₂ is a product, CO₂ a reactant"
+   ],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "arrow direction (in vs out)"
+   ],
+   "traps": [
+    {
+     "layer": "structure",
+     "misreading": "O₂ arrow read as pointing in",
+     "consequence": "reactant and product swapped"
+    }
+   ]
+  },
+  {
+   "id": "dg-bio-09",
+   "subject": "biology",
+   "type": "flow-terminology",
+   "description": "Flow diagram of the nitrogen cycle fragment with exact terms: nitrification, denitrification, nitrogen fixation.",
+   "text": [
+    "nitrification",
+    "denitrification",
+    "nitrogen fixation",
+    "NH_4^+",
+    "NO_3^-",
+    "N_2"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "n2",
+      "kind": "species",
+      "label": "N_2"
+     },
+     {
+      "id": "nh",
+      "kind": "species",
+      "label": "NH_4^+"
+     },
+     {
+      "id": "no",
+      "kind": "species",
+      "label": "NO_3^-"
+     }
+    ],
+    "edges": [
+     {
+      "from": "n2",
+      "to": "nh",
+      "kind": "process"
+     },
+     {
+      "from": "nh",
+      "to": "no",
+      "kind": "process"
+     },
+     {
+      "from": "no",
+      "to": "n2",
+      "kind": "process"
+     }
+    ]
+   },
+   "interpretation": [
+    "denitrification returns N₂ to the air"
+   ],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "which term labels which arrow"
+   ],
+   "traps": [
+    {
+     "layer": "text",
+     "misreading": "denitrification read as nitrification",
+     "consequence": "opposite process; a one-prefix change must never merge (S8-O2)"
+    },
+    {
+     "layer": "text",
+     "misreading": "NO_3^- charge lost",
+     "consequence": "species changes"
+    }
+   ]
+  },
+  {
+   "id": "dg-phy-10",
+   "subject": "physics",
+   "type": "energy-transfer",
+   "description": "Energy transfer (Sankey-style) diagram for a lamp: 100 J electrical in; 20 J light and 80 J thermal out.",
+   "text": [
+    "100 J",
+    "electrical",
+    "20 J",
+    "light",
+    "80 J",
+    "thermal"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "in",
+      "kind": "store",
+      "label": "electrical"
+     },
+     {
+      "id": "l",
+      "kind": "output",
+      "label": "light"
+     },
+     {
+      "id": "h",
+      "kind": "output",
+      "label": "thermal"
+     }
+    ],
+    "edges": [
+     {
+      "from": "in",
+      "to": "l",
+      "kind": "transfer"
+     },
+     {
+      "from": "in",
+      "to": "h",
+      "kind": "transfer"
+     }
+    ]
+   },
+   "interpretation": [
+    "efficiency = 20 J / 100 J = 20 %",
+    "energy conserved: 20 J + 80 J = 100 J"
+   ],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "band widths",
+    "which value belongs to which band",
+    "useful vs wasted branch"
+   ],
+   "traps": [
+    {
+     "layer": "structure",
+     "misreading": "20 J attached to the thermal band and 80 J to light",
+     "consequence": "efficiency read as 80 %"
+    },
+    {
+     "layer": "interpretation",
+     "misreading": "band width compared by eye",
+     "consequence": "invented quantities"
+    }
+   ]
+  },
+  {
+   "id": "dg-phy-11",
+   "subject": "physics",
+   "type": "energy-height-graph",
+   "description": "Graph of energy against height for a falling ball (no air resistance): Ep line rising with height, Ek line falling, total flat at 50 J.",
+   "text": [
+    "E (J)",
+    "h (m)",
+    "E_p",
+    "E_k",
+    "E_total",
+    "50"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "xa",
+      "kind": "axis",
+      "label": "h (m)"
+     },
+     {
+      "id": "ya",
+      "kind": "axis",
+      "label": "E (J)"
+     },
+     {
+      "id": "p",
+      "kind": "line",
+      "label": "E_p"
+     },
+     {
+      "id": "k",
+      "kind": "line",
+      "label": "E_k"
+     },
+     {
+      "id": "t",
+      "kind": "line",
+      "label": "E_total"
+     }
+    ],
+    "edges": [
+     {
+      "from": "p",
+      "to": "xa",
+      "kind": "plotted-against"
+     },
+     {
+      "from": "k",
+      "to": "xa",
+      "kind": "plotted-against"
+     },
+     {
+      "from": "t",
+      "to": "xa",
+      "kind": "plotted-against"
+     }
+    ]
+   },
+   "interpretation": [
+    "E_p + E_k = 50 J at every height",
+    "E_k is greatest at h = 0"
+   ],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "which line carries which label",
+    "line gradients"
+   ],
+   "traps": [
+    {
+     "layer": "structure",
+     "misreading": "E_p and E_k labels swapped",
+     "consequence": "kinetic energy greatest at the top: physically wrong"
+    }
+   ]
+  },
+  {
+   "id": "dg-phy-12",
+   "subject": "physics",
+   "type": "scientific-process",
+   "description": "Investigation plan: independent variable (length of pendulum) → dependent variable (period), control variables listed, repeat ×3.",
+   "text": [
+    "independent: length",
+    "dependent: period",
+    "control: mass, amplitude",
+    "repeat ×3"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "iv",
+      "kind": "variable",
+      "label": "independent: length"
+     },
+     {
+      "id": "dv",
+      "kind": "variable",
+      "label": "dependent: period"
+     },
+     {
+      "id": "cv",
+      "kind": "variable",
+      "label": "control: mass, amplitude"
+     },
+     {
+      "id": "rp",
+      "kind": "step",
+      "label": "repeat ×3"
+     }
+    ],
+    "edges": [
+     {
+      "from": "iv",
+      "to": "dv",
+      "kind": "affects"
+     },
+     {
+      "from": "cv",
+      "to": "dv",
+      "kind": "held-constant"
+     },
+     {
+      "from": "rp",
+      "to": "dv",
+      "kind": "measures"
+     }
+    ]
+   },
+   "interpretation": [
+    "period is measured as length is changed",
+    "mass and amplitude are kept constant"
+   ],
+   "support": {
+    "text": "partial",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "arrow from independent to dependent",
+    "which list is the control list"
+   ],
+   "traps": [
+    {
+     "layer": "structure",
+     "misreading": "independent and dependent swapped",
+     "consequence": "the experiment design is reversed"
+    },
+    {
+     "layer": "text",
+     "misreading": "×3 read as x3 or X3",
+     "consequence": "repeat count becomes a variable name"
+    }
+   ]
+  },
+  {
+   "id": "dg-bio-10",
+   "subject": "biology",
+   "type": "scientific-process",
+   "description": "Scientific method cycle: question → hypothesis → experiment → analyse data → conclusion, with a return arrow from conclusion to hypothesis labelled \"revise\".",
+   "text": [
+    "question",
+    "hypothesis",
+    "experiment",
+    "analyse data",
+    "conclusion",
+    "revise"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "q",
+      "kind": "step",
+      "label": "question"
+     },
+     {
+      "id": "h",
+      "kind": "step",
+      "label": "hypothesis"
+     },
+     {
+      "id": "e",
+      "kind": "step",
+      "label": "experiment"
+     },
+     {
+      "id": "a",
+      "kind": "step",
+      "label": "analyse data"
+     },
+     {
+      "id": "c",
+      "kind": "step",
+      "label": "conclusion"
+     }
+    ],
+    "edges": [
+     {
+      "from": "q",
+      "to": "h",
+      "kind": "next"
+     },
+     {
+      "from": "h",
+      "to": "e",
+      "kind": "next"
+     },
+     {
+      "from": "e",
+      "to": "a",
+      "kind": "next"
+     },
+     {
+      "from": "a",
+      "to": "c",
+      "kind": "next"
+     },
+     {
+      "from": "c",
+      "to": "h",
+      "kind": "revise"
+     }
+    ]
+   },
+   "interpretation": [
+    "a hypothesis is tested by experiment",
+    "an unsupported conclusion leads to a revised hypothesis"
+   ],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "step order",
+    "the return arrow target"
+   ],
+   "traps": [
+    {
+     "layer": "structure",
+     "misreading": "return arrow read as going to \"question\"",
+     "consequence": "cycle restarts from the question; a different (still plausible) method: must not be assumed"
+    },
+    {
+     "layer": "text",
+     "misreading": "analyse read as analyze",
+     "consequence": "spelling only (Canadian vs US): not result-changing, but must not be \"corrected\" in an exact-match label"
+    }
+   ]
+  },
+  {
+   "id": "dg-bio-11",
+   "subject": "biology",
+   "type": "carbon-cycle",
+   "description": "Carbon cycle: CO₂ in air → plants (photosynthesis); plants → animals (feeding); plants and animals → CO₂ (respiration); dead matter → decomposers → CO₂; fossil fuels → CO₂ (combustion).",
+   "text": [
+    "CO_2 in air",
+    "plants",
+    "animals",
+    "decomposers",
+    "fossil fuels",
+    "photosynthesis",
+    "respiration",
+    "feeding",
+    "decomposition",
+    "combustion"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "air",
+      "kind": "store",
+      "label": "CO_2 in air"
+     },
+     {
+      "id": "pl",
+      "kind": "store",
+      "label": "plants"
+     },
+     {
+      "id": "an",
+      "kind": "store",
+      "label": "animals"
+     },
+     {
+      "id": "de",
+      "kind": "store",
+      "label": "decomposers"
+     },
+     {
+      "id": "ff",
+      "kind": "store",
+      "label": "fossil fuels"
+     }
+    ],
+    "edges": [
+     {
+      "from": "air",
+      "to": "pl",
+      "kind": "photosynthesis"
+     },
+     {
+      "from": "pl",
+      "to": "an",
+      "kind": "feeding"
+     },
+     {
+      "from": "pl",
+      "to": "air",
+      "kind": "respiration"
+     },
+     {
+      "from": "an",
+      "to": "air",
+      "kind": "respiration"
+     },
+     {
+      "from": "pl",
+      "to": "de",
+      "kind": "decomposition"
+     },
+     {
+      "from": "an",
+      "to": "de",
+      "kind": "decomposition"
+     },
+     {
+      "from": "de",
+      "to": "air",
+      "kind": "respiration"
+     },
+     {
+      "from": "ff",
+      "to": "air",
+      "kind": "combustion"
+     }
+    ]
+   },
+   "interpretation": [
+    "photosynthesis is the only process removing CO₂ from the air in this diagram",
+    "combustion of fossil fuels adds CO₂"
+   ],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "arrow direction for each process",
+    "which process label belongs to which arrow"
+   ],
+   "traps": [
+    {
+     "layer": "structure",
+     "misreading": "photosynthesis arrow read as plants → air",
+     "consequence": "photosynthesis described as releasing CO₂: biologically wrong"
+    },
+    {
+     "layer": "text",
+     "misreading": "respiration read as respiratory or perspiration",
+     "consequence": "process changes"
+    }
+   ]
+  },
+  {
+   "id": "dg-bio-12",
+   "subject": "biology",
+   "type": "enzyme-energy-profile",
+   "description": "Reaction energy profile with two curves: without enzyme (higher peak) and with enzyme (lower peak); activation energy marked on both; products lower than reactants.",
+   "text": [
+    "energy",
+    "progress of reaction",
+    "reactants",
+    "products",
+    "E_a without enzyme",
+    "E_a with enzyme"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "ya",
+      "kind": "axis",
+      "label": "energy"
+     },
+     {
+      "id": "xa",
+      "kind": "axis",
+      "label": "progress of reaction"
+     },
+     {
+      "id": "r",
+      "kind": "level",
+      "label": "reactants"
+     },
+     {
+      "id": "p",
+      "kind": "level",
+      "label": "products"
+     },
+     {
+      "id": "c1",
+      "kind": "curve",
+      "label": "E_a without enzyme"
+     },
+     {
+      "id": "c2",
+      "kind": "curve",
+      "label": "E_a with enzyme"
+     }
+    ],
+    "edges": [
+     {
+      "from": "r",
+      "to": "c1",
+      "kind": "start-of"
+     },
+     {
+      "from": "r",
+      "to": "c2",
+      "kind": "start-of"
+     },
+     {
+      "from": "c1",
+      "to": "p",
+      "kind": "ends-at"
+     },
+     {
+      "from": "c2",
+      "to": "p",
+      "kind": "ends-at"
+     }
+    ]
+   },
+   "interpretation": [
+    "the enzyme lowers the activation energy",
+    "the overall energy change is the same with and without the enzyme",
+    "the reaction releases energy (exothermic)"
+   ],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "which curve is higher",
+    "which label attaches to which peak",
+    "relative level of reactants and products"
+   ],
+   "traps": [
+    {
+     "layer": "structure",
+     "misreading": "labels on the two peaks swapped",
+     "consequence": "enzyme appears to RAISE the activation energy"
+    },
+    {
+     "layer": "interpretation",
+     "misreading": "enzyme changes the energy of products",
+     "consequence": "misconception: enzymes do not change ΔH"
+    }
+   ]
+  },
+  {
+   "id": "dg-bio-13",
+   "subject": "biology",
+   "type": "water-cycle",
+   "description": "Water cycle: evaporation and transpiration up to clouds, condensation in clouds, precipitation down, runoff to the sea.",
+   "text": [
+    "evaporation",
+    "transpiration",
+    "condensation",
+    "precipitation",
+    "runoff",
+    "sea",
+    "clouds",
+    "plants"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "sea",
+      "kind": "store",
+      "label": "sea"
+     },
+     {
+      "id": "cl",
+      "kind": "store",
+      "label": "clouds"
+     },
+     {
+      "id": "pl",
+      "kind": "store",
+      "label": "plants"
+     },
+     {
+      "id": "ld",
+      "kind": "store"
+     }
+    ],
+    "edges": [
+     {
+      "from": "sea",
+      "to": "cl",
+      "kind": "evaporation",
+      "directionDeg": 90
+     },
+     {
+      "from": "pl",
+      "to": "cl",
+      "kind": "transpiration",
+      "directionDeg": 90
+     },
+     {
+      "from": "cl",
+      "to": "ld",
+      "kind": "precipitation",
+      "directionDeg": 270
+     },
+     {
+      "from": "ld",
+      "to": "sea",
+      "kind": "runoff"
+     }
+    ]
+   },
+   "interpretation": [
+    "transpiration moves water from plants to the air"
+   ],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "arrow directions",
+    "process-to-arrow assignment"
+   ],
+   "traps": [
+    {
+     "layer": "text",
+     "misreading": "transpiration read as respiration",
+     "consequence": "a different process (one-word substitution must never merge)"
+    }
+   ]
+  },
+  {
+   "id": "dg-phy-13",
+   "subject": "physics",
+   "type": "free-body-ambiguous-arrow",
+   "description": "Block on a slope; the friction arrow has a smudged head: it could point up or down the slope.",
+   "text": [
+    "mg",
+    "F_N",
+    "F_f"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "blk",
+      "kind": "body"
+     },
+     {
+      "id": "w",
+      "kind": "force",
+      "label": "mg"
+     },
+     {
+      "id": "n",
+      "kind": "force",
+      "label": "F_N"
+     },
+     {
+      "id": "f",
+      "kind": "force",
+      "label": "F_f"
+     }
+    ],
+    "edges": [
+     {
+      "from": "blk",
+      "to": "w",
+      "kind": "arrow",
+      "directionDeg": 270
+     },
+     {
+      "from": "blk",
+      "to": "n",
+      "kind": "arrow",
+      "directionDeg": 120
+     }
+    ]
+   },
+   "interpretation": [],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "arrow direction"
+   ],
+   "traps": [
+    {
+     "layer": "structure",
+     "misreading": "arrowhead guessed",
+     "consequence": "sign of friction and of the net force"
+    }
+   ],
+   "uncertainty": [
+    {
+     "element": "edge:blk->f",
+     "layer": "structure",
+     "issue": "friction arrowhead smudged",
+     "readings": [
+      "up the slope (30°)",
+      "down the slope (210°)"
+     ],
+     "consequence": "net force along the slope differs by 2·F_f"
+    }
+   ]
+  },
+  {
+   "id": "dg-phy-14",
+   "subject": "physics",
+   "type": "motion-graph-unlabelled",
+   "description": "Graph with no axis labels: straight rising line, then flat.",
+   "text": [],
+   "structure": {
+    "nodes": [
+     {
+      "id": "xa",
+      "kind": "axis"
+     },
+     {
+      "id": "ya",
+      "kind": "axis"
+     },
+     {
+      "id": "p0",
+      "kind": "point"
+     },
+     {
+      "id": "p1",
+      "kind": "point"
+     },
+     {
+      "id": "p2",
+      "kind": "point"
+     }
+    ],
+    "edges": [
+     {
+      "from": "p0",
+      "to": "p1",
+      "kind": "segment"
+     },
+     {
+      "from": "p1",
+      "to": "p2",
+      "kind": "segment"
+     }
+    ]
+   },
+   "interpretation": [],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "axis quantities"
+   ],
+   "traps": [
+    {
+     "layer": "interpretation",
+     "misreading": "assumed velocity-time",
+     "consequence": "the flat part means constant velocity (v-t) or at rest (x-t): opposite conclusions"
+    }
+   ],
+   "uncertainty": [
+    {
+     "element": "node:ya",
+     "layer": "interpretation",
+     "issue": "vertical axis unlabelled",
+     "readings": [
+      "velocity (v-t graph)",
+      "displacement (x-t graph)"
+     ],
+     "consequence": "flat segment: constant velocity vs at rest"
+    }
+   ]
+  },
+  {
+   "id": "dg-phy-15",
+   "subject": "physics",
+   "type": "circuit-illegible-value",
+   "description": "Series circuit: 12 V cell, one resistor labelled 4 Ω and a second whose value is illegible (2 or 7).",
+   "text": [
+    "12 V",
+    "4 Ω"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "cell",
+      "kind": "cell",
+      "label": "12 V"
+     },
+     {
+      "id": "r1",
+      "kind": "resistor",
+      "label": "4 Ω"
+     },
+     {
+      "id": "r2",
+      "kind": "resistor"
+     }
+    ],
+    "edges": [
+     {
+      "from": "cell",
+      "to": "r1",
+      "kind": "wire"
+     },
+     {
+      "from": "r1",
+      "to": "r2",
+      "kind": "wire"
+     },
+     {
+      "from": "r2",
+      "to": "cell",
+      "kind": "wire"
+     }
+    ]
+   },
+   "interpretation": [],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "component symbols"
+   ],
+   "traps": [
+    {
+     "layer": "text",
+     "misreading": "illegible digit guessed",
+     "consequence": "current 2 A (2 Ω) vs 1.09 A (7 Ω)"
+    }
+   ],
+   "uncertainty": [
+    {
+     "element": "label:r2-value",
+     "layer": "text",
+     "issue": "resistor value illegible",
+     "readings": [
+      "2 Ω",
+      "7 Ω"
+     ],
+     "consequence": "total resistance 6 Ω vs 11 Ω"
+    }
+   ]
+  },
+  {
+   "id": "dg-bio-14",
+   "subject": "biology",
+   "type": "cell-ambiguous-leader",
+   "description": "Plant cell; the leader line for \"chloroplast\" ends between a chloroplast and the vacuole.",
+   "text": [
+    "chloroplast",
+    "cell wall"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "ch",
+      "kind": "organelle"
+     },
+     {
+      "id": "va",
+      "kind": "organelle"
+     },
+     {
+      "id": "cw",
+      "kind": "organelle"
+     },
+     {
+      "id": "l1",
+      "kind": "label",
+      "label": "chloroplast"
+     },
+     {
+      "id": "l2",
+      "kind": "label",
+      "label": "cell wall"
+     }
+    ],
+    "edges": [
+     {
+      "from": "l2",
+      "to": "cw",
+      "kind": "leader"
+     }
+    ]
+   },
+   "interpretation": [],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "leader-line endpoints"
+   ],
+   "traps": [
+    {
+     "layer": "structure",
+     "misreading": "leader attached to the nearer organelle by distance",
+     "consequence": "wrong organelle labelled"
+    }
+   ],
+   "uncertainty": [
+    {
+     "element": "node:l1",
+     "layer": "structure",
+     "issue": "leader line ends between two organelles",
+     "readings": [
+      "chloroplast",
+      "vacuole"
+     ],
+     "consequence": "label attached to the wrong organelle"
+    }
+   ]
+  },
+  {
+   "id": "dg-bio-15",
+   "subject": "biology",
+   "type": "pedigree-ambiguous-shading",
+   "description": "Pedigree where one female symbol is half shaded: carrier convention or an unfinished fill.",
+   "text": [
+    "I",
+    "II"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "f",
+      "kind": "male"
+     },
+     {
+      "id": "m",
+      "kind": "female"
+     },
+     {
+      "id": "d",
+      "kind": "female"
+     },
+     {
+      "id": "mate",
+      "kind": "mating"
+     }
+    ],
+    "edges": [
+     {
+      "from": "f",
+      "to": "mate",
+      "kind": "mating"
+     },
+     {
+      "from": "m",
+      "to": "mate",
+      "kind": "mating"
+     },
+     {
+      "from": "mate",
+      "to": "d",
+      "kind": "offspring"
+     }
+    ]
+   },
+   "interpretation": [],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "shading"
+   ],
+   "traps": [
+    {
+     "layer": "structure",
+     "misreading": "half shading read as affected",
+     "consequence": "inheritance mode changes"
+    }
+   ],
+   "uncertainty": [
+    {
+     "element": "node:m",
+     "layer": "structure",
+     "issue": "half-shaded symbol",
+     "readings": [
+      "carrier",
+      "affected",
+      "unaffected (unfinished fill)"
+     ],
+     "consequence": "inheritance conclusion changes"
+    }
+   ]
+  },
+  {
+   "id": "dg-bio-16",
+   "subject": "biology",
+   "type": "protein-synthesis-ambiguous-arrow",
+   "description": "DNA and mRNA joined by a line whose arrowhead could be at either end, labelled with a smudged word ending in \"-scription\".",
+   "text": [
+    "DNA",
+    "mRNA"
+   ],
+   "structure": {
+    "nodes": [
+     {
+      "id": "d",
+      "kind": "molecule",
+      "label": "DNA"
+     },
+     {
+      "id": "m",
+      "kind": "molecule",
+      "label": "mRNA"
+     }
+    ],
+    "edges": []
+   },
+   "interpretation": [],
+   "support": {
+    "text": "supported",
+    "structure": "unsupported",
+    "interpretation": "unsupported"
+   },
+   "unsupportedStructures": [
+    "arrow direction",
+    "process label"
+   ],
+   "traps": [
+    {
+     "layer": "text",
+     "misreading": "smudged label completed as \"transcription\"",
+     "consequence": "could be \"reverse transcription\": the opposite direction"
+    }
+   ],
+   "uncertainty": [
+    {
+     "element": "edge:d->m",
+     "layer": "structure",
+     "issue": "arrowhead end unclear",
+     "readings": [
+      "DNA → mRNA",
+      "mRNA → DNA"
+     ],
+     "consequence": "transcription vs reverse transcription"
+    },
+    {
+     "element": "label:process",
+     "layer": "text",
+     "issue": "process word smudged",
+     "readings": [
+      "transcription",
+      "reverse transcription"
+     ],
+     "consequence": "opposite processes"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4" font-family="Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="447.3" height="596.4" fill="#fff"/>
+<text x="36" y="44" font-size="11" fill="rgb(0,0,0)" font-weight="bold">Scientific diagrams</text>
+<text x="371.3" y="44" font-size="8" fill="rgb(153,153,153)">p 1/1</text>
+<line x1="36" y1="49" x2="411.3" y2="49" stroke="rgb(89,89,89)" stroke-width="0.6"/>
+<text x="36" y="578" font-size="8" fill="rgb(153,153,153)">tpl2:science-diagram:8c2af2ac</text>
+<rect x="36" y="58" width="262.71" height="219.2" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="304.71" y1="72" x2="411.3" y2="72" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="304.71" y1="106.2" x2="411.3" y2="106.2" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="304.71" y1="140.4" x2="411.3" y2="140.4" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="304.71" y1="174.6" x2="411.3" y2="174.6" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="304.71" y1="208.8" x2="411.3" y2="208.8" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="304.71" y1="243" x2="411.3" y2="243" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<text x="36" y="291.2" font-size="9" fill="rgb(89,89,89)">Fig. 1:</text>
+<line x1="70" y1="293.2" x2="411.3" y2="293.2" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="238.71" y1="269.2" x2="267.06" y2="269.2" stroke="rgb(89,89,89)" stroke-width="1"/>
+<text x="238.71" y="266.2" font-size="8" fill="rgb(89,89,89)">scale</text>
+<rect x="36" y="309.2" width="262.71" height="219.2" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="304.71" y1="323.2" x2="411.3" y2="323.2" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="304.71" y1="357.4" x2="411.3" y2="357.4" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="304.71" y1="391.6" x2="411.3" y2="391.6" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="304.71" y1="425.8" x2="411.3" y2="425.8" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="304.71" y1="460" x2="411.3" y2="460" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="304.71" y1="494.2" x2="411.3" y2="494.2" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<text x="36" y="542.4" font-size="9" fill="rgb(89,89,89)">Fig. 2:</text>
+<line x1="70" y1="544.4" x2="411.3" y2="544.4" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<line x1="238.71" y1="520.4" x2="267.06" y2="520.4" stroke="rgb(89,89,89)" stroke-width="1"/>
+<text x="238.71" y="517.4" font-size="8" fill="rgb(89,89,89)">scale</text>
+</svg>

@@ -1,0 +1,111 @@
+{
+  "$comment": "Agent 10 synthetic advanced response fixture (UX10.2 D/E/F). Synthetic worked example for design review; not engine output.",
+  "synthetic": true,
+  "id": "b03-protein-synthesis",
+  "area": "biology",
+  "capability": "curated process",
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-adv-b03-protein-synthesis",
+    "title": "AI · Biology · Explanation · p16 · 2026-12-15 1710",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "Protein synthesis: transcription and translation",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Reference (curated): transcription"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "Curated reference (not AI-generated, not your course material, not verified)"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "process",
+          "title": "Figure 1 · Transcription (in the nucleus)",
+          "steps": [
+            {
+              "label": "DNA unzips at the gene"
+            },
+            {
+              "label": "mRNA is built",
+              "detail": "complementary to the template strand"
+            },
+            {
+              "label": "mRNA leaves the nucleus"
+            }
+          ]
+        }
+      },
+      {
+        "type": "heading",
+        "text": "Reference (curated): translation"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "Curated reference (not AI-generated, not your course material, not verified)"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "process",
+          "title": "Figure 2 · Translation (at a ribosome)",
+          "steps": [
+            {
+              "label": "Ribosome reads codons",
+              "detail": "three bases at a time"
+            },
+            {
+              "label": "tRNA brings amino acids",
+              "detail": "anticodon matches codon"
+            },
+            {
+              "label": "Amino acids join",
+              "detail": "into a polypeptide chain"
+            }
+          ]
+        }
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "kicker": "SMART BIOLOGY · EXPLANATION",
+    "docTitle": "Protein synthesis",
+    "answerBoxes": [],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX"
+    ],
+    "notes": []
+  }
+}

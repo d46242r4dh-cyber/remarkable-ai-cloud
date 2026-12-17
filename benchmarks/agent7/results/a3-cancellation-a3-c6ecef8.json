@@ -1,0 +1,627 @@
+{
+ "generatedAt": "2026-12-15T22:13:41.344Z",
+ "node": "v22.23.5",
+ "platform": "linux",
+ "rows": [
+  {
+   "case": "sqrt-graph-19-terms",
+   "class": "graph sampling (exact sqrt)",
+   "firstHeading": "Not supported",
+   "base": {
+    "ms": 2012.6,
+    "cpuMs": 2012.7,
+    "maxEventLoopBlockMs": 2013,
+    "signalPolls": 26373,
+    "maxGapBetweenPollsMs": 2.8
+   },
+   "timer100": {
+    "settledMs": 2010.2,
+    "settled": "returned: \"Not supported\"",
+    "cpuAfter200Ms": 0.4
+   },
+   "deadlinePoll100": {
+    "settledMs": 100.3,
+    "settled": "TimeoutError",
+    "polls": 1295,
+    "cpuAfter200Ms": 0.2
+   },
+   "race100": {
+    "returnedMs": 2003.8,
+    "underlyingFinishedMs": 2003.8
+   },
+   "worker100": {
+    "terminatedWithinMs": 4,
+    "startupMs": 214.8
+   }
+  },
+  {
+   "case": "sqrt-graph-6-terms",
+   "class": "graph sampling (exact sqrt)",
+   "firstHeading": "Interpreted question",
+   "base": {
+    "ms": 844.9,
+    "cpuMs": 833.8,
+    "maxEventLoopBlockMs": 845.1,
+    "signalPolls": 10675,
+    "maxGapBetweenPollsMs": 3.7
+   },
+   "timer100": {
+    "settledMs": 803.2,
+    "settled": "returned: \"Interpreted question\"",
+    "cpuAfter200Ms": 0.2
+   },
+   "deadlinePoll100": {
+    "settledMs": 100.1,
+    "settled": "TimeoutError",
+    "polls": 1370,
+    "cpuAfter200Ms": 0.2
+   },
+   "race100": {
+    "returnedMs": 820.1,
+    "underlyingFinishedMs": 820.1
+   },
+   "worker100": {
+    "terminatedWithinMs": 2.9,
+    "startupMs": 178.3
+   }
+  },
+  {
+   "case": "graph-high-degree",
+   "class": "graph sampling",
+   "firstHeading": "Not supported",
+   "base": {
+    "ms": 0.2,
+    "cpuMs": 0.2,
+    "maxEventLoopBlockMs": 1.4,
+    "signalPolls": 9,
+    "maxGapBetweenPollsMs": 0.2
+   },
+   "timer100": {
+    "settledMs": 0.4,
+    "settled": "returned: \"Not supported\"",
+    "cpuAfter200Ms": 0.5
+   },
+   "deadlinePoll100": {
+    "settledMs": 0.2,
+    "settled": "returned a result before the deadline",
+    "polls": 9,
+    "cpuAfter200Ms": 0.3
+   },
+   "race100": {
+    "returnedMs": 0.6,
+    "underlyingFinishedMs": 0.6
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 155
+   }
+  },
+  {
+   "case": "graph-rational-pole",
+   "class": "graph sampling",
+   "firstHeading": "Interpreted question",
+   "base": {
+    "ms": 1.9,
+    "cpuMs": 1.9,
+    "maxEventLoopBlockMs": 2,
+    "signalPolls": 2257,
+    "maxGapBetweenPollsMs": 0.2
+   },
+   "timer100": {
+    "settledMs": 3.1,
+    "settled": "returned: \"Interpreted question\"",
+    "cpuAfter200Ms": 0.5
+   },
+   "deadlinePoll100": {
+    "settledMs": 4.4,
+    "settled": "returned a result before the deadline",
+    "polls": 2257,
+    "cpuAfter200Ms": 0.3
+   },
+   "race100": {
+    "returnedMs": 2.2,
+    "underlyingFinishedMs": 2.2
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 130.1
+   }
+  },
+  {
+   "case": "factor-composite-constant",
+   "class": "factorization limits",
+   "firstHeading": "Not supported",
+   "base": {
+    "ms": 34.2,
+    "cpuMs": 44.9,
+    "maxEventLoopBlockMs": 34.3,
+    "signalPolls": 200000,
+    "maxGapBetweenPollsMs": 2.2
+   },
+   "timer100": {
+    "settledMs": 27.1,
+    "settled": "returned: \"Not supported\"",
+    "cpuAfter200Ms": 0.5
+   },
+   "deadlinePoll100": {
+    "settledMs": 40.3,
+    "settled": "returned a result before the deadline",
+    "polls": 200000,
+    "cpuAfter200Ms": 0.3
+   },
+   "race100": {
+    "returnedMs": 17.9,
+    "underlyingFinishedMs": 17.9
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 145.9
+   }
+  },
+  {
+   "case": "factor-large-coefficients",
+   "class": "factorization limits",
+   "firstHeading": "Interpreted question",
+   "base": {
+    "ms": 1.1,
+    "cpuMs": 1.1,
+    "maxEventLoopBlockMs": 1.2,
+    "signalPolls": 26,
+    "maxGapBetweenPollsMs": 0.2
+   },
+   "timer100": {
+    "settledMs": 0.5,
+    "settled": "returned: \"Interpreted question\"",
+    "cpuAfter200Ms": 0.6
+   },
+   "deadlinePoll100": {
+    "settledMs": 0.3,
+    "settled": "returned a result before the deadline",
+    "polls": 26,
+    "cpuAfter200Ms": 0.4
+   },
+   "race100": {
+    "returnedMs": 0.6,
+    "underlyingFinishedMs": 0.6
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 148.9
+   }
+  },
+  {
+   "case": "expand-400",
+   "class": "operation budget",
+   "firstHeading": "Not supported",
+   "base": {
+    "ms": 0.2,
+    "cpuMs": 0.2,
+    "maxEventLoopBlockMs": 1.4,
+    "signalPolls": 9,
+    "maxGapBetweenPollsMs": 0.1
+   },
+   "timer100": {
+    "settledMs": 0.3,
+    "settled": "returned: \"Not supported\"",
+    "cpuAfter200Ms": 0.6
+   },
+   "deadlinePoll100": {
+    "settledMs": 0.3,
+    "settled": "returned a result before the deadline",
+    "polls": 9,
+    "cpuAfter200Ms": 0.4
+   },
+   "race100": {
+    "returnedMs": 0.6,
+    "underlyingFinishedMs": 0.6
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 134.7
+   }
+  },
+  {
+   "case": "power-tower",
+   "class": "operation budget",
+   "firstHeading": "Not supported",
+   "base": {
+    "ms": 0.3,
+    "cpuMs": 0.3,
+    "maxEventLoopBlockMs": 1.6,
+    "signalPolls": 11,
+    "maxGapBetweenPollsMs": 0.2
+   },
+   "timer100": {
+    "settledMs": 0.4,
+    "settled": "returned: \"Not supported\"",
+    "cpuAfter200Ms": 0.6
+   },
+   "deadlinePoll100": {
+    "settledMs": 0.2,
+    "settled": "returned a result before the deadline",
+    "polls": 11,
+    "cpuAfter200Ms": 0.5
+   },
+   "race100": {
+    "returnedMs": 0.5,
+    "underlyingFinishedMs": 0.5
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 151.4
+   }
+  },
+  {
+   "case": "long-sum-3000",
+   "class": "input limit",
+   "firstHeading": "Not supported",
+   "base": {
+    "ms": 0.1,
+    "cpuMs": 0.1,
+    "maxEventLoopBlockMs": 1.3,
+    "signalPolls": 4,
+    "maxGapBetweenPollsMs": 0.1
+   },
+   "timer100": {
+    "settledMs": 0.1,
+    "settled": "returned: \"Not supported\"",
+    "cpuAfter200Ms": 0.6
+   },
+   "deadlinePoll100": {
+    "settledMs": 0,
+    "settled": "returned a result before the deadline",
+    "polls": 4,
+    "cpuAfter200Ms": 0.3
+   },
+   "race100": {
+    "returnedMs": 0.4,
+    "underlyingFinishedMs": 0.4
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 150.5
+   }
+  },
+  {
+   "case": "check-work-left-to-right",
+   "class": "uncharged evaluation (leftToRightValue)",
+   "firstHeading": "Interpreted question",
+   "base": {
+    "ms": 3.1,
+    "cpuMs": 6.9,
+    "maxEventLoopBlockMs": 3.2,
+    "signalPolls": 426,
+    "maxGapBetweenPollsMs": 1.1
+   },
+   "timer100": {
+    "settledMs": 3.8,
+    "settled": "returned: \"Interpreted question\"",
+    "cpuAfter200Ms": 0.5
+   },
+   "deadlinePoll100": {
+    "settledMs": 2.1,
+    "settled": "returned a result before the deadline",
+    "polls": 426,
+    "cpuAfter200Ms": 0.4
+   },
+   "race100": {
+    "returnedMs": 2.3,
+    "underlyingFinishedMs": 2.3
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 159.7
+   }
+  },
+  {
+   "case": "biology-1920-chars",
+   "class": "biology lookup scaling",
+   "firstHeading": "Interpreted question",
+   "base": {
+    "ms": 1.5,
+    "cpuMs": 0.8,
+    "maxEventLoopBlockMs": 1.5,
+    "signalPolls": 4,
+    "maxGapBetweenPollsMs": 0.8
+   },
+   "timer100": {
+    "settledMs": 0.6,
+    "settled": "returned: \"Interpreted question\"",
+    "cpuAfter200Ms": 0.6
+   },
+   "deadlinePoll100": {
+    "settledMs": 1.1,
+    "settled": "returned a result before the deadline",
+    "polls": 4,
+    "cpuAfter200Ms": 0.4
+   },
+   "race100": {
+    "returnedMs": 1.3,
+    "underlyingFinishedMs": 1.3
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 107
+   }
+  },
+  {
+   "case": "rational-roots-d8-composite",
+   "class": "rational-root candidates",
+   "firstHeading": "Not supported",
+   "base": {
+    "ms": 31.5,
+    "cpuMs": 36.2,
+    "maxEventLoopBlockMs": 31.6,
+    "signalPolls": 199988,
+    "maxGapBetweenPollsMs": 1.9
+   },
+   "timer100": {
+    "settledMs": 21.5,
+    "settled": "returned: \"Not supported\"",
+    "cpuAfter200Ms": 0.5
+   },
+   "deadlinePoll100": {
+    "settledMs": 30.7,
+    "settled": "returned a result before the deadline",
+    "polls": 199988,
+    "cpuAfter200Ms": 0.3
+   },
+   "race100": {
+    "returnedMs": 13.7,
+    "underlyingFinishedMs": 13.7
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 150.3
+   }
+  },
+  {
+   "case": "rational-roots-d3",
+   "class": "rational-root candidates",
+   "firstHeading": "Not supported",
+   "base": {
+    "ms": 25.3,
+    "cpuMs": 40.5,
+    "maxEventLoopBlockMs": 25.4,
+    "signalPolls": 66618,
+    "maxGapBetweenPollsMs": 3.6
+   },
+   "timer100": {
+    "settledMs": 11.4,
+    "settled": "returned: \"Not supported\"",
+    "cpuAfter200Ms": 0.4
+   },
+   "deadlinePoll100": {
+    "settledMs": 20.1,
+    "settled": "returned a result before the deadline",
+    "polls": 66618,
+    "cpuAfter200Ms": 0.4
+   },
+   "race100": {
+    "returnedMs": 15.9,
+    "underlyingFinishedMs": 15.9
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 132.7
+   }
+  },
+  {
+   "case": "integrate-polynomial",
+   "class": "integration",
+   "firstHeading": "Interpreted question",
+   "base": {
+    "ms": 2.8,
+    "cpuMs": 5.3,
+    "maxEventLoopBlockMs": 10.3,
+    "signalPolls": 123,
+    "maxGapBetweenPollsMs": 1
+   },
+   "timer100": {
+    "settledMs": 0.9,
+    "settled": "returned: \"Interpreted question\"",
+    "cpuAfter200Ms": 4.2
+   },
+   "deadlinePoll100": {
+    "settledMs": 0.5,
+    "settled": "returned a result before the deadline",
+    "polls": 123,
+    "cpuAfter200Ms": 0.3
+   },
+   "race100": {
+    "returnedMs": 0.9,
+    "underlyingFinishedMs": 0.9
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 133.7
+   }
+  },
+  {
+   "case": "expand-multivariate-8",
+   "class": "symbolic (large expression)",
+   "firstHeading": "Interpreted question",
+   "base": {
+    "ms": 1.7,
+    "cpuMs": 1.8,
+    "maxEventLoopBlockMs": 1.8,
+    "signalPolls": 48,
+    "maxGapBetweenPollsMs": 0.5
+   },
+   "timer100": {
+    "settledMs": 1.7,
+    "settled": "returned: \"Interpreted question\"",
+    "cpuAfter200Ms": 0.6
+   },
+   "deadlinePoll100": {
+    "settledMs": 1.2,
+    "settled": "returned a result before the deadline",
+    "polls": 48,
+    "cpuAfter200Ms": 0.4
+   },
+   "race100": {
+    "returnedMs": 1.4,
+    "underlyingFinishedMs": 1.4
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 134.5
+   }
+  },
+  {
+   "case": "domain-asymptotes",
+   "class": "graph analysis",
+   "firstHeading": "Interpreted question",
+   "base": {
+    "ms": 4.2,
+    "cpuMs": 4.2,
+    "maxEventLoopBlockMs": 4.3,
+    "signalPolls": 4392,
+    "maxGapBetweenPollsMs": 0.5
+   },
+   "timer100": {
+    "settledMs": 3.1,
+    "settled": "returned: \"Interpreted question\"",
+    "cpuAfter200Ms": 0.5
+   },
+   "deadlinePoll100": {
+    "settledMs": 3.7,
+    "settled": "returned a result before the deadline",
+    "polls": 4392,
+    "cpuAfter200Ms": 0.8
+   },
+   "race100": {
+    "returnedMs": 3,
+    "underlyingFinishedMs": 3
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 134.9
+   }
+  },
+  {
+   "case": "check-work-mistake-model",
+   "class": "uncharged evaluation (mistake models)",
+   "firstHeading": "Interpreted question",
+   "base": {
+    "ms": 1.1,
+    "cpuMs": 1.1,
+    "maxEventLoopBlockMs": 1.3,
+    "signalPolls": 137,
+    "maxGapBetweenPollsMs": 0.2
+   },
+   "timer100": {
+    "settledMs": 2,
+    "settled": "returned: \"Interpreted question\"",
+    "cpuAfter200Ms": 0.5
+   },
+   "deadlinePoll100": {
+    "settledMs": 0.9,
+    "settled": "returned a result before the deadline",
+    "polls": 137,
+    "cpuAfter200Ms": 4.9
+   },
+   "race100": {
+    "returnedMs": 1.5,
+    "underlyingFinishedMs": 1.5
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 144.9
+   }
+  },
+  {
+   "case": "linear-system-4",
+   "class": "operation budget",
+   "firstHeading": "Interpreted question",
+   "base": {
+    "ms": 0.7,
+    "cpuMs": 1.2,
+    "maxEventLoopBlockMs": 1.2,
+    "signalPolls": 107,
+    "maxGapBetweenPollsMs": 0.2
+   },
+   "timer100": {
+    "settledMs": 0.7,
+    "settled": "returned: \"Interpreted question\"",
+    "cpuAfter200Ms": 0.6
+   },
+   "deadlinePoll100": {
+    "settledMs": 0.6,
+    "settled": "returned a result before the deadline",
+    "polls": 107,
+    "cpuAfter200Ms": 0.4
+   },
+   "race100": {
+    "returnedMs": 2.2,
+    "underlyingFinishedMs": 2.2
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 134.3
+   }
+  },
+  {
+   "case": "physics-collision",
+   "class": "physics (Batch 4)",
+   "firstHeading": "Interpreted question",
+   "base": {
+    "ms": 1.4,
+    "cpuMs": 1.4,
+    "maxEventLoopBlockMs": 1.5,
+    "signalPolls": 4,
+    "maxGapBetweenPollsMs": 0.9
+   },
+   "timer100": {
+    "settledMs": 0.6,
+    "settled": "returned: \"Interpreted question\"",
+    "cpuAfter200Ms": 0.5
+   },
+   "deadlinePoll100": {
+    "settledMs": 0.4,
+    "settled": "returned a result before the deadline",
+    "polls": 4,
+    "cpuAfter200Ms": 0.3
+   },
+   "race100": {
+    "returnedMs": 0.7,
+    "underlyingFinishedMs": 0.7
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 107.9
+   }
+  },
+  {
+   "case": "quadratic (control)",
+   "class": "control",
+   "firstHeading": "Interpreted question",
+   "base": {
+    "ms": 0.7,
+    "cpuMs": 0.7,
+    "maxEventLoopBlockMs": 1.2,
+    "signalPolls": 49,
+    "maxGapBetweenPollsMs": 0.2
+   },
+   "timer100": {
+    "settledMs": 0.5,
+    "settled": "returned: \"Interpreted question\"",
+    "cpuAfter200Ms": 0.6
+   },
+   "deadlinePoll100": {
+    "settledMs": 0.9,
+    "settled": "returned a result before the deadline",
+    "polls": 49,
+    "cpuAfter200Ms": 0.3
+   },
+   "race100": {
+    "returnedMs": 1.3,
+    "underlyingFinishedMs": 1.3
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 132.8
+   }
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4" font-family="Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="447.3" height="596.4" fill="#fff"/>
+<text x="36" y="44" font-size="11" fill="rgb(0,0,0)" font-weight="bold">Physics problem solving</text>
+<text x="371.3" y="44" font-size="8" fill="rgb(153,153,153)">p 1/1</text>
+<line x1="36" y1="49" x2="411.3" y2="49" stroke="rgb(89,89,89)" stroke-width="0.6"/>
+<text x="36" y="578" font-size="8" fill="rgb(153,153,153)">tpl2:physics-problem:6d2cb8a6</text>
+<text x="36" y="68" font-size="10" fill="rgb(0,0,0)" font-weight="bold">Problem 1</text>
+<rect x="36" y="76" width="183.65" height="70" fill="none" stroke="rgb(89,89,89)" stroke-width="0.75"/>
+<text x="40" y="87" font-size="8" fill="rgb(89,89,89)">Given (quantity, value, unit)</text>
+<line x1="40" y1="107.01" x2="215.65" y2="107.01" stroke="rgb(204,204,204)" stroke-width="0.4"/>
+<line x1="40" y1="124.02" x2="215.65" y2="124.02" stroke="rgb(204,204,204)" stroke-width="0.4"/>
+<line x1="40" y1="141.02" x2="215.65" y2="141.02" stroke="rgb(204,204,204)" stroke-width="0.4"/>
+<line x1="169.65" y1="90" x2="169.65" y2="146" stroke="rgb(153,153,153)" stroke-width="0.4" stroke-dasharray="2 2"/>
+<rect x="227.65" y="76" width="183.65" height="30" fill="none" stroke="rgb(89,89,89)" stroke-width="0.75"/>
+<text x="231.65" y="87" font-size="8" fill="rgb(89,89,89)">Find</text>
+<rect x="227.65" y="112" width="183.65" height="34" fill="none" stroke="rgb(89,89,89)" stroke-width="0.75"/>
+<text x="231.65" y="123" font-size="8" fill="rgb(89,89,89)">Relations</text>
+<rect x="36" y="154" width="146.92" height="116.2" fill="none" stroke="rgb(89,89,89)" stroke-width="0.75"/>
+<text x="40" y="165" font-size="8" fill="rgb(89,89,89)">Diagram</text>
+<rect x="190.92" y="154" width="220.38" height="116.2" fill="none" stroke="rgb(89,89,89)" stroke-width="0.75"/>
+<text x="194.92" y="165" font-size="8" fill="rgb(89,89,89)">Working</text>
+<circle cx="205.09" cy="182.17" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="205.09" cy="196.35" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="205.09" cy="210.52" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="205.09" cy="224.69" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="205.09" cy="238.87" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="205.09" cy="253.04" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="219.27" cy="182.17" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="219.27" cy="196.35" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="219.27" cy="210.52" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="219.27" cy="224.69" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="219.27" cy="238.87" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="219.27" cy="253.04" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="233.44" cy="182.17" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="233.44" cy="196.35" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="233.44" cy="210.52" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="233.44" cy="224.69" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="233.44" cy="238.87" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="233.44" cy="253.04" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="247.61" cy="182.17" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="247.61" cy="196.35" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="247.61" cy="210.52" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="247.61" cy="224.69" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="247.61" cy="238.87" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="247.61" cy="253.04" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="261.79" cy="182.17" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="261.79" cy="196.35" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="261.79" cy="210.52" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="261.79" cy="224.69" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="261.79" cy="238.87" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="261.79" cy="253.04" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="275.96" cy="182.17" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="275.96" cy="196.35" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="275.96" cy="210.52" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="275.96" cy="224.69" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="275.96" cy="238.87" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="275.96" cy="253.04" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="290.13" cy="182.17" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="290.13" cy="196.35" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="290.13" cy="210.52" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="290.13" cy="224.69" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="290.13" cy="238.87" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="290.13" cy="253.04" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="304.31" cy="182.17" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="304.31" cy="196.35" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="304.31" cy="210.52" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="304.31" cy="224.69" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="304.31" cy="238.87" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="304.31" cy="253.04" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="318.48" cy="182.17" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="318.48" cy="196.35" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="318.48" cy="210.52" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="318.48" cy="224.69" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="318.48" cy="238.87" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="318.48" cy="253.04" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="332.65" cy="182.17" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="332.65" cy="196.35" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="332.65" cy="210.52" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="332.65" cy="224.69" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="332.65" cy="238.87" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="332.65" cy="253.04" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="346.83" cy="182.17" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="346.83" cy="196.35" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="346.83" cy="210.52" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="346.83" cy="224.69" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="346.83" cy="238.87" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="346.83" cy="253.04" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="361" cy="182.17" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="361" cy="196.35" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="361" cy="210.52" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="361" cy="224.69" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="361" cy="238.87" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="361" cy="253.04" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="375.17" cy="182.17" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="375.17" cy="196.35" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="375.17" cy="210.52" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="375.17" cy="224.69" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="375.17" cy="238.87" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="375.17" cy="253.04" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="389.35" cy="182.17" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="389.35" cy="196.35" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="389.35" cy="210.52" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="389.35" cy="224.69" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="389.35" cy="238.87" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="389.35" cy="253.04" r="0.6" fill="rgb(204,204,204)"/>
+<rect x="36" y="276.2" width="206.42" height="22" fill="none" stroke="rgb(89,89,89)" stroke-width="0.75"/>
+<text x="40" y="290.2" font-size="8" fill="rgb(89,89,89)">Result</text>
+<rect x="250.42" y="276.2" width="160.89" height="22" fill="none" stroke="rgb(89,89,89)" stroke-width="0.75"/>
+<text x="254.42" y="290.2" font-size="8" fill="rgb(89,89,89)">Units consistent?</text>
+<text x="36" y="318.2" font-size="10" fill="rgb(0,0,0)" font-weight="bold">Problem 2</text>
+<rect x="36" y="326.2" width="183.65" height="70" fill="none" stroke="rgb(89,89,89)" stroke-width="0.75"/>
+<text x="40" y="337.2" font-size="8" fill="rgb(89,89,89)">Given (quantity, value, unit)</text>
+<line x1="40" y1="357.21" x2="215.65" y2="357.21" stroke="rgb(204,204,204)" stroke-width="0.4"/>
+<line x1="40" y1="374.22" x2="215.65" y2="374.22" stroke="rgb(204,204,204)" stroke-width="0.4"/>
+<line x1="40" y1="391.22" x2="215.65" y2="391.22" stroke="rgb(204,204,204)" stroke-width="0.4"/>
+<line x1="169.65" y1="340.2" x2="169.65" y2="396.2" stroke="rgb(153,153,153)" stroke-width="0.4" stroke-dasharray="2 2"/>
+<rect x="227.65" y="326.2" width="183.65" height="30" fill="none" stroke="rgb(89,89,89)" stroke-width="0.75"/>
+<text x="231.65" y="337.2" font-size="8" fill="rgb(89,89,89)">Find</text>
+<rect x="227.65" y="362.2" width="183.65" height="34" fill="none" stroke="rgb(89,89,89)" stroke-width="0.75"/>
+<text x="231.65" y="373.2" font-size="8" fill="rgb(89,89,89)">Relations</text>
+<rect x="36" y="404.2" width="146.92" height="116.2" fill="none" stroke="rgb(89,89,89)" stroke-width="0.75"/>
+<text x="40" y="415.2" font-size="8" fill="rgb(89,89,89)">Diagram</text>
+<rect x="190.92" y="404.2" width="220.38" height="116.2" fill="none" stroke="rgb(89,89,89)" stroke-width="0.75"/>
+<text x="194.92" y="415.2" font-size="8" fill="rgb(89,89,89)">Working</text>
+<circle cx="205.09" cy="432.37" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="205.09" cy="446.55" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="205.09" cy="460.72" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="205.09" cy="474.89" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="205.09" cy="489.07" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="205.09" cy="503.24" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="219.27" cy="432.37" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="219.27" cy="446.55" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="219.27" cy="460.72" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="219.27" cy="474.89" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="219.27" cy="489.07" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="219.27" cy="503.24" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="233.44" cy="432.37" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="233.44" cy="446.55" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="233.44" cy="460.72" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="233.44" cy="474.89" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="233.44" cy="489.07" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="233.44" cy="503.24" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="247.61" cy="432.37" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="247.61" cy="446.55" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="247.61" cy="460.72" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="247.61" cy="474.89" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="247.61" cy="489.07" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="247.61" cy="503.24" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="261.79" cy="432.37" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="261.79" cy="446.55" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="261.79" cy="460.72" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="261.79" cy="474.89" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="261.79" cy="489.07" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="261.79" cy="503.24" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="275.96" cy="432.37" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="275.96" cy="446.55" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="275.96" cy="460.72" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="275.96" cy="474.89" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="275.96" cy="489.07" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="275.96" cy="503.24" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="290.13" cy="432.37" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="290.13" cy="446.55" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="290.13" cy="460.72" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="290.13" cy="474.89" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="290.13" cy="489.07" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="290.13" cy="503.24" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="304.31" cy="432.37" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="304.31" cy="446.55" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="304.31" cy="460.72" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="304.31" cy="474.89" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="304.31" cy="489.07" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="304.31" cy="503.24" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="318.48" cy="432.37" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="318.48" cy="446.55" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="318.48" cy="460.72" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="318.48" cy="474.89" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="318.48" cy="489.07" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="318.48" cy="503.24" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="332.65" cy="432.37" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="332.65" cy="446.55" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="332.65" cy="460.72" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="332.65" cy="474.89" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="332.65" cy="489.07" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="332.65" cy="503.24" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="346.83" cy="432.37" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="346.83" cy="446.55" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="346.83" cy="460.72" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="346.83" cy="474.89" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="346.83" cy="489.07" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="346.83" cy="503.24" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="361" cy="432.37" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="361" cy="446.55" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="361" cy="460.72" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="361" cy="474.89" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="361" cy="489.07" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="361" cy="503.24" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="375.17" cy="432.37" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="375.17" cy="446.55" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="375.17" cy="460.72" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="375.17" cy="474.89" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="375.17" cy="489.07" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="375.17" cy="503.24" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="389.35" cy="432.37" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="389.35" cy="446.55" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="389.35" cy="460.72" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="389.35" cy="474.89" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="389.35" cy="489.07" r="0.6" fill="rgb(204,204,204)"/>
+<circle cx="389.35" cy="503.24" r="0.6" fill="rgb(204,204,204)"/>
+<rect x="36" y="526.4" width="206.42" height="22" fill="none" stroke="rgb(89,89,89)" stroke-width="0.75"/>
+<text x="40" y="540.4" font-size="8" fill="rgb(89,89,89)">Result</text>
+<rect x="250.42" y="526.4" width="160.89" height="22" fill="none" stroke="rgb(89,89,89)" stroke-width="0.75"/>
+<text x="254.42" y="540.4" font-size="8" fill="rgb(89,89,89)">Units consistent?</text>
+</svg>

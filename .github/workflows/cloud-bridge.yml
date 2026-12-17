@@ -1,0 +1,73 @@
+name: Cloud bridge (no laptop)
+
+# Answers the tablet through the reMarkable cloud, so no laptop has to be on. See docs/CLOUD-BRIDGE.md.
+#
+# Public repository: GitHub Actions is free and unlimited, so each run stays on for almost
+# 6 hours and checks the cloud every 30 seconds; the next run takes over when it ends.
+# Private repository: off unless the repository variable CLOUD_BRIDGE is 'on'; then it makes one
+# quick check an hour (the free plan has about 2,000 minutes a month).
+#
+# To pause it: Settings > Secrets and variables > Actions > Variables > CLOUD_BRIDGE = off.
+
+on:
+  schedule:
+    - cron: '*/20 * * * *'   # public repository: restarts the long run when one ends
+    - cron: '3 * * * *'      # private repository: one quick check an hour
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'What to do'
+        type: choice
+        options: [run, connect, status, lock, unlock]
+        default: run
+      code:
+        description: 'For "connect" only: the one-time code from my.remarkable.com/device/browser/connect'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+# One run at a time, so two runs never answer the same question.
+concurrency:
+  group: cloud-bridge
+  cancel-in-progress: false
+
+jobs:
+  bridge:
+    if: >-
+      vars.CLOUD_BRIDGE != 'off' && (
+        github.event_name == 'workflow_dispatch' ||
+        (github.event.repository.private && vars.CLOUD_BRIDGE == 'on' && github.event.schedule == '3 * * * *') ||
+        (!github.event.repository.private && github.event.schedule == '*/20 * * * *'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: Install the reMarkable cloud library
+        run: npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund rmapi-js@15.0.0
+      - name: Load the saved connection and state (encrypted)
+        uses: actions/cache/restore@v4
+        with:
+          path: .cloud-data/vault.bin
+          key: cloud-bridge-vault-${{ github.run_id }}
+          restore-keys: cloud-bridge-vault-
+      - name: Bridge
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BRIDGE_SECRET: ${{ secrets.BRIDGE_SECRET }}
+          BRIDGE_MODELS: ${{ vars.BRIDGE_MODELS }}
+          REMARKABLE_CODE: ${{ inputs.code }}
+          ACTION: ${{ inputs.action || 'run' }}
+          BRIDGE_MINUTES: ${{ (github.event.repository.private || inputs.action == 'run') && '0' || '340' }}
+          TZ: ${{ vars.BRIDGE_TZ || 'UTC' }}
+        run: node src/cloud/main.ts "$ACTION"
+      - name: Save the connection and state (encrypted)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .cloud-data/vault.bin
+          key: cloud-bridge-vault-${{ github.run_id }}

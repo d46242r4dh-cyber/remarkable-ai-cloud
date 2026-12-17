@@ -1,0 +1,145 @@
+{
+ "generatedAt": "2026-12-15T05:08:39.881Z",
+ "env": {
+  "node": "v22.23.5",
+  "platform": "linux",
+  "osType": "Linux",
+  "osRelease": "redacted (S6-K05)",
+  "arch": "x64",
+  "cpu": "redacted (S6-K05)",
+  "logicalCpus": 4,
+  "totalMemMB": 16087,
+  "childHeapLimitMB": 512,
+  "quick": false,
+  "note": "Cloud container measurement. NOT a Windows laptop measurement."
+ },
+ "heads": {
+  "a2": "43cd500baef8dc0891108a2877da37d8837fd9f4"
+ },
+ "rows": [
+  {
+   "id": "s-a2-answer-pipeline",
+   "title": "A2 activation → recognition → answer flow → PDF → delivery, one new command per event",
+   "covers": "activation, PDF generation, response records, ledger",
+   "control": null,
+   "eventsPlanned": 5000,
+   "eventsDone": 5000,
+   "warmupEvents": 50,
+   "memoryMB": {
+    "beforeSetup": 15.526,
+    "afterSetup": 17.652,
+    "initial": 18.74,
+    "peakUnsettled": 44.328,
+    "final": 24.436,
+    "gcHeadroom": 19.892,
+    "retained": 5.696,
+    "storeDelta": 1.016,
+    "retainedExclStore": 4.68
+   },
+   "slopeMBper1000": 1.111,
+   "slopeExclStoreMBper1000": 0.908,
+   "projectedRetainedPer1000": 0.936,
+   "latencyMs": {
+    "firstDecileMedian": 2.338,
+    "lastDecileMedian": 22.391
+   },
+   "storeGrowthBytesPerEvent": 213,
+   "state": {
+    "start": {
+     "storeKeys": 104,
+     "keys.lock": 1,
+     "keys.activation": 3,
+     "keys.ledger": 100
+    },
+    "end": {
+     "storeKeys": 10104,
+     "keys.lock": 1,
+     "keys.activation": 3,
+     "keys.ledger": 10100
+    }
+   },
+   "handles": {
+    "start": {},
+    "end": {},
+    "delta": 0
+   },
+   "checkpoints": [
+    {
+     "events": 500,
+     "settledMB": 19.485,
+     "storeMB": 0.112,
+     "exclStoreMB": 19.373,
+     "ms": 1293.8
+    },
+    {
+     "events": 1000,
+     "settledMB": 20.036,
+     "storeMB": 0.214,
+     "exclStoreMB": 19.822,
+     "ms": 3398
+    },
+    {
+     "events": 1500,
+     "settledMB": 20.602,
+     "storeMB": 0.315,
+     "exclStoreMB": 20.287,
+     "ms": 6436
+    },
+    {
+     "events": 2000,
+     "settledMB": 21.075,
+     "storeMB": 0.417,
+     "exclStoreMB": 20.658,
+     "ms": 10518.9
+    },
+    {
+     "events": 2500,
+     "settledMB": 21.724,
+     "storeMB": 0.518,
+     "exclStoreMB": 21.205,
+     "ms": 15969.4
+    },
+    {
+     "events": 3000,
+     "settledMB": 22.283,
+     "storeMB": 0.62,
+     "exclStoreMB": 21.663,
+     "ms": 23113.9
+    },
+    {
+     "events": 3500,
+     "settledMB": 22.69,
+     "storeMB": 0.722,
+     "exclStoreMB": 21.969,
+     "ms": 31494.9
+    },
+    {
+     "events": 4000,
+     "settledMB": 23.18,
+     "storeMB": 0.823,
+     "exclStoreMB": 22.357,
+     "ms": 40880.3
+    },
+    {
+     "events": 4500,
+     "settledMB": 23.936,
+     "storeMB": 0.925,
+     "exclStoreMB": 23.011,
+     "ms": 51816
+    },
+    {
+     "events": 5000,
+     "settledMB": 24.436,
+     "storeMB": 1.026,
+     "exclStoreMB": 23.409,
+     "ms": 64119.4
+    }
+   ],
+   "rssPeakMB": 133.46,
+   "heapLimitMB": 560,
+   "gcExposed": true,
+   "wallMs": 64133,
+   "verdict": "pass"
+  }
+ ]
+}

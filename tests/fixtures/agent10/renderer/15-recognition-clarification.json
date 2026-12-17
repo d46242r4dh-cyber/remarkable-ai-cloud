@@ -1,0 +1,102 @@
+{
+  "$comment": "Agent 10 synthetic renderer sample fixture (UX10.2 C). Synthetic content only. See docs/agent10/RENDERER-SAMPLE-FIXTURES.md.",
+  "synthetic": true,
+  "id": "15-recognition-clarification",
+  "prototype": "15",
+  "svg": [
+    "15-recognition-clarification.svg"
+  ],
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-fixture-15",
+    "title": "AI · Check your question · p2 · 2026-12-15 0917",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "paragraph",
+        "text": "We could not read part of your question reliably, so no answer was generated. Nothing was guessed."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "solve for x",
+            "uncertain": false
+          },
+          {
+            "kind": "math",
+            "text": "5 = x^2 - 4",
+            "uncertain": true
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Did you mean"
+      },
+      {
+        "type": "latex",
+        "latex": "(1)\\;\\; 5 = x^2 - 4 \\qquad (2)\\;\\; s = x^2 - 4"
+      },
+      {
+        "type": "heading",
+        "text": "How to reply"
+      },
+      {
+        "type": "paragraph",
+        "text": "Rewrite line 2 clearly, then write ANSWER on a new line. Or write \"I meant (1)\" and then ANSWER on a new line."
+      },
+      {
+        "type": "paragraph",
+        "text": "Your page is unchanged."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "page": {
+      "width": 447.3,
+      "height": 596.4,
+      "marginOuter": 36,
+      "contentTop": 58,
+      "contentBottom": 46,
+      "footerBaseline": 22,
+      "units": "pt"
+    },
+    "footer": "AI-generated · your notebook is unchanged · Page {i} of {n}",
+    "runningHeader": "{KICKER} (left) · Page {i} of {n} (right), 8 pt, grey 0.35, every page",
+    "kicker": "AI RESPONSE · CHECK YOUR QUESTION",
+    "uncertainBox": "dashed box around the uncertain symbol only (P-UNCERTAIN-SPAN); renderer today marks the whole line [?]",
+    "proposals": [
+      "P-KICKER",
+      "P-UNCERTAIN-SPAN"
+    ]
+  },
+  "protected": {
+    "mode": "clarification",
+    "values": [
+      "x = 3",
+      "x = ±3",
+      "x = -3",
+      "x = −3"
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/GRAYSCALE-DESIGN-SYSTEM.md -->
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<title>AI Chat response prototype</title>
+<style>
+text{font-family:Helvetica, Arial, sans-serif;fill:#000000}
+.f{font-size:8px;fill:#595959}
+.k{font-size:8.5px;fill:#595959;letter-spacing:0.6px}
+.t{font-size:15px;font-weight:bold}
+.h1{font-size:12px;font-weight:bold}
+.h2{font-size:10.5px;font-weight:bold}
+.b{font-size:10.5px}
+.bb{font-size:10.5px;font-weight:bold}
+.m{font-size:12px}
+.mb{font-size:12px;font-weight:bold}
+.l{font-size:8.5px;font-style:italic}
+.g{font-size:8px;font-weight:bold;letter-spacing:0.4px}
+.tr{font-family:Courier, 'Courier New', monospace;font-size:9.5px}
+.n{font-size:9px;font-style:italic}
+.ax{font-size:8px}
+.tb{font-size:9.5px}
+.tbb{font-size:9.5px;font-weight:bold}
+</style>
+<text x="36" y="34" class="f">AI CHAT · DIRECT ANSWER</text><text x="411.3" y="34" class="f" text-anchor="end">Page 1 of 1</text>
+<text x="36" y="58" class="k">AI CHAT · DIRECT ANSWER</text>
+<text x="36" y="77" class="t">Why the Earth has seasons</text>
+<text x="36" y="91" class="f">Response to page 2 · 15 Dec 2026, 09:10</text>
+<line x1="36" y1="100" x2="411.3" y2="100" stroke="#000000" stroke-width="1"/>
+<text x="36" y="116" class="g">YOUR QUESTION (AS READ)</text>
+<text x="48" y="129" class="tr">Why do we have seasons?</text>
+<text x="48" y="142" class="tr">Is it because the Earth gets closer</text>
+<text x="48" y="155" class="tr">to the Sun in summer?</text>
+<line x1="36" y1="174" x2="411.3" y2="174" stroke="#999999" stroke-width="0.5"/>
+<path d="M39 181.8L42.4 187.6L35.6 187.6Z" fill="none" stroke="#000000" stroke-width="0.8"/><text x="46" y="188" class="l">AI explanation — not checked</text>
+<rect x="36" y="198" width="375.3" height="58" fill="none" stroke="#000000" stroke-width="1.25"/>
+<rect x="45" y="206" width="5" height="5" fill="#000000"/><text x="55" y="211" class="g">FINAL ANSWER</text>
+<text x="55" y="229" class="mb">Seasons come from the tilt of the Earth's axis,</text>
+<text x="55" y="247" class="mb">not from its distance to the Sun.</text>
+<text x="36" y="274" class="h1">Explanation</text>
+<text x="36" y="290" class="b">The Earth's axis is tilted by about 23.5° relative to its orbit. As</text>
+<text x="36" y="304.5" class="b">the Earth travels around the Sun, each hemisphere spends part of the</text>
+<text x="36" y="319" class="b">year tilted toward the Sun and part tilted away.</text>
+<text x="36" y="337.5" class="b">When your hemisphere is tilted toward the Sun, sunlight arrives at a</text>
+<text x="36" y="352" class="b">steeper angle and days are longer. The same energy falls on a</text>
+<text x="36" y="366.5" class="b">smaller area for more hours, so it is warmer: summer. Tilted away,</text>
+<text x="36" y="381" class="b">light is spread out and days are shorter: winter.</text>
+<text x="47" y="399.5" class="g">!  COMMON MISTAKE</text>
+<text x="47" y="413.5" class="b">Distance is not the cause. The Earth is actually slightly closer</text>
+<text x="47" y="428" class="b">to the Sun in early January, during the northern winter.</text>
+<rect x="36" y="389.5" width="3" height="45" fill="#000000"/>
+<text x="36" y="452.5" class="h2">Your follow-up part</text>
+<text x="36" y="466.5" class="b">You asked whether summer happens because the Earth is closer to the</text>
+<text x="36" y="481" class="b">Sun. It does not: both hemispheres would then have summer at the</text>
+<text x="36" y="495.5" class="b">same time, but they have opposite seasons.</text>
+<line x1="36" y1="514" x2="411.3" y2="514" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="528" class="g">→ NEXT</text>
+<text x="82" y="528" class="b">Write a follow-up above ANSWER, for example: "Why is it</text>
+<text x="82" y="542.5" class="b">hotter at the equator?"</text>
+<text x="36" y="574" class="f">AI-generated · your notebook is unchanged · Page 1 of 1</text>
+</svg>

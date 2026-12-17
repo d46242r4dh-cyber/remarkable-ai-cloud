@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4" font-family="Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="447.3" height="596.4" fill="#fff"/>
+<text x="36" y="44" font-size="11" fill="rgb(0,0,0)" font-weight="bold">Practice paper</text>
+<text x="371.3" y="44" font-size="8" fill="rgb(153,153,153)">p 1/4</text>
+<line x1="36" y1="49" x2="411.3" y2="49" stroke="rgb(89,89,89)" stroke-width="0.6"/>
+<text x="36" y="578" font-size="8" fill="rgb(153,153,153)">tpl2:practice-exam:7402a9b1</text>
+<text x="36" y="70" font-size="8" fill="rgb(89,89,89)">Name</text>
+<line x1="36" y1="86" x2="119.82" y2="86" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<text x="129.82" y="70" font-size="8" fill="rgb(89,89,89)">Date</text>
+<line x1="129.82" y1="86" x2="213.65" y2="86" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<text x="223.65" y="70" font-size="8" fill="rgb(89,89,89)">Time allowed</text>
+<line x1="223.65" y1="86" x2="307.48" y2="86" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<text x="317.48" y="70" font-size="8" fill="rgb(89,89,89)">Total</text>
+<line x1="317.48" y1="86" x2="401.3" y2="86" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<text x="36" y="116" font-size="10" fill="rgb(0,0,0)" font-weight="bold">Question 1</text>
+<rect x="351.3" y="106" width="60" height="16" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<text x="355.3" y="117" font-size="8" fill="rgb(89,89,89)">marks</text>
+<line x1="36" y1="148.68" x2="411.3" y2="148.68" stroke="rgb(204,204,204)" stroke-width="0.4"/>
+<line x1="36" y1="171.35" x2="411.3" y2="171.35" stroke="rgb(204,204,204)" stroke-width="0.4"/>
+<line x1="36" y1="194.03" x2="411.3" y2="194.03" stroke="rgb(204,204,204)" stroke-width="0.4"/>
+<line x1="36" y1="216.71" x2="411.3" y2="216.71" stroke="rgb(204,204,204)" stroke-width="0.4"/>
+<line x1="36" y1="239.39" x2="411.3" y2="239.39" stroke="rgb(204,204,204)" stroke-width="0.4"/>
+<line x1="36" y1="262.06" x2="411.3" y2="262.06" stroke="rgb(204,204,204)" stroke-width="0.4"/>
+<text x="36" y="287.73" font-size="10" fill="rgb(0,0,0)" font-weight="bold">Question 2</text>
+<rect x="351.3" y="277.73" width="60" height="16" fill="none" stroke="rgb(153,153,153)" stroke-width="0.5"/>
+<text x="355.3" y="288.73" font-size="8" fill="rgb(89,89,89)">marks</text>
+<line x1="36" y1="320.41" x2="411.3" y2="320.41" stroke="rgb(204,204,204)" stroke-width="0.4"/>
+<line x1="36" y1="343.09" x2="411.3" y2="343.09" stroke="rgb(204,204,204)" stroke-width="0.4"/>
+<line x1="36" y1="365.76" x2="411.3" y2="365.76" stroke="rgb(204,204,204)" stroke-width="0.4"/>
+<line x1="36" y1="388.44" x2="411.3" y2="388.44" stroke="rgb(204,204,204)" stroke-width="0.4"/>
+<line x1="36" y1="411.12" x2="411.3" y2="411.12" stroke="rgb(204,204,204)" stroke-width="0.4"/>
+<line x1="36" y1="433.8" x2="411.3" y2="433.8" stroke="rgb(204,204,204)" stroke-width="0.4"/>
+</svg>

@@ -1,0 +1,93 @@
+{
+  "$comment": "Agent 10 synthetic advanced response fixture (UX10.2 D/E/F). Synthetic worked example for design review; not engine output.",
+  "synthetic": true,
+  "id": "b05-dihybrid",
+  "area": "biology",
+  "capability": "supported (dihybrid cross, deterministic)",
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-adv-b05-dihybrid",
+    "title": "AI · Biology · Solution · p17 · 2026-12-15 1720",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "BbRr x BbRr",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Punnett square"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "punnett",
+          "title": "Figure 1 · BbRr × BbRr",
+          "parent1": {
+            "label": "BbRr",
+            "gametes": [
+              "BR",
+              "Br",
+              "bR",
+              "br"
+            ]
+          },
+          "parent2": {
+            "label": "BbRr",
+            "gametes": [
+              "BR",
+              "Br",
+              "bR",
+              "br"
+            ]
+          }
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "Phenotype ratio 9 : 3 : 3 : 1 (dominant for both : dominant B only : dominant R only : recessive for both), assuming complete dominance and unlinked genes."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": true
+    }
+  },
+  "design": {
+    "kicker": "SMART BIOLOGY · SOLUTION",
+    "docTitle": "A dihybrid cross",
+    "answerBoxes": [
+      "9 : 3 : 3 : 1"
+    ],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX"
+    ],
+    "notes": []
+  }
+}

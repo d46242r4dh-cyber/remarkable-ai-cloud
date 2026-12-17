@@ -1,0 +1,26 @@
+// Public entry points of the recognition area (Agent 2).
+export type { ProviderBlock, RecognitionInput, RecognitionProvider, RecognitionProviderInfo } from './provider.ts';
+export type { RecognitionFailure, RecognitionOptions, RecognitionOutcome } from './recognize.ts';
+export { DEFAULT_LOW_CONFIDENCE, PAGE_EDGE_TOLERANCE, cleanRecognizedText, readingOrder, recognizePage } from './recognize.ts';
+export type { SyntheticFixtures, SyntheticLine } from './syntheticProvider.ts';
+export { LINE_HEIGHT, TOP_MARGIN, createSyntheticRecognizer, fixturesByPage, lineToBlock } from './syntheticProvider.ts';
+export type { Bitmap, RasterOptions, StrokeLine } from './strokes.ts';
+export { rasterize, segmentLines, strokeBounds } from './strokes.ts';
+export type { Region, RegionKind, RegionOptions, StrikeKind } from './regions.ts';
+export { RegionLimitError, classifyRegions } from './regions.ts';
+export type { CalibrationMap, ClarificationTarget, EnsembleLimits, EnsembleOptions, EnsembleRecognizer, EnsembleResult, RegionCandidate, RegionInput, RegionOutcome, RegionRecognizer, RegionRecognizerInfo, ScoredReading } from './ensemble.ts';
+export { CONFLICT_CONFIDENCE, DEFAULT_ENSEMBLE_LIMITS, STRUCTURE_PLACEHOLDER, UNREADABLE, calibrate, createEnsembleRecognizer, materialSignature, mathKey, mergeCandidates, readingsAgree, textAgree, normalizeReading, selectClarification, selectRecognizers, similarity } from './ensemble.ts';
+export type { HelperCandidate, HelperErrorCode, HelperHints, HelperInput, HelperRequest, HelperResponse, HelperUsage, ModelId } from './helper/protocol.ts';
+export { HELPER_ERROR_CODES, HELPER_LIMITS, HelperProtocolError, PROTOCOL_VERSION, base64, encodeRequest, parseResponse, requestProblem } from './helper/protocol.ts';
+export type { HelperRecognizerOptions, HelperTransport, ModelDescriptor } from './helper/models.ts';
+export { MODEL_DESCRIPTORS, createHelperRegionRecognizer } from './helper/models.ts';
+export type { BenchmarkCategory, BenchmarkItem, CalibrationReport, CategoryScore } from './benchmark.ts';
+export { BENCHMARK_CATEGORIES, cer, editDistance, fitCalibration, normalizeMath, scoreBenchmark, wer } from './benchmark.ts';
+export type { ChemicalFormula, IncompleteReason, ReadingAlternative } from './mathReading.ts';
+export { GREEK, canonicalMath, chemicalFormulasIn, columnReadingOrder, confusableAlternatives, derivationChains, incompleteQuestion, parseChemicalFormula } from './mathReading.ts';
+export type { RecognitionCache, RecognitionCacheLimits, StagedOptions, StagedPage, StagedRun } from './staged.ts';
+export { DEFAULT_CACHE_LIMITS, createRecognitionCache, pageFingerprint, recognizeStaged, recognizerIdentity } from './staged.ts';
+export type { PageReading, ReadingCandidate, ReadingExclusions, ReadingLine, ReadingNote, ReadingOptions, ReadingSource, ReadingSourceInfo } from './reading.ts';
+export { FRAME_TOLERANCE, ReadingFormatError, UNSCORED_CONFIDENCE, createReadingProvider, readingToBlocks } from './reading.ts';
+export type { DiagramRegion, InferredStroke, MarginNote, ObservedOutline } from './outlines.ts';
+export { OUTLINE_LIMITS, diagramRegion, erasureGaps, hasFabricatedPenData, inferStroke, inferStrokes, marginNotes, toContractStrokes } from './outlines.ts';

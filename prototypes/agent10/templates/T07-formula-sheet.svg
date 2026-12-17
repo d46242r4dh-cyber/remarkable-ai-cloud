@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4" font-family="Helvetica, Arial, sans-serif">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/ACADEMIC-TEMPLATES.md -->
+<title>Formula sheet (template prototype)</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<text x="36.0" y="34.0" font-size="8.5" fill="#595959" text-anchor="start" letter-spacing="0.6">TEMPLATE · FORMULA SHEET</text>
+<text x="411.3" y="34.0" font-size="8" fill="#595959" text-anchor="end">Page 1 of 1</text>
+<text x="36.0" y="56.0" font-size="15" fill="#000000" text-anchor="start" font-weight="bold">Formula sheet</text>
+<text x="36.0" y="70.0" font-size="8.5" fill="#595959" text-anchor="start">Subject ____________   Unit / chapter ____________________</text>
+<line x1="36.00" y1="76.00" x2="411.30" y2="76.00" stroke="#000000" stroke-width="1"/>
+<text x="36.0" y="578.0" font-size="8" fill="#595959" text-anchor="start">Template · ordinary PDF document · Page 1 of 1</text>
+<rect x="36.00" y="90.00" width="375.30" height="460.00" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="40.0" y="103.0" font-size="8" fill="#000000" text-anchor="start" font-weight="bold" letter-spacing="0.4">FORMULA</text>
+<text x="160.0" y="103.0" font-size="8" fill="#000000" text-anchor="start" font-weight="bold" letter-spacing="0.4">SYMBOLS MEAN</text>
+<line x1="156.00" y1="90.00" x2="156.00" y2="550.00" stroke="#999999" stroke-width="0.5"/>
+<text x="280.0" y="103.0" font-size="8" fill="#000000" text-anchor="start" font-weight="bold" letter-spacing="0.4">UNITS</text>
+<line x1="276.00" y1="90.00" x2="276.00" y2="550.00" stroke="#999999" stroke-width="0.5"/>
+<text x="335.0" y="103.0" font-size="8" fill="#000000" text-anchor="start" font-weight="bold" letter-spacing="0.4">WHEN TO USE</text>
+<line x1="331.00" y1="90.00" x2="331.00" y2="550.00" stroke="#999999" stroke-width="0.5"/>
+<line x1="36.00" y1="109.00" x2="411.30" y2="109.00" stroke="#000000" stroke-width="0.75"/>
+<line x1="36.00" y1="147.00" x2="411.30" y2="147.00" stroke="#999999" stroke-width="0.5"/>
+<line x1="36.00" y1="185.00" x2="411.30" y2="185.00" stroke="#999999" stroke-width="0.5"/>
+<line x1="36.00" y1="223.00" x2="411.30" y2="223.00" stroke="#999999" stroke-width="0.5"/>
+<line x1="36.00" y1="261.00" x2="411.30" y2="261.00" stroke="#999999" stroke-width="0.5"/>
+<line x1="36.00" y1="299.00" x2="411.30" y2="299.00" stroke="#999999" stroke-width="0.5"/>
+<line x1="36.00" y1="337.00" x2="411.30" y2="337.00" stroke="#999999" stroke-width="0.5"/>
+<line x1="36.00" y1="375.00" x2="411.30" y2="375.00" stroke="#999999" stroke-width="0.5"/>
+<line x1="36.00" y1="413.00" x2="411.30" y2="413.00" stroke="#999999" stroke-width="0.5"/>
+<line x1="36.00" y1="451.00" x2="411.30" y2="451.00" stroke="#999999" stroke-width="0.5"/>
+<line x1="36.00" y1="489.00" x2="411.30" y2="489.00" stroke="#999999" stroke-width="0.5"/>
+<line x1="36.00" y1="527.00" x2="411.30" y2="527.00" stroke="#999999" stroke-width="0.5"/>
+<text x="36.0" y="564.0" font-size="8" fill="#595959" text-anchor="start" font-style="italic">Copy formulas only from your course material or a checked source.</text>
+</svg>

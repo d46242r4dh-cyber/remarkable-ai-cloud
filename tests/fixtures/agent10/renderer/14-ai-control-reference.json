@@ -1,0 +1,92 @@
+{
+  "$comment": "Agent 10 synthetic renderer sample fixture (UX10.2 C). Synthetic content only. See docs/agent10/RENDERER-SAMPLE-FIXTURES.md.",
+  "synthetic": true,
+  "id": "14-ai-control-reference",
+  "prototype": "14",
+  "svg": [
+    "14-ai-control-reference.svg"
+  ],
+  "expect": {
+    "pages": 1,
+    "note": "a reference sheet, not a response; imported once by the owner; renderer footer wording would differ (P-FOOTER-VARIANT)"
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-fixture-14",
+    "title": "AI Control · Reference sheet · v1",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "A reminder to keep next to your AI Control notebook. This sheet does nothing by itself: the bridge on your PC reads what you write."
+      },
+      {
+        "type": "heading",
+        "text": "ANSWER"
+      },
+      {
+        "type": "paragraph",
+        "text": "Where: any notebook the bridge watches. What it does: answers the question written just above it, once. What you see: one new document in AI Responses."
+      },
+      {
+        "type": "heading",
+        "text": "LOCK AI"
+      },
+      {
+        "type": "paragraph",
+        "text": "Where: any watched notebook, while the AI is unlocked. What it does: turns AI help off until it is unlocked. What you see: nothing on the tablet. Check the PC."
+      },
+      {
+        "type": "heading",
+        "text": "UNLOCK AI"
+      },
+      {
+        "type": "paragraph",
+        "text": "Where: only in your AI Control notebook. It never works during an exam lock or against a lock set on the PC. It allows ANSWER again; it never answers anything."
+      },
+      {
+        "type": "heading",
+        "text": "How to write a command"
+      },
+      {
+        "type": "paragraph",
+        "text": "Capital letters, on a line of its own, below your question. Lowercase, or a command on the same line as other words, is ignored."
+      },
+      {
+        "type": "notice",
+        "text": "If unsure, nothing happens. If a command cannot be read clearly, the bridge does nothing. Write it again more clearly."
+      },
+      {
+        "type": "notice",
+        "text": "The PC lock is always in charge. A lock set on the PC, or an exam lock, cannot be lifted by handwriting."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "page": {
+      "width": 447.3,
+      "height": 596.4,
+      "marginOuter": 36,
+      "contentTop": 58,
+      "contentBottom": 46,
+      "footerBaseline": 22,
+      "units": "pt"
+    },
+    "footer": "AI-generated · your notebook is unchanged · Page {i} of {n}",
+    "runningHeader": "{KICKER} (left) · Page {i} of {n} (right), 8 pt, grey 0.35, every page",
+    "kicker": "AI CONTROL · REFERENCE SHEET",
+    "sketches": "three mini-page sketches (works / ignored / ignored) — P-SKETCH, not supported by renderer; text fallback above",
+    "proposals": [
+      "P-KICKER",
+      "P-SKETCH",
+      "P-FOOTER-VARIANT"
+    ]
+  }
+}

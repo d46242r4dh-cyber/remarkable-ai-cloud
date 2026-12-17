@@ -1,0 +1,448 @@
+{
+ "generatedAt": "2026-12-15T04:26:40.409Z",
+ "node": "v22.23.5",
+ "oracle": "Agent 1 diffPages (read-only checkout)",
+ "rows": [
+  {
+   "case": "identical export",
+   "oracle": [],
+   "alternatives": {
+    "C hash objects": [],
+    "D packed": [],
+    "E stream": [],
+    "F metadata (markers missing)": []
+   },
+   "agree": {
+    "C hash objects": true,
+    "D packed": true,
+    "E stream": true,
+    "F metadata (markers missing)": true
+   },
+   "note": null
+  },
+  {
+   "case": "no previous export (first poll)",
+   "oracle": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "alternatives": {
+    "C hash objects": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "D packed": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "E stream": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "F metadata (markers missing)": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "agree": {
+    "C hash objects": true,
+    "D packed": true,
+    "E stream": true,
+    "F metadata (markers missing)": true
+   },
+   "note": null
+  },
+  {
+   "case": "one point moved by 1e-9 on page 3",
+   "oracle": [
+    3
+   ],
+   "alternatives": {
+    "C hash objects": [
+     3
+    ],
+    "D packed": [
+     3
+    ],
+    "E stream": [
+     3
+    ],
+    "F metadata (markers missing)": [
+     3
+    ]
+   },
+   "agree": {
+    "C hash objects": true,
+    "D packed": true,
+    "E stream": true,
+    "F metadata (markers missing)": true
+   },
+   "note": null
+  },
+  {
+   "case": "one point moved by one float64 ulp on page 2",
+   "oracle": [
+    2
+   ],
+   "alternatives": {
+    "C hash objects": [
+     2
+    ],
+    "D packed": [
+     2
+    ],
+    "E stream": [
+     2
+    ],
+    "F metadata (markers missing)": [
+     2
+    ]
+   },
+   "agree": {
+    "C hash objects": true,
+    "D packed": true,
+    "E stream": true,
+    "F metadata (markers missing)": true
+   },
+   "note": null
+  },
+  {
+   "case": "pressure removed (absent ≠ 0) on page 1",
+   "oracle": [
+    1
+   ],
+   "alternatives": {
+    "C hash objects": [
+     1
+    ],
+    "D packed": [
+     1
+    ],
+    "E stream": [
+     1
+    ],
+    "F metadata (markers missing)": [
+     1
+    ]
+   },
+   "agree": {
+    "C hash objects": true,
+    "D packed": true,
+    "E stream": true,
+    "F metadata (markers missing)": true
+   },
+   "note": null
+  },
+  {
+   "case": "pressure 0 vs absent on page 4",
+   "oracle": [
+    4
+   ],
+   "alternatives": {
+    "C hash objects": [
+     4
+    ],
+    "D packed": [
+     4
+    ],
+    "E stream": [
+     4
+    ],
+    "F metadata (markers missing)": [
+     4
+    ]
+   },
+   "agree": {
+    "C hash objects": true,
+    "D packed": true,
+    "E stream": true,
+    "F metadata (markers missing)": true
+   },
+   "note": null
+  },
+  {
+   "case": "+0 vs −0 coordinate (equal in the string form)",
+   "oracle": [],
+   "alternatives": {
+    "C hash objects": [],
+    "D packed": [],
+    "E stream": [],
+    "F metadata (markers missing)": []
+   },
+   "agree": {
+    "C hash objects": true,
+    "D packed": true,
+    "E stream": true,
+    "F metadata (markers missing)": true
+   },
+   "note": null
+  },
+  {
+   "case": "stroke split differently (same points)",
+   "oracle": [
+    5
+   ],
+   "alternatives": {
+    "C hash objects": [
+     5
+    ],
+    "D packed": [
+     5
+    ],
+    "E stream": [
+     5
+    ],
+    "F metadata (markers missing)": [
+     5
+    ]
+   },
+   "agree": {
+    "C hash objects": true,
+    "D packed": true,
+    "E stream": true,
+    "F metadata (markers missing)": true
+   },
+   "note": null
+  },
+  {
+   "case": "pages 1 and 4 swapped (reordering)",
+   "oracle": [
+    1,
+    4
+   ],
+   "alternatives": {
+    "C hash objects": [
+     1,
+     4
+    ],
+    "D packed": [
+     1,
+     4
+    ],
+    "E stream": [
+     1,
+     4
+    ],
+    "F metadata (markers missing)": [
+     1,
+     4
+    ]
+   },
+   "agree": {
+    "C hash objects": true,
+    "D packed": true,
+    "E stream": true,
+    "F metadata (markers missing)": true
+   },
+   "note": null
+  },
+  {
+   "case": "page 2 copied to a new page 6",
+   "oracle": [
+    6
+   ],
+   "alternatives": {
+    "C hash objects": [
+     6
+    ],
+    "D packed": [
+     6
+    ],
+    "E stream": [
+     6
+    ],
+    "F metadata (markers missing)": [
+     6
+    ]
+   },
+   "agree": {
+    "C hash objects": true,
+    "D packed": true,
+    "E stream": true,
+    "F metadata (markers missing)": true
+   },
+   "note": null
+  },
+  {
+   "case": "page 2 deleted (later pages shift)",
+   "oracle": [
+    2,
+    3,
+    4
+   ],
+   "alternatives": {
+    "C hash objects": [
+     2,
+     3,
+     4
+    ],
+    "D packed": [
+     2,
+     3,
+     4
+    ],
+    "E stream": [
+     2,
+     3,
+     4
+    ],
+    "F metadata (markers missing)": [
+     2,
+     3,
+     4
+    ]
+   },
+   "agree": {
+    "C hash objects": true,
+    "D packed": true,
+    "E stream": true,
+    "F metadata (markers missing)": true
+   },
+   "note": null
+  },
+  {
+   "case": "last page deleted",
+   "oracle": [],
+   "alternatives": {
+    "C hash objects": [],
+    "D packed": [],
+    "E stream": [],
+    "F metadata (markers missing)": []
+   },
+   "agree": {
+    "C hash objects": true,
+    "D packed": true,
+    "E stream": true,
+    "F metadata (markers missing)": true
+   },
+   "note": null
+  },
+  {
+   "case": "page 3 image-only (no strokes) on both sides, same bytes",
+   "oracle": [],
+   "alternatives": {
+    "C hash objects": [],
+    "D packed": [],
+    "E stream": [],
+    "F metadata (markers missing)": []
+   },
+   "agree": {
+    "C hash objects": true,
+    "D packed": true,
+    "E stream": true,
+    "F metadata (markers missing)": true
+   },
+   "note": null
+  },
+  {
+   "case": "page 3 image bytes changed",
+   "oracle": [
+    3
+   ],
+   "alternatives": {
+    "C hash objects": [
+     3
+    ],
+    "D packed": [
+     3
+    ],
+    "E stream": [
+     3
+    ],
+    "F metadata (markers missing)": [
+     3
+    ]
+   },
+   "agree": {
+    "C hash objects": true,
+    "D packed": true,
+    "E stream": true,
+    "F metadata (markers missing)": true
+   },
+   "note": null
+  },
+  {
+   "case": "page 3 carries nothing comparable",
+   "oracle": [
+    3
+   ],
+   "alternatives": {
+    "C hash objects": [
+     3
+    ],
+    "D packed": [
+     3
+    ],
+    "E stream": [
+     3
+    ],
+    "F metadata (markers missing)": [
+     3
+    ]
+   },
+   "agree": {
+    "C hash objects": true,
+    "D packed": true,
+    "E stream": true,
+    "F metadata (markers missing)": true
+   },
+   "note": null
+  },
+  {
+   "case": "page with no strokes vs one empty stroke (documented difference D1)",
+   "oracle": [],
+   "alternatives": {
+    "C hash objects": [
+     2
+    ],
+    "D packed": [
+     2
+    ],
+    "E stream": [
+     2
+    ],
+    "F metadata (markers missing)": [
+     2
+    ]
+   },
+   "agree": {
+    "C hash objects": false,
+    "D packed": false,
+    "E stream": false,
+    "F metadata (markers missing)": false
+   },
+   "note": "D1: alternatives report a change; the string form does not"
+  }
+ ],
+ "laneQuality": {
+  "inputs": 200000,
+  "expectedPerLane": 4.7,
+  "observedPerLane": [
+   9,
+   4,
+   3,
+   5
+  ],
+  "full128Collisions": 0
+ }
+}

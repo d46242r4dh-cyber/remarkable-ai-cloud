@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/GRAYSCALE-DESIGN-SYSTEM.md -->
+<title>Prototype 13 · Learning progress summary</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<g font-family="Helvetica, Arial, sans-serif" fill="#000000">
+<text x="36" y="34" font-size="8" fill="#595959" letter-spacing="0.6">STUDY CENTRE · PROGRESS SUMMARY</text>
+<text x="411.3" y="34" font-size="8" fill="#595959" text-anchor="end">Page 1 of 1</text>
+<text x="36" y="62" font-size="8.5" fill="#595959" letter-spacing="0.6">STUDY CENTRE · PROGRESS SUMMARY</text>
+<text x="36" y="81" font-size="15" font-weight="bold">Your progress (synthetic learner)</text>
+<text x="36" y="96" font-size="8" fill="#595959">Summary of 15 Dec 2026 · from learning memory since 1 Dec 2026</text>
+<line x1="36" y1="104" x2="411.3" y2="104" stroke="#000000" stroke-width="1"/>
+<rect x="36" y="112" width="375.3" height="40" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="46" y="126" font-size="8" font-weight="bold" letter-spacing="0.4">LEARNING MEMORY: ON</text>
+<text x="46" y="140" font-size="9.5">Stored on your PC only · review or delete in the PC companion.</text>
+<text x="36" y="172" font-size="8" font-weight="bold" letter-spacing="0.4">SUBJECT MASTERY</text>
+<text x="411.3" y="172" font-size="8" text-anchor="end" fill="#595959">5 segments · filled = reached</text>
+<line x1="36" y1="177" x2="411.3" y2="177" stroke="#000000" stroke-width="0.75"/>
+<text x="36" y="193" font-size="10.5" font-weight="bold">Mathematics</text>
+<rect x="140" y="184" width="11" height="10" fill="#000000" stroke="#000000" stroke-width="0.75"/>
+<rect x="154" y="184" width="11" height="10" fill="#000000" stroke="#000000" stroke-width="0.75"/>
+<rect x="168" y="184" width="11" height="10" fill="#000000" stroke="#000000" stroke-width="0.75"/>
+<rect x="182" y="184" width="11" height="10" fill="none" stroke="#000000" stroke-width="0.75"/>
+<rect x="196" y="184" width="11" height="10" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="216" y="193" font-size="10.5">Practising</text>
+<text x="36" y="205" font-size="8.5" font-style="italic">Linear equations, factoring</text>
+<line x1="36" y1="210" x2="411.3" y2="210" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="223" font-size="10.5" font-weight="bold">Physics</text>
+<rect x="140" y="214" width="11" height="10" fill="#000000" stroke="#000000" stroke-width="0.75"/>
+<rect x="154" y="214" width="11" height="10" fill="#000000" stroke="#000000" stroke-width="0.75"/>
+<rect x="168" y="214" width="11" height="10" fill="none" stroke="#000000" stroke-width="0.75"/>
+<rect x="182" y="214" width="11" height="10" fill="none" stroke="#000000" stroke-width="0.75"/>
+<rect x="196" y="214" width="11" height="10" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="216" y="223" font-size="10.5">Learning</text>
+<text x="36" y="235" font-size="8.5" font-style="italic">Kinematics, forces</text>
+<line x1="36" y1="240" x2="411.3" y2="240" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="253" font-size="10.5" font-weight="bold">Biology</text>
+<rect x="140" y="244" width="11" height="10" fill="#000000" stroke="#000000" stroke-width="0.75"/>
+<rect x="154" y="244" width="11" height="10" fill="#000000" stroke="#000000" stroke-width="0.75"/>
+<rect x="168" y="244" width="11" height="10" fill="#000000" stroke="#000000" stroke-width="0.75"/>
+<rect x="182" y="244" width="11" height="10" fill="none" stroke="#000000" stroke-width="0.75"/>
+<rect x="196" y="244" width="11" height="10" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="216" y="253" font-size="10.5">Practising</text>
+<text x="36" y="265" font-size="8.5" font-style="italic">Cells, enzymes, osmosis</text>
+<line x1="36" y1="270" x2="411.3" y2="270" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="283" font-size="10.5" font-weight="bold">Chemistry</text>
+<rect x="140" y="274" width="11" height="10" fill="none" stroke="#000000" stroke-width="0.75"/>
+<rect x="154" y="274" width="11" height="10" fill="none" stroke="#000000" stroke-width="0.75"/>
+<rect x="168" y="274" width="11" height="10" fill="none" stroke="#000000" stroke-width="0.75"/>
+<rect x="182" y="274" width="11" height="10" fill="none" stroke="#000000" stroke-width="0.75"/>
+<rect x="196" y="274" width="11" height="10" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="216" y="283" font-size="10.5">Not started</text>
+<text x="36" y="295" font-size="8.5" font-style="italic">No records yet</text>
+<line x1="36" y1="300" x2="411.3" y2="300" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="311" font-size="8.5" font-style="italic" fill="#595959">Levels: Not started · Learning · Practising · Secure · Mastered. Estimates, not grades.</text>
+<text x="36" y="329" font-size="8" font-weight="bold" letter-spacing="0.4">NEEDS PRACTICE</text>
+<line x1="36" y1="333" x2="411.3" y2="333" stroke="#000000" stroke-width="0.75"/>
+<text x="36" y="348" font-size="10.5">Osmosis: direction of water movement</text>
+<text x="411.3" y="348" font-size="9" text-anchor="end" font-style="italic">2 mistakes in 3 attempts</text>
+<text x="36" y="364" font-size="10.5">Kinematics: units of acceleration</text>
+<text x="411.3" y="364" font-size="9" text-anchor="end" font-style="italic">2 mistakes in 4 attempts</text>
+<text x="36" y="380" font-size="10.5">Factoring: difference of squares</text>
+<text x="411.3" y="380" font-size="9" text-anchor="end" font-style="italic">1 mistake · low evidence</text>
+<text x="36" y="402" font-size="8" font-weight="bold" letter-spacing="0.4">GOALS</text>
+<line x1="36" y1="406" x2="411.3" y2="406" stroke="#000000" stroke-width="0.75"/>
+<rect x="36" y="412" width="10" height="10" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="54" y="421" font-size="10.5">Biology unit test on 29 Dec (revision plan made 15 Dec)</text>
+<rect x="36" y="428" width="10" height="10" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="54" y="437" font-size="10.5">Reach “Practising” in Physics kinematics</text>
+<text x="36" y="459" font-size="8" font-weight="bold" letter-spacing="0.4">RECOMMENDED NEXT</text>
+<line x1="36" y1="463" x2="411.3" y2="463" stroke="#000000" stroke-width="0.75"/>
+<text x="36" y="478" font-size="10.5">→  5 osmosis practice questions in hint mode</text>
+<text x="36" y="494" font-size="10.5">→  Re-read your class notes on acceleration units</text>
+<text x="36" y="510" font-size="10.5">→  Review flashcards 1–6 (unit review deck)</text>
+<rect x="36" y="526" width="3" height="28" fill="#999999"/>
+<text x="47" y="536" font-size="9.5">Saved study materials are separate documents and are not affected</text>
+<text x="47" y="549" font-size="9.5">by a memory reset. Resetting memory never deletes your notebooks.</text>
+<text x="36" y="574" font-size="8" fill="#595959">AI-generated · your notebook is unchanged · Page 1 of 1</text>
+</g>
+</svg>

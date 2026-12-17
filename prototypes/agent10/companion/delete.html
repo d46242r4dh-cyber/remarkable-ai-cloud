@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/MEMORY-AND-DELETION-UX10.3.md -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC companion · Delete (static illustration, UX10.3)</title>
+<link rel="stylesheet" href="companion.css">
+</head>
+<body>
+<div class="banner">Static design prototype (Agent 10, UX10.3). Synthetic data. Nothing on this page works or connects to anything; controls are pictures.</div>
+<div class="shell">
+<nav class="areas" aria-label="Areas">
+<div class="product">AI Bridge</div>
+<div class="status" role="status"><b>&#9679; Ready</b><br><span class="muted">manual · checked 14:36</span></div>
+<ul>
+<li>Overview</li>
+<li>Device<span class="sub">connection, tablet</span></li>
+<li>Notebooks<span class="sub">what the AI may read</span></li>
+<li>Review<span class="sub">recognition review</span></li>
+<li>Activity<span class="sub">requests, pending responses</span></li>
+<li>Delivery<span class="sub">sent, check needed</span></li>
+<li>Security<span class="sub">locks, exam lock, backup</span></li>
+<li>Study<span class="sub">dashboard, cards, exams, planner</span></li>
+<li>Materials<span class="sub">saved study materials</span></li>
+<li class="current" aria-current="page">Privacy<span class="sub">memory, deletion</span></li>
+<li>Resources<span class="sub">memory, local model</span></li>
+<li>Help & diagnostics<span class="sub">setup, diagnostics, accessibility</span></li>
+</ul>
+</nav>
+<main>
+<div class="subnav"><span>Overview</span><span>Learning memory</span><span class="here">Delete</span></div>
+<h1>Delete</h1>
+<div class="meta">Each kind is deleted separately · documents on your tablet are never removed by the bridge</div>
+<h2>Delete learning memory</h2>
+<div class="card"><h3>1 · Confirm: delete learning memory?</h3>
+<p>This removes the evidence used for study estimates from the bridge's storage. Saved study materials are kept.</p>
+<p>Documents on your tablet are not affected. Copies in backups or other tools you use are not affected. Deleted study data cannot be restored by the bridge.</p>
+<p>Type <span class="mono">DELETE</span> to confirm: <span class="typed mono">______</span> <span class="muted">(illustration)</span></p>
+<p><span class="ctl danger">Delete learning memory <small>· illustration</small></span><span class="ctl secondary">Cancel <small>· illustration</small></span></p>
+<p class="muted"><b>Proposed rule, waiting for the owner's decision:</b> deleting learning memory keeps saved study materials; deleting materials is a separate action.</p></div>
+<div class="card"><h3>2 · Working</h3><p><span class="state">Working</span> &nbsp;Removing learning memory from the bridge's storage…</p></div>
+<div class="card"><h3>3a · Done</h3><p><span class="state">Done</span> &nbsp;Learning memory was removed from the bridge's storage. Study estimates now say Not sure yet. Your 5 saved materials were kept.</p></div>
+<div class="card attention"><h3>3b · Partly done</h3><p><span class="state">Not done</span> &nbsp;Some learning records could not be removed: 3 of 412. Nothing else changed.</p><p><span class="ctl">Try again <small>· illustration</small></span><span class="ctl secondary">Show which <small>· illustration</small></span></p></div>
+<h2>Delete everything the bridge stores</h2>
+<div class="card dashed"><p>Removes learning memory, saved materials, conversation context and the records that prevent duplicate documents. A response whose delivery is uncertain could then be sent again, but only if you ask.</p><p><span class="ctl danger">Delete everything… <small>· illustration</small></span></p></div>
+<footer>PC companion prototype · each page is a separate file · Delete</footer>
+</main>
+</div>
+</body>
+</html>

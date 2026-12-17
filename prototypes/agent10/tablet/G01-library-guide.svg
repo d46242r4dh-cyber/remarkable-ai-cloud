@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/TABLET-INFORMATION-ARCHITECTURE.md -->
+<title>G01 · Library guide: where AI documents go</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<text x="36" y="34" font-size="8" fill="#595959" letter-spacing="0.6">AI BRIDGE · REFERENCE</text>
+<text x="411.3" y="34" font-size="8" fill="#595959" text-anchor="end">Page 1 of 1</text>
+<text x="36" y="60" font-size="8.5" fill="#595959" letter-spacing="0.6">AI BRIDGE · REFERENCE</text>
+<text x="36" y="79" font-size="15" font-weight="bold">Where to find things</text>
+<text x="36" y="94" font-size="8.5" fill="#595959">Reference document · import once · 15 Dec 2026</text>
+<line x1="36" y1="103" x2="411.3" y2="103" stroke="#000000" stroke-width="1"/>
+<text x="36" y="123.49" font-size="10.5">Your notebooks stay where they are. The AI never changes, moves or deletes</text>
+<text x="36" y="137.98" font-size="10.5">them. Everything the AI makes is a new document inside the AI Bridge folder.</text>
+<text x="36" y="153.98" font-size="8" font-weight="bold" letter-spacing="0.4">FOLDERS INSIDE AI BRIDGE</text>
+<text x="36" y="171.8" font-size="9.5" font-weight="bold">AI Control</text>
+<text x="148" y="171.8" font-size="9.5">A notebook you create. The AI can only be unlocked by</text>
+<text x="148" y="184.63" font-size="9.5">handwriting here.</text>
+<line x1="36" y1="189.63" x2="411.3" y2="189.63" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="204.45" font-size="9.5" font-weight="bold">AI Responses</text>
+<text x="148" y="204.45" font-size="9.5">One document for each answer, clarification or notice.</text>
+<line x1="36" y1="209.45" x2="411.3" y2="209.45" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="224.28" font-size="9.5" font-weight="bold">AI Study Centre</text>
+<text x="148" y="224.28" font-size="9.5">Saved guides, flashcards, exams, plans and reports.</text>
+<text x="148" y="237.1" font-size="9.5">Marking guides have their own folder.</text>
+<line x1="36" y1="242.1" x2="411.3" y2="242.1" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="256.93" font-size="9.5" font-weight="bold">AI Templates</text>
+<text x="148" y="256.93" font-size="9.5">Writing templates you asked for.</text>
+<line x1="36" y1="261.93" x2="411.3" y2="261.93" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="276.75" font-size="9.5" font-weight="bold">Smart notebooks</text>
+<text x="148" y="276.75" font-size="9.5">AI Chat, Smart Maths, Smart Physics, Smart Biology:</text>
+<text x="148" y="289.58" font-size="9.5">optional notebooks you create.</text>
+<line x1="36" y1="294.58" x2="411.3" y2="294.58" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="308.58" font-size="8" font-weight="bold" letter-spacing="0.4">HOW TO TELL AN AI DOCUMENT FROM YOUR OWN NOTES</text>
+<text x="36" y="326.4" font-size="9.5" font-weight="bold">Title</text>
+<text x="148" y="326.4" font-size="9.5">Starts with AI, Study, Template or Annotated copy.</text>
+<line x1="36" y1="331.4" x2="411.3" y2="331.4" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="346.23" font-size="9.5" font-weight="bold">Type</text>
+<text x="148" y="346.23" font-size="9.5">It is a PDF document, not a notebook.</text>
+<line x1="36" y1="351.23" x2="411.3" y2="351.23" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="366.05" font-size="9.5" font-weight="bold">Top of page</text>
+<text x="148" y="366.05" font-size="9.5">A line in capitals saying what it is, and the page</text>
+<text x="148" y="378.88" font-size="9.5">number.</text>
+<line x1="36" y1="383.88" x2="411.3" y2="383.88" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="398.7" font-size="9.5" font-weight="bold">Bottom</text>
+<text x="148" y="398.7" font-size="9.5">Says it was generated and that your notebook is</text>
+<text x="148" y="411.53" font-size="9.5">unchanged.</text>
+<line x1="36" y1="416.53" x2="411.3" y2="416.53" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="431.35" font-size="9.5" font-weight="bold">Letters</text>
+<text x="148" y="431.35" font-size="9.5">Always typed. The AI never imitates handwriting.</text>
+<line x1="36" y1="436.35" x2="411.3" y2="436.35" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="450.35" font-size="8" font-weight="bold" letter-spacing="0.4">EXAMPLE TITLES</text>
+<text x="46" y="466.35" font-size="9" font-family="Courier, 'Courier New', monospace">AI · Math · Steps · p3 · 2026-12-15 1432</text>
+<text x="46" y="479.35" font-size="9" font-family="Courier, 'Courier New', monospace">Study · Physics · Marking guide · Kinematics · 2026-12-15</text>
+<text x="36" y="496.46" font-size="9.5" fill="#595959">A page number such as p3 tells you which page of your notebook the question was on.</text>
+<text x="36" y="509.57" font-size="9.5" fill="#595959">Notebook names are never printed in AI documents.</text>
+<line x1="36" y1="560.4" x2="411.3" y2="560.4" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="574.4" font-size="8" fill="#595959">Reference · generated by the AI Bridge · Page 1 of 1</text>
+</g>
+</svg>

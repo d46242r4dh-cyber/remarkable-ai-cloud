@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/ACADEMIC-EXPERIENCE-UX10.3.md -->
+<title>G06 · Maths: system of equations and inequality</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<text x="36" y="34" font-size="8" fill="#595959" letter-spacing="0.6">SMART MATHS · STEP BY STEP</text>
+<text x="411.3" y="34" font-size="8" fill="#595959" text-anchor="end">Page 1 of 1</text>
+<text x="36" y="60" font-size="8.5" fill="#595959" letter-spacing="0.6">SMART MATHS · STEP BY STEP</text>
+<text x="36" y="79" font-size="15" font-weight="bold">Solving a system and an inequality</text>
+<text x="36" y="94" font-size="8.5" fill="#595959">Response to page 4 · 15 Dec 2026, 11:20</text>
+<line x1="36" y1="103" x2="411.3" y2="103" stroke="#000000" stroke-width="1"/>
+<text x="36" y="123" font-size="8" font-weight="bold" letter-spacing="0.4">PART (A) · YOUR SYSTEM (AS READ)</text>
+<text x="46" y="143" font-size="10" fill="#595959">(1)</text>
+<text x="76" y="143" font-size="12">2x + y = 7</text>
+<text x="46" y="160" font-size="10" fill="#595959">(2)</text>
+<text x="76" y="160" font-size="12">x − y = 2</text>
+<text x="36" y="174" font-size="8" font-weight="bold" letter-spacing="0.4">STEPS</text>
+<text x="37" y="191" font-size="10">•</text>
+<text x="46" y="191" font-size="10">Add (1) and (2) to remove y: 3x = 9, so x = 3.</text>
+<text x="37" y="205" font-size="10">•</text>
+<text x="46" y="205" font-size="10">Put x = 3 into (2): 3 − y = 2, so y = 1.</text>
+<text x="37" y="219" font-size="10">•</text>
+<text x="46" y="219" font-size="10">Check in (1): 2·3 + 1 = 7. Check passed.</text>
+<text x="36" y="236" font-size="8.5" font-style="italic">Verified by the calculation engine</text>
+<text x="48" y="266" font-size="12" font-weight="bold">x = 3,  y = 1</text>
+<rect x="36" y="244" width="375.3" height="31" fill="none" stroke="#000000" stroke-width="1.25"/>
+<line x1="36" y1="285" x2="411.3" y2="285" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="299" font-size="8" font-weight="bold" letter-spacing="0.4">PART (B)</text>
+<text x="36" y="317.18" font-size="11">Solve x² − x − 6 &lt; 0</text>
+<text x="36" y="334" font-size="9.5" font-weight="bold">Interval</text>
+<text x="166" y="334" font-size="9.5">x &lt; −2</text>
+<text x="246" y="334" font-size="9.5">−2 &lt; x &lt; 3</text>
+<text x="336" y="334" font-size="9.5">x &gt; 3</text>
+<line x1="36" y1="339" x2="411.3" y2="339" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="353.83" font-size="9.5" font-weight="bold">Sign of (x + 2)(x − 3)</text>
+<text x="166" y="353.83" font-size="9.5">positive</text>
+<text x="246" y="353.83" font-size="9.5">negative</text>
+<text x="336" y="353.83" font-size="9.5">positive</text>
+<line x1="36" y1="358.83" x2="411.3" y2="358.83" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="372.83" font-size="8.5" font-style="italic">Verified by the calculation engine</text>
+<text x="48" y="402.83" font-size="12" font-weight="bold">−2 &lt; x &lt; 3,  that is  (−2, 3)</text>
+<text x="48" y="416.83" font-size="9">Neither −2 nor 3 is included: at those points the expression is 0, not less than 0.</text>
+<rect x="36" y="380.83" width="375.3" height="45" fill="none" stroke="#000000" stroke-width="1.25"/>
+<line x1="36" y1="560.4" x2="411.3" y2="560.4" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="574.4" font-size="8" fill="#595959">AI-generated · your notebook is unchanged · Page 1 of 1</text>
+</g>
+</svg>

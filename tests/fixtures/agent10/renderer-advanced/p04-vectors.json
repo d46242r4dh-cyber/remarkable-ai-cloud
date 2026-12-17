@@ -1,0 +1,95 @@
+{
+  "$comment": "Agent 10 synthetic advanced response fixture (UX10.2 D/E/F). Synthetic worked example for design review; not engine output.",
+  "synthetic": true,
+  "id": "p04-vectors",
+  "area": "physics",
+  "capability": "supported (vector sum)",
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-adv-p04-vectors",
+    "title": "AI · Physics · Diagram · p11 · 2026-12-15 1625",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "Add forces 3 N east and 4 N north",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Vector diagram"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine · includes rounded or approximate values"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "vectors",
+          "title": "Figure 1 · Adding two forces (equal scale)",
+          "unit": "N",
+          "vectors": [
+            {
+              "label": "$F_1$",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "label": "$F_2$",
+              "x": 0,
+              "y": 4,
+              "from": [
+                3,
+                0
+              ]
+            }
+          ],
+          "resultant": {
+            "label": "$R$"
+          }
+        }
+      },
+      {
+        "type": "latex",
+        "latex": "|R| = \\sqrt{3^2 + 4^2} = 5\\,\\mathrm{N}, \\quad \\theta = \\tan^{-1}\\frac{4}{3} \\approx 53.1^\\circ \\text{ north of east}"
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": true
+    }
+  },
+  "design": {
+    "kicker": "SMART PHYSICS · DIAGRAM",
+    "docTitle": "Adding two force vectors",
+    "answerBoxes": [
+      "R = 5 N at 53.1° north of east"
+    ],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX"
+    ],
+    "notes": []
+  }
+}

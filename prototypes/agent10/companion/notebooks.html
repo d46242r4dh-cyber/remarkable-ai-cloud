@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/PC-COMPANION-UX10.3.md -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC companion · Notebooks (static illustration, UX10.3)</title>
+<link rel="stylesheet" href="companion.css">
+</head>
+<body>
+<div class="banner">Static design prototype (Agent 10, UX10.3). Synthetic data. Nothing on this page works or connects to anything; controls are pictures.</div>
+<div class="shell">
+<nav class="areas" aria-label="Areas">
+<div class="product">AI Bridge</div>
+<div class="status" role="status"><b>&#9679; Ready</b><br><span class="muted">manual · checked 14:36</span></div>
+<ul>
+<li>Overview</li>
+<li>Device<span class="sub">connection, tablet</span></li>
+<li class="current" aria-current="page">Notebooks<span class="sub">what the AI may read</span></li>
+<li>Review<span class="sub">recognition review</span></li>
+<li>Activity<span class="sub">requests, pending responses</span></li>
+<li>Delivery<span class="sub">sent, check needed</span></li>
+<li>Security<span class="sub">locks, exam lock, backup</span></li>
+<li>Study<span class="sub">dashboard, cards, exams, planner</span></li>
+<li>Materials<span class="sub">saved study materials</span></li>
+<li>Privacy<span class="sub">memory, deletion</span></li>
+<li>Resources<span class="sub">memory, local model</span></li>
+<li>Help & diagnostics<span class="sub">setup, diagnostics, accessibility</span></li>
+</ul>
+</nav>
+<main>
+
+<h1>Notebooks</h1>
+<div class="meta">The AI reads only the notebooks ticked here · names are shown only on this computer</div>
+<table><tr><th>Notebook</th><th>AI may read</th><th>Status</th></tr>
+<tr><td>AI Control</td><td>yes (required)</td><td>Identity confirmed · the only place UNLOCK AI counts</td></tr>
+<tr><td>Maths homework (synthetic)</td><td>yes</td><td>Read at 14:30 · page 3 waiting for your choice</td></tr>
+<tr><td>Physics notes (synthetic)</td><td>yes</td><td><b>Paused:</b> page 5 could not be read, so nothing in this notebook is answered</td></tr>
+<tr><td>Diary (synthetic)</td><td>no</td><td>Never read</td></tr></table>
+<p><span class="ctl">Change notebooks… <small>· illustration</small></span><span class="ctl secondary">Check paused notebook again <small>· illustration</small></span></p>
+<p class="muted">Adding a notebook reads its current pages once so that ANSWER lines already written are not answered.</p>
+<h2>Other states</h2>
+<div class="grid2">
+<div class="card quiet"><p><span class="state quiet">Nothing here yet</span></p><p>No notebooks allowed yet. The AI cannot read anything until you choose at least one.</p></div>
+<div class="card quiet"><p><span class="state quiet">Not done</span></p><p>AI Control could not be identified, so UNLOCK AI written by hand will not count. Lock and unlock still work on this computer.</p></div>
+</div>
+<footer>PC companion prototype · each page is a separate file · Notebooks</footer>
+</main>
+</div>
+</body>
+</html>

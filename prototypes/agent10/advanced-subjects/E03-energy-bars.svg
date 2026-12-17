@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/SMART-PHYSICS-ADVANCED-DESIGN.md §2.7 -->
+<title>Prototype E03 · Energy bar chart (P-BAR-CHART)</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<text x="36" y="34" font-size="8" fill="#595959" letter-spacing="0.6">SMART PHYSICS · SOLUTION</text>
+<text x="411.3" y="34" font-size="8" fill="#595959" text-anchor="end">Page 1 of 1</text>
+<text x="36" y="58" font-size="8.5" fill="#595959" letter-spacing="0.6">SMART PHYSICS · SOLUTION</text>
+<text x="36" y="78" font-size="15" fill="#000000" font-weight="bold">Energy of a falling ball</text>
+<text x="36" y="92" font-size="8.5" fill="#595959">Response to page 12 · 15 Dec 2026, 16:35</text>
+<rect x="36" y="99" width="375.3" height="15" fill="#e6e6e6"/>
+<text x="42" y="109.5" font-size="8" fill="#000000" font-weight="bold">CLASS: Proposed renderer addition P-BAR-CHART — design target, not current output</text>
+<line x1="36" y1="121" x2="411.3" y2="121" stroke="#000000" stroke-width="1"/>
+<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#000000" stroke-width="1"/></pattern></defs>
+<text x="36" y="140" font-size="11" fill="#000000" font-weight="bold">Energy stores of a 2.0 kg ball dropped from 5.0 m</text>
+<text x="36" y="152" font-size="8" fill="#595959" font-style="italic">Verified by the calculation engine · includes rounded or approximate values</text>
+<line x1="86" y1="400" x2="400" y2="400" stroke="#000000" stroke-width="1"/>
+<line x1="86" y1="400" x2="86" y2="174" stroke="#000000" stroke-width="1"/>
+<line x1="82" y1="400" x2="86" y2="400" stroke="#000000" stroke-width="0.75"/>
+<text x="79" y="403" font-size="8.5" fill="#000000" text-anchor="end">0</text>
+<line x1="82" y1="345" x2="86" y2="345" stroke="#000000" stroke-width="0.75"/>
+<text x="79" y="348" font-size="8.5" fill="#000000" text-anchor="end">25</text>
+<line x1="86" y1="345" x2="400" y2="345" stroke="#e6e6e6" stroke-width="0.5"/>
+<line x1="82" y1="290" x2="86" y2="290" stroke="#000000" stroke-width="0.75"/>
+<text x="79" y="293" font-size="8.5" fill="#000000" text-anchor="end">50</text>
+<line x1="86" y1="290" x2="400" y2="290" stroke="#e6e6e6" stroke-width="0.5"/>
+<line x1="82" y1="235" x2="86" y2="235" stroke="#000000" stroke-width="0.75"/>
+<text x="79" y="238" font-size="8.5" fill="#000000" text-anchor="end">75</text>
+<line x1="86" y1="235" x2="400" y2="235" stroke="#e6e6e6" stroke-width="0.5"/>
+<line x1="82" y1="180" x2="86" y2="180" stroke="#000000" stroke-width="0.75"/>
+<text x="79" y="183" font-size="8.5" fill="#000000" text-anchor="end">100</text>
+<line x1="86" y1="180" x2="400" y2="180" stroke="#e6e6e6" stroke-width="0.5"/>
+<text x="48" y="290" font-size="9" text-anchor="middle" transform="rotate(-90 48 290)">energy (J)</text>
+<line x1="86" y1="184.4" x2="400" y2="184.4" stroke="#595959" stroke-width="0.75" stroke-dasharray="6 2"/>
+<rect x="126" y="184.4" width="30" height="215.6" fill="#999999" stroke="#000000" stroke-width="1"/>
+<text x="141" y="179.4" font-size="8.5" fill="#000000" text-anchor="middle" font-weight="bold">98 J</text>
+<text x="175" y="395" font-size="8.5" fill="#000000" text-anchor="middle" font-weight="bold">0 J</text>
+<text x="158" y="415" font-size="9.5" fill="#000000" text-anchor="middle">Top</text>
+<rect x="226" y="292.2" width="30" height="107.8" fill="#999999" stroke="#000000" stroke-width="1"/>
+<text x="241" y="287.2" font-size="8.5" fill="#000000" text-anchor="middle" font-weight="bold">49 J</text>
+<rect x="260" y="292.2" width="30" height="107.8" fill="url(#hatch)" stroke="#000000" stroke-width="1"/>
+<text x="275" y="287.2" font-size="8.5" fill="#000000" text-anchor="middle" font-weight="bold">49 J</text>
+<text x="258" y="415" font-size="9.5" fill="#000000" text-anchor="middle">Middle</text>
+<text x="341" y="395" font-size="8.5" fill="#000000" text-anchor="middle" font-weight="bold">0 J</text>
+<rect x="360" y="184.4" width="30" height="215.6" fill="url(#hatch)" stroke="#000000" stroke-width="1"/>
+<text x="375" y="179.4" font-size="8.5" fill="#000000" text-anchor="middle" font-weight="bold">98 J</text>
+<text x="358" y="415" font-size="9.5" fill="#000000" text-anchor="middle">Bottom</text>
+<rect x="96" y="432" width="14" height="10" fill="#999999" stroke="#000000" stroke-width="1"/>
+<text x="116" y="441" font-size="9" fill="#000000">Gravitational potential energy (solid grey)</text>
+<rect x="96" y="450" width="14" height="10" fill="url(#hatch)" stroke="#000000" stroke-width="1"/>
+<text x="116" y="459" font-size="9" fill="#000000">Kinetic energy (diagonal lines)</text>
+<line x1="96" y1="473" x2="110" y2="473" stroke="#595959" stroke-width="0.75" stroke-dasharray="6 2"/>
+<text x="116" y="476" font-size="9" fill="#000000">Total energy, 98 J (stays the same)</text>
+<text x="36" y="500" font-size="9.5" fill="#000000">Energy moves from the gravitational store to the kinetic store as the ball</text>
+<text x="36" y="513" font-size="9.5" fill="#000000">falls. The total stays 98 J because air resistance is ignored.</text>
+<text x="36" y="534" font-size="8.5" fill="#595959" font-style="italic">Fallback today: the same values as a table (fixture p06-energy).</text>
+<line x1="36" y1="562" x2="411.3" y2="562" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="576" font-size="8" fill="#595959">Page 1 of 1 · Interim AI response; your original notes are unchanged.</text>
+</g>
+</svg>

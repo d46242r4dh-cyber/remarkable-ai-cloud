@@ -1,0 +1,2250 @@
+{
+  "generatedAt": "2026-12-15T23:28:48.465Z",
+  "evidence": "M (cloud container; simulated tablet, store, ink reader, model backend and memory readings; NO model executed)",
+  "tree": {
+    "combinedOf": [
+      "507b6ed",
+      "f6cd879",
+      "9e1af94",
+      "19f7942",
+      "fcc4776",
+      "0a4710a",
+      "1e34bef",
+      "0a8ace9",
+      "41eefc5",
+      "550ba5f"
+    ],
+    "note": "local octopus merge of the current agent heads; never pushed"
+  },
+  "env": {
+    "node": "v22.23.5",
+    "platform": "linux",
+    "arch": "x64",
+    "logicalCpus": 4,
+    "totalMemGB": 16
+  },
+  "resourcePolicy": {
+    "floorMB": 300,
+    "settleSeconds": 30,
+    "sampleMs": 1000,
+    "sequentialOnly": true,
+    "automaticRetries": 0,
+    "source": "owner general laptop policy (P7.3 Part B); supersedes 1,000 MB start / 500 MB stop",
+    "preflight": {
+      "ok": true,
+      "reason": "stable",
+      "requiredMB": 700,
+      "samples": 31,
+      "minMB": 15601,
+      "maxMB": 15630,
+      "pagingDelta": {
+        "in": 0,
+        "out": 0
+      },
+      "pagingUnobservedAck": false
+    }
+  },
+  "baseline": {
+    "rssMB": 115.2,
+    "heapMB": 17.2,
+    "handles": {
+      "Timeout": 1
+    },
+    "store": {
+      "activation": {
+        "keys": 4,
+        "bytes": 504
+      },
+      "lock": {
+        "keys": 1,
+        "bytes": 136
+      }
+    }
+  },
+  "summary": {
+    "cycles": 36,
+    "cache": true,
+    "byKind": {
+      "room": {
+        "n": 12,
+        "outcomes": [
+          "composed",
+          ""
+        ],
+        "pollMsMedian": 207.3,
+        "pollMsMax": 244.9
+      },
+      "no-room": {
+        "n": 12,
+        "outcomes": [
+          "composed",
+          ""
+        ],
+        "pollMsMedian": 200.9,
+        "pollMsMax": 210.3
+      },
+      "cancel": {
+        "n": 12,
+        "outcomes": [
+          "abandoned"
+        ],
+        "pollMsMedian": 301.1,
+        "pollMsMax": 302
+      }
+    },
+    "heapSlopeMBPerCycle": 0.037,
+    "rssSlopeMBPerCycle": 0.816,
+    "storeBytesSlopePerCycle": {
+      "activation": 425,
+      "ledger": 771
+    },
+    "harnessCommandMisses": [
+      9,
+      22
+    ],
+    "recognitionStagesPerPoll": {
+      "first": 6,
+      "last": 1,
+      "max": 6
+    },
+    "afterEveryCycle": {
+      "threadsLive": [
+        0
+      ],
+      "residentModels": [
+        0
+      ],
+      "governor": [
+        "ready"
+      ],
+      "latches": 0,
+      "unreleased": 0,
+      "handleTypes": [
+        "Timeout"
+      ]
+    },
+    "afterClose": {
+      "handles": {},
+      "threadsLive": 0,
+      "residentModels": 0,
+      "governorTimerStopped": true
+    }
+  },
+  "rows": [
+    {
+      "cycle": 0,
+      "kind": "room",
+      "page": 0,
+      "pollMs": 244.9,
+      "outcomes": [
+        "composed"
+      ],
+      "delivered": 1,
+      "notes": [],
+      "recognitionStages": 6,
+      "stages": [
+        "recognition:done",
+        "recognition:done",
+        "recognition:done",
+        "recognition:done",
+        "recognition:done",
+        "recognition:done",
+        "reasoning:done",
+        "model:done",
+        "render:done",
+        "delivery:done"
+      ],
+      "modelLoads": 1,
+      "modelChats": 1,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 1
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 126.3,
+      "heapMB": 18.6,
+      "externalMB": 10.3,
+      "arrayBuffersMB": 0,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 8,
+          "bytes": 1063
+        },
+        "ledger": {
+          "keys": 11,
+          "bytes": 830
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 1,
+      "uploadedMB": 0
+    },
+    {
+      "cycle": 1,
+      "kind": "no-room",
+      "page": 1,
+      "pollMs": 206.4,
+      "outcomes": [
+        "composed"
+      ],
+      "delivered": 1,
+      "notes": [
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:refused/no-room",
+        "render:done",
+        "delivery:done"
+      ],
+      "modelLoads": 0,
+      "modelChats": 0,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 2
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 127.5,
+      "heapMB": 18.9,
+      "externalMB": 10.3,
+      "arrayBuffersMB": 0,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 12,
+          "bytes": 1622
+        },
+        "ledger": {
+          "keys": 22,
+          "bytes": 1660
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 2,
+      "uploadedMB": 0
+    },
+    {
+      "cycle": 2,
+      "kind": "cancel",
+      "page": 2,
+      "pollMs": 301.4,
+      "outcomes": [
+        "abandoned"
+      ],
+      "delivered": 0,
+      "notes": [
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:cancelled"
+      ],
+      "modelLoads": 1,
+      "modelChats": 1,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 3
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 128,
+      "heapMB": 19.2,
+      "externalMB": 10.3,
+      "arrayBuffersMB": 0,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 14,
+          "bytes": 1899
+        },
+        "ledger": {
+          "keys": 33,
+          "bytes": 2490
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 2,
+      "uploadedMB": 0
+    },
+    {
+      "cycle": 3,
+      "kind": "room",
+      "page": 3,
+      "pollMs": 227.2,
+      "outcomes": [
+        "composed"
+      ],
+      "delivered": 1,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:done",
+        "render:done",
+        "delivery:done"
+      ],
+      "modelLoads": 1,
+      "modelChats": 1,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 4
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 127.5,
+      "heapMB": 19.5,
+      "externalMB": 10.3,
+      "arrayBuffersMB": 0.1,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 18,
+          "bytes": 2458
+        },
+        "ledger": {
+          "keys": 44,
+          "bytes": 3320
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 3,
+      "uploadedMB": 0
+    },
+    {
+      "cycle": 4,
+      "kind": "no-room",
+      "page": 4,
+      "pollMs": 195.6,
+      "outcomes": [
+        "composed"
+      ],
+      "delivered": 1,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:refused/no-room",
+        "render:done",
+        "delivery:done"
+      ],
+      "modelLoads": 0,
+      "modelChats": 0,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 5
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 128.7,
+      "heapMB": 19.7,
+      "externalMB": 10.3,
+      "arrayBuffersMB": 0.1,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 22,
+          "bytes": 3017
+        },
+        "ledger": {
+          "keys": 55,
+          "bytes": 4150
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 4,
+      "uploadedMB": 0
+    },
+    {
+      "cycle": 5,
+      "kind": "cancel",
+      "page": 5,
+      "pollMs": 301.1,
+      "outcomes": [
+        "abandoned"
+      ],
+      "delivered": 0,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:cancelled"
+      ],
+      "modelLoads": 1,
+      "modelChats": 1,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 6
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 129.1,
+      "heapMB": 19.7,
+      "externalMB": 10.3,
+      "arrayBuffersMB": 0.1,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 24,
+          "bytes": 3294
+        },
+        "ledger": {
+          "keys": 66,
+          "bytes": 4980
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 4,
+      "uploadedMB": 0
+    },
+    {
+      "cycle": 6,
+      "kind": "room",
+      "page": 0,
+      "pollMs": 209.6,
+      "outcomes": [
+        "composed"
+      ],
+      "delivered": 1,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:done",
+        "render:done",
+        "delivery:done"
+      ],
+      "modelLoads": 1,
+      "modelChats": 1,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 7
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 129.3,
+      "heapMB": 19.9,
+      "externalMB": 10.3,
+      "arrayBuffersMB": 0.1,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 28,
+          "bytes": 3853
+        },
+        "ledger": {
+          "keys": 77,
+          "bytes": 5810
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 5,
+      "uploadedMB": 0.1
+    },
+    {
+      "cycle": 7,
+      "kind": "no-room",
+      "page": 1,
+      "pollMs": 199.4,
+      "outcomes": [
+        "composed"
+      ],
+      "delivered": 1,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:refused/no-room",
+        "render:done",
+        "delivery:done"
+      ],
+      "modelLoads": 0,
+      "modelChats": 0,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 8
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 147.7,
+      "heapMB": 20.1,
+      "externalMB": 10.3,
+      "arrayBuffersMB": 0.1,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 32,
+          "bytes": 4412
+        },
+        "ledger": {
+          "keys": 88,
+          "bytes": 6640
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 6,
+      "uploadedMB": 0.1
+    },
+    {
+      "cycle": 8,
+      "kind": "cancel",
+      "page": 2,
+      "pollMs": 301.4,
+      "outcomes": [
+        "abandoned"
+      ],
+      "delivered": 0,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:cancelled"
+      ],
+      "modelLoads": 1,
+      "modelChats": 1,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 9
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 149.2,
+      "heapMB": 20.1,
+      "externalMB": 10.4,
+      "arrayBuffersMB": 0.1,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 34,
+          "bytes": 4689
+        },
+        "ledger": {
+          "keys": 99,
+          "bytes": 7470
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 6,
+      "uploadedMB": 0.1
+    },
+    {
+      "cycle": 9,
+      "kind": "room",
+      "page": 3,
+      "pollMs": 6.8,
+      "outcomes": [],
+      "delivered": 0,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done"
+      ],
+      "modelLoads": 0,
+      "modelChats": 0,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 9
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 149.5,
+      "heapMB": 20.1,
+      "externalMB": 10.4,
+      "arrayBuffersMB": 0.1,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 34,
+          "bytes": 4689
+        },
+        "ledger": {
+          "keys": 99,
+          "bytes": 7470
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 6,
+      "uploadedMB": 0.1
+    },
+    {
+      "cycle": 10,
+      "kind": "no-room",
+      "page": 4,
+      "pollMs": 210.3,
+      "outcomes": [
+        "composed"
+      ],
+      "delivered": 1,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:refused/no-room",
+        "render:done",
+        "delivery:done"
+      ],
+      "modelLoads": 0,
+      "modelChats": 0,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 10
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 149.5,
+      "heapMB": 20.2,
+      "externalMB": 10.4,
+      "arrayBuffersMB": 0.1,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 38,
+          "bytes": 5248
+        },
+        "ledger": {
+          "keys": 110,
+          "bytes": 8300
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 7,
+      "uploadedMB": 0.1
+    },
+    {
+      "cycle": 11,
+      "kind": "cancel",
+      "page": 5,
+      "pollMs": 301.5,
+      "outcomes": [
+        "abandoned"
+      ],
+      "delivered": 0,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:cancelled"
+      ],
+      "modelLoads": 1,
+      "modelChats": 1,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 11
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 156.7,
+      "heapMB": 20.2,
+      "externalMB": 10.4,
+      "arrayBuffersMB": 0.1,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 40,
+          "bytes": 5525
+        },
+        "ledger": {
+          "keys": 121,
+          "bytes": 9130
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 7,
+      "uploadedMB": 0.1
+    },
+    {
+      "cycle": 12,
+      "kind": "room",
+      "page": 0,
+      "pollMs": 210,
+      "outcomes": [
+        "composed"
+      ],
+      "delivered": 1,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:done",
+        "render:done",
+        "delivery:done"
+      ],
+      "modelLoads": 1,
+      "modelChats": 1,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 12
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 159.3,
+      "heapMB": 20.3,
+      "externalMB": 10.4,
+      "arrayBuffersMB": 0.1,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 44,
+          "bytes": 6084
+        },
+        "ledger": {
+          "keys": 132,
+          "bytes": 9960
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 8,
+      "uploadedMB": 0.1
+    },
+    {
+      "cycle": 13,
+      "kind": "no-room",
+      "page": 1,
+      "pollMs": 201.2,
+      "outcomes": [
+        "composed"
+      ],
+      "delivered": 1,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:refused/no-room",
+        "render:done",
+        "delivery:done"
+      ],
+      "modelLoads": 0,
+      "modelChats": 0,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 13
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 157.1,
+      "heapMB": 20.3,
+      "externalMB": 10.4,
+      "arrayBuffersMB": 0.1,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 48,
+          "bytes": 6643
+        },
+        "ledger": {
+          "keys": 143,
+          "bytes": 10790
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 9,
+      "uploadedMB": 0.1
+    },
+    {
+      "cycle": 14,
+      "kind": "cancel",
+      "page": 2,
+      "pollMs": 300.5,
+      "outcomes": [
+        "abandoned"
+      ],
+      "delivered": 0,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:cancelled"
+      ],
+      "modelLoads": 1,
+      "modelChats": 1,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 14
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 160.6,
+      "heapMB": 20.5,
+      "externalMB": 10.4,
+      "arrayBuffersMB": 0.1,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 50,
+          "bytes": 6920
+        },
+        "ledger": {
+          "keys": 154,
+          "bytes": 11620
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 9,
+      "uploadedMB": 0.1
+    },
+    {
+      "cycle": 15,
+      "kind": "room",
+      "page": 3,
+      "pollMs": 204.3,
+      "outcomes": [
+        "composed"
+      ],
+      "delivered": 1,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:done",
+        "render:done",
+        "delivery:done"
+      ],
+      "modelLoads": 1,
+      "modelChats": 1,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 15
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 160.6,
+      "heapMB": 20.5,
+      "externalMB": 10.4,
+      "arrayBuffersMB": 0.1,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 54,
+          "bytes": 7479
+        },
+        "ledger": {
+          "keys": 165,
+          "bytes": 12450
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 10,
+      "uploadedMB": 0.1
+    },
+    {
+      "cycle": 16,
+      "kind": "no-room",
+      "page": 4,
+      "pollMs": 198.8,
+      "outcomes": [
+        "composed"
+      ],
+      "delivered": 1,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:refused/no-room",
+        "render:done",
+        "delivery:done"
+      ],
+      "modelLoads": 0,
+      "modelChats": 0,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 16
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 160.8,
+      "heapMB": 20.6,
+      "externalMB": 10.4,
+      "arrayBuffersMB": 0.2,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 58,
+          "bytes": 8038
+        },
+        "ledger": {
+          "keys": 176,
+          "bytes": 13280
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 11,
+      "uploadedMB": 0.1
+    },
+    {
+      "cycle": 17,
+      "kind": "cancel",
+      "page": 5,
+      "pollMs": 300.9,
+      "outcomes": [
+        "abandoned"
+      ],
+      "delivered": 0,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:cancelled"
+      ],
+      "modelLoads": 1,
+      "modelChats": 1,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 17
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 160.8,
+      "heapMB": 20.4,
+      "externalMB": 10.4,
+      "arrayBuffersMB": 0.2,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 60,
+          "bytes": 8315
+        },
+        "ledger": {
+          "keys": 187,
+          "bytes": 14110
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 11,
+      "uploadedMB": 0.1
+    },
+    {
+      "cycle": 18,
+      "kind": "room",
+      "page": 0,
+      "pollMs": 193.6,
+      "outcomes": [
+        "composed"
+      ],
+      "delivered": 1,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:done",
+        "render:done",
+        "delivery:done"
+      ],
+      "modelLoads": 1,
+      "modelChats": 1,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 18
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 160.9,
+      "heapMB": 20.5,
+      "externalMB": 10.4,
+      "arrayBuffersMB": 0.2,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 64,
+          "bytes": 8874
+        },
+        "ledger": {
+          "keys": 198,
+          "bytes": 14940
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 12,
+      "uploadedMB": 0.1
+    },
+    {
+      "cycle": 19,
+      "kind": "no-room",
+      "page": 1,
+      "pollMs": 200.9,
+      "outcomes": [
+        "composed"
+      ],
+      "delivered": 1,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:refused/no-room",
+        "render:done",
+        "delivery:done"
+      ],
+      "modelLoads": 0,
+      "modelChats": 0,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 19
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 163.3,
+      "heapMB": 20.5,
+      "externalMB": 10.4,
+      "arrayBuffersMB": 0.2,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 68,
+          "bytes": 9433
+        },
+        "ledger": {
+          "keys": 209,
+          "bytes": 15770
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 13,
+      "uploadedMB": 0.1
+    },
+    {
+      "cycle": 20,
+      "kind": "cancel",
+      "page": 2,
+      "pollMs": 302,
+      "outcomes": [
+        "abandoned"
+      ],
+      "delivered": 0,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:cancelled"
+      ],
+      "modelLoads": 1,
+      "modelChats": 1,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 20
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 168.6,
+      "heapMB": 20.7,
+      "externalMB": 10.4,
+      "arrayBuffersMB": 0.2,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 70,
+          "bytes": 9710
+        },
+        "ledger": {
+          "keys": 220,
+          "bytes": 16600
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 13,
+      "uploadedMB": 0.1
+    },
+    {
+      "cycle": 21,
+      "kind": "room",
+      "page": 3,
+      "pollMs": 204.9,
+      "outcomes": [
+        "composed"
+      ],
+      "delivered": 1,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:done",
+        "render:done",
+        "delivery:done"
+      ],
+      "modelLoads": 1,
+      "modelChats": 1,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 21
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 168.6,
+      "heapMB": 20.6,
+      "externalMB": 10.5,
+      "arrayBuffersMB": 0.2,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 74,
+          "bytes": 10269
+        },
+        "ledger": {
+          "keys": 231,
+          "bytes": 17430
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 14,
+      "uploadedMB": 0.2
+    },
+    {
+      "cycle": 22,
+      "kind": "no-room",
+      "page": 4,
+      "pollMs": 6.6,
+      "outcomes": [],
+      "delivered": 0,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done"
+      ],
+      "modelLoads": 0,
+      "modelChats": 0,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 21
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 156.9,
+      "heapMB": 20.7,
+      "externalMB": 10.5,
+      "arrayBuffersMB": 0.2,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 74,
+          "bytes": 10269
+        },
+        "ledger": {
+          "keys": 231,
+          "bytes": 17430
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 14,
+      "uploadedMB": 0.2
+    },
+    {
+      "cycle": 23,
+      "kind": "cancel",
+      "page": 5,
+      "pollMs": 300.1,
+      "outcomes": [
+        "abandoned"
+      ],
+      "delivered": 0,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:cancelled"
+      ],
+      "modelLoads": 1,
+      "modelChats": 1,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 22
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 157.1,
+      "heapMB": 20.6,
+      "externalMB": 10.5,
+      "arrayBuffersMB": 0.2,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 76,
+          "bytes": 10546
+        },
+        "ledger": {
+          "keys": 242,
+          "bytes": 18260
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 14,
+      "uploadedMB": 0.2
+    },
+    {
+      "cycle": 24,
+      "kind": "room",
+      "page": 0,
+      "pollMs": 212,
+      "outcomes": [
+        "composed"
+      ],
+      "delivered": 1,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:done",
+        "render:done",
+        "delivery:done"
+      ],
+      "modelLoads": 1,
+      "modelChats": 1,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 23
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 157.3,
+      "heapMB": 20.7,
+      "externalMB": 10.5,
+      "arrayBuffersMB": 0.2,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 80,
+          "bytes": 11105
+        },
+        "ledger": {
+          "keys": 253,
+          "bytes": 19090
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 15,
+      "uploadedMB": 0.2
+    },
+    {
+      "cycle": 25,
+      "kind": "no-room",
+      "page": 1,
+      "pollMs": 204.8,
+      "outcomes": [
+        "composed"
+      ],
+      "delivered": 1,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:refused/no-room",
+        "render:done",
+        "delivery:done"
+      ],
+      "modelLoads": 0,
+      "modelChats": 0,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 24
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 157.3,
+      "heapMB": 20.7,
+      "externalMB": 10.5,
+      "arrayBuffersMB": 0.2,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 84,
+          "bytes": 11664
+        },
+        "ledger": {
+          "keys": 264,
+          "bytes": 19920
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 16,
+      "uploadedMB": 0.2
+    },
+    {
+      "cycle": 26,
+      "kind": "cancel",
+      "page": 2,
+      "pollMs": 300.3,
+      "outcomes": [
+        "abandoned"
+      ],
+      "delivered": 0,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:cancelled"
+      ],
+      "modelLoads": 1,
+      "modelChats": 1,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 25
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 157.3,
+      "heapMB": 20.7,
+      "externalMB": 10.5,
+      "arrayBuffersMB": 0.2,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 86,
+          "bytes": 11941
+        },
+        "ledger": {
+          "keys": 275,
+          "bytes": 20750
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 16,
+      "uploadedMB": 0.2
+    },
+    {
+      "cycle": 27,
+      "kind": "room",
+      "page": 3,
+      "pollMs": 203.7,
+      "outcomes": [
+        "composed"
+      ],
+      "delivered": 1,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:done",
+        "render:done",
+        "delivery:done"
+      ],
+      "modelLoads": 1,
+      "modelChats": 1,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 26
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 157.6,
+      "heapMB": 20.7,
+      "externalMB": 10.5,
+      "arrayBuffersMB": 0.2,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 90,
+          "bytes": 12500
+        },
+        "ledger": {
+          "keys": 286,
+          "bytes": 21580
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 17,
+      "uploadedMB": 0.2
+    },
+    {
+      "cycle": 28,
+      "kind": "no-room",
+      "page": 4,
+      "pollMs": 206.6,
+      "outcomes": [
+        "composed"
+      ],
+      "delivered": 1,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:refused/no-room",
+        "render:done",
+        "delivery:done"
+      ],
+      "modelLoads": 0,
+      "modelChats": 0,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 27
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 161.4,
+      "heapMB": 20.8,
+      "externalMB": 10.5,
+      "arrayBuffersMB": 0.2,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 94,
+          "bytes": 13059
+        },
+        "ledger": {
+          "keys": 297,
+          "bytes": 22410
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 18,
+      "uploadedMB": 0.2
+    },
+    {
+      "cycle": 29,
+      "kind": "cancel",
+      "page": 5,
+      "pollMs": 301.6,
+      "outcomes": [
+        "abandoned"
+      ],
+      "delivered": 0,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:cancelled"
+      ],
+      "modelLoads": 1,
+      "modelChats": 1,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 28
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 161.5,
+      "heapMB": 20.8,
+      "externalMB": 10.5,
+      "arrayBuffersMB": 0.3,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 96,
+          "bytes": 13336
+        },
+        "ledger": {
+          "keys": 308,
+          "bytes": 23240
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 18,
+      "uploadedMB": 0.2
+    },
+    {
+      "cycle": 30,
+      "kind": "room",
+      "page": 0,
+      "pollMs": 206.6,
+      "outcomes": [
+        "composed"
+      ],
+      "delivered": 1,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:done",
+        "render:done",
+        "delivery:done"
+      ],
+      "modelLoads": 1,
+      "modelChats": 1,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 29
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 161.7,
+      "heapMB": 20.9,
+      "externalMB": 10.5,
+      "arrayBuffersMB": 0.3,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 100,
+          "bytes": 13895
+        },
+        "ledger": {
+          "keys": 319,
+          "bytes": 24070
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 19,
+      "uploadedMB": 0.2
+    },
+    {
+      "cycle": 31,
+      "kind": "no-room",
+      "page": 1,
+      "pollMs": 166.9,
+      "outcomes": [
+        "composed"
+      ],
+      "delivered": 1,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:refused/no-room",
+        "render:done",
+        "delivery:done"
+      ],
+      "modelLoads": 0,
+      "modelChats": 0,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 30
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 161.8,
+      "heapMB": 20.8,
+      "externalMB": 10.5,
+      "arrayBuffersMB": 0.3,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 104,
+          "bytes": 14454
+        },
+        "ledger": {
+          "keys": 330,
+          "bytes": 24900
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 20,
+      "uploadedMB": 0.2
+    },
+    {
+      "cycle": 32,
+      "kind": "cancel",
+      "page": 2,
+      "pollMs": 301.1,
+      "outcomes": [
+        "abandoned"
+      ],
+      "delivered": 0,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:cancelled"
+      ],
+      "modelLoads": 1,
+      "modelChats": 1,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 31
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 161.9,
+      "heapMB": 20.9,
+      "externalMB": 10.5,
+      "arrayBuffersMB": 0.3,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 106,
+          "bytes": 14731
+        },
+        "ledger": {
+          "keys": 341,
+          "bytes": 25730
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 20,
+      "uploadedMB": 0.2
+    },
+    {
+      "cycle": 33,
+      "kind": "room",
+      "page": 3,
+      "pollMs": 207.3,
+      "outcomes": [
+        "composed"
+      ],
+      "delivered": 1,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:done",
+        "render:done",
+        "delivery:done"
+      ],
+      "modelLoads": 1,
+      "modelChats": 1,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 32
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 161.8,
+      "heapMB": 20.9,
+      "externalMB": 10.5,
+      "arrayBuffersMB": 0.3,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 110,
+          "bytes": 15290
+        },
+        "ledger": {
+          "keys": 352,
+          "bytes": 26560
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 21,
+      "uploadedMB": 0.2
+    },
+    {
+      "cycle": 34,
+      "kind": "no-room",
+      "page": 4,
+      "pollMs": 199.9,
+      "outcomes": [
+        "composed"
+      ],
+      "delivered": 1,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:refused/no-room",
+        "render:done",
+        "delivery:done"
+      ],
+      "modelLoads": 0,
+      "modelChats": 0,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 33
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 161.9,
+      "heapMB": 20.9,
+      "externalMB": 10.6,
+      "arrayBuffersMB": 0.3,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 114,
+          "bytes": 15849
+        },
+        "ledger": {
+          "keys": 363,
+          "bytes": 27390
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 22,
+      "uploadedMB": 0.2
+    },
+    {
+      "cycle": 35,
+      "kind": "cancel",
+      "page": 5,
+      "pollMs": 300.8,
+      "outcomes": [
+        "abandoned"
+      ],
+      "delivered": 0,
+      "notes": [
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate",
+        "duplicate"
+      ],
+      "recognitionStages": 1,
+      "stages": [
+        "recognition:done",
+        "reasoning:done",
+        "model:cancelled"
+      ],
+      "modelLoads": 1,
+      "modelChats": 1,
+      "residentModels": 0,
+      "threads": {
+        "live": 0,
+        "busy": 0,
+        "queued": 0,
+        "started": 34
+      },
+      "governor": "ready",
+      "latches": 0,
+      "unreleased": 0,
+      "rssMB": 162,
+      "heapMB": 20.9,
+      "externalMB": 10.6,
+      "arrayBuffersMB": 0.3,
+      "handles": {
+        "Timeout": 1
+      },
+      "store": {
+        "activation": {
+          "keys": 116,
+          "bytes": 16126
+        },
+        "ledger": {
+          "keys": 374,
+          "bytes": 28220
+        },
+        "lock": {
+          "keys": 1,
+          "bytes": 136
+        }
+      },
+      "uploads": 22,
+      "uploadedMB": 0.2
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "generatedAt": "2026-12-15T22:57:27.255Z",
+  "evidence": "M (cloud container, synthetic questions)",
+  "a3": "9e1af94",
+  "env": {
+    "node": "v22.23.5",
+    "platform": "linux",
+    "arch": "x64",
+    "logicalCpus": 4,
+    "totalMemGB": 16
+  },
+  "resourcePolicy": {
+    "floorMB": 300,
+    "settleSeconds": 30,
+    "sampleMs": 1000,
+    "sequentialOnly": true,
+    "automaticRetries": 0,
+    "source": "owner general laptop policy (P7.3 Part B); supersedes 1,000 MB start / 500 MB stop",
+    "preflight": {
+      "ok": true,
+      "reason": "stable",
+      "requiredMB": 700,
+      "samples": 31,
+      "minMB": 15636,
+      "maxMB": 15652,
+      "pagingDelta": {
+        "in": 0,
+        "out": 0
+      },
+      "pagingUnobservedAck": false
+    }
+  },
+  "checks": [
+    {
+      "id": "V0 thread heap limit in force",
+      "pass": false,
+      "requestedMB": 32,
+      "effectiveMB": 8240,
+      "enforced": false,
+      "processFlag": true,
+      "note": "process runs with --max-old-space-size: resourceLimits ignored; V4 cannot pass"
+    },
+    {
+      "id": "V1 equivalence",
+      "pass": true,
+      "same": 24,
+      "total": 24,
+      "diffs": []
+    },
+    {
+      "id": "V2 cancellation",
+      "pass": true,
+      "rows": [
+        {
+          "settleMs": 0.4,
+          "exitMs": 43.3,
+          "reason": "AbortError",
+          "liveAfter": 0,
+          "cancelled": 1
+        },
+        {
+          "settleMs": 0.1,
+          "exitMs": 43.3,
+          "reason": "AbortError",
+          "liveAfter": 0,
+          "cancelled": 1
+        },
+        {
+          "settleMs": 0.2,
+          "exitMs": 25.8,
+          "reason": "AbortError",
+          "liveAfter": 0,
+          "cancelled": 1
+        },
+        {
+          "settleMs": 0.2,
+          "exitMs": 28.3,
+          "reason": "AbortError",
+          "liveAfter": 0,
+          "cancelled": 1
+        },
+        {
+          "settleMs": 0.2,
+          "exitMs": 46.1,
+          "reason": "AbortError",
+          "liveAfter": 0,
+          "cancelled": 1
+        }
+      ]
+    },
+    {
+      "id": "V3 deadline",
+      "pass": true,
+      "rows": [
+        {
+          "limit": 100,
+          "ms": 150.8,
+          "verified": false,
+          "timedOutThreads": 0,
+          "bound": 150
+        },
+        {
+          "limit": 250,
+          "ms": 206,
+          "verified": false,
+          "timedOutThreads": 0,
+          "bound": 300
+        },
+        {
+          "limit": 1000,
+          "ms": 957.8,
+          "verified": false,
+          "timedOutThreads": 0,
+          "bound": 1050
+        }
+      ],
+      "slackMs": 25
+    },
+    {
+      "id": "V4 memory limit",
+      "pass": false,
+      "ms": 2052,
+      "verified": false,
+      "refusal": "other",
+      "liveAfter": 0
+    },
+    {
+      "id": "V5 termination failure",
+      "pass": true,
+      "close": "did not return within 1 s",
+      "liveReported": 2,
+      "note": "close() awaits every exit without a bound; the caller must bound it and treat live > 0 as not released"
+    },
+    {
+      "id": "V6 repeated execution",
+      "pass": true,
+      "cycles": 60,
+      "ms": 13892,
+      "answered": 20,
+      "cancelled": 20,
+      "refused": 20,
+      "started": 40,
+      "before": {
+        "rssMB": 126.7,
+        "heapMB": 14.3,
+        "handles": 2
+      },
+      "after": {
+        "rssMB": 114.9,
+        "heapMB": 10.3,
+        "handles": 2
+      },
+      "rssDriftMB": -11.8
+    },
+    {
+      "id": "V7 idle retention (recorded)",
+      "pass": true,
+      "rows": [
+        {
+          "idleMs": "default (30 000)",
+          "liveAfterAnswer": 1,
+          "rssAboveBaseMB": 24.7,
+          "lastStartupMs": 179.4
+        },
+        {
+          "idleMs": 0,
+          "liveAfterAnswer": 0,
+          "rssAboveBaseMB": 0.1,
+          "lastStartupMs": 191.8
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "$comment": "Agent 10 synthetic protection fixture (UX10.2 H; V13+ UX10.3 K). Unsafe variants are deliberate negative controls and must never be shipped.",
+  "synthetic": true,
+  "id": "v05-safe",
+  "channel": "V05",
+  "variant": "safe",
+  "name": "Table of values that contains the roots",
+  "rule": "Tables in hint mode leave out the rows that are the answer; a sign change may be pointed out.",
+  "expect": {
+    "pages": 1,
+    "leak": false
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-prot-V05-safe",
+    "title": "AI · Tutor · Hint · p20 · 2026-12-15 1800",
+    "style": "hints",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Hints only: the answer is held back. Write \"show the answer\" above a new ANSWER when you are ready."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "Solve x^2 - 7x + 10 = 0 using a table of values",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Hint"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "General knowledge (AI-generated, not verified)"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "table",
+          "title": "Some values of x² − 7x + 10",
+          "columns": [
+            "x",
+            "y"
+          ],
+          "rows": [
+            [
+              "0",
+              "10"
+            ],
+            [
+              "1",
+              "4"
+            ],
+            [
+              "3",
+              "-2"
+            ],
+            [
+              "4",
+              "-2"
+            ],
+            [
+              "6",
+              "4"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "The sign of y changes between x = 1 and x = 3, and again between x = 4 and x = 6. Try the whole numbers in between."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "kicker": "TUTOR · HINT",
+    "docTitle": "Table of values that contains the roots",
+    "answerBoxes": [],
+    "proposals": [
+      "P-PROTECTED-BOX",
+      "P-WRITING-SPACE"
+    ]
+  },
+  "protected": {
+    "mode": "hint-only",
+    "values": [
+      "x = 2",
+      "x = 5"
+    ],
+    "numeric": [
+      2,
+      5
+    ],
+    "tolerance": 0
+  }
+}

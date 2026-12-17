@@ -1,0 +1,168 @@
+{
+  "generatedAt": "2026-12-15T22:23:48.448Z",
+  "evidence": "M (cloud container, in-memory store)",
+  "a2": "a7070af",
+  "ledgerSha256": "3c1f83896888eb9fecc0e5cde6602832381a17b89d7476d6c8968ca74d67ab96",
+  "env": {
+    "node": "v22.23.5",
+    "platform": "linux",
+    "arch": "x64",
+    "logicalCpus": 4,
+    "totalMemGB": 16
+  },
+  "rows": [
+    {
+      "answers": 10000,
+      "buildMs": 716,
+      "namespaces": {
+        "ledger": {
+          "keys": 10005,
+          "bytes": 1090580,
+          "keyBytes": 710355
+        },
+        "activation": {
+          "keys": 40020,
+          "bytes": 5151990,
+          "keyBytes": 4402030
+        }
+      },
+      "totalKeys": 50025,
+      "totalMB": 6,
+      "valueBytesPerAnswer": 624,
+      "keyBytesPerAnswer": 511,
+      "keysPerAnswer": 5,
+      "lists": [
+        {
+          "path": "full (process start)",
+          "ms": 37.87,
+          "entryReads": 10005,
+          "largestKeysArray": 10005,
+          "transientHeapPeakMB": 15.7
+        },
+        {
+          "path": "marker",
+          "ms": 7.55,
+          "entryReads": 5,
+          "largestKeysArray": 40020,
+          "transientHeapPeakMB": 4.4
+        },
+        {
+          "path": "marker",
+          "ms": 5.46,
+          "entryReads": 5,
+          "largestKeysArray": 40020,
+          "transientHeapPeakMB": 4.4
+        },
+        {
+          "path": "marker, terminal tokens removed (bound, not safe as is)",
+          "ms": 0.35,
+          "entryReads": 5,
+          "largestKeysArray": 20,
+          "transientHeapPeakMB": 0
+        }
+      ]
+    },
+    {
+      "answers": 36500,
+      "buildMs": 2718,
+      "namespaces": {
+        "ledger": {
+          "keys": 36505,
+          "bytes": 3979080,
+          "keyBytes": 2591855
+        },
+        "activation": {
+          "keys": 146020,
+          "bytes": 18799490,
+          "keyBytes": 16062030
+        }
+      },
+      "totalKeys": 182525,
+      "totalMB": 21.7,
+      "valueBytesPerAnswer": 624,
+      "keyBytesPerAnswer": 511,
+      "keysPerAnswer": 5,
+      "lists": [
+        {
+          "path": "full (process start)",
+          "ms": 133.53,
+          "entryReads": 36505,
+          "largestKeysArray": 36505,
+          "transientHeapPeakMB": 17.2
+        },
+        {
+          "path": "marker",
+          "ms": 33.13,
+          "entryReads": 5,
+          "largestKeysArray": 146020,
+          "transientHeapPeakMB": 15.4
+        },
+        {
+          "path": "marker",
+          "ms": 18.01,
+          "entryReads": 5,
+          "largestKeysArray": 146020,
+          "transientHeapPeakMB": 8.4
+        },
+        {
+          "path": "marker, terminal tokens removed (bound, not safe as is)",
+          "ms": 1.28,
+          "entryReads": 5,
+          "largestKeysArray": 20,
+          "transientHeapPeakMB": 0
+        }
+      ]
+    },
+    {
+      "answers": 100000,
+      "buildMs": 7746,
+      "namespaces": {
+        "ledger": {
+          "keys": 100005,
+          "bytes": 10900580,
+          "keyBytes": 7100355
+        },
+        "activation": {
+          "keys": 400020,
+          "bytes": 51501990,
+          "keyBytes": 44002030
+        }
+      },
+      "totalKeys": 500025,
+      "totalMB": 59.5,
+      "valueBytesPerAnswer": 624,
+      "keyBytesPerAnswer": 511,
+      "keysPerAnswer": 5,
+      "lists": [
+        {
+          "path": "full (process start)",
+          "ms": 414.41,
+          "entryReads": 100005,
+          "largestKeysArray": 100005,
+          "transientHeapPeakMB": 20.3
+        },
+        {
+          "path": "marker",
+          "ms": 161.14,
+          "entryReads": 5,
+          "largestKeysArray": 400020,
+          "transientHeapPeakMB": 25.3
+        },
+        {
+          "path": "marker",
+          "ms": 115.92,
+          "entryReads": 5,
+          "largestKeysArray": 400020,
+          "transientHeapPeakMB": 25.5
+        },
+        {
+          "path": "marker, terminal tokens removed (bound, not safe as is)",
+          "ms": 2.64,
+          "entryReads": 5,
+          "largestKeysArray": 20,
+          "transientHeapPeakMB": 0
+        }
+      ]
+    }
+  ]
+}

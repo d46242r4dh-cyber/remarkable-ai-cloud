@@ -1,0 +1,49 @@
+{
+  "$comment": "Agent 10 proposed design tokens (UX10.1). Design specification only; not imported by production code. Source of truth: docs/agent10/GRAYSCALE-DESIGN-SYSTEM.md. Units: PDF points; grey values are PDF g operands (0 = black).",
+  "status": "proposed",
+  "page": { "width": 447.3, "height": 596.4, "marginOuter": 36, "contentTop": 58, "contentBottom": 46, "headerBaselineFromTop": 34, "footerBaseline": 22, "writingColumn": 84, "indentStep": 14, "indentMath": 20, "baselineUnit": 4 },
+  "ink": { "primary": 0.0, "secondary": 0.35, "rule": 0.6, "tint": 0.9 },
+  "type": {
+    "docTitle":   { "font": "Helvetica-Bold",    "size": 15,   "leading": 19 },
+    "docKicker":  { "font": "Helvetica",         "size": 8.5,  "leading": 11, "case": "upper", "tracking": 0.6, "ink": "secondary" },
+    "h1":         { "font": "Helvetica-Bold",    "size": 12,   "leading": 16 },
+    "h2":         { "font": "Helvetica-Bold",    "size": 10.5, "leading": 14 },
+    "body":       { "font": "Helvetica",         "size": 10.5, "leading": 14.5 },
+    "mathDisplay":{ "font": "Helvetica",         "size": 12,   "leading": 18, "glyphFont": "Symbol" },
+    "label":      { "font": "Helvetica-Oblique", "size": 8.5,  "leading": 11 },
+    "tag":        { "font": "Helvetica-Bold",    "size": 8,    "leading": 10, "case": "upper", "tracking": 0.4 },
+    "transcript": { "font": "Courier",           "size": 9.5,  "leading": 13 },
+    "notice":     { "font": "Helvetica-Oblique", "size": 9,    "leading": 12 },
+    "furniture":  { "font": "Helvetica",         "size": 8,    "leading": 10, "ink": "secondary" },
+    "axis":       { "font": "Helvetica",         "size": 8,    "leading": 10 },
+    "minimumSize": 8
+  },
+  "space": { "1": 4, "2": 8, "3": 12, "4": 16, "5": 24, "6": 32 },
+  "lines": {
+    "ruleSection": { "width": 0.5,  "ink": "rule" },
+    "ruleStrong":  { "width": 1.0,  "ink": "primary" },
+    "boxAnswer":   { "width": 1.25, "dash": [],     "padding": 8 },
+    "boxUncertain":{ "width": 1.0,  "dash": [3, 2] },
+    "boxProtected":{ "width": 1.0,  "dash": [1, 2] },
+    "barCallout":  { "width": 3,    "ink": "primary", "gap": 8 },
+    "barQuiet":    { "width": 3,    "ink": "rule",    "gap": 8 }
+  },
+  "plot": {
+    "heightRatio": 0.62, "axisWidth": 1.0, "majorGrid": { "width": 0.5, "ink": "rule" }, "tickLength": 3, "maxTickLabels": 8,
+    "series": [
+      { "name": "solid",    "dash": [],           "width": 1.5 },
+      { "name": "dashed",   "dash": [4, 2],       "width": 1.25 },
+      { "name": "dotted",   "dash": [1, 2],       "width": 1.5 },
+      { "name": "dash-dot", "dash": [6, 2, 1, 2], "width": 1.25 }
+    ],
+    "pointRadius": 3, "vectorHead": 5
+  },
+  "provenance": {
+    "engine":            { "marker": "filled-circle",  "short": "Calculated and checked" },
+    "course-material":   { "marker": "open-diamond",   "short": "From your course material" },
+    "general-knowledge": { "marker": "open-triangle",  "short": "AI explanation — not checked" },
+    "curated":           { "marker": "open-square",    "short": "Reference summary", "note": "needs contract field (handoff A5-3)" }
+  },
+  "titlePattern": "AI · <Subject> · <Type> · p<page> · <YYYY-MM-DD HHmm>",
+  "titleTypes": ["Answer", "Solution", "Hint", "Check", "Explanation", "Summary", "Clarify", "Not supported", "Guide", "Flashcards", "Answers", "Exam", "Key", "Plan", "Progress"]
+}

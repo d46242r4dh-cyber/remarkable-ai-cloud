@@ -1,0 +1,109 @@
+{
+  "$comment": "Agent 10 synthetic renderer sample fixture (UX10.2 C). Synthetic content only. See docs/agent10/RENDERER-SAMPLE-FIXTURES.md.",
+  "synthetic": true,
+  "id": "13-learning-progress",
+  "prototype": "13",
+  "svg": [
+    "13-learning-progress.svg"
+  ],
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-fixture-13",
+    "title": "Study · All subjects · Progress · 2026-12-15",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Learning memory: on · stored on your PC only · review or delete it in the PC companion. Saved study materials are separate documents and are not affected by a memory reset."
+      },
+      {
+        "type": "heading",
+        "text": "Where you are"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "table",
+          "title": "Estimated level by topic (estimates, not grades)",
+          "columns": [
+            "Subject",
+            "Topic",
+            "Level",
+            "Evidence"
+          ],
+          "rows": [
+            [
+              "Math",
+              "Quadratic equations",
+              "Practising",
+              "7 of 10 correct"
+            ],
+            [
+              "Physics",
+              "Kinematics",
+              "Learning",
+              "3 of 6 correct · few attempts"
+            ],
+            [
+              "Biology",
+              "Cell transport",
+              "Practising",
+              "5 of 7 correct"
+            ],
+            [
+              "Biology",
+              "Enzymes",
+              "Not started",
+              "0 attempts"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "heading",
+        "text": "Topics to practise"
+      },
+      {
+        "type": "paragraph",
+        "text": "Osmosis direction: 2 of 3 recent questions had the water moving the wrong way. Suggested: 8 flashcards (about 10 minutes)."
+      },
+      {
+        "type": "heading",
+        "text": "Goal"
+      },
+      {
+        "type": "paragraph",
+        "text": "Reach \"Practising\" in physics kinematics."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "page": {
+      "width": 447.3,
+      "height": 596.4,
+      "marginOuter": 36,
+      "contentTop": 58,
+      "contentBottom": 46,
+      "footerBaseline": 22,
+      "units": "pt"
+    },
+    "footer": "AI-generated · your notebook is unchanged · Page {i} of {n}",
+    "runningHeader": "{KICKER} (left) · Page {i} of {n} (right), 8 pt, grey 0.35, every page",
+    "kicker": "STUDY CENTRE · PROGRESS SUMMARY",
+    "segmentBars": "5 segments next to each level word (P-SEGMENT-BAR)",
+    "proposals": [
+      "P-KICKER",
+      "P-SEGMENT-BAR"
+    ]
+  }
+}

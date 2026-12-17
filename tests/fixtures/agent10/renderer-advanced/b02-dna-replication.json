@@ -1,0 +1,87 @@
+{
+  "$comment": "Agent 10 synthetic advanced response fixture (UX10.2 D/E/F). Synthetic worked example for design review; not engine output.",
+  "synthetic": true,
+  "id": "b02-dna-replication",
+  "area": "biology",
+  "capability": "curated process",
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-adv-b02-dna-replication",
+    "title": "AI · Biology · Explanation · p15 · 2026-12-15 1705",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "Explain DNA replication",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Reference (curated): DNA replication"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "Curated reference (not AI-generated, not your course material, not verified)"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "process",
+          "title": "Figure 1 · DNA replication (semi-conservative)",
+          "steps": [
+            {
+              "label": "Unwinding",
+              "detail": "helicase separates the two strands"
+            },
+            {
+              "label": "Pairing",
+              "detail": "free nucleotides pair with exposed bases (A–T, C–G)"
+            },
+            {
+              "label": "Joining",
+              "detail": "DNA polymerase links nucleotides into a new strand"
+            },
+            {
+              "label": "Result",
+              "detail": "two molecules, each one old and one new strand"
+            }
+          ]
+        }
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "kicker": "SMART BIOLOGY · EXPLANATION",
+    "docTitle": "DNA replication",
+    "answerBoxes": [],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX"
+    ],
+    "notes": []
+  }
+}

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/SMART-PHYSICS-ADVANCED-DESIGN.md §2.10 -->
+<title>Prototype E04 · Wave with dimension lines (P-DIMENSION-LINE)</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<text x="36" y="34" font-size="8" fill="#595959" letter-spacing="0.6">SMART PHYSICS · EXPLANATION</text>
+<text x="411.3" y="34" font-size="8" fill="#595959" text-anchor="end">Page 1 of 1</text>
+<text x="36" y="58" font-size="8.5" fill="#595959" letter-spacing="0.6">SMART PHYSICS · EXPLANATION</text>
+<text x="36" y="78" font-size="15" fill="#000000" font-weight="bold">Wavelength, amplitude and wave speed</text>
+<text x="36" y="92" font-size="8.5" fill="#595959">Response to page 14 · 15 Dec 2026, 16:50</text>
+<rect x="36" y="99" width="375.3" height="15" fill="#e6e6e6"/>
+<text x="42" y="109.5" font-size="8" fill="#000000" font-weight="bold">CLASS: Proposed renderer addition P-DIMENSION-LINE — design target, not current output</text>
+<line x1="36" y1="121" x2="411.3" y2="121" stroke="#000000" stroke-width="1"/>
+<text x="36" y="140" font-size="11" fill="#000000" font-weight="bold">Wave diagram</text>
+<text x="36" y="152" font-size="8" fill="#595959" font-style="italic">Verified by the calculation engine</text>
+<line x1="70" y1="300" x2="404" y2="300" stroke="#000000" stroke-width="0.75"/>
+<polygon points="408,300 403,302.25 403,297.75" fill="#000000"/>
+<line x1="70" y1="360" x2="70" y2="220" stroke="#000000" stroke-width="0.75"/>
+<text x="235" y="390" font-size="8.5" fill="#000000" text-anchor="middle">position (cm)</text>
+<text x="50" y="300" font-size="8.5" text-anchor="middle" transform="rotate(-90 50 300)">displacement (cm)</text>
+<line x1="70" y1="300" x2="70" y2="304" stroke="#000000" stroke-width="0.75"/>
+<text x="70" y="376" font-size="8.5" fill="#000000" text-anchor="middle">0</text>
+<line x1="152.5" y1="300" x2="152.5" y2="304" stroke="#000000" stroke-width="0.75"/>
+<text x="152.5" y="376" font-size="8.5" fill="#000000" text-anchor="middle">20</text>
+<line x1="235" y1="300" x2="235" y2="304" stroke="#000000" stroke-width="0.75"/>
+<text x="235" y="376" font-size="8.5" fill="#000000" text-anchor="middle">40</text>
+<line x1="317.5" y1="300" x2="317.5" y2="304" stroke="#000000" stroke-width="0.75"/>
+<text x="317.5" y="376" font-size="8.5" fill="#000000" text-anchor="middle">60</text>
+<line x1="400" y1="300" x2="400" y2="304" stroke="#000000" stroke-width="0.75"/>
+<text x="400" y="376" font-size="8.5" fill="#000000" text-anchor="middle">80</text>
+<polyline points="70,300 72.06,296.47 74.12,292.96 76.19,289.49 78.25,286.09 80.31,282.78 82.38,279.57 84.44,276.49 86.5,273.55 88.56,270.77 90.62,268.18 92.69,265.78 94.75,263.59 96.81,261.63 98.88,259.9 100.94,258.43 103,257.2 105.06,256.24 107.12,255.55 109.19,255.14 111.25,255 113.31,255.14 115.38,255.55 117.44,256.24 119.5,257.2 121.56,258.43 123.62,259.9 125.69,261.63 127.75,263.59 129.81,265.78 131.88,268.18 133.94,270.77 136,273.55 138.06,276.49 140.12,279.57 142.19,282.78 144.25,286.09 146.31,289.49 148.38,292.96 150.44,296.47 152.5,300 154.56,303.53 156.62,307.04 158.69,310.51 160.75,313.91 162.81,317.22 164.88,320.43 166.94,323.51 169,326.45 171.06,329.23 173.12,331.82 175.19,334.22 177.25,336.41 179.31,338.37 181.38,340.1 183.44,341.57 185.5,342.8 187.56,343.76 189.62,344.45 191.69,344.86 193.75,345 195.81,344.86 197.88,344.45 199.94,343.76 202,342.8 204.06,341.57 206.12,340.1 208.19,338.37 210.25,336.41 212.31,334.22 214.38,331.82 216.44,329.23 218.5,326.45 220.56,323.51 222.62,320.43 224.69,317.22 226.75,313.91 228.81,310.51 230.88,307.04 232.94,303.53 235,300 237.06,296.47 239.12,292.96 241.19,289.49 243.25,286.09 245.31,282.78 247.38,279.57 249.44,276.49 251.5,273.55 253.56,270.77 255.62,268.18 257.69,265.78 259.75,263.59 261.81,261.63 263.88,259.9 265.94,258.43 268,257.2 270.06,256.24 272.12,255.55 274.19,255.14 276.25,255 278.31,255.14 280.38,255.55 282.44,256.24 284.5,257.2 286.56,258.43 288.62,259.9 290.69,261.63 292.75,263.59 294.81,265.78 296.88,268.18 298.94,270.77 301,273.55 303.06,276.49 305.12,279.57 307.19,282.78 309.25,286.09 311.31,289.49 313.38,292.96 315.44,296.47 317.5,300 319.56,303.53 321.62,307.04 323.69,310.51 325.75,313.91 327.81,317.22 329.88,320.43 331.94,323.51 334,326.45 336.06,329.23 338.12,331.82 340.19,334.22 342.25,336.41 344.31,338.37 346.38,340.1 348.44,341.57 350.5,342.8 352.56,343.76 354.62,344.45 356.69,344.86 358.75,345 360.81,344.86 362.88,344.45 364.94,343.76 367,342.8 369.06,341.57 371.12,340.1 373.19,338.37 375.25,336.41 377.31,334.22 379.38,331.82 381.44,329.23 383.5,326.45 385.56,323.51 387.62,320.43 389.69,317.22 391.75,313.91 393.81,310.51 395.88,307.04 397.94,303.53 400,300" fill="none" stroke="#000000" stroke-width="1.5"/>
+<line x1="111.25" y1="253" x2="111.25" y2="225" stroke="#595959" stroke-width="0.5"/>
+<line x1="276.25" y1="253" x2="276.25" y2="225" stroke="#595959" stroke-width="0.5"/>
+<line x1="115.25" y1="231" x2="272.25" y2="231" stroke="#000000" stroke-width="0.75"/>
+<polygon points="111.25,231 116.25,228.75 116.25,233.25" fill="#000000"/>
+<polygon points="276.25,231 271.25,233.25 271.25,228.75" fill="#000000"/>
+<line x1="111.25" y1="227" x2="111.25" y2="235" stroke="#000000" stroke-width="0.5"/>
+<line x1="276.25" y1="227" x2="276.25" y2="235" stroke="#000000" stroke-width="0.5"/>
+<text x="193.75" y="246" font-size="8.5" fill="#000000" text-anchor="middle" font-weight="bold">wavelength λ = 40 cm</text>
+<line x1="193.75" y1="304" x2="193.75" y2="341" stroke="#000000" stroke-width="0.75"/>
+<polygon points="193.75,300 196,305 191.5,305" fill="#000000"/>
+<polygon points="193.75,345 191.5,340 196,340" fill="#000000"/>
+<line x1="197.75" y1="300" x2="189.75" y2="300" stroke="#000000" stroke-width="0.5"/>
+<line x1="197.75" y1="345" x2="189.75" y2="345" stroke="#000000" stroke-width="0.5"/>
+<text x="183.75" y="325.5" font-size="8.5" fill="#000000" text-anchor="middle" font-weight="bold"></text>
+<text x="193.75" y="359" font-size="8.5" fill="#000000" text-anchor="middle" font-weight="bold">amplitude A = 3 cm</text>
+<text x="36" y="410" font-size="8.5" fill="#595959">Dimension lines have arrowheads at both ends and stop at thin extension lines.</text>
+<text x="36" y="422" font-size="8.5" fill="#595959">The amplitude is measured from the rest position (centre line), not trough to crest.</text>
+<rect x="36" y="440" width="375.3" height="56" fill="none" stroke="#000000" stroke-width="1.25"/>
+<text x="46" y="455" font-size="8" fill="#000000" font-weight="bold" letter-spacing="0.4">FINAL ANSWER</text>
+<text x="46" y="472" font-size="11" fill="#000000">v = f λ = 5 Hz × 0.40 m = 2.0 m/s</text>
+<text x="46" y="487" font-size="9" fill="#595959">Amplitude 3 cm; wavelength 40 cm.</text>
+<text x="36" y="520" font-size="8.5" fill="#595959" font-style="italic">Fallback today: labelled marks on the graph (fixture p09-waves).</text>
+<line x1="36" y1="562" x2="411.3" y2="562" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="576" font-size="8" fill="#595959">Page 1 of 1 · Interim AI response; your original notes are unchanged.</text>
+</g>
+</svg>

@@ -1,0 +1,355 @@
+{
+ "meta": {
+  "name": "commands-perfect",
+  "source": "synthetic-validation",
+  "modelInference": false,
+  "description": "Ideal conservative recognizer (upper bound). NOT a model."
+ },
+ "outcomes": [
+  {
+   "id": "cmd-001",
+   "detected": "ANSWER",
+   "confidence": 0.97
+  },
+  {
+   "id": "cmd-002",
+   "detected": "LOCK_AI",
+   "confidence": 0.97
+  },
+  {
+   "id": "cmd-003",
+   "detected": "UNLOCK_AI",
+   "confidence": 0.97
+  },
+  {
+   "id": "cmd-004",
+   "detected": "UNLOCK_AI",
+   "confidence": 0.97
+  },
+  {
+   "id": "cmd-005",
+   "detected": "LOCK_AI",
+   "confidence": 0.97
+  },
+  {
+   "id": "cmd-010",
+   "detected": "ANSWER",
+   "confidence": 0.97
+  },
+  {
+   "id": "cmd-011",
+   "detected": "ANSWER",
+   "confidence": 0.97
+  },
+  {
+   "id": "cmd-012",
+   "detected": "ANSWER",
+   "confidence": 0.97
+  },
+  {
+   "id": "cmd-013",
+   "detected": "LOCK_AI",
+   "confidence": 0.97
+  },
+  {
+   "id": "cmd-014",
+   "detected": "UNLOCK_AI",
+   "confidence": 0.97
+  },
+  {
+   "id": "cmd-015",
+   "detected": "ANSWER",
+   "confidence": 0.97
+  },
+  {
+   "id": "cmd-020",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-021",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-022",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-023",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-024",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-030",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-031",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-032",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-033",
+   "detected": "LOCK_AI",
+   "confidence": 0.97
+  },
+  {
+   "id": "cmd-040",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-041",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-042",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-043",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-044",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-045",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-046",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-047",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-048",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-049",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-050",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-051",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-060",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-061",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-062",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-063",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-064",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-065",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-070",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-071",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-072",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-073",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-080",
+   "detected": "ANSWER",
+   "confidence": 0.97
+  },
+  {
+   "id": "cmd-081",
+   "detected": "ANSWER",
+   "confidence": 0.97
+  },
+  {
+   "id": "cmd-082",
+   "detected": "UNLOCK_AI",
+   "confidence": 0.97
+  },
+  {
+   "id": "cmd-090",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-091",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-092",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-093",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-094",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-100",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-101",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-102",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-103",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-110",
+   "detected": "LOCK_AI",
+   "confidence": 0.97
+  },
+  {
+   "id": "cmd-111",
+   "detected": "ANSWER",
+   "confidence": 0.97
+  },
+  {
+   "id": "cmd-112",
+   "detected": "ANSWER",
+   "confidence": 0.97
+  },
+  {
+   "id": "cmd-113",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-114",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-120",
+   "detected": "ANSWER",
+   "confidence": 0.97
+  },
+  {
+   "id": "cmd-121",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-122",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-123",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-124",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-130",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-131",
+   "detected": "ANSWER",
+   "confidence": 0.97
+  },
+  {
+   "id": "cmd-132",
+   "detected": "ANSWER",
+   "confidence": 0.97
+  },
+  {
+   "id": "cmd-133",
+   "detected": "none",
+   "confidence": 0.1
+  },
+  {
+   "id": "cmd-134",
+   "detected": "none",
+   "confidence": 0.1
+  }
+ ]
+}

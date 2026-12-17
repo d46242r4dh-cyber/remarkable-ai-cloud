@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/ADAPTIVE-LEARNING-UX.md -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC companion · Practice exams (static illustration, UX10.3)</title>
+<link rel="stylesheet" href="companion.css">
+</head>
+<body>
+<div class="banner">Static design prototype (Agent 10, UX10.3). Synthetic data. Nothing on this page works or connects to anything; controls are pictures.</div>
+<div class="shell">
+<nav class="areas" aria-label="Areas">
+<div class="product">AI Bridge</div>
+<div class="status" role="status"><b>&#9679; Ready</b><br><span class="muted">manual · checked 14:36</span></div>
+<ul>
+<li>Overview</li>
+<li>Device<span class="sub">connection, tablet</span></li>
+<li>Notebooks<span class="sub">what the AI may read</span></li>
+<li>Review<span class="sub">recognition review</span></li>
+<li>Activity<span class="sub">requests, pending responses</span></li>
+<li>Delivery<span class="sub">sent, check needed</span></li>
+<li>Security<span class="sub">locks, exam lock, backup</span></li>
+<li class="current" aria-current="page">Study<span class="sub">dashboard, cards, exams, planner</span></li>
+<li>Materials<span class="sub">saved study materials</span></li>
+<li>Privacy<span class="sub">memory, deletion</span></li>
+<li>Resources<span class="sub">memory, local model</span></li>
+<li>Help & diagnostics<span class="sub">setup, diagnostics, accessibility</span></li>
+</ul>
+</nav>
+<main>
+<div class="subnav"><span>Dashboard</span><span>Flashcards</span><span class="here">Practice exams</span><span>Planner</span></div>
+<h1>Practice exams</h1>
+<div class="meta">Exams and their marking guides are separate documents</div>
+<table><tr><th>Exam</th><th>Questions</th><th>Marking guide</th><th>After the exam</th></tr>
+<tr><td>Kinematics</td><td>6 (5 checked automatically, 1 needs a person)</td><td><b>Released</b></td><td>Targeted revision: 2 topics</td></tr>
+<tr><td>Cell transport</td><td>4 (3 automatic, 1 needs a person)</td><td>Submit your answers first</td><td>—</td></tr>
+<tr><td>Quadratics mock</td><td>8</td><td>Available after the exam lock ends</td><td>—</td></tr></table>
+<p class="muted">Questions that need a person are not scored by the AI. Their marking guide lists points to look for.</p>
+<h2>After the Kinematics exam</h2>
+<div class="card"><p><b>Review a prerequisite first:</b> vectors. <span class="muted">Why: both mistakes used the wrong component of a velocity.</span></p><p><span class="ctl">Add to plan <small>· illustration</small></span><span class="ctl secondary">Skip <small>· illustration</small></span></p></div>
+<h2>Other states</h2>
+<div class="grid2">
+<div class="card quiet"><p><span class="state quiet">Nothing here yet</span></p><p>No practice exams saved.</p></div>
+<div class="card quiet"><p><span class="state quiet">Locked · exam</span></p><p>Marking guides stay hidden until the exam lock ends.</p></div>
+</div>
+<footer>PC companion prototype · each page is a separate file · Practice exams</footer>
+</main>
+</div>
+</body>
+</html>

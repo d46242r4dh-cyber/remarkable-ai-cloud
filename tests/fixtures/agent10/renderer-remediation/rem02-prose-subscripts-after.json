@@ -1,0 +1,48 @@
+{
+  "$comment": "Agent 10 synthetic renderer-remediation fixture (UX10.3 B). Not engine output.",
+  "synthetic": true,
+  "id": "rem02-prose-subscripts-after",
+  "finding": "R9-G02 (subscripts in prose)",
+  "priority": "P1",
+  "variant": "after",
+  "afterKind": "text-alternative",
+  "requirement": "Subscripted symbols in prose must render as a lowered smaller character or as a readable text alternative; never \"?\".",
+  "acceptance": [
+    {
+      "check": "no-new-question-marks"
+    }
+  ],
+  "expect": "pass-now",
+  "note": "Symbols with subscripts go in maths blocks (typeset correctly today); prose names them without subscripts.",
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-rem-02a",
+    "title": "Two forces on a box",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged."
+      },
+      {
+        "type": "heading",
+        "text": "Given"
+      },
+      {
+        "type": "latex",
+        "latex": "F_1 = 50\\,\\mathrm{N} \\text{ (right)}, \\quad F_2 = 30\\,\\mathrm{N} \\text{ (left)}, \\quad v_0 = 0"
+      },
+      {
+        "type": "paragraph",
+        "text": "F1 and F2 are the two forces; v0 is the starting speed."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": true
+    }
+  }
+}

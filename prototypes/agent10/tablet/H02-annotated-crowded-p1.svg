@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/ANNOTATED-COPY-SPEC.md -->
+<title>H02 · Annotated copy: crowded page with markers</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<rect x="36" y="18" width="375.3" height="18" fill="#e6e6e6"/>
+<text x="42" y="30.5" font-size="8.5" font-weight="bold" letter-spacing="0.4">ANNOTATED COPY · ORIGINAL PAGE UNCHANGED</text>
+<text x="405.3" y="30.5" font-size="8" text-anchor="end">Page 1 of 2</text>
+<text x="36" y="50" font-size="8.5" fill="#595959">Copy of page 5 · 15 Dec 2026, 10:40 · the page is full, so notes continue on page 2</text>
+<rect x="36" y="58" width="375.3" height="470" fill="none" stroke="#999999" stroke-width="0.5"/>
+<text x="407.3" y="523" font-size="8" fill="#595959" text-anchor="end" font-style="italic">copy of your page</text>
+<text x="52" y="88" font-size="12.5" font-family="cursive">v² = u² + 2as</text>
+<text x="52" y="119" font-size="12.5" font-family="cursive">u = 0,  a = 9.8,  s = 20</text>
+<text x="52" y="150" font-size="12.5" font-family="cursive">v² = 0 + 2 · 9.8 · 20</text>
+<text x="52" y="181" font-size="12.5" font-family="cursive">v² = 392</text>
+<text x="52" y="212" font-size="12.5" font-family="cursive">v = 19.8 m/s</text>
+<text x="52" y="243" font-size="12.5" font-family="cursive">time: s = ut + ½at²</text>
+<text x="52" y="274" font-size="12.5" font-family="cursive">20 = 4.9 t²</text>
+<text x="52" y="305" font-size="12.5" font-family="cursive">t² = 4.08</text>
+<text x="52" y="336" font-size="12.5" font-family="cursive">t = 2.02 s</text>
+<text x="52" y="367" font-size="12.5" font-family="cursive">check: v = at = 9.8 · 2.02</text>
+<text x="52" y="398" font-size="12.5" font-family="cursive">= 19.8 m/s  ok</text>
+<text x="52" y="429" font-size="12.5" font-family="cursive">energy: mgh = ½mv²</text>
+<text x="52" y="460" font-size="12.5" font-family="cursive">gh = ½ v²  →  v = √(2gh)</text>
+<text x="52" y="491" font-size="12.5" font-family="cursive">same answer</text>
+<rect x="370" y="109" width="22" height="14" fill="none" stroke="#595959" stroke-width="1" stroke-dasharray="6 2"/>
+<text x="381" y="119" font-size="8.5" fill="#595959" text-anchor="middle" font-weight="bold">[1]</text>
+<rect x="370" y="326" width="22" height="14" fill="none" stroke="#595959" stroke-width="1" stroke-dasharray="6 2"/>
+<text x="381" y="336" font-size="8.5" fill="#595959" text-anchor="middle" font-weight="bold">[2]</text>
+<text x="36" y="546" font-size="9" fill="#595959">No free space for notes on this page. Grey markers [1] and [2] point to notes on page 2.</text>
+<line x1="36" y1="560.4" x2="411.3" y2="560.4" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="574.4" font-size="8" fill="#595959">Annotated copy ac3-91e2b04c/o1 · generated · your notebook is unchanged · Page 1 of 2</text>
+</g>
+</svg>

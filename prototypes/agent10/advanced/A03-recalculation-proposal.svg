@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/ADVANCED-FEATURE-EXPERIENCE.md -->
+<title>Prototype A03 · Recalculation proposal (future, opt-in)</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<text x="36" y="34" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#595959">SMART PHYSICS · RECALCULATION PROPOSAL</text>
+<text x="411.3" y="34" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#595959" text-anchor="end">Page 1 of 1</text>
+<text x="36" y="58" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#595959" letter-spacing="0.6">SMART PHYSICS · RECALCULATION PROPOSAL</text>
+<text x="36" y="78" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#000000" font-weight="bold">A value you used has changed</text>
+<text x="36" y="92" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#595959">Proposal prepared 15 Dec 2026, 15:20 · expires 15:35</text>
+<rect x="36" y="99" width="375.3" height="15" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text x="42" y="109.5" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#000000" font-weight="bold">CLASS: Future capability — prototype only</text>
+<line x1="36" y1="121" x2="411.3" y2="121" stroke="#000000" stroke-width="1"/>
+<text x="36" y="138" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#000000">m changed from 2 kg (page 2) to 3 kg (page 5).</text>
+<text x="36" y="153" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#000000">Results that used m:</text>
+<text x="48" y="172" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#000000" font-weight="bold">Result</text>
+<text x="168" y="172" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#000000" font-weight="bold">Before</text>
+<text x="244" y="172" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#000000" font-weight="bold">After</text>
+<text x="320" y="172" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#000000" font-weight="bold">In response of</text>
+<line x1="48" y1="177" x2="411.3" y2="177" stroke="#000000" stroke-width="0.75"/>
+<text x="48" y="191" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#000000">F = ma</text>
+<text x="168" y="191" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#000000">4 N</text>
+<text x="244" y="191" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#000000">6 N</text>
+<text x="320" y="191" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#000000">14:32</text>
+<line x1="48" y1="197" x2="411.3" y2="197" stroke="#999999" stroke-width="0.5"/>
+<text x="48" y="211" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#000000">E<tspan font-size="8" dy="2.5">k</tspan><tspan dy="-2.5"> = ½ m v²</tspan></text>
+<text x="168" y="211" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#000000">16 J</text>
+<text x="244" y="211" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#000000">24 J</text>
+<text x="320" y="211" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#000000">14:32</text>
+<line x1="48" y1="217" x2="411.3" y2="217" stroke="#999999" stroke-width="0.5"/>
+<text x="48" y="231" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#000000">p = m v</text>
+<text x="168" y="231" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#000000">8 kg m/s</text>
+<text x="244" y="231" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#000000">12 kg m/s</text>
+<text x="320" y="231" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#000000">14:40</text>
+<line x1="48" y1="237" x2="411.3" y2="237" stroke="#999999" stroke-width="0.5"/>
+<rect x="36" y="257" width="3" height="64" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="48" y="268" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#000000" font-weight="bold" letter-spacing="0.4">NOTHING HAS CHANGED YET</text>
+<text x="48" y="284" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">Nothing is changed on your pages or in earlier responses.</text>
+<text x="48" y="297" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">Approve on the PC to receive an updated copy as a new document.</text>
+<text x="48" y="310" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">This proposal expires after 15 minutes.</text>
+<text x="36" y="343" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" font-weight="bold">Why you are seeing this</text>
+<text x="36" y="359" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">You asked for recalculation proposals in the PC settings. The bridge</text>
+<text x="36" y="372" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">noticed the new value only after you wrote ANSWER on page 5.</text>
+<rect x="36" y="391" width="375.3" height="46" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="1 2"/>
+<text x="46" y="406" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#000000" font-weight="bold" letter-spacing="0.4">AUTOMATIC RECALCULATION IS OFF</text>
+<text x="46" y="422" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#000000">Results are never recalculated or delivered on their own. Each update</text>
+<text x="46" y="433" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#000000">needs your approval on the PC, and nothing happens while the AI is locked.</text>
+<text x="36" y="455" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">→  NEXT  Approve or cancel on the PC. If you do nothing, the proposal expires.</text>
+<text x="36" y="574" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#595959">AI-generated · your notebook is unchanged · Page 1 of 1</text>
+</svg>

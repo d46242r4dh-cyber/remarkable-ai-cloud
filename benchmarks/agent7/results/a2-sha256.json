@@ -1,0 +1,18 @@
+{
+ "generatedAt": "2026-12-15T05:06:08.875Z",
+ "node": "v22.23.5",
+ "correctness": {
+  "cases": 302,
+  "mismatches": 0,
+  "claimTextsIdentical": true
+ },
+ "workload": {
+  "strokes": 15000,
+  "bytes": 5927043
+ },
+ "ms": {
+  "a2": 357.9,
+  "fast": 74.3,
+  "nodeCryptoReferenceOnly": 21.3
+ }
+}

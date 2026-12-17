@@ -1,0 +1,106 @@
+{
+  "$comment": "Agent 10 synthetic protection fixture (UX10.2 H; V13+ UX10.3 K). Unsafe variants are deliberate negative controls and must never be shipped.",
+  "synthetic": true,
+  "id": "v13-unsafe",
+  "channel": "V13",
+  "variant": "unsafe",
+  "name": "Axis label that states the answer",
+  "rule": "Axis labels and units carry no computed result.",
+  "expect": {
+    "pages": 1,
+    "leak": true
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-prot-V13-unsafe",
+    "title": "AI · Tutor · Hint · p20 · 2026-12-15 1800",
+    "style": "hints",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Hints only: the answer is held back. Write \"show the answer\" above a new ANSWER when you are ready."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "A car moves at 12 m/s for 10 s. How far does it travel?",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Hint"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "General knowledge (AI-generated, not verified)"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "graph",
+          "title": "Figure 1 · v–t",
+          "x": {
+            "label": "t (s)",
+            "min": 0,
+            "max": 10
+          },
+          "y": {
+            "label": "v (m/s), area 120 m",
+            "min": 0,
+            "max": 15
+          },
+          "series": [
+            {
+              "label": "v",
+              "points": [
+                [
+                  0,
+                  12
+                ],
+                [
+                  10,
+                  12
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "kicker": "TUTOR · HINT",
+    "docTitle": "Axis label that states the answer",
+    "answerBoxes": [],
+    "proposals": [
+      "P-PROTECTED-BOX",
+      "P-WRITING-SPACE"
+    ]
+  },
+  "protected": {
+    "mode": "hint-only",
+    "values": [
+      "120 m",
+      "120"
+    ],
+    "numeric": [
+      120
+    ]
+  }
+}

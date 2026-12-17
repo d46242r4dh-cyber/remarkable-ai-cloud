@@ -1,0 +1,91 @@
+{
+  "$comment": "Agent 10 synthetic advanced response fixture (UX10.2 D/E/F). Synthetic worked example for design review; not engine output.",
+  "synthetic": true,
+  "id": "b08-carbon-cycle",
+  "area": "biology",
+  "capability": "curated process (cycle)",
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-adv-b08-carbon-cycle",
+    "title": "AI · Biology · Explanation · p18 · 2026-12-15 1735",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "The carbon cycle",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Reference (curated): the carbon cycle"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "Curated reference (not AI-generated, not your course material, not verified)"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "process",
+          "title": "Figure 1 · The carbon cycle",
+          "cycle": true,
+          "steps": [
+            {
+              "label": "Carbon dioxide in the air"
+            },
+            {
+              "label": "Photosynthesis",
+              "detail": "plants take in CO₂"
+            },
+            {
+              "label": "Feeding",
+              "detail": "carbon passes to animals"
+            },
+            {
+              "label": "Respiration",
+              "detail": "releases CO₂"
+            },
+            {
+              "label": "Decomposition",
+              "detail": "microorganisms release CO₂"
+            }
+          ]
+        }
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "kicker": "SMART BIOLOGY · EXPLANATION",
+    "docTitle": "The carbon cycle",
+    "answerBoxes": [],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX"
+    ],
+    "notes": []
+  }
+}

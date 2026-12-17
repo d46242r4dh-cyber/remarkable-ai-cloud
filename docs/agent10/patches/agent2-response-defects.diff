@@ -1,0 +1,116 @@
+diff --git a/src/ai/answerFlow.ts b/src/ai/answerFlow.ts
+index a4af880..d822382 100644
+--- a/src/ai/answerFlow.ts
++++ b/src/ai/answerFlow.ts
+@@ -129,12 +129,23 @@ export function createAnswerFlow(deps: AnswerFlowDeps): AnswerFlow {
+           exam = await deps.study.practiceExam(topics, signal);
+-        } catch {
++        } catch (e) {
+           if (signal.aborted) return { outcome: await abandon(key, 'cancelled') };
+-          await ledger.advance(key, 'failed');
+-          return { outcome: { ledgerKey: key, status: 'failed', code: 'internal' } };
++          // R-C1 / R9-E01: Agent 4 refuses a paper none of whose topics has questions; ask for topics instead.
++          if ((e as { code?: unknown } | null)?.code !== 'NEEDS_CLARIFICATION') {
++            await ledger.advance(key, 'failed');
++            return { outcome: { ledgerKey: key, status: 'failed', code: 'internal' } };
++          }
++          exam = null;
+         }
+-        response = composePracticePaper(exam.title, paperQuestions(exam), { ...composeOpts, pageIndex: request.pageIndex });
+-        // Fail closed if any answer would appear in the paper.
+-        if (paperLeaks(exam, renderPlainText(response)) > 0) {
+-          await ledger.advance(key, 'failed');
+-          return { outcome: { ledgerKey: key, status: 'failed', code: 'internal' } };
++        const questions = exam === null ? [] : paperQuestions(exam);
++        if (exam === null || questions.length === 0) {
++          // An empty paper is never delivered (also with a question bank that returns one instead of refusing).
++          response = composeClarification({ request }, composeOpts, 'Please name the topics', 'No questions were found for the topics written. Write the topics for the practice paper above the ANSWER command, separated by commas.', ['clarify-topics']);
++          outcomeStatus = 'clarification';
++        } else {
++          response = composePracticePaper(exam.title, questions, { ...composeOpts, pageIndex: request.pageIndex });
++          // Fail closed if any answer would appear in the paper.
++          if (paperLeaks(exam, renderPlainText(response)) > 0) {
++            await ledger.advance(key, 'failed');
++            return { outcome: { ledgerKey: key, status: 'failed', code: 'internal' } };
++          }
+         }
+diff --git a/src/ai/chatbot.ts b/src/ai/chatbot.ts
+index f685c41..659fe13 100644
+--- a/src/ai/chatbot.ts
++++ b/src/ai/chatbot.ts
+@@ -257,3 +257,7 @@ export function createChatbot(options: ChatbotOptions): Chatbot {
+       const engineVerified = solved?.verified === true && !hasFailedCheck(engineSections);
+-      const modelSections = defuseCommandLines(applyOutputPolicy(parsed.sections, parsed.roles, engineSections, profile.maxSections ?? 12, warnings, engineVerified), warnings);
++      // INT-18: a curated reference that answers is the answer; a second, model-worded answer is not added.
++      const curatedAnswers = curatedSections.some((s) => s.heading === `${CURATED_HEADING} — Answer`);
++      const keep = parsed.sections.map((_, i) => i).filter((i) => !(curatedAnswers && parsed.roles[i] === 'answer'));
++      if (keep.length < parsed.sections.length) warnings.push('The curated reference is shown as the answer; the AI provides the explanation only.');
++      const modelSections = defuseCommandLines(applyOutputPolicy(keep.map((i) => parsed.sections[i]!), keep.map((i) => parsed.roles[i]!), engineSections, profile.maxSections ?? 12, warnings, engineVerified), warnings);
+       if (modelSections.length === 0 && engineSections.length === 0 && curatedSections.length === 0) throw new ChatError('invalid-response');
+diff --git a/src/context/subject.ts b/src/context/subject.ts
+index a84cf28..90dced6 100644
+--- a/src/context/subject.ts
++++ b/src/context/subject.ts
+@@ -24,2 +24,4 @@ const LEXICON: Readonly<Record<Exclude<Subject, 'general'>, readonly RegExp[]>>
+     /\b(cells?|mitosis|meiosis|dna|rna|genes?|genetics?|alleles?|chromosomes?|proteins?|enzymes?|photosynthesis|respiration|organisms?|evolution|natural selection|ecosystems?|species|membrane|nucleus|mitochondri(a|on)|ribosomes?|osmosis|diffusion|homeostasis|hormones?|neurons?|bacteria|virus(es)?|immune|antibod(y|ies)|tissues?|organs?|digestion|atp)\b/gi,
++    /\b(phenotypes?|phenotypic|genotypes?|genotypic|punnett|heterozygous|homozygous|dominant|recessive|offspring|monohybrid|dihybrid|test ?cross)\b/gi,
++    /\b(?:([a-z])\1){1,2}\s*[x×]\s*(?:([a-z])\2){1,2}\b/gi,
+   ],
+diff --git a/src/output/compose/evidence.ts b/src/output/compose/evidence.ts
+index ad40f80..479119c 100644
+--- a/src/output/compose/evidence.ts
++++ b/src/output/compose/evidence.ts
+@@ -25,3 +25,3 @@ export type EvidenceKind =
+   | 'engine-verified' | 'engine-unverified' | 'check-failed' | 'no-result' | 'undefined-result'
+-  | 'curated' | 'course-material' | 'general-knowledge' | 'standard-hint';
++  | 'curated' | 'course-material' | 'general-knowledge' | 'standard-hint' | 'engine-background';
+ 
+@@ -48,2 +48,3 @@ export const EVIDENCE_LABELS: Readonly<Record<EvidenceKind, string>> = {
+   'standard-hint': 'Standard study hint (the same for every question of this kind)',
++  'engine-background': 'Background from the calculation engine (not a calculated result)',
+ };
+@@ -53,2 +54,3 @@ const UNDEFINED = /^Undefined\b/;
+ const VERIFICATION = /^Verification\b/;
++const BACKGROUND = /^(Key concepts|Notes|Exam tips|About this answer)$/;
+ const APPROXIMATE = /≈|\bApproximately\b|\bapprox(?:imate(?:ly)?)?\b|\brounded\b|\b\d+ s\.?f\.?\b|significant figures/i;
+@@ -94,2 +96,3 @@ function kindOf(s: AnswerSection, ctx: EvidenceContext): EvidenceKind {
+   if (UNDEFINED.test(s.heading)) return 'undefined-result';
++  if (BACKGROUND.test(s.heading)) return 'engine-background';
+   if (ctx.failedCheck) return 'check-failed';
+diff --git a/src/output/compose/pdf/render.ts b/src/output/compose/pdf/render.ts
+index 1af13e9..dd08ca1 100644
+--- a/src/output/compose/pdf/render.ts
++++ b/src/output/compose/pdf/render.ts
+@@ -388,3 +388,3 @@ function figureBlock(L: Layout, check: FigureCheck) {
+   const notes = [...check.notes, ...drawn.notes];
+-  for (const n of notes) L.lines(wrapText(n, 'italic', 7.5, CONTENT_WIDTH), MARGIN_X, 10, 0.35);
++  for (const n of notes) L.lines(wrapText(n, 'italic', 8, CONTENT_WIDTH), MARGIN_X, 10.5, 0.35);
+   L.y -= 4;
+@@ -394,2 +394,10 @@ const MATH_SIZE = 11.5;
+ const MATH_INDENT = 20;
++/** Working lines written with a leading indent (two or more spaces) keep one step indent instead of being trimmed. */
++const STEP_INDENT = 14;
++function paragraphLines(L: Layout, text: string): void {
++  for (const para of text.split('\n')) {
++    const indent = /^ {2,}\S/.test(para) ? STEP_INDENT : 0;
++    L.lines(wrapText(para, 'regular', 10.5, CONTENT_WIDTH - indent), MARGIN_X + indent, 14.5);
++  }
++}
+ 
+@@ -414,3 +422,3 @@ function latexBlock(L: Layout, latex: string) {
+     const names = laid.unsupported.slice(0, 6).map((n) => '\\' + n).join(', ');
+-    L.lines(wrapText(`Notation not typeset (shown as written): ${names}`, 'italic', 7.5, CONTENT_WIDTH - MATH_INDENT), MARGIN_X + MATH_INDENT, 10, 0.35);
++    L.lines(wrapText(`Notation not typeset (shown as written): ${names}`, 'italic', 8, CONTENT_WIDTH - MATH_INDENT), MARGIN_X + MATH_INDENT, 10.5, 0.35);
+   }
+@@ -430,3 +438,3 @@ function renderBlock(L: Layout, b: ComposedBlock) {
+     case 'source': L.lines(wrapText(b.label, 'italic', 8, CONTENT_WIDTH), MARGIN_X, 11, 0.35); return;
+-    case 'paragraph': L.lines(wrapText(b.text, 'regular', 10.5, CONTENT_WIDTH), MARGIN_X, 14.5); L.y -= 4; return;
++    case 'paragraph': paragraphLines(L, b.text); L.y -= 4; return;
+     case 'latex': latexBlock(L, b.latex); return;
+@@ -461,4 +469,4 @@ export function renderResponsePdf(response: ComposedResponse): Uint8Array {
+     const footer = `Page ${i + 1} of ${n}  -  Interim AI response; your original notes are unchanged.`;
+-    ops.push(`BT 0.4 g ${num(MARGIN_X)} 24 Td /F1 7 Tf ${pdfString(footer)} Tj ET`);
+-    if (i > 0) ops.push(`BT 0.4 g ${num(MARGIN_X)} ${num(PAGE_HEIGHT - 26)} Td /F1 7.5 Tf ${pdfString(encodeText(response.title, 'regular').map((r) => r.bytes).join(''))} Tj ET`);
++    ops.push(`BT 0.35 g ${num(MARGIN_X)} 24 Td /F1 8 Tf ${pdfString(footer)} Tj ET`);
++    if (i > 0) ops.push(`BT 0.35 g ${num(MARGIN_X)} ${num(PAGE_HEIGHT - 27)} Td /F1 8 Tf ${pdfString(encodeText(response.title, 'regular').map((r) => r.bytes).join(''))} Tj ET`);
+   });

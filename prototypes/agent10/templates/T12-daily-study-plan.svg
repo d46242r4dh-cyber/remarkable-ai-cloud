@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4" font-family="Helvetica, Arial, sans-serif">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/ACADEMIC-TEMPLATES.md -->
+<title>Daily study plan (template prototype)</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<text x="36.0" y="34.0" font-size="8.5" fill="#595959" text-anchor="start" letter-spacing="0.6">TEMPLATE · DAILY STUDY PLAN</text>
+<text x="411.3" y="34.0" font-size="8" fill="#595959" text-anchor="end">Page 1 of 1</text>
+<text x="36.0" y="56.0" font-size="15" fill="#000000" text-anchor="start" font-weight="bold">Daily study plan</text>
+<text x="36.0" y="70.0" font-size="8.5" fill="#595959" text-anchor="start">Date __________   Day ____________</text>
+<line x1="36.00" y1="76.00" x2="411.30" y2="76.00" stroke="#000000" stroke-width="1"/>
+<text x="36.0" y="578.0" font-size="8" fill="#595959" text-anchor="start">Template · ordinary PDF document · Page 1 of 1</text>
+<text x="36.0" y="94.0" font-size="8" fill="#000000" text-anchor="start" font-weight="bold" letter-spacing="0.4">TOP 3 GOALS TODAY</text>
+<rect x="36.00" y="101.00" width="9.00" height="9.00" fill="none" stroke="#000000" stroke-width="0.75"/>
+<line x1="52.00" y1="111.00" x2="411.30" y2="111.00" stroke="#999999" stroke-width="0.5"/>
+<rect x="36.00" y="121.00" width="9.00" height="9.00" fill="none" stroke="#000000" stroke-width="0.75"/>
+<line x1="52.00" y1="131.00" x2="411.30" y2="131.00" stroke="#999999" stroke-width="0.5"/>
+<rect x="36.00" y="141.00" width="9.00" height="9.00" fill="none" stroke="#000000" stroke-width="0.75"/>
+<line x1="52.00" y1="151.00" x2="411.30" y2="151.00" stroke="#999999" stroke-width="0.5"/>
+<text x="36.0" y="180.0" font-size="8" fill="#000000" text-anchor="start" font-weight="bold" letter-spacing="0.4">TIME</text>
+<text x="84.0" y="180.0" font-size="8" fill="#000000" text-anchor="start" font-weight="bold" letter-spacing="0.4">PLAN</text>
+<text x="351.3" y="180.0" font-size="8" fill="#000000" text-anchor="start" font-weight="bold" letter-spacing="0.4">DONE</text>
+<line x1="36.00" y1="185.00" x2="411.30" y2="185.00" stroke="#000000" stroke-width="0.75"/>
+<text x="36.0" y="199.0" font-size="9" fill="#000000" text-anchor="start">15:00</text>
+<line x1="80.00" y1="207.00" x2="411.30" y2="207.00" stroke="#999999" stroke-width="0.5"/>
+<rect x="359.30" y="191.00" width="9.00" height="9.00" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="36.0" y="221.0" font-size="9" fill="#595959" text-anchor="start">15:30</text>
+<line x1="80.00" y1="229.00" x2="411.30" y2="229.00" stroke="#999999" stroke-width="0.5"/>
+<rect x="359.30" y="213.00" width="9.00" height="9.00" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="36.0" y="243.0" font-size="9" fill="#000000" text-anchor="start">16:00</text>
+<line x1="80.00" y1="251.00" x2="411.30" y2="251.00" stroke="#999999" stroke-width="0.5"/>
+<rect x="359.30" y="235.00" width="9.00" height="9.00" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="36.0" y="265.0" font-size="9" fill="#595959" text-anchor="start">16:30</text>
+<line x1="80.00" y1="273.00" x2="411.30" y2="273.00" stroke="#999999" stroke-width="0.5"/>
+<rect x="359.30" y="257.00" width="9.00" height="9.00" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="36.0" y="287.0" font-size="9" fill="#000000" text-anchor="start">17:00</text>
+<line x1="80.00" y1="295.00" x2="411.30" y2="295.00" stroke="#999999" stroke-width="0.5"/>
+<rect x="359.30" y="279.00" width="9.00" height="9.00" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="36.0" y="309.0" font-size="9" fill="#595959" text-anchor="start">17:30</text>
+<line x1="80.00" y1="317.00" x2="411.30" y2="317.00" stroke="#999999" stroke-width="0.5"/>
+<rect x="359.30" y="301.00" width="9.00" height="9.00" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="36.0" y="331.0" font-size="9" fill="#000000" text-anchor="start">18:00</text>
+<line x1="80.00" y1="339.00" x2="411.30" y2="339.00" stroke="#999999" stroke-width="0.5"/>
+<rect x="359.30" y="323.00" width="9.00" height="9.00" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="36.0" y="353.0" font-size="9" fill="#595959" text-anchor="start">18:30</text>
+<line x1="80.00" y1="361.00" x2="411.30" y2="361.00" stroke="#999999" stroke-width="0.5"/>
+<rect x="359.30" y="345.00" width="9.00" height="9.00" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="36.0" y="375.0" font-size="9" fill="#000000" text-anchor="start">19:00</text>
+<line x1="80.00" y1="383.00" x2="411.30" y2="383.00" stroke="#999999" stroke-width="0.5"/>
+<rect x="359.30" y="367.00" width="9.00" height="9.00" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="36.0" y="397.0" font-size="9" fill="#595959" text-anchor="start">19:30</text>
+<line x1="80.00" y1="405.00" x2="411.30" y2="405.00" stroke="#999999" stroke-width="0.5"/>
+<rect x="359.30" y="389.00" width="9.00" height="9.00" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="36.0" y="419.0" font-size="9" fill="#000000" text-anchor="start">20:00</text>
+<line x1="80.00" y1="427.00" x2="411.30" y2="427.00" stroke="#999999" stroke-width="0.5"/>
+<rect x="359.30" y="411.00" width="9.00" height="9.00" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="36.0" y="441.0" font-size="9" fill="#595959" text-anchor="start">20:30</text>
+<line x1="80.00" y1="449.00" x2="411.30" y2="449.00" stroke="#999999" stroke-width="0.5"/>
+<rect x="359.30" y="433.00" width="9.00" height="9.00" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="36.0" y="463.0" font-size="9" fill="#000000" text-anchor="start">21:00</text>
+<line x1="80.00" y1="471.00" x2="411.30" y2="471.00" stroke="#999999" stroke-width="0.5"/>
+<rect x="359.30" y="455.00" width="9.00" height="9.00" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="36.0" y="491.0" font-size="8" fill="#000000" text-anchor="start" font-weight="bold" letter-spacing="0.4">REFLECTION: WHAT WENT WELL, WHAT TO CHANGE</text>
+<line x1="36.00" y1="510.84" x2="411.30" y2="510.84" stroke="#999999" stroke-width="0.5"/>
+<line x1="36.00" y1="530.68" x2="411.30" y2="530.68" stroke="#999999" stroke-width="0.5"/>
+</svg>

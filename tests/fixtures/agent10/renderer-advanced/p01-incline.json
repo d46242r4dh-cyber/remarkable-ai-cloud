@@ -1,0 +1,100 @@
+{
+  "$comment": "Agent 10 synthetic advanced response fixture (UX10.2 D/E/F). Synthetic worked example for design review; not engine output.",
+  "synthetic": true,
+  "id": "p01-incline",
+  "area": "physics",
+  "capability": "supported (incline with friction); slope surface drawing is a renderer gap",
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-adv-p01-incline",
+    "title": "AI · Physics · Diagram · p10 · 2026-12-15 1610",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "5.0 kg block at rest on a 30 degree slope. Draw the forces.",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Free-body diagram"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine · includes rounded or approximate values"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "free-body",
+          "title": "Figure 1 · Forces on a block on a 30° slope",
+          "object": "5.0 kg block",
+          "forces": [
+            {
+              "label": "$W$",
+              "direction": 270,
+              "magnitude": 49.1,
+              "unit": "N"
+            },
+            {
+              "label": "$F_N$",
+              "direction": 120,
+              "magnitude": 42.5,
+              "unit": "N"
+            },
+            {
+              "label": "$f$",
+              "direction": 30,
+              "magnitude": 24.5,
+              "unit": "N"
+            }
+          ]
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "Directions: weight straight down; normal force perpendicular to the slope (120°); friction up the slope (30°). Friction balances the weight component along the slope, 49.1 N × sin 30° = 24.5 N."
+      },
+      {
+        "type": "notice",
+        "text": "Assumptions: g = 9.81 m/s²; the block is at rest."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": true
+    }
+  },
+  "design": {
+    "kicker": "SMART PHYSICS · DIAGRAM",
+    "docTitle": "Forces on a block on a slope",
+    "answerBoxes": [],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX"
+    ],
+    "notes": [
+      "Renderer draws forces at true angles but not the slope line or angle arc: geometry spec SMART-PHYSICS-ADVANCED-DESIGN §2.2 and SVG prototype prototypes/agent10/advanced-subjects/E01-incline.svg"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/GRAYSCALE-DESIGN-SYSTEM.md -->
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<title>Smart Math hint-only prototype</title>
+<style>
+text{font-family:Helvetica, Arial, sans-serif;fill:#000000}
+.f{font-size:8px;fill:#595959}
+.k{font-size:8.5px;fill:#595959;letter-spacing:0.6px}
+.t{font-size:15px;font-weight:bold}
+.h1{font-size:12px;font-weight:bold}
+.h2{font-size:10.5px;font-weight:bold}
+.b{font-size:10.5px}
+.bb{font-size:10.5px;font-weight:bold}
+.m{font-size:12px}
+.mb{font-size:12px;font-weight:bold}
+.l{font-size:8.5px;font-style:italic}
+.g{font-size:8px;font-weight:bold;letter-spacing:0.4px}
+.tr{font-family:Courier, 'Courier New', monospace;font-size:9.5px}
+.n{font-size:9px;font-style:italic}
+.ax{font-size:8px}
+.tb{font-size:9.5px}
+.tbb{font-size:9.5px;font-weight:bold}
+</style>
+<text x="36" y="34" class="f">SMART MATH · HINT</text><text x="411.3" y="34" class="f" text-anchor="end">Page 1 of 1</text>
+<text x="36" y="58" class="k">SMART MATH · HINT</text>
+<text x="36" y="77" class="t">Hint for a quadratic equation</text>
+<text x="36" y="91" class="f">Response to page 3 · 15 Dec 2026, 14:32 · Hint mode</text>
+<line x1="36" y1="100" x2="411.3" y2="100" stroke="#000000" stroke-width="1"/>
+<text x="36" y="116" class="g">YOUR QUESTION (AS READ)</text>
+<text x="48" y="129" class="tr">x² − 5x + 6 = 0</text>
+<text x="48" y="142" class="tr">give me a hint</text>
+<line x1="36" y1="161" x2="411.3" y2="161" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="175" class="g">HINT 1 OF 3</text>
+<text x="50" y="188" class="b">This equation can be factored. Look for two numbers that multiply</text>
+<text x="50" y="202.5" class="b">to give the constant term (+6) and add to give the coefficient of</text>
+<text x="50" y="217" class="b">x (−5).</text>
+<text x="50" y="235.5" class="b">Try listing the pairs of whole numbers whose product is 6,</text>
+<text x="50" y="250" class="b">including negative pairs.</text>
+<text x="36" y="272.5" class="g">MORE HINTS AVAILABLE</text>
+<text x="50" y="285.5" class="b">Hint 2 — how to write the factored form</text>
+<text x="50" y="300" class="b">Hint 3 — what to do once it is factored</text>
+<text x="50" y="314.5" class="l">To see the next hint, write "next hint" above ANSWER, then write ANSWER again.</text>
+<rect x="36" y="335.5" width="375.3" height="67.5" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="1 2"/>
+<text x="45" y="349.5" class="g">ANSWER HELD BACK</text>
+<text x="45" y="364.5" class="b">Hint mode keeps the solution hidden so you can work it out</text>
+<text x="45" y="379" class="b">yourself. To see the full solution, write "show the full</text>
+<text x="45" y="393.5" class="b">solution" above ANSWER.</text>
+<text x="36" y="421" class="h1">Graph</text>
+<text x="36" y="437" class="b">Graph not included in hint mode: the points where the curve crosses</text>
+<text x="36" y="451.5" class="b">the x-axis would show the solutions. It is included with the full</text>
+<text x="36" y="466" class="b">solution.</text>
+<line x1="36" y1="484.5" x2="411.3" y2="484.5" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="498.5" class="g">→ NEXT</text>
+<text x="82" y="498.5" class="b">Try the hint on your page first. If you are stuck, write</text>
+<text x="82" y="513" class="b">"next hint" above ANSWER.</text>
+<text x="36" y="574" class="f">AI-generated · your notebook is unchanged · Page 1 of 1</text>
+</svg>

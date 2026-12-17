@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/ONBOARDING-UX.md -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC companion · Setup (static illustration, UX10.3)</title>
+<link rel="stylesheet" href="companion.css">
+</head>
+<body>
+<div class="banner">Static design prototype (Agent 10, UX10.3). Synthetic data. Nothing on this page works or connects to anything; controls are pictures.</div>
+<div class="shell">
+<nav class="areas" aria-label="Areas">
+<div class="product">AI Bridge</div>
+<div class="status" role="status"><b>&#9679; Ready</b><br><span class="muted">set up in progress · nothing read yet</span></div>
+<ul>
+<li>Overview</li>
+<li>Device<span class="sub">connection, tablet</span></li>
+<li>Notebooks<span class="sub">what the AI may read</span></li>
+<li>Review<span class="sub">recognition review</span></li>
+<li>Activity<span class="sub">requests, pending responses</span></li>
+<li>Delivery<span class="sub">sent, check needed</span></li>
+<li>Security<span class="sub">locks, exam lock, backup</span></li>
+<li>Study<span class="sub">dashboard, cards, exams, planner</span></li>
+<li>Materials<span class="sub">saved study materials</span></li>
+<li>Privacy<span class="sub">memory, deletion</span></li>
+<li>Resources<span class="sub">memory, local model</span></li>
+<li class="current" aria-current="page">Help & diagnostics<span class="sub">setup, diagnostics, accessibility</span></li>
+</ul>
+</nav>
+<main>
+<div class="subnav"><span>Help</span><span class="here">Setup</span><span>Diagnostics</span><span>Accessibility</span></div>
+<h1>Set up the AI Bridge</h1>
+<div class="meta">Step 9 of 14 · started 09:02 · nothing has been read from your notebooks yet</div>
+<h2>Steps</h2>
+<ol class="steps">
+<li class="done"><h3>Welcome <span class="state">Done</span></h3><p>The AI Bridge reads notebooks you choose and puts its answers in new documents. It never changes your notes.</p></li>
+<li class="done"><h3>Prepare the connection <span class="state">Done</span></h3><p>You need the USB cable, the tablet awake and unlocked, and the USB web interface turned on in the tablet's storage settings.</p></li>
+<li class="done"><h3>Connect with USB <span class="state">Done</span></h3><p>Tablet found over USB.</p></li>
+<li class="done"><h3>Check the tablet is available <span class="state">Done</span></h3><p>Your tablet's documents can be listed.</p><p class="muted">This tablet software version has not been tested with the bridge before. You can continue; if a later step does not work, this page will say so.</p></li>
+<li class="done"><h3>Choose notebooks <span class="state">Done</span></h3><p>You chose 2 notebooks the AI may read. It cannot see the others.</p><p class="muted">On the tablet you created the folder AI Bridge and the notebook AI Control.</p></li>
+<li class="done"><h3>Privacy <span class="state">Done</span></h3><p>Everything runs on this computer. Your pages are not sent anywhere else. Learning memory is off until you turn it on.</p></li>
+<li class="done"><h3>How the AI is started <span class="state">Done</span></h3><p>Nothing happens until you write ANSWER on its own line under a question.</p></li>
+<li class="done"><h3>How to stop it <span class="state">Done</span></h3><p>Lock the AI on this PC at any time, or write LOCK AI on its own line in a notebook it reads. During an exam lock only this PC can unlock it.</p><p>You tried it: locked at 09:08, unlocked at 09:09 on this PC.</p></li>
+<li><h3>Your first question <span class="state">Working</span></h3><p>Waiting for a new page. We look every 15 seconds or longer.</p><p>On the tablet, in one of your chosen notebooks, write: <span class="mono">What is 12 × 3?</span> and below it, on its own line, ANSWER.</p><p class="muted">This part has not yet been tested on a real tablet.</p></li>
+<li><h3>Check how it was read <span class="state quiet">Not started</span></h3><p>You will see the question as it was read and can confirm or rewrite it.</p></li>
+<li><h3>Your first response <span class="state quiet">Not started</span></h3><p>A new document will be sent to the AI Responses folder. We will ask you whether it arrived.</p><p class="muted">Sending to the tablet has not yet been tested on a real tablet.</p></li>
+<li><h3>Choose how the AI helps <span class="state quiet">Not started</span></h3><p>Adaptive help is the default. You can change it for each question.</p></li>
+<li><h3>Learning memory (optional) <span class="state quiet">Not started</span></h3><p>Off by default. Turn it on to get study suggestions based on your past questions.</p></li>
+<li><h3>If something does not work <span class="state quiet">Not started</span></h3><p>A short list of problems and what to check.</p></li>
+</ol>
+<p><span class="ctl">Back <small>· illustration</small></span><span class="ctl secondary">Decide later <small>· illustration</small></span><span class="ctl secondary">Stop setup <small>· illustration</small></span></p>
+
+<h2>Other states of this page</h2>
+<div class="grid2">
+<div class="card"><p><span class="state">Not connected</span></p><p><b>Tablet not connected.</b> Connect it with the USB cable and make sure it is awake. Nothing has been read.</p><p><span class="ctl">Check again <small>· illustration</small></span></p></div>
+<div class="card"><p><span class="state">Locked</span></p><p><b>The AI is locked, so it will not read questions.</b> Unlock it on this PC to continue setup.</p><p><span class="ctl">Open Security <small>· illustration</small></span></p></div>
+<div class="card"><p><span class="state">Not done</span></p><p><b>The tablet answered, but its documents could not be listed.</b> Unlock the tablet screen and check again. The bridge does not retry on its own.</p><p><span class="ctl">Check again <small>· illustration</small></span></p></div>
+<div class="card"><p><span class="state">Needs your attention</span></p><p><b>This tablet version has not been tested with the bridge.</b> You can continue, but some steps may not work.</p><p><span class="ctl">Continue anyway <small>· illustration</small></span><span class="ctl secondary">Stop setup <small>· illustration</small></span></p></div>
+<div class="card"><p><span class="state">Waiting</span></p><p><b>Not enough free memory to read handwriting safely</b> (less than 300 MB free). Close other programs. Nothing will be retried on its own.</p><p><span class="ctl">Check again <small>· illustration</small></span></p></div>
+<div class="card"><p><span class="state">Not done</span></p><p><b>The local AI model is not available</b>, so questions cannot be answered yet. Your setup is saved.</p><p><span class="ctl">Open Resources <small>· illustration</small></span></p></div>
+</div>
+<footer>PC companion prototype · each page is a separate file · Setup</footer>
+</main>
+</div>
+</body>
+</html>

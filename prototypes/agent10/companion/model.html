@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/RESOURCE-EXPERIENCE.md -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC companion · Local model (static illustration, UX10.3)</title>
+<link rel="stylesheet" href="companion.css">
+</head>
+<body>
+<div class="banner">Static design prototype (Agent 10, UX10.3). Synthetic data. Nothing on this page works or connects to anything; controls are pictures.</div>
+<div class="shell">
+<nav class="areas" aria-label="Areas">
+<div class="product">AI Bridge</div>
+<div class="status" role="status"><b>&#9679; Ready</b><br><span class="muted">manual · checked 14:36</span></div>
+<ul>
+<li>Overview</li>
+<li>Device<span class="sub">connection, tablet</span></li>
+<li>Notebooks<span class="sub">what the AI may read</span></li>
+<li>Review<span class="sub">recognition review</span></li>
+<li>Activity<span class="sub">requests, pending responses</span></li>
+<li>Delivery<span class="sub">sent, check needed</span></li>
+<li>Security<span class="sub">locks, exam lock, backup</span></li>
+<li>Study<span class="sub">dashboard, cards, exams, planner</span></li>
+<li>Materials<span class="sub">saved study materials</span></li>
+<li>Privacy<span class="sub">memory, deletion</span></li>
+<li class="current" aria-current="page">Resources<span class="sub">memory, local model</span></li>
+<li>Help & diagnostics<span class="sub">setup, diagnostics, accessibility</span></li>
+</ul>
+</nav>
+<main>
+<div class="subnav"><span>Memory</span><span class="here">Local model</span></div>
+<h1>Local model</h1>
+<div class="meta">The AI model runs on this computer · one at a time</div>
+<table><tr><th>Model (synthetic name)</th><th>State</th><th>Measured need</th><th>Authorized by owner</th></tr>
+<tr><td>example-model-small</td><td>Loaded</td><td>not yet measured</td><td>yes, 14 Dec</td></tr>
+<tr><td>example-model-large</td><td>Not loaded</td><td>not yet measured</td><td>no</td></tr></table>
+<p class="muted">300 MB free is the general rule for starting work. It does not show that a model fits: each model needs its own measured requirement and your authorization.</p>
+<p><span class="ctl secondary">Unload model <small>· illustration</small></span></p>
+<h2>Other states</h2>
+<div class="grid2">
+<div class="card quiet"><p><span class="state quiet">Not done</span></p><p>No model is available, so explanations cannot be written. Calculations from the engine are not affected.</p></div>
+<div class="card quiet"><p><span class="state quiet">Waiting</span></p><p>Another heavy task is running. The model will load only after it finishes and you choose to continue.</p></div>
+</div>
+<footer>PC companion prototype · each page is a separate file · Local model</footer>
+</main>
+</div>
+</body>
+</html>

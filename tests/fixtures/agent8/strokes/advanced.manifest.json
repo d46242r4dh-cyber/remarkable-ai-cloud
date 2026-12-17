@@ -1,0 +1,900 @@
+{
+ "meta": {
+  "synthetic": true,
+  "notice": "SYNTHETIC advanced handwriting layouts (Agent 8, R8.3 Part C). Program-generated strokes from a geometric font; not human handwriting. Never report recognition accuracy from these.",
+  "page": {
+   "width": 1404,
+   "height": 1872
+  },
+  "generator": "benchmarks/agent8/strokes/advanced.ts",
+  "rebuild": "buildAdvanced(id)"
+ },
+ "fixtures": [
+  {
+   "id": "adv-01-connected",
+   "conditions": [
+    "connected",
+    "cursive-like"
+   ],
+   "description": "Each word is one continuous stroke: letters joined by pen travel, as in joined-up writing.",
+   "strokes": 7,
+   "points": 799,
+   "fingerprint": "ff8384f8",
+   "regions": [
+    {
+     "id": "l1",
+     "kind": "writing",
+     "text": "energy is conserved",
+     "visibleText": "energy is conserved",
+     "order": 0,
+     "bbox": {
+      "x": 122.8,
+      "y": 255,
+      "width": 658.8,
+      "height": 56.2
+     },
+     "strokeRange": [
+      0,
+      3
+     ],
+     "flags": {},
+     "expectedHandling": "read"
+    },
+    {
+     "id": "l2",
+     "kind": "writing",
+     "text": "momentum before equals after",
+     "visibleText": "momentum before equals after",
+     "order": 1,
+     "bbox": {
+      "x": 120.5,
+      "y": 374.8,
+      "width": 1041,
+      "height": 57.2
+     },
+     "strokeRange": [
+      3,
+      7
+     ],
+     "flags": {},
+     "expectedHandling": "read"
+    }
+   ]
+  },
+  {
+   "id": "adv-02-spacing",
+   "conditions": [
+    "irregular-letter-spacing",
+    "irregular-word-spacing"
+   ],
+   "description": "Letter gaps vary from touching to wide; one word gap is almost zero (two words may read as one) and one is very wide.",
+   "strokes": 21,
+   "points": 238,
+   "fingerprint": "fb964688",
+   "regions": [
+    {
+     "id": "l1",
+     "kind": "writing",
+     "text": "cell wall",
+     "visibleText": "cell wall",
+     "order": 0,
+     "bbox": {
+      "x": 121.5,
+      "y": 254,
+      "width": 203.9,
+      "height": 46
+     },
+     "strokeRange": [
+      0,
+      9
+     ],
+     "flags": {},
+     "expectedHandling": "read-or-flag"
+    },
+    {
+     "id": "l2",
+     "kind": "writing",
+     "text": "net force",
+     "visibleText": "net force",
+     "order": 1,
+     "bbox": {
+      "x": 120,
+      "y": 375.5,
+      "width": 459.5,
+      "height": 44.5
+     },
+     "strokeRange": [
+      9,
+      21
+     ],
+     "flags": {},
+     "expectedHandling": "read-or-flag"
+    }
+   ]
+  },
+  {
+   "id": "adv-03-mixed-case",
+   "conditions": [
+    "mixed-case"
+   ],
+   "description": "Mixed upper and lower case where case carries meaning (chemical formulas, units, a capital variable).",
+   "strokes": 48,
+   "points": 571,
+   "fingerprint": "18a21efa",
+   "regions": [
+    {
+     "id": "l1",
+     "kind": "writing",
+     "text": "NaCl and KOH in H2O",
+     "visibleText": "NaCl and KOH in H2O",
+     "order": 0,
+     "bbox": {
+      "x": 120,
+      "y": 254,
+      "width": 657.3,
+      "height": 46
+     },
+     "strokeRange": [
+      0,
+      27
+     ],
+     "flags": {},
+     "expectedHandling": "read"
+    },
+    {
+     "id": "l2",
+     "kind": "writing",
+     "text": "mA not MA",
+     "visibleText": "mA not MA",
+     "order": 1,
+     "bbox": {
+      "x": 120,
+      "y": 374,
+      "width": 315.9,
+      "height": 46
+     },
+     "strokeRange": [
+      27,
+      40
+     ],
+     "flags": {},
+     "expectedHandling": "read"
+    },
+    {
+     "id": "l3",
+     "kind": "math",
+     "text": "P = mv",
+     "visibleText": "P = mv",
+     "order": 2,
+     "bbox": {
+      "x": 120,
+      "y": 494,
+      "width": 207.8,
+      "height": 46
+     },
+     "strokeRange": [
+      40,
+      48
+     ],
+     "flags": {},
+     "expectedHandling": "read"
+    }
+   ]
+  },
+  {
+   "id": "adv-04-overlap",
+   "conditions": [
+    "overlapping-lines"
+   ],
+   "description": "The second line is written so close that its tall letters cross the first line's descenders.",
+   "strokes": 52,
+   "points": 727,
+   "fingerprint": "4cf332c5",
+   "regions": [
+    {
+     "id": "l1",
+     "kind": "writing",
+     "text": "gravity pulls down",
+     "visibleText": "gravity pulls down",
+     "order": 0,
+     "bbox": {
+      "x": 120,
+      "y": 243.4,
+      "width": 669.2,
+      "height": 70.9
+     },
+     "strokeRange": [
+      0,
+      26
+     ],
+     "flags": {
+      "overlapsWith": [
+       "l2"
+      ]
+     },
+     "expectedHandling": "read-or-flag"
+    },
+    {
+     "id": "l2",
+     "kind": "writing",
+     "text": "that is the weight",
+     "visibleText": "that is the weight",
+     "order": 1,
+     "bbox": {
+      "x": 150.2,
+      "y": 283.8,
+      "width": 666.4,
+      "height": 69.7
+     },
+     "strokeRange": [
+      26,
+      52
+     ],
+     "flags": {
+      "overlapsWith": [
+       "l1"
+      ]
+     },
+     "expectedHandling": "read-or-flag"
+    }
+   ]
+  },
+  {
+   "id": "adv-05-margin-columns",
+   "conditions": [
+    "margin-note",
+    "multi-column"
+   ],
+   "description": "Two columns of notes plus a rotated margin note. Reading order: left column, right column, then the margin note.",
+   "strokes": 51,
+   "points": 565,
+   "fingerprint": "88e83064",
+   "regions": [
+    {
+     "id": "c1a",
+     "kind": "writing",
+     "text": "mitosis",
+     "visibleText": "mitosis",
+     "order": 0,
+     "bbox": {
+      "x": 160,
+      "y": 265.3,
+      "width": 171.9,
+      "height": 34.7
+     },
+     "strokeRange": [
+      0,
+      12
+     ],
+     "flags": {
+      "column": 0
+     },
+     "expectedHandling": "read"
+    },
+    {
+     "id": "c1b",
+     "kind": "writing",
+     "text": "two cells",
+     "visibleText": "two cells",
+     "order": 1,
+     "bbox": {
+      "x": 160,
+      "y": 340,
+      "width": 228.8,
+      "height": 40
+     },
+     "strokeRange": [
+      12,
+      21
+     ],
+     "flags": {
+      "column": 0
+     },
+     "expectedHandling": "read"
+    },
+    {
+     "id": "c2a",
+     "kind": "writing",
+     "text": "meiosis",
+     "visibleText": "meiosis",
+     "order": 2,
+     "bbox": {
+      "x": 760,
+      "y": 269.3,
+      "width": 178.5,
+      "height": 30.7
+     },
+     "strokeRange": [
+      21,
+      32
+     ],
+     "flags": {
+      "column": 1
+     },
+     "expectedHandling": "read"
+    },
+    {
+     "id": "c2b",
+     "kind": "writing",
+     "text": "four cells",
+     "visibleText": "four cells",
+     "order": 3,
+     "bbox": {
+      "x": 760,
+      "y": 340,
+      "width": 252.1,
+      "height": 40
+     },
+     "strokeRange": [
+      32,
+      44
+     ],
+     "flags": {
+      "column": 1
+     },
+     "expectedHandling": "read"
+    },
+    {
+     "id": "m1",
+     "kind": "writing",
+     "text": "see p 12",
+     "visibleText": "see p 12",
+     "order": 4,
+     "bbox": {
+      "x": 30,
+      "y": 733.1,
+      "width": 37.5,
+      "height": 166.3
+     },
+     "strokeRange": [
+      44,
+      51
+     ],
+     "flags": {
+      "margin": true
+     },
+     "expectedHandling": "read-or-flag"
+    }
+   ]
+  },
+  {
+   "id": "adv-06-correction",
+   "conditions": [
+    "crossed-out",
+    "correction"
+   ],
+   "description": "A wrong value is struck through and the correction is written above it; a whole line is scribbled out.",
+   "strokes": 42,
+   "points": 613,
+   "fingerprint": "a86689e8",
+   "regions": [
+    {
+     "id": "l1a",
+     "kind": "math",
+     "text": "a = ",
+     "visibleText": "a = ",
+     "order": 0,
+     "bbox": {
+      "x": 120,
+      "y": 372.4,
+      "width": 95.1,
+      "height": 27.6
+     },
+     "strokeRange": [
+      0,
+      4
+     ],
+     "flags": {},
+     "expectedHandling": "read"
+    },
+    {
+     "id": "wrong",
+     "kind": "struck",
+     "text": "3.2",
+     "visibleText": "3.2",
+     "order": null,
+     "bbox": {
+      "x": 256.4,
+      "y": 354,
+      "width": 107.5,
+      "height": 46
+     },
+     "strokeRange": [
+      4,
+      8
+     ],
+     "flags": {},
+     "expectedHandling": "exclude-struck"
+    },
+    {
+     "id": "fix",
+     "kind": "math",
+     "text": "2.3",
+     "visibleText": "2.3",
+     "order": 1,
+     "bbox": {
+      "x": 262,
+      "y": 290,
+      "width": 85.2,
+      "height": 40
+     },
+     "strokeRange": [
+      8,
+      11
+     ],
+     "flags": {
+      "correctionOf": "wrong"
+     },
+     "expectedHandling": "read"
+    },
+    {
+     "id": "l1b",
+     "kind": "math",
+     "text": "m/s2",
+     "visibleText": "m/s2",
+     "order": 2,
+     "bbox": {
+      "x": 400,
+      "y": 354,
+      "width": 144,
+      "height": 46
+     },
+     "strokeRange": [
+      11,
+      17
+     ],
+     "flags": {},
+     "expectedHandling": "read"
+    },
+    {
+     "id": "gone",
+     "kind": "struck",
+     "text": "this line is wrong",
+     "visibleText": "this line is wrong",
+     "order": null,
+     "bbox": {
+      "x": 120,
+      "y": 514,
+      "width": 526.5,
+      "height": 57.4
+     },
+     "strokeRange": [
+      17,
+      42
+     ],
+     "flags": {},
+     "expectedHandling": "exclude-struck"
+    }
+   ]
+  },
+  {
+   "id": "adv-07-erasure",
+   "conditions": [
+    "partial-erasure"
+   ],
+   "description": "Part of a word was erased with a stroke eraser: strokes are split and the middle letters are gone.",
+   "strokes": 18,
+   "points": 213,
+   "fingerprint": "f20d7478",
+   "regions": [
+    {
+     "id": "w1",
+     "kind": "writing",
+     "text": "photosynthesis",
+     "visibleText": null,
+     "order": 0,
+     "bbox": {
+      "x": 120,
+      "y": 350,
+      "width": 479.7,
+      "height": 62.5
+     },
+     "strokeRange": [
+      0,
+      18
+     ],
+     "flags": {
+      "erasedFraction": 0.217
+     },
+     "expectedHandling": "partial-only"
+    }
+   ]
+  },
+  {
+   "id": "adv-08-dense",
+   "conditions": [
+    "dense"
+   ],
+   "description": "Twelve small lines with almost no leading: line separation is the main difficulty.",
+   "strokes": 169,
+   "points": 1320,
+   "fingerprint": "d7cbce31",
+   "regions": [
+    {
+     "id": "d0",
+     "kind": "writing",
+     "text": "ohm law v = ir",
+     "visibleText": "ohm law v = ir",
+     "order": 0,
+     "bbox": {
+      "x": 119.6,
+      "y": 235.7,
+      "width": 230,
+      "height": 24.9
+     },
+     "strokeRange": [
+      0,
+      17
+     ],
+     "flags": {},
+     "expectedHandling": "read-or-flag"
+    },
+    {
+     "id": "d1",
+     "kind": "writing",
+     "text": "r in ohms",
+     "visibleText": "r in ohms",
+     "order": 1,
+     "bbox": {
+      "x": 119.8,
+      "y": 271.4,
+      "width": 144.5,
+      "height": 24.9
+     },
+     "strokeRange": [
+      17,
+      30
+     ],
+     "flags": {},
+     "expectedHandling": "read-or-flag"
+    },
+    {
+     "id": "d2",
+     "kind": "writing",
+     "text": "series add r",
+     "visibleText": "series add r",
+     "order": 2,
+     "bbox": {
+      "x": 120.3,
+      "y": 307.7,
+      "width": 191.7,
+      "height": 24.8
+     },
+     "strokeRange": [
+      30,
+      46
+     ],
+     "flags": {},
+     "expectedHandling": "read-or-flag"
+    },
+    {
+     "id": "d3",
+     "kind": "writing",
+     "text": "parallel add 1/r",
+     "visibleText": "parallel add 1/r",
+     "order": 3,
+     "bbox": {
+      "x": 119.5,
+      "y": 343.4,
+      "width": 250.9,
+      "height": 30.3
+     },
+     "strokeRange": [
+      46,
+      68
+     ],
+     "flags": {},
+     "expectedHandling": "read-or-flag"
+    },
+    {
+     "id": "d4",
+     "kind": "writing",
+     "text": "p = iv",
+     "visibleText": "p = iv",
+     "order": 4,
+     "bbox": {
+      "x": 119.7,
+      "y": 385.3,
+      "width": 92.4,
+      "height": 24.9
+     },
+     "strokeRange": [
+      68,
+      75
+     ],
+     "flags": {},
+     "expectedHandling": "read-or-flag"
+    },
+    {
+     "id": "d5",
+     "kind": "writing",
+     "text": "p = i2r",
+     "visibleText": "p = i2r",
+     "order": 5,
+     "bbox": {
+      "x": 119.4,
+      "y": 416.4,
+      "width": 112.1,
+      "height": 29
+     },
+     "strokeRange": [
+      75,
+      84
+     ],
+     "flags": {},
+     "expectedHandling": "read-or-flag"
+    },
+    {
+     "id": "d6",
+     "kind": "writing",
+     "text": "q = it",
+     "visibleText": "q = it",
+     "order": 6,
+     "bbox": {
+      "x": 120.1,
+      "y": 455.7,
+      "width": 89.7,
+      "height": 25.8
+     },
+     "strokeRange": [
+      84,
+      92
+     ],
+     "flags": {},
+     "expectedHandling": "read-or-flag"
+    },
+    {
+     "id": "d7",
+     "kind": "writing",
+     "text": "e = qv",
+     "visibleText": "e = qv",
+     "order": 7,
+     "bbox": {
+      "x": 120.4,
+      "y": 497.4,
+      "width": 100.9,
+      "height": 20.8
+     },
+     "strokeRange": [
+      92,
+      98
+     ],
+     "flags": {},
+     "expectedHandling": "read-or-flag"
+    },
+    {
+     "id": "d8",
+     "kind": "writing",
+     "text": "kwh = kw x h",
+     "visibleText": "kwh = kw x h",
+     "order": 8,
+     "bbox": {
+      "x": 119.7,
+      "y": 523.8,
+      "width": 207.2,
+      "height": 24.8
+     },
+     "strokeRange": [
+      98,
+      114
+     ],
+     "flags": {},
+     "expectedHandling": "read-or-flag"
+    },
+    {
+     "id": "d9",
+     "kind": "writing",
+     "text": "cost = kwh x rate",
+     "visibleText": "cost = kwh x rate",
+     "order": 9,
+     "bbox": {
+      "x": 121.1,
+      "y": 560,
+      "width": 287.1,
+      "height": 24.6
+     },
+     "strokeRange": [
+      114,
+      136
+     ],
+     "flags": {},
+     "expectedHandling": "read-or-flag"
+    },
+    {
+     "id": "d10",
+     "kind": "writing",
+     "text": "fuse rating",
+     "visibleText": "fuse rating",
+     "order": 10,
+     "bbox": {
+      "x": 120,
+      "y": 596.5,
+      "width": 174.3,
+      "height": 29.6
+     },
+     "strokeRange": [
+      136,
+      154
+     ],
+     "flags": {},
+     "expectedHandling": "read-or-flag"
+    },
+    {
+     "id": "d11",
+     "kind": "writing",
+     "text": "earth wire",
+     "visibleText": "earth wire",
+     "order": 11,
+     "bbox": {
+      "x": 120.5,
+      "y": 631.8,
+      "width": 159.9,
+      "height": 24.8
+     },
+     "strokeRange": [
+      154,
+      169
+     ],
+     "flags": {},
+     "expectedHandling": "read-or-flag"
+    }
+   ]
+  },
+  {
+   "id": "adv-09-sizes",
+   "conditions": [
+    "multiple-sizes"
+   ],
+   "description": "A large heading, normal body text and a tiny footnote on one page.",
+   "strokes": 58,
+   "points": 846,
+   "fingerprint": "fc083fa8",
+   "regions": [
+    {
+     "id": "h",
+     "kind": "writing",
+     "text": "WAVES",
+     "visibleText": "WAVES",
+     "order": 0,
+     "bbox": {
+      "x": 120,
+      "y": 190,
+      "width": 476.1,
+      "height": 110
+     },
+     "strokeRange": [
+      0,
+      7
+     ],
+     "flags": {},
+     "expectedHandling": "read"
+    },
+    {
+     "id": "b",
+     "kind": "writing",
+     "text": "speed = frequency x wavelength",
+     "visibleText": "speed = frequency x wavelength",
+     "order": 1,
+     "bbox": {
+      "x": 120.7,
+      "y": 420,
+      "width": 863.4,
+      "height": 50
+     },
+     "strokeRange": [
+      7,
+      48
+     ],
+     "flags": {},
+     "expectedHandling": "read"
+    },
+    {
+     "id": "f",
+     "kind": "writing",
+     "text": "see notes",
+     "visibleText": "see notes",
+     "order": 2,
+     "bbox": {
+      "x": 120.3,
+      "y": 547.9,
+      "width": 87.8,
+      "height": 12.1
+     },
+     "strokeRange": [
+      48,
+      58
+     ],
+     "flags": {},
+     "expectedHandling": "read-or-flag"
+    }
+   ]
+  },
+  {
+   "id": "adv-10-low-contrast",
+   "conditions": [
+    "low-contrast"
+   ],
+   "description": "Very light pressure throughout. Raster exports would show faint ink; stroke exports keep the geometry.",
+   "strokes": 29,
+   "points": 295,
+   "fingerprint": "c0cdcebe",
+   "regions": [
+    {
+     "id": "l1",
+     "kind": "writing",
+     "text": "diffusion is passive",
+     "visibleText": "diffusion is passive",
+     "order": 0,
+     "bbox": {
+      "x": 120,
+      "y": 354,
+      "width": 593.8,
+      "height": 57.5
+     },
+     "strokeRange": [
+      0,
+      29
+     ],
+     "flags": {
+      "lowPressure": true
+     },
+     "expectedHandling": "read-or-flag"
+    }
+   ]
+  },
+  {
+   "id": "adv-11-cropped",
+   "conditions": [
+    "cropped"
+   ],
+   "description": "A line runs off the right edge and another off the bottom edge: the ends are not on the page.",
+   "strokes": 43,
+   "points": 504,
+   "fingerprint": "c5db89ec",
+   "regions": [
+    {
+     "id": "r",
+     "kind": "writing",
+     "text": "acceleration due to gravity",
+     "visibleText": null,
+     "order": 0,
+     "bbox": {
+      "x": 786.6,
+      "y": 344,
+      "width": 613.7,
+      "height": 56
+     },
+     "strokeRange": [
+      0,
+      23
+     ],
+     "flags": {
+      "cropped": true
+     },
+     "expectedHandling": "partial-only"
+    },
+    {
+     "id": "b",
+     "kind": "math",
+     "text": "final answer",
+     "visibleText": null,
+     "order": 1,
+     "bbox": {
+      "x": 120,
+      "y": 1836,
+      "width": 444.2,
+      "height": 35.5
+     },
+     "strokeRange": [
+      23,
+      43
+     ],
+     "flags": {
+      "cropped": true
+     },
+     "expectedHandling": "partial-only"
+    }
+   ]
+  }
+ ]
+}

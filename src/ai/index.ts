@@ -1,0 +1,22 @@
+// Public entry points of the AI area (Agent 2).
+export type { Chatbot, ChatbotOptions, ChatErrorCode } from './chatbot.ts';
+export { COMPACT_REPAIR_INSTRUCTION, ChatError, REPAIR_INSTRUCTION, applyOutputPolicy, createChatbot } from './chatbot.ts';
+export type { FittedPrompt, ModelProfile } from './budget.ts';
+export { QWEN25_1_5B_PROFILE, SMALL_LOCAL_PROFILE, estimateTokens, fitPrompt } from './budget.ts';
+export type { PromptStyle, SectionRole } from './prompt.ts';
+export { SCHEMA_LINE, SECTION_ROLES, SUBJECT_GUIDANCE, buildMessages, compactSystemPrompt, systemPrompt } from './prompt.ts';
+export type { ParseResult } from './response.ts';
+export { ROLE_PREFIX, parseModelResponse, roleHeading } from './response.ts';
+export type { AnswerFlow, AnswerFlowDeps, AnswerPreferences, EventOutcome, FlowResult } from './answerFlow.ts';
+export { DEFAULT_PREFERENCES, createAnswerFlow } from './answerFlow.ts';
+export { deviceTitle, isGeneratedDocumentTitle } from './delivery.ts';
+export type { CancelReason, DeliveryCoordinator, DeliveryEvidence, DeliveryGuarantees, DeliveryOptions, DeliveryPort, DeliveryReport, DeliveryStatus, ReconcileRequest, ReconcileResult, Resolution, ResponseStore } from './delivery.ts';
+export { UPLOAD_NOT_SENT, claimUploadGuaranteeIssuer, createDeliveryCoordinator, createResponseStore, isDefinitelyNotSent, isResourceRefusal } from './delivery.ts';
+export type { BudgetLine, ConformanceCase, ConformanceCheck, ConformanceReport, RunOutcome, RunStatus, SuiteSummary } from './conformance.ts';
+export { ALL_CONFORMANCE_CASES, CONFORMANCE_CASES, EXTENDED_CONFORMANCE_CASES, P1E_CONFORMANCE_CASES, budgetReport, conformanceMessages, conformanceRequest, evaluateConformance, runConformanceCase, runConformanceSuite, summarizeRuns } from './conformance.ts';
+export type { AnswerFacts, AnswerKeyDecision, AnswerKeyRequest, LockState, Reveal, SolutionAuthorization, StudyPolicyResult } from './study.ts';
+export { LEAK_WARNING, STANDARD_HINT_HEADING, WITHHELD_WARNING_REPLACEMENT, answerFacts, answerKeyFor, applyStudyPolicy, authorizeAnswerKey, authorizeSolution, findLeaks, normalizeForLeak, numberSteps, paperLeaks, paperQuestions, practiceTopics, sectionRole, standardHint } from './study.ts';
+export type { EndpointProblem, LocalAssessment, LocalEndpointConfig, LocalTransportEvidence, ResponseProblem } from './localTransport.ts';
+export { ALLOWED_PATHS, FORBIDDEN_PATHS, TRANSPORT_LIMITS, assessLocalTransport, checkLocalEndpoint, claimLocalEvidenceIssuer, createLateResponseGuard, parseLocalResponse, transportDiagnostic } from './localTransport.ts';
+export type { ResultEvidence, ResultStatus, StepIssue } from './reasoning.ts';
+export { RESULT_STATUS_ORDER, STATUS_LABEL, checkArithmeticSteps, classifyResult, conflictingValues, cumulativeLeaks, finalUnit, unitMismatch, unsupportedAssumptions } from './reasoning.ts';

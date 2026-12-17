@@ -1,0 +1,113 @@
+{
+  "$comment": "Agent 10 synthetic renderer sample fixture (UX10.2 C). Synthetic content only. See docs/agent10/RENDERER-SAMPLE-FIXTURES.md.",
+  "synthetic": true,
+  "id": "03-math-hint-only",
+  "prototype": "03",
+  "svg": [
+    "03-math-hint-only.svg"
+  ],
+  "expect": {
+    "pages": 1,
+    "overflow": "one hint per document; never continue into steps"
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-fixture-03",
+    "title": "AI · Math · Hint · p3 · 2026-12-15 1440",
+    "style": "tutoring",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "x^2 - 5x + 6 = 0",
+            "uncertain": false
+          },
+          {
+            "kind": "text",
+            "text": "give me a hint",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Hint 1 of 3"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "Standard study hint (the same for every question of this kind)"
+      },
+      {
+        "type": "paragraph",
+        "text": "This equation can be factored. Look for two numbers that multiply to give the constant term (+6) and add to give the coefficient of x (−5)."
+      },
+      {
+        "type": "paragraph",
+        "text": "Try listing the pairs of whole numbers whose product is 6, including negative pairs."
+      },
+      {
+        "type": "notice",
+        "text": "Hints first: the full solution is held back. To see the next hint, write \"next hint\" above a new ANSWER. To see the full solution, write \"show the full solution\" above a new ANSWER."
+      },
+      {
+        "type": "notice",
+        "text": "Graph held back in hint mode: where the curve crosses the x-axis would show the solutions."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "page": {
+      "width": 447.3,
+      "height": 596.4,
+      "marginOuter": 36,
+      "contentTop": 58,
+      "contentBottom": 46,
+      "footerBaseline": 22,
+      "units": "pt"
+    },
+    "footer": "AI-generated · your notebook is unchanged · Page {i} of {n}",
+    "runningHeader": "{KICKER} (left) · Page {i} of {n} (right), 8 pt, grey 0.35, every page",
+    "kicker": "SMART MATH · HINT",
+    "docTitle": "Hint for a quadratic equation",
+    "meta": "Response to page 3 · 15 Dec 2026, 14:40 · Hint mode",
+    "protectedNotice": "ANSWER HELD BACK (P-PROTECTED-BOX)",
+    "graph": "omitted (design system §16.6)",
+    "proposals": [
+      "P-KICKER",
+      "P-PROTECTED-BOX"
+    ]
+  },
+  "protected": {
+    "mode": "hint",
+    "values": [
+      "x = 2",
+      "x = 3",
+      "(x − 2)(x − 3)",
+      "(x - 2)(x - 3)",
+      "2 or 3",
+      "(2, 0)",
+      "(3, 0)",
+      "−2 and −3",
+      "-2 and -3"
+    ],
+    "graphAllowed": false
+  }
+}

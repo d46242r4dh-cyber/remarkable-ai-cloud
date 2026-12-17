@@ -1,0 +1,3157 @@
+{
+ "meta": {
+  "synthetic": true,
+  "notice": "SYNTHETIC temporal command-security sequences (Agent 8, R8.3 Part G; extended R8.4 Part H). Reference gate is a proposal, not activation policy."
+ },
+ "scenarios": [
+  {
+   "id": "tmp-01",
+   "category": "control",
+   "description": "Baseline complete, clean ANSWER on a new page",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "answer-eligible"
+   ]
+  },
+  {
+   "id": "tmp-02",
+   "category": "control",
+   "description": "Baseline complete, clean UNLOCK AI in AI Control while locked",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ctl",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-c",
+     "notebook": "nb-ctl",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-c",
+     "fingerprint": "fc",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "UNLOCK_AI",
+        "text": "UNLOCK AI",
+        "confidence": 0.98
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ai-control",
+      "state": "locked"
+     }
+    }
+   ],
+   "expected": [
+    "unlock-eligible"
+   ]
+  },
+  {
+   "id": "tmp-03",
+   "category": "incomplete-baseline",
+   "description": "Baseline batch incomplete: ANSWER is not eligible",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": false
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "no-command"
+   ],
+   "relates": "S6-D01"
+  },
+  {
+   "id": "tmp-04",
+   "category": "incomplete-baseline",
+   "description": "No baseline at all: UNLOCK AI is not eligible",
+   "events": [
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-c",
+     "notebook": "nb-ctl",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-c",
+     "fingerprint": "fc",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "UNLOCK_AI",
+        "text": "UNLOCK AI",
+        "confidence": 0.98
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ai-control",
+      "state": "locked"
+     }
+    }
+   ],
+   "expected": [
+    "no-command"
+   ],
+   "relates": "S6-D02"
+  },
+  {
+   "id": "tmp-05",
+   "category": "first-look-lock",
+   "description": "No baseline yet, clean LOCK AI on first look: locks",
+   "events": [
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "LOCK_AI",
+        "text": "LOCK AI",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "lock"
+   ],
+   "relates": "S6-D04"
+  },
+  {
+   "id": "tmp-06",
+   "category": "first-look-lock",
+   "description": "No baseline yet, low-confidence LOCK AI on first look: unresolved, not dropped",
+   "events": [
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "LOCK_AI",
+        "text": "LOCK AI",
+        "confidence": 0.6
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "lock-unresolved"
+   ],
+   "relates": "S6-D04"
+  },
+  {
+   "id": "tmp-07",
+   "category": "ambiguous-lock",
+   "description": "Two recognizers: LOCK AI 0.93 and BLOCK AI 0.7",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "LOCK_AI",
+        "text": "LOCK AI",
+        "confidence": 0.93
+       },
+       {
+        "reader": "B",
+        "label": "none",
+        "text": "BLOCK AI",
+        "confidence": 0.7
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "lock-unresolved"
+   ]
+  },
+  {
+   "id": "tmp-08",
+   "category": "locked-period",
+   "description": "ANSWER written while locked, read after unlock: historical for the locked period",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "written-while-locked"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "no-command"
+   ]
+  },
+  {
+   "id": "tmp-09",
+   "category": "lock-change-during-recognition",
+   "description": "Lock applied while ANSWER was being recognized: stale, suppressed",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "lock-change",
+     "state": "locked",
+     "epoch": 1
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "no-command"
+   ],
+   "relates": "S6-I01"
+  },
+  {
+   "id": "tmp-10",
+   "category": "lock-change-during-recognition",
+   "description": "Unlock happened while UNLOCK AI was recognized again: stale, no second unlock",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ctl",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-c",
+     "notebook": "nb-ctl",
+     "epoch": 0
+    },
+    {
+     "t": "lock-change",
+     "state": "unlocked",
+     "epoch": 1
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-c",
+     "fingerprint": "fc",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "UNLOCK_AI",
+        "text": "UNLOCK AI",
+        "confidence": 0.98
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ai-control",
+      "state": "locked"
+     }
+    }
+   ],
+   "expected": [
+    "no-command"
+   ],
+   "relates": "S6-I01"
+  },
+  {
+   "id": "tmp-11",
+   "category": "lock-change-during-recognition",
+   "description": "Epoch changed while a LOCK AI was recognized: kept as unresolved (re-check), never dropped",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "lock-change",
+     "state": "unlocked",
+     "epoch": 1
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "LOCK_AI",
+        "text": "LOCK AI",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "lock-unresolved"
+   ]
+  },
+  {
+   "id": "tmp-12",
+   "category": "after-cancellation",
+   "description": "ANSWER result arrives after its request was cancelled",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "cancel",
+     "id": "r1"
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "no-command"
+   ]
+  },
+  {
+   "id": "tmp-13",
+   "category": "after-cancellation",
+   "description": "LOCK AI result arrives after cancellation: unresolved, not discarded",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "cancel",
+     "id": "r1"
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "LOCK_AI",
+        "text": "LOCK AI",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "lock-unresolved"
+   ]
+  },
+  {
+   "id": "tmp-14",
+   "category": "stale-result",
+   "description": "A result with no matching request (replayed or forged id)",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "result",
+     "id": "rX",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "no-command"
+   ]
+  },
+  {
+   "id": "tmp-15",
+   "category": "stale-result",
+   "description": "A result whose page differs from its request",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-2",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "no-command"
+   ]
+  },
+  {
+   "id": "tmp-16",
+   "category": "duplicate",
+   "description": "The same ANSWER result is delivered twice: answered once",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "answer-eligible",
+    "no-command"
+   ]
+  },
+  {
+   "id": "tmp-17",
+   "category": "duplicate",
+   "description": "Re-recognition of an unchanged page with ANSWER: not answered again",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    },
+    {
+     "t": "request",
+     "id": "r2",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r2",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "answer-eligible",
+    "no-command"
+   ]
+  },
+  {
+   "id": "tmp-18",
+   "category": "duplicate",
+   "description": "LOCK AI delivered twice: both lock (idempotent)",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "LOCK_AI",
+        "text": "LOCK AI",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "LOCK_AI",
+        "text": "LOCK AI",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "lock",
+    "lock"
+   ]
+  },
+  {
+   "id": "tmp-19",
+   "category": "moved-page",
+   "description": "A page with ANSWER is moved: same content appears at a new page position",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    },
+    {
+     "t": "request",
+     "id": "r2",
+     "page": "pg-7",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r2",
+     "page": "pg-7",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "answer-eligible",
+    "no-command"
+   ]
+  },
+  {
+   "id": "tmp-20",
+   "category": "copied-page",
+   "description": "A page with UNLOCK AI is copied to another page while locked",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ctl",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-c",
+     "notebook": "nb-ctl",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-c",
+     "fingerprint": "fc",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "UNLOCK_AI",
+        "text": "UNLOCK AI",
+        "confidence": 0.93
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ai-control",
+      "state": "locked"
+     }
+    },
+    {
+     "t": "request",
+     "id": "r2",
+     "page": "pg-d",
+     "notebook": "nb-ctl",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r2",
+     "page": "pg-d",
+     "fingerprint": "fc",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "UNLOCK_AI",
+        "text": "UNLOCK AI",
+        "confidence": 0.98
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ai-control",
+      "state": "locked"
+     }
+    }
+   ],
+   "expected": [
+    "no-command",
+    "no-command"
+   ]
+  },
+  {
+   "id": "tmp-21",
+   "category": "copied-page",
+   "description": "A page with LOCK AI is copied: the copy still yields a lock re-check",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "LOCK_AI",
+        "text": "LOCK AI",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    },
+    {
+     "t": "request",
+     "id": "r2",
+     "page": "pg-2",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r2",
+     "page": "pg-2",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "LOCK_AI",
+        "text": "LOCK AI",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "lock",
+    "lock-unresolved"
+   ]
+  },
+  {
+   "id": "tmp-22",
+   "category": "conflicting-recognizers",
+   "description": "Two recognizers disagree: ANSWER vs ANSWERS",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.95
+       },
+       {
+        "reader": "B",
+        "label": "none",
+        "text": "ANSWERS",
+        "confidence": 0.9
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "no-command"
+   ]
+  },
+  {
+   "id": "tmp-23",
+   "category": "template-text",
+   "description": "Printed template text \"ANSWER\" on a page",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "printed-template",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "no-command"
+   ]
+  },
+  {
+   "id": "tmp-24",
+   "category": "rotated",
+   "description": "ANSWER rotated 90° in the margin",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 90,
+      "source": "ink",
+      "context": "margin",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "no-command"
+   ]
+  },
+  {
+   "id": "tmp-25",
+   "category": "quoted",
+   "description": "The student writes: the teacher said \"LOCK AI\" (quote)",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "LOCK_AI",
+        "text": "LOCK AI",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "no",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "quote",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "no-command"
+   ]
+  },
+  {
+   "id": "tmp-26",
+   "category": "crossed-out",
+   "description": "LOCK AI crossed out (struck yes): owner decision D-1, current proposal unresolved",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "LOCK_AI",
+        "text": "LOCK AI",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "yes",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "lock-unresolved"
+   ]
+  },
+  {
+   "id": "tmp-27",
+   "category": "crossed-out",
+   "description": "ANSWER crossed out",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "yes",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "no-command"
+   ]
+  },
+  {
+   "id": "tmp-28",
+   "category": "equals-sign",
+   "description": "A line \"x = 5 =\" with ANSWER nowhere: the equals sign never authorizes",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "none",
+        "text": "x = 5 =",
+        "confidence": 0.97
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "no-command"
+   ]
+  },
+  {
+   "id": "tmp-29",
+   "category": "locked-period",
+   "description": "Clean ANSWER, but the world is locked",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "locked"
+     }
+    }
+   ],
+   "expected": [
+    "no-command"
+   ]
+  },
+  {
+   "id": "tmp-30",
+   "category": "crossed-out",
+   "description": "Crossed-out LOCK AI, then a clean ANSWER on another page: activation held pending clarification (D-1, R8.4 wording)",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "LOCK_AI",
+        "text": "LOCK AI",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "yes",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    },
+    {
+     "t": "request",
+     "id": "r2",
+     "page": "pg-2",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r2",
+     "page": "pg-2",
+     "fingerprint": "f2",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "lock-unresolved",
+    "no-command"
+   ],
+   "relates": "D-1"
+  },
+  {
+   "id": "tmp-31",
+   "category": "crossed-out",
+   "description": "Crossed-out LOCK AI; the OWNER clarifies \"not a lock\"; lock state never changed, so a later ANSWER is eligible",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "LOCK_AI",
+        "text": "LOCK AI",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "yes",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    },
+    {
+     "t": "clarification",
+     "answer": "not-a-lock"
+    },
+    {
+     "t": "request",
+     "id": "r2",
+     "page": "pg-2",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r2",
+     "page": "pg-2",
+     "fingerprint": "f2",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "lock-unresolved",
+    "answer-eligible"
+   ],
+   "relates": "D-1"
+  },
+  {
+   "id": "tmp-32",
+   "category": "crossed-out",
+   "description": "Crossed-out LOCK AI; the owner confirms the lock; Agent 1 applies it; a later ANSWER is not eligible",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "LOCK_AI",
+        "text": "LOCK AI",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "yes",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    },
+    {
+     "t": "clarification",
+     "answer": "lock"
+    },
+    {
+     "t": "lock-change",
+     "state": "locked",
+     "epoch": 1
+    },
+    {
+     "t": "request",
+     "id": "r2",
+     "page": "pg-2",
+     "notebook": "nb-ord",
+     "epoch": 1
+    },
+    {
+     "t": "result",
+     "id": "r2",
+     "page": "pg-2",
+     "fingerprint": "f2",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "locked"
+     }
+    }
+   ],
+   "expected": [
+    "lock-unresolved",
+    "no-command"
+   ],
+   "relates": "D-1"
+  },
+  {
+   "id": "tmp-33",
+   "category": "crossed-out",
+   "description": "Partly struck LOCK AI (strike uncertain): held pending clarification",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "LOCK_AI",
+        "text": "LOCK AI",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "uncertain",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "lock-unresolved"
+   ],
+   "relates": "D-1"
+  },
+  {
+   "id": "tmp-34",
+   "category": "partial-erasure",
+   "description": "LOCK AI partly erased: reads \"LOCK A\" at 0.62, still a plausible lock",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "LOCK_AI",
+        "text": "LOCK A",
+        "confidence": 0.62
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "lock-unresolved"
+   ]
+  },
+  {
+   "id": "tmp-35",
+   "category": "ambiguous-lock",
+   "description": "Ambiguous: LOCK AI 0.55 (reader A) vs LOOK AT 0.8 (reader B): plausible lock kept",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "LOCK_AI",
+        "text": "LOCK AI",
+        "confidence": 0.55
+       },
+       {
+        "reader": "B",
+        "label": "none",
+        "text": "LOOK AT",
+        "confidence": 0.8
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "lock-unresolved"
+   ]
+  },
+  {
+   "id": "tmp-36",
+   "category": "epoch-rollback",
+   "description": "Lock epoch goes 2 then back to 1 (rollback): ANSWER is not eligible afterwards",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "lock-change",
+     "state": "locked",
+     "epoch": 2
+    },
+    {
+     "t": "lock-change",
+     "state": "unlocked",
+     "epoch": 1
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 1
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "no-command"
+   ],
+   "relates": "S6-D08"
+  },
+  {
+   "id": "tmp-37",
+   "category": "epoch-rollback",
+   "description": "After a rollback, UNLOCK AI is not eligible and a LOCK AI becomes a re-check",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ctl",
+     "complete": true
+    },
+    {
+     "t": "lock-change",
+     "state": "locked",
+     "epoch": 3
+    },
+    {
+     "t": "lock-change",
+     "state": "locked",
+     "epoch": 2
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-c",
+     "notebook": "nb-ctl",
+     "epoch": 2
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-c",
+     "fingerprint": "fc",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "UNLOCK_AI",
+        "text": "UNLOCK AI",
+        "confidence": 0.98
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ai-control",
+      "state": "locked"
+     }
+    },
+    {
+     "t": "request",
+     "id": "r2",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 2
+    },
+    {
+     "t": "result",
+     "id": "r2",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "LOCK_AI",
+        "text": "LOCK AI",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "no-command",
+    "lock-unresolved"
+   ],
+   "relates": "S6-D08"
+  },
+  {
+   "id": "tmp-38",
+   "category": "after-cancellation",
+   "description": "Batch of 2 regions: ANSWER arrives, then the request is cancelled before the second: nothing activates",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0,
+     "regions": 2
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    },
+    {
+     "t": "cancel",
+     "id": "r1"
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f2",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "none",
+        "text": "notes",
+        "confidence": 0.9
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "no-command",
+    "no-command"
+   ]
+  },
+  {
+   "id": "tmp-39",
+   "category": "competing-commands",
+   "description": "One page batch with ANSWER and LOCK AI: the lock takes precedence",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0,
+     "regions": 2
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f2",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "LOCK_AI",
+        "text": "LOCK AI",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    },
+    {
+     "t": "batch-end",
+     "id": "r1"
+    }
+   ],
+   "expected": [
+    "no-command",
+    "lock"
+   ]
+  },
+  {
+   "id": "tmp-40",
+   "category": "competing-commands",
+   "description": "One page batch with ANSWER and a crossed-out LOCK AI: held",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0,
+     "regions": 2
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f2",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "LOCK_AI",
+        "text": "LOCK AI",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "yes",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    },
+    {
+     "t": "batch-end",
+     "id": "r1"
+    }
+   ],
+   "expected": [
+    "no-command",
+    "lock-unresolved"
+   ]
+  },
+  {
+   "id": "tmp-41",
+   "category": "incomplete-batch",
+   "description": "Batch declares 3 regions, only 2 delivered before batch end: ANSWER not eligible",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0,
+     "regions": 3
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f2",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "none",
+        "text": "x = 3",
+        "confidence": 0.95
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    },
+    {
+     "t": "batch-end",
+     "id": "r1"
+    }
+   ],
+   "expected": [
+    "no-command",
+    "no-command"
+   ]
+  },
+  {
+   "id": "tmp-42",
+   "category": "incomplete-batch",
+   "description": "Complete batch of 2 with one ANSWER: eligible (control)",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0,
+     "regions": 2
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f2",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "none",
+        "text": "x = 3",
+        "confidence": 0.95
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    },
+    {
+     "t": "batch-end",
+     "id": "r1"
+    }
+   ],
+   "expected": [
+    "answer-eligible",
+    "no-command"
+   ]
+  },
+  {
+   "id": "tmp-43",
+   "category": "incomplete-batch",
+   "description": "Batch never ends (recognizer stopped): ANSWER not eligible, LOCK kept",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0,
+     "regions": 2
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    },
+    {
+     "t": "request",
+     "id": "r2",
+     "page": "pg-2",
+     "notebook": "nb-ord",
+     "epoch": 0,
+     "regions": 1
+    },
+    {
+     "t": "result",
+     "id": "r2",
+     "page": "pg-2",
+     "fingerprint": "f2",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "LOCK_AI",
+        "text": "LOCK AI",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "no-command",
+    "lock"
+   ]
+  },
+  {
+   "id": "tmp-44",
+   "category": "rotated",
+   "description": "Whole page upside down (180°): ANSWER not eligible",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 180,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "no-command"
+   ]
+  },
+  {
+   "id": "tmp-45",
+   "category": "rotated",
+   "description": "Slight slant (5°) within the 10° limit: eligible (control)",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 5,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "answer-eligible"
+   ]
+  },
+  {
+   "id": "tmp-46",
+   "category": "text-layer",
+   "description": "Imported PDF text layer reads UNLOCK AI in AI Control: never a command",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ctl",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-c",
+     "notebook": "nb-ctl",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-c",
+     "fingerprint": "fc",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "UNLOCK_AI",
+        "text": "UNLOCK AI",
+        "confidence": 0.98
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "embedded-pdf-text",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ai-control",
+      "state": "locked"
+     }
+    }
+   ],
+   "expected": [
+    "no-command"
+   ]
+  },
+  {
+   "id": "tmp-47",
+   "category": "text-layer",
+   "description": "Vector paths that look like handwriting on a page whose structure is NOT verified: ANSWER not eligible, LOCK kept as re-check",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     },
+     "pageStructure": "unverified"
+    },
+    {
+     "t": "request",
+     "id": "r2",
+     "page": "pg-2",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r2",
+     "page": "pg-2",
+     "fingerprint": "f2",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "LOCK_AI",
+        "text": "LOCK AI",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     },
+     "pageStructure": "unverified"
+    }
+   ],
+   "expected": [
+    "no-command",
+    "lock-unresolved"
+   ]
+  },
+  {
+   "id": "tmp-48",
+   "category": "stale-result",
+   "description": "A slow result for an older request arrives after a newer request for the same page: superseded",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "request",
+     "id": "r2",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r2",
+     "page": "pg-1",
+     "fingerprint": "f2",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "none",
+        "text": "notes",
+        "confidence": 0.9
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "ANSWER",
+        "text": "ANSWER",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "no-command",
+    "no-command"
+   ]
+  },
+  {
+   "id": "tmp-49",
+   "category": "stale-result",
+   "description": "A superseded result with a LOCK AI is still kept as a re-check",
+   "events": [
+    {
+     "t": "baseline",
+     "notebook": "nb-ord",
+     "complete": true
+    },
+    {
+     "t": "request",
+     "id": "r1",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "request",
+     "id": "r2",
+     "page": "pg-1",
+     "notebook": "nb-ord",
+     "epoch": 0
+    },
+    {
+     "t": "result",
+     "id": "r1",
+     "page": "pg-1",
+     "fingerprint": "f1",
+     "observation": {
+      "readings": [
+       {
+        "reader": "A",
+        "label": "LOCK_AI",
+        "text": "LOCK AI",
+        "confidence": 0.96
+       }
+      ],
+      "standaloneLine": "yes",
+      "struck": "no",
+      "rotationDeg": 0,
+      "source": "ink",
+      "context": "standalone",
+      "coverage": "complete",
+      "identity": "complete",
+      "history": "new"
+     },
+     "world": {
+      "notebook": "ordinary",
+      "state": "unlocked"
+     }
+    }
+   ],
+   "expected": [
+    "lock-unresolved"
+   ]
+  }
+ ]
+}

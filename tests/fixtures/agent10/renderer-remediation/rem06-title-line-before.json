@@ -1,0 +1,50 @@
+{
+  "$comment": "Agent 10 synthetic renderer-remediation fixture (UX10.3 B). Not engine output.",
+  "synthetic": true,
+  "id": "rem06-title-line-before",
+  "finding": "F-R5",
+  "priority": "P2",
+  "variant": "before",
+  "afterKind": null,
+  "requirement": "The first line of page 1 is a readable document title (≤ 60 characters), not the file-name pattern; the file-name pattern stays in the device title (DOCUMENT-IDENTITY).",
+  "acceptance": [
+    {
+      "check": "first-line-not-matching",
+      "pattern": "^AI · .* · p\\d+ · \\d{4}-\\d{2}-\\d{2}"
+    }
+  ],
+  "expect": "fail-until-fixed",
+  "note": "Alternative: response.title is the readable title; the device file title is produced separately.",
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-rem-06b",
+    "title": "AI · Math · Solution · p3 · 2026-12-15 1500",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged."
+      },
+      {
+        "type": "heading",
+        "text": "Answer"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "latex",
+        "latex": "x = 2 \\text{ or } x = 3"
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": true
+    }
+  }
+}

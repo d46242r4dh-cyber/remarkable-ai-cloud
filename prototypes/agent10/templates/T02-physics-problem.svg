@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4" font-family="Helvetica, Arial, sans-serif">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/ACADEMIC-TEMPLATES.md -->
+<title>Physics problems (template prototype)</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<text x="36.0" y="34.0" font-size="8.5" fill="#595959" text-anchor="start" letter-spacing="0.6">TEMPLATE · PHYSICS PROBLEM</text>
+<text x="411.3" y="34.0" font-size="8" fill="#595959" text-anchor="end">Page 1 of 1</text>
+<text x="36.0" y="56.0" font-size="15" fill="#000000" text-anchor="start" font-weight="bold">Physics problems</text>
+<text x="36.0" y="70.0" font-size="8.5" fill="#595959" text-anchor="start">Name ________________   Date __________   Topic ____________________</text>
+<line x1="36.00" y1="76.00" x2="411.30" y2="76.00" stroke="#000000" stroke-width="1"/>
+<text x="36.0" y="578.0" font-size="8" fill="#595959" text-anchor="start">Template · ordinary PDF document · Page 1 of 1</text>
+<text x="36.0" y="94.0" font-size="8" fill="#000000" text-anchor="start" font-weight="bold" letter-spacing="0.4">GIVEN</text>
+<text x="250.0" y="94.0" font-size="8" fill="#000000" text-anchor="start" font-weight="bold" letter-spacing="0.4">FIND</text>
+<rect x="36.00" y="98.00" width="205.00" height="104.00" fill="none" stroke="#000000" stroke-width="0.75"/>
+<rect x="250.00" y="98.00" width="161.30" height="44.00" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="40.0" y="109.0" font-size="8" fill="#595959" text-anchor="start">Quantity</text>
+<text x="91.0" y="109.0" font-size="8" fill="#595959" text-anchor="start">Symbol</text>
+<text x="142.0" y="109.0" font-size="8" fill="#595959" text-anchor="start">Value</text>
+<text x="193.0" y="109.0" font-size="8" fill="#595959" text-anchor="start">Unit</text>
+<line x1="40.00" y1="128.00" x2="237.00" y2="128.00" stroke="#999999" stroke-width="0.5"/>
+<line x1="40.00" y1="146.00" x2="237.00" y2="146.00" stroke="#999999" stroke-width="0.5"/>
+<line x1="40.00" y1="164.00" x2="237.00" y2="164.00" stroke="#999999" stroke-width="0.5"/>
+<line x1="40.00" y1="182.00" x2="237.00" y2="182.00" stroke="#999999" stroke-width="0.5"/>
+<text x="250.0" y="156.0" font-size="8" fill="#000000" text-anchor="start" font-weight="bold" letter-spacing="0.4">DIAGRAM</text>
+<rect x="250.00" y="160.00" width="161.30" height="42.00" fill="none" stroke="#999999" stroke-width="0.75" stroke-dasharray="3 2"/>
+<text x="36.0" y="220.0" font-size="8" fill="#000000" text-anchor="start" font-weight="bold" letter-spacing="0.4">FORMULA AND REARRANGEMENT</text>
+<rect x="36.00" y="224.00" width="375.30" height="48.00" fill="none" stroke="#000000" stroke-width="0.75"/>
+<line x1="42.00" y1="243.84" x2="405.30" y2="243.84" stroke="#999999" stroke-width="0.5"/>
+<line x1="42.00" y1="263.68" x2="405.30" y2="263.68" stroke="#999999" stroke-width="0.5"/>
+<text x="36.0" y="290.0" font-size="8" fill="#000000" text-anchor="start" font-weight="bold" letter-spacing="0.4">SUBSTITUTION (WITH UNITS)</text>
+<rect x="36.00" y="294.00" width="375.30" height="130.00" fill="none" stroke="#000000" stroke-width="0.75"/>
+<line x1="42.00" y1="313.84" x2="405.30" y2="313.84" stroke="#999999" stroke-width="0.5"/>
+<line x1="42.00" y1="333.68" x2="405.30" y2="333.68" stroke="#999999" stroke-width="0.5"/>
+<line x1="42.00" y1="353.53" x2="405.30" y2="353.53" stroke="#999999" stroke-width="0.5"/>
+<line x1="42.00" y1="373.37" x2="405.30" y2="373.37" stroke="#999999" stroke-width="0.5"/>
+<line x1="42.00" y1="393.21" x2="405.30" y2="393.21" stroke="#999999" stroke-width="0.5"/>
+<line x1="42.00" y1="413.05" x2="405.30" y2="413.05" stroke="#999999" stroke-width="0.5"/>
+<text x="36.0" y="442.0" font-size="8" fill="#000000" text-anchor="start" font-weight="bold" letter-spacing="0.4">RESULT WITH UNIT</text>
+<rect x="36.00" y="446.00" width="250.00" height="34.00" fill="none" stroke="#000000" stroke-width="1.25"/>
+<text x="294.0" y="460.0" font-size="8.5" fill="#595959" text-anchor="start">Significant figures: ____</text>
+<text x="294.0" y="474.0" font-size="8.5" fill="#595959" text-anchor="start">Units consistent?  yes / no</text>
+<text x="36.0" y="498.0" font-size="8" fill="#000000" text-anchor="start" font-weight="bold" letter-spacing="0.4">WHAT IT MEANS</text>
+<line x1="36.00" y1="517.84" x2="411.30" y2="517.84" stroke="#999999" stroke-width="0.5"/>
+<line x1="36.00" y1="537.68" x2="411.30" y2="537.68" stroke="#999999" stroke-width="0.5"/>
+</svg>

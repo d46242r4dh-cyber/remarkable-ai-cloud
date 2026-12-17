@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/PC-COMPANION-DESIGN.md -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype 16 · PC companion dashboard (static illustration)</title>
+<style>
+  :root { --ink: #000000; --ink2: #595959; --rule: #999999; --tint: #e6e6e6; --paper: #ffffff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 Helvetica, Arial, sans-serif; }
+  .banner { border-bottom: 1px solid var(--rule); padding: 10px 32px; font-size: 13px; color: var(--ink2); }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 32px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin: 32px 0 10px; color: var(--ink); }
+  .meta { color: var(--ink2); font-size: 13px; }
+  .status { border: 2px solid var(--ink); padding: 18px 20px; display: flex; gap: 20px; align-items: center; margin-top: 18px; }
+  .status svg { flex: none; }
+  .status strong { font-size: 20px; display: block; }
+  .ctl { display: inline-block; border: 1.5px solid var(--ink); padding: 6px 14px; font-weight: bold; font-size: 14px; margin-right: 8px; }
+  .ctl.secondary { border-color: var(--rule); font-weight: normal; }
+  .ctl::after { content: " (illustration)"; font-weight: normal; font-size: 12px; color: var(--ink2); }
+  .attention { border: 1.5px dashed var(--ink); padding: 14px 18px; margin-top: 10px; }
+  .attention p { margin: 4px 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; border-bottom: 1.5px solid var(--ink); padding: 6px 8px 6px 0; }
+  td { border-bottom: 1px solid var(--tint); padding: 7px 8px 7px 0; vertical-align: top; }
+  .row { display: flex; justify-content: space-between; border-bottom: 1px solid var(--tint); padding: 7px 0; }
+  .muted { color: var(--ink2); }
+  .tag { font-size: 11px; font-weight: bold; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--ink); padding: 1px 6px; }
+  .bar { display: inline-flex; gap: 3px; vertical-align: middle; margin-left: 8px; }
+  .bar span { width: 14px; height: 10px; border: 1px solid var(--ink); }
+  .bar span.f { background: var(--ink); }
+  details { border-top: 1px solid var(--rule); margin-top: 32px; padding-top: 8px; }
+  summary { font-weight: bold; cursor: default; }
+  footer { margin-top: 40px; font-size: 12px; color: var(--ink2); border-top: 1px solid var(--rule); padding-top: 10px; }
+</style>
+</head>
+<body>
+<div class="banner">Static design prototype (Agent 10). Synthetic data. Nothing on this page works or connects to anything.</div>
+<main>
+  <h1>reMarkable AI Bridge</h1>
+  <div class="meta">PC companion · last checked 14:36</div>
+
+  <section class="status" aria-label="AI status">
+    <svg width="34" height="40" viewBox="0 0 34 40" aria-hidden="true"><path d="M8 18 V11 a9 9 0 0 1 18 0 V18" fill="none" stroke="#000000" stroke-width="3"/><rect x="3" y="18" width="28" height="20" fill="none" stroke="#000000" stroke-width="3"/></svg>
+    <div style="flex:1">
+      <strong>AI locked</strong>
+      <span class="muted">Locked by LOCK AI written in a notebook at 10:02. Nothing is read except your AI Control notebook.</span>
+    </div>
+    <div><span class="ctl">Unlock AI…</span><span class="ctl secondary">Schedule exam lock…</span></div>
+  </section>
+
+  <h2>Needs your attention</h2>
+  <div class="attention">
+    <p><span class="tag">Check needed</span>&nbsp; We don't know if one response arrived.</p>
+    <p>Look in <b>AI Responses</b> on your tablet for <b>AI · Math · Solution · p3 · 2026-12-15 0958</b>. Did it arrive?</p>
+    <p><span class="ctl">It is there</span><span class="ctl">It is not there</span></p>
+    <p class="muted">Nothing is sent again until you answer. While the AI is locked, nothing is delivered.</p>
+  </div>
+
+  <div class="grid">
+    <section>
+      <h2>Connections</h2>
+      <div class="row"><span>Tablet</span><span>Connected over USB</span></div>
+      <div class="row"><span>Local AI</span><span>Not running <span class="muted">— explanations wait; calculations unaffected</span></span></div>
+      <div class="row"><span>Cloud AI</span><span>Off <span class="muted">(asks before every request)</span></span></div>
+    </section>
+    <section>
+      <h2>Learning memory</h2>
+      <div class="row"><span>Status</span><span><b>On</b> · stored on this PC only</span></div>
+      <div class="row"><span>Mathematics</span><span>Practising<span class="bar" aria-hidden="true"><span class="f"></span><span class="f"></span><span class="f"></span><span></span><span></span></span></span></div>
+      <div class="row"><span>Biology</span><span>Learning<span class="bar" aria-hidden="true"><span class="f"></span><span class="f"></span><span></span><span></span><span></span></span></span></div>
+      <p><span class="ctl secondary">Review</span><span class="ctl secondary">Reset…</span><span class="ctl secondary">Delete…</span></p>
+    </section>
+  </div>
+
+  <h2>Recent requests</h2>
+  <table>
+    <thead><tr><th>Time</th><th>Page</th><th>Subject</th><th>Type</th><th>Outcome</th></tr></thead>
+    <tbody>
+      <tr><td>10:03</td><td>p5</td><td>Physics</td><td>Solution</td><td>Not answered: the AI was locked while this was being prepared</td></tr>
+      <tr><td>09:58</td><td>p3</td><td>Math</td><td>Solution</td><td><b>Check needed: did it arrive?</b></td></tr>
+      <tr><td>09:17</td><td>p2</td><td>Math</td><td>Clarify</td><td>Delivered — we asked you to check line 2</td></tr>
+      <tr><td>09:15</td><td>p1</td><td>Chat</td><td>Answer</td><td>Delivered</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid">
+    <section>
+      <h2>Settings</h2>
+      <div class="row"><span>Study mode</span><span>Adaptive</span></div>
+      <div class="row"><span>Answer detail</span><span>Adaptive</span></div>
+      <div class="row"><span>Mistakes</span><span>Hints first</span></div>
+      <div class="row"><span>Worksheet writing column</span><span>Right</span></div>
+      <div class="row"><span>Automatic maths (equals sign)</span><span>Off</span></div>
+    </section>
+    <section>
+      <h2>Storage</h2>
+      <div class="row"><span>Private data folder</span><span>212 MB of 1 GB</span></div>
+      <div class="row"><span>Notebook snapshots</span><span>9 of 20</span></div>
+      <div class="row"><span>Delivered responses cached</span><span>14</span></div>
+      <p><span class="ctl secondary">Clean up delivered responses…</span></p>
+    </section>
+  </div>
+
+  <details>
+    <summary>Diagnostics</summary>
+    <p class="muted">Checks: USB route verified · storage location verified · privacy-safe summary contains counts only.</p>
+  </details>
+
+  <footer>Prototype 16 · Agent 10 · Illustrates information design only. Lock state is shown first; unknown states are shown as the more restrictive state with the word "unconfirmed".</footer>
+</main>
+</body>
+</html>

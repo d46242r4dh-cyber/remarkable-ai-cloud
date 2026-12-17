@@ -1,0 +1,120 @@
+{
+  "$comment": "Agent 10 synthetic advanced response fixture (UX10.2 D/E/F). Synthetic worked example for design review; not engine output.",
+  "synthetic": true,
+  "id": "p10-dense-fbd",
+  "area": "physics",
+  "capability": "stress test: 8 forces (renderer maximum)",
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-adv-p10-dense-fbd",
+    "title": "AI · Physics · Diagram · p14 · 2026-12-15 1655",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "Draw all forces on the crate (stress test of label density)",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Free-body diagram"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Calculated by the engine's rules; not verified"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "free-body",
+          "title": "Figure 1 · Eight forces (dense label test)",
+          "object": "crate",
+          "forces": [
+            {
+              "label": "$W$",
+              "direction": "down",
+              "magnitude": 200,
+              "unit": "N"
+            },
+            {
+              "label": "$F_N$",
+              "direction": "up",
+              "magnitude": 200,
+              "unit": "N"
+            },
+            {
+              "label": "$F_1$",
+              "direction": "right",
+              "magnitude": 60,
+              "unit": "N"
+            },
+            {
+              "label": "$f$",
+              "direction": "left",
+              "magnitude": 40,
+              "unit": "N"
+            },
+            {
+              "label": "$T_1$",
+              "direction": 45,
+              "magnitude": 50,
+              "unit": "N"
+            },
+            {
+              "label": "$T_2$",
+              "direction": 135,
+              "magnitude": 50,
+              "unit": "N"
+            },
+            {
+              "label": "$P_1$",
+              "direction": 225,
+              "magnitude": 30,
+              "unit": "N"
+            },
+            {
+              "label": "$P_2$",
+              "direction": 315,
+              "magnitude": 30,
+              "unit": "N"
+            }
+          ]
+        }
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "kicker": "SMART PHYSICS · DIAGRAM",
+    "docTitle": "A crowded free-body diagram",
+    "answerBoxes": [],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX"
+    ],
+    "notes": []
+  }
+}

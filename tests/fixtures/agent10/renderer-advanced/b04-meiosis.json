@@ -1,0 +1,104 @@
+{
+  "$comment": "Agent 10 synthetic advanced response fixture (UX10.2 D/E/F). Synthetic worked example for design review; not engine output.",
+  "synthetic": true,
+  "id": "b04-meiosis",
+  "area": "biology",
+  "capability": "curated process (8 stages, near renderer maximum of 10)",
+  "expect": {
+    "pages": 2,
+    "designTarget": 1,
+    "finding": "F-R2 orphaned heading"
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-adv-b04-meiosis",
+    "title": "AI · Biology · Explanation · p16 · 2026-12-15 1715",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "Stages of meiosis",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Reference (curated): meiosis"
+      },
+      {
+        "type": "source",
+        "source": "general-knowledge",
+        "label": "Curated reference (not AI-generated, not your course material, not verified)"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "process",
+          "title": "Figure 1 · Meiosis I and II",
+          "steps": [
+            {
+              "label": "Prophase I",
+              "detail": "homologous pairs, crossing over"
+            },
+            {
+              "label": "Metaphase I",
+              "detail": "pairs line up"
+            },
+            {
+              "label": "Anaphase I",
+              "detail": "pairs separate"
+            },
+            {
+              "label": "Telophase I",
+              "detail": "two cells"
+            },
+            {
+              "label": "Prophase II"
+            },
+            {
+              "label": "Metaphase II",
+              "detail": "chromosomes line up"
+            },
+            {
+              "label": "Anaphase II",
+              "detail": "chromatids separate"
+            },
+            {
+              "label": "Telophase II",
+              "detail": "four haploid cells"
+            }
+          ]
+        }
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "kicker": "SMART BIOLOGY · EXPLANATION",
+    "docTitle": "Stages of meiosis",
+    "answerBoxes": [],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX"
+    ],
+    "notes": []
+  }
+}

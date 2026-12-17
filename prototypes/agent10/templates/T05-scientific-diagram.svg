@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4" font-family="Helvetica, Arial, sans-serif">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/ACADEMIC-TEMPLATES.md -->
+<title>Scientific diagram (template prototype)</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<text x="36.0" y="34.0" font-size="8.5" fill="#595959" text-anchor="start" letter-spacing="0.6">TEMPLATE · SCIENTIFIC DIAGRAM</text>
+<text x="411.3" y="34.0" font-size="8" fill="#595959" text-anchor="end">Page 1 of 1</text>
+<text x="36.0" y="56.0" font-size="15" fill="#000000" text-anchor="start" font-weight="bold">Scientific diagram</text>
+<text x="36.0" y="70.0" font-size="8.5" fill="#595959" text-anchor="start">Name ________________   Date __________   Specimen / setup ____________</text>
+<line x1="36.00" y1="76.00" x2="411.30" y2="76.00" stroke="#000000" stroke-width="1"/>
+<text x="36.0" y="578.0" font-size="8" fill="#595959" text-anchor="start">Template · ordinary PDF document · Page 1 of 1</text>
+<text x="36.0" y="94.0" font-size="8" fill="#000000" text-anchor="start" font-weight="bold" letter-spacing="0.4">DRAWING</text>
+<rect x="36.00" y="98.00" width="255.00" height="380.00" fill="none" stroke="#000000" stroke-width="0.75"/>
+<text x="40.0" y="472.0" font-size="8" fill="#595959" text-anchor="start">Scale bar: |———| = ____</text>
+<text x="303.0" y="94.0" font-size="8" fill="#000000" text-anchor="start" font-weight="bold" letter-spacing="0.4">LABELS</text>
+<text x="303.0" y="116.0" font-size="9" fill="#000000" text-anchor="start" font-weight="bold">1</text>
+<line x1="315.00" y1="118.00" x2="411.30" y2="118.00" stroke="#999999" stroke-width="0.5"/>
+<text x="303.0" y="150.0" font-size="9" fill="#000000" text-anchor="start" font-weight="bold">2</text>
+<line x1="315.00" y1="152.00" x2="411.30" y2="152.00" stroke="#999999" stroke-width="0.5"/>
+<text x="303.0" y="184.0" font-size="9" fill="#000000" text-anchor="start" font-weight="bold">3</text>
+<line x1="315.00" y1="186.00" x2="411.30" y2="186.00" stroke="#999999" stroke-width="0.5"/>
+<text x="303.0" y="218.0" font-size="9" fill="#000000" text-anchor="start" font-weight="bold">4</text>
+<line x1="315.00" y1="220.00" x2="411.30" y2="220.00" stroke="#999999" stroke-width="0.5"/>
+<text x="303.0" y="252.0" font-size="9" fill="#000000" text-anchor="start" font-weight="bold">5</text>
+<line x1="315.00" y1="254.00" x2="411.30" y2="254.00" stroke="#999999" stroke-width="0.5"/>
+<text x="303.0" y="286.0" font-size="9" fill="#000000" text-anchor="start" font-weight="bold">6</text>
+<line x1="315.00" y1="288.00" x2="411.30" y2="288.00" stroke="#999999" stroke-width="0.5"/>
+<text x="303.0" y="320.0" font-size="9" fill="#000000" text-anchor="start" font-weight="bold">7</text>
+<line x1="315.00" y1="322.00" x2="411.30" y2="322.00" stroke="#999999" stroke-width="0.5"/>
+<text x="303.0" y="354.0" font-size="9" fill="#000000" text-anchor="start" font-weight="bold">8</text>
+<line x1="315.00" y1="356.00" x2="411.30" y2="356.00" stroke="#999999" stroke-width="0.5"/>
+<text x="303.0" y="388.0" font-size="9" fill="#000000" text-anchor="start" font-weight="bold">9</text>
+<line x1="315.00" y1="390.00" x2="411.30" y2="390.00" stroke="#999999" stroke-width="0.5"/>
+<text x="303.0" y="422.0" font-size="9" fill="#000000" text-anchor="start" font-weight="bold">10</text>
+<line x1="315.00" y1="424.00" x2="411.30" y2="424.00" stroke="#999999" stroke-width="0.5"/>
+<text x="303.0" y="458.0" font-size="8" fill="#595959" text-anchor="start" font-style="italic">Draw leader lines with a ruler;</text>
+<text x="303.0" y="469.0" font-size="8" fill="#595959" text-anchor="start" font-style="italic">number them 1–10.</text>
+<text x="36.0" y="498.0" font-size="8" fill="#000000" text-anchor="start" font-weight="bold" letter-spacing="0.4">CAPTION</text>
+<line x1="86.00" y1="499.00" x2="411.30" y2="499.00" stroke="#999999" stroke-width="0.5"/>
+<text x="36.0" y="520.0" font-size="8" fill="#000000" text-anchor="start" font-weight="bold" letter-spacing="0.4">MAGNIFICATION / NOTES</text>
+<line x1="36.00" y1="541.84" x2="411.30" y2="541.84" stroke="#999999" stroke-width="0.5"/>
+</svg>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>AI Bridge companion (simulation)</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!-- Agent 10 functional interface component. Synthetic data only. Simulation: every action reaches a synthetic bridge in
+     this page (adapters/synthetic.mjs), not the application. Spec: docs/agent10/FUNCTIONAL-INTERFACE.md -->
+<p class="sim-banner" role="note">Simulation. This page works, but every action goes to a simulated bridge in this page. Nothing reaches the application, a tablet or a model.</p>
+<div class="layout">
+<main>
+<h1>AI Bridge companion</h1>
+<div id="companion"><p class="meta">Loading…</p></div>
+</main>
+<aside aria-labelledby="sim-h">
+<h2 id="sim-h">Simulation controls</h2>
+<p class="meta">These change the simulated bridge only. Press "Check again" in the companion to read it.</p>
+<div class="sim-controls">
+<button type="button" class="ctl secondary" data-sim="new-held">Add a question waiting for confirmation</button>
+<button type="button" class="ctl secondary" data-sim="change-source">Edit the first waiting question on the tablet</button>
+<button type="button" class="ctl secondary" data-sim="expire">Let the first waiting question time out</button>
+<button type="button" class="ctl secondary" data-sim="suspend">Write an unclear LOCK AI</button>
+<button type="button" class="ctl secondary" data-sim="handwritten-unlock">Write UNLOCK AI by hand</button>
+<button type="button" class="ctl secondary" data-sim="resource-stop">Run low on memory</button>
+<button type="button" class="ctl secondary" data-sim="fail-next">Make the next action fail</button>
+<button type="button" class="ctl secondary" data-sim="hold">Make the bridge slow</button>
+<button type="button" class="ctl secondary" data-sim="release">Let the slow bridge answer</button>
+<button type="button" class="ctl secondary" data-sim="disconnect">Disconnect the bridge</button>
+<button type="button" class="ctl secondary" data-sim="reconnect">Reconnect the bridge</button>
+</div>
+<p id="sim-log" class="meta" aria-live="polite"></p>
+</aside>
+</div>
+<script type="module" src="main.mjs"></script>
+</body>
+</html>

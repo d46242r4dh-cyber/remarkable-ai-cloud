@@ -1,0 +1,79 @@
+{
+ "generatedAt": "2026-12-15T07:06:22.278Z",
+ "env": {
+  "node": "v22.23.5",
+  "platform": "linux",
+  "osType": "Linux",
+  "osRelease": "redacted (S6-K05)",
+  "arch": "x64",
+  "cpu": "redacted (S6-K05)",
+  "logicalCpus": 4,
+  "totalMemMB": 16087,
+  "childHeapLimitMB": 512,
+  "quick": false,
+  "note": "Cloud container measurement. NOT a Windows laptop measurement."
+ },
+ "heads": {
+  "a1": "874e50ee7f38bd7f11f77587e9e46af04b32e036",
+  "a2": "ddfc903f616a5102f7f9d720c04c351c38943a63",
+  "a3": "db1d9ab5114de78d51b9ea9154ea7ad11604a079",
+  "a4": "47ec426ff5a9db5e51b344bf3df88b5435c3ab68"
+ },
+ "rows": [
+  {
+   "id": "r10-corrupted-records",
+   "title": "A4 deck record and A2 response record: one bit flipped (position varies per cycle), detected, deck deleted (documented recovery), then valid save/load",
+   "failure": "corrupted response records",
+   "cycles": 50,
+   "faultOutcomes": {
+    "deck:STORAGE_CORRUPT|resp:null": 50
+   },
+   "unexpectedFaultOutcomes": 0,
+   "faultMs": {
+    "median": 2.969,
+    "max": 5.843
+   },
+   "laterValid": {
+    "referenceDigest": "d723edd6006aeee1",
+    "mismatches": 0,
+    "errors": 0,
+    "firstMismatch": null
+   },
+   "validLatencyMs": {
+    "beforeMedian": 3.825,
+    "afterMedian": 3.233
+   },
+   "memoryMB": {
+    "initial": 20.707,
+    "peakUnsettled": 43.576,
+    "final": 20.78,
+    "retained": 0.073,
+    "storeDelta": 0,
+    "retainedExclStore": 0.073
+   },
+   "handles": {
+    "start": {},
+    "beforeQuiesce": {},
+    "quiesceMs": 0,
+    "end": {},
+    "delta": 0
+   },
+   "droppedWork": null,
+   "state": {
+    "start": {
+     "storeKeys": 2,
+     "keys.activation": 1,
+     "keys.study": 1
+    },
+    "end": {
+     "storeKeys": 2,
+     "keys.activation": 1,
+     "keys.study": 1
+    }
+   },
+   "rssPeakMB": 129.79,
+   "heapLimitMB": 560,
+   "verdict": "pass"
+  }
+ ]
+}

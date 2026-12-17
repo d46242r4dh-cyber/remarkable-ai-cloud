@@ -1,0 +1,70 @@
+{
+  "$comment": "Agent 10 synthetic advanced response fixture (UX10.2 D/E/F). Synthetic worked example for design review; not engine output.",
+  "synthetic": true,
+  "id": "m10-unsupported",
+  "area": "math",
+  "capability": "refused by engine (partial derivatives)",
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-adv-m10-unsupported",
+    "title": "AI · Math · Not supported · p8 · 2026-12-15 1555",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "partial derivative of x^2 y with respect to y",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Not supported yet"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Calculation engine: no result (nothing was invented)"
+      },
+      {
+        "type": "paragraph",
+        "text": "Partial derivatives can't be calculated yet. Nothing was calculated or invented."
+      },
+      {
+        "type": "paragraph",
+        "text": "What I can do: derivatives of one-variable functions (power, product, quotient and chain rules), limits of rational functions and basic integrals."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "kicker": "SMART MATH · NOT SUPPORTED YET",
+    "docTitle": "A partial derivative",
+    "answerBoxes": [],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX"
+    ],
+    "notes": []
+  }
+}

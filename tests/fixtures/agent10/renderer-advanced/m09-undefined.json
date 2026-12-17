@@ -1,0 +1,85 @@
+{
+  "$comment": "Agent 10 synthetic advanced response fixture (UX10.2 D/E/F). Synthetic worked example for design review; not engine output.",
+  "synthetic": true,
+  "id": "m09-undefined",
+  "area": "math",
+  "capability": "supported (undefined status)",
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-adv-m09-undefined",
+    "title": "AI · Math · Answer · p8 · 2026-12-15 1550",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "f(x) = 1/(x - 2). f(2) = ?",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Result"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Calculation engine: undefined (no value exists)"
+      },
+      {
+        "type": "paragraph",
+        "text": "f(2) is undefined: substituting x = 2 gives division by zero. No value exists, so none is shown."
+      },
+      {
+        "type": "heading",
+        "text": "What this means"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "latex",
+        "latex": "f(x) = \\frac{1}{x - 2} \\quad \\text{is defined for all } x \\ne 2"
+      },
+      {
+        "type": "paragraph",
+        "text": "The graph has a vertical asymptote at x = 2."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": true
+    }
+  },
+  "design": {
+    "kicker": "SMART MATH · ANSWER",
+    "docTitle": "Evaluating a function where it is undefined",
+    "answerBoxes": [
+      "Undefined: no value exists (no number in the box)"
+    ],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX"
+    ],
+    "notes": []
+  }
+}

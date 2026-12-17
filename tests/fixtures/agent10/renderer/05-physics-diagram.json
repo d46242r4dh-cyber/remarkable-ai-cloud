@@ -1,0 +1,176 @@
+{
+  "$comment": "Agent 10 synthetic renderer sample fixture (UX10.2 C). Synthetic content only. See docs/agent10/RENDERER-SAMPLE-FIXTURES.md.",
+  "synthetic": true,
+  "id": "05-physics-diagram",
+  "prototype": "05",
+  "svg": [
+    "05-physics-diagram.svg"
+  ],
+  "expect": {
+    "pages": 2,
+    "designTarget": 1,
+    "finding": "F-R2 orphaned heading: heading + evidence label stay on page 1, graph moves to page 2",
+    "pagination": "each figure stays whole on one page (renderer guarantee)"
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-fixture-05",
+    "title": "AI · Physics · Diagram · p6 · 2026-12-15 1620",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "text",
+            "text": "Free-body diagram: 2.0 kg block pushed with 10 N, friction 4 N.",
+            "uncertain": false
+          },
+          {
+            "kind": "text",
+            "text": "Sketch v against t.",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Free-body diagram"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "free-body",
+          "title": "Figure 1 · Forces on the block",
+          "object": "2.0 kg block",
+          "forces": [
+            {
+              "label": "$F_N$",
+              "direction": "up",
+              "magnitude": 19.6,
+              "unit": "N"
+            },
+            {
+              "label": "$W$",
+              "direction": "down",
+              "magnitude": 19.6,
+              "unit": "N"
+            },
+            {
+              "label": "$F_{push}$",
+              "direction": "right",
+              "magnitude": 10,
+              "unit": "N"
+            },
+            {
+              "label": "$f$",
+              "direction": "left",
+              "magnitude": 4,
+              "unit": "N"
+            }
+          ]
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "Vertical forces balance. Net force = 10 N − 4.0 N = 6.0 N to the right, so a = 3.0 m/s²."
+      },
+      {
+        "type": "heading",
+        "text": "Velocity against time"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "graph",
+          "title": "Figure 2 · Velocity against time, starting from rest",
+          "x": {
+            "label": "t",
+            "unit": "s",
+            "min": 0,
+            "max": 5
+          },
+          "y": {
+            "label": "v",
+            "unit": "m/s",
+            "min": 0,
+            "max": 26
+          },
+          "series": [
+            {
+              "label": "with friction: a = 3.0 m/s²",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  5,
+                  15
+                ]
+              ]
+            },
+            {
+              "label": "no friction: a = 5.0 m/s²",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  5,
+                  25
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": true
+    }
+  },
+  "design": {
+    "page": {
+      "width": 447.3,
+      "height": 596.4,
+      "marginOuter": 36,
+      "contentTop": 58,
+      "contentBottom": 46,
+      "footerBaseline": 22,
+      "units": "pt"
+    },
+    "footer": "AI-generated · your notebook is unchanged · Page {i} of {n}",
+    "runningHeader": "{KICKER} (left) · Page {i} of {n} (right), 8 pt, grey 0.35, every page",
+    "kicker": "SMART PHYSICS · DIAGRAM",
+    "docTitle": "Forces on a pushed block",
+    "geometry": "see SMART-PHYSICS-ADVANCED-DESIGN.md §2 (free-body)",
+    "proposals": [
+      "P-KICKER",
+      "P-DIRECT-LABEL"
+    ]
+  }
+}

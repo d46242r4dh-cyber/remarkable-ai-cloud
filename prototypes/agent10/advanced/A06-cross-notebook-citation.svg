@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/ADVANCED-FEATURE-EXPERIENCE.md -->
+<title>Prototype A06 · Answer using linked notebooks (future)</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<text x="36" y="34" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#595959">AI CHAT · ANSWER WITH SOURCES</text>
+<text x="411.3" y="34" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#595959" text-anchor="end">Page 1 of 1</text>
+<text x="36" y="58" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#595959" letter-spacing="0.6">AI CHAT · ANSWER WITH SOURCES</text>
+<text x="36" y="78" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#000000" font-weight="bold">Why the cell burst</text>
+<text x="36" y="92" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#595959">Response to page 3 · 15 Dec 2026, 16:05 · 2 notebooks linked for this question</text>
+<rect x="36" y="99" width="375.3" height="15" fill="#e6e6e6" stroke="none" stroke-width="1"/>
+<text x="42" y="109.5" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#000000" font-weight="bold">CLASS: Future capability — prototype only</text>
+<line x1="36" y1="121" x2="411.3" y2="121" stroke="#000000" stroke-width="1"/>
+<text x="36" y="138" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#000000" font-weight="bold" letter-spacing="0.4">YOUR QUESTION (AS READ)</text>
+<text x="48" y="152" font-family="Courier, 'Courier New', monospace" font-size="9.5" fill="#000000">Why did the red blood cell burst in the experiment?</text>
+<line x1="36" y1="162" x2="411.3" y2="162" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="182" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" font-weight="bold">Final answer</text>
+<text x="36" y="198" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#000000" font-style="italic">◇ From your notes  ·  △ AI explanation — not checked</text>
+<text x="36" y="214" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#000000">The cell was placed in pure water [1]. Water moved into the cell by</text>
+<text x="36" y="228.5" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#000000">osmosis because the inside had a lower water potential [2]. Animal cells</text>
+<text x="36" y="243.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#000000">have no cell wall, so the membrane stretched until it burst [2].</text>
+<rect x="36" y="263.5" width="3" height="54" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="48" y="273.5" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#000000" font-weight="bold" letter-spacing="0.4">! YOUR SOURCES DISAGREE</text>
+<text x="48" y="289.5" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">[1] says the solution was pure water; [3] says it was 0.1 % salt.</text>
+<text x="48" y="303.5" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">The answer uses [1] because it is on this page. Check which is right.</text>
+<text x="36" y="341.5" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#000000" font-weight="bold">Sources</text>
+<text x="36" y="357.5" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000" font-weight="bold">[1]</text>
+<text x="58" y="357.5" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">This notebook, page 3</text>
+<text x="58" y="369.5" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#595959" font-style="italic">· your handwriting</text>
+<text x="36" y="386.5" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000" font-weight="bold">[2]</text>
+<text x="58" y="386.5" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">Notebook B (Biology notes), page 4</text>
+<text x="58" y="398.5" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#595959" font-style="italic">· linked for this question only</text>
+<text x="36" y="415.5" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000" font-weight="bold">[3]</text>
+<text x="58" y="415.5" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">Notebook B (Biology notes), page 6</text>
+<text x="58" y="427.5" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#595959" font-style="italic">· linked for this question only · read with some uncertainty</text>
+<line x1="36" y1="446.5" x2="411.3" y2="446.5" stroke="#999999" stroke-width="0.5"/>
+<rect x="36" y="460.5" width="375.3" height="56" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="1 2"/>
+<text x="46" y="475.5" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#000000" font-weight="bold" letter-spacing="0.4">LINKED NOTEBOOKS</text>
+<text x="46" y="491.5" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#000000">Notebook B was linked on the PC for this one question. The link ends after</text>
+<text x="46" y="503.5" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#000000">30 minutes or 5 uses, when the AI is locked, or during an exam lock.</text>
+<text x="36" y="534.5" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#000000">→  NEXT  To link notebooks again, use “Linked notebooks” on the PC.</text>
+<text x="36" y="574" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#595959">AI-generated · your notebook is unchanged · Page 1 of 1</text>
+</svg>

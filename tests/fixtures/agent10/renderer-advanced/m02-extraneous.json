@@ -1,0 +1,100 @@
+{
+  "$comment": "Agent 10 synthetic advanced response fixture (UX10.2 D/E/F). Synthetic worked example for design review; not engine output.",
+  "synthetic": true,
+  "id": "m02-extraneous",
+  "area": "math",
+  "capability": "supported (extraneous roots rejected and listed)",
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-adv-m02-extraneous",
+    "title": "AI · Math · Solution · p3 · 2026-12-15 1505",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "sqrt(x + 2) = x",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Solution"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "latex",
+        "latex": "\\begin{aligned} \\sqrt{x + 2} &= x \\\\ x + 2 &= x^2 \\\\ x^2 - x - 2 &= 0 \\\\ (x - 2)(x + 1) &= 0 \\end{aligned}"
+      },
+      {
+        "type": "heading",
+        "text": "Check each candidate"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "paragraph",
+        "text": "x = 2: √4 = 2. Check passed, so x = 2 is a solution."
+      },
+      {
+        "type": "paragraph",
+        "text": "x = −1: √1 = 1, but the right side is −1. Check failed, so x = −1 is rejected. Squaring both sides can add solutions that do not fit the original equation."
+      },
+      {
+        "type": "heading",
+        "text": "Answer"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "latex",
+        "latex": "x = 2 \\quad (\\text{only solution; } x = -1 \\text{ rejected})"
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": true
+    }
+  },
+  "design": {
+    "kicker": "SMART MATH · SOLUTION",
+    "docTitle": "An equation with a square root",
+    "answerBoxes": [
+      "x = 2"
+    ],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX"
+    ],
+    "notes": [
+      "Rejected candidates are shown with the word \"rejected\" and the reason, never silently dropped."
+    ]
+  }
+}

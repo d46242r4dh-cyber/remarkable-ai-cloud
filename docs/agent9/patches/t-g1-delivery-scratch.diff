@@ -1,0 +1,37 @@
+--- a/src/ai/delivery.ts
++++ b/src/ai/delivery.ts
+@@ -387,7 +387,7 @@
+   }
+ 
+   /** S6-I04/I06: verified bytes, or a reason the owner must decide. Never re-rendered after an attempt. */
+-  async function bytesFor(key: string, response: ComposedResponse, attempts: number): Promise<Uint8Array | 'pdf-corrupt' | 'pdf-missing-after-attempt' | 'failed' | { substituted: { expectedSha256: string; actualSha256: string; bytes: number } }> {
++  async function bytesFor(key: string, response: ComposedResponse, attempts: number): Promise<Uint8Array | 'pdf-corrupt' | 'pdf-missing-after-attempt' | 'failed' | 'not-now' | { substituted: { expectedSha256: string; actualSha256: string; bytes: number } }> {
+     const state = await responses.pdfState(key);
+     if (state === 'ok') {
+       const stored = await responses.loadPdf(key);
+@@ -397,7 +397,7 @@
+       // another writer are never uploaded: the owner decides (no silent overwrite, no upload).
+       if (attempts === 0) {
+         let fresh: Uint8Array;
+-        try { fresh = render(response); } catch { return 'failed'; }
++        try { fresh = render(response); } catch (e) { return isDefinitelyNotSent(e) ? 'not-now' : 'failed'; }
+         const [e, a] = [hex(sha256(fresh)), hex(sha256(stored))];
+         if (e !== a) return { substituted: { expectedSha256: e, actualSha256: a, bytes: stored.length } };
+       }
+@@ -406,7 +406,7 @@
+     if (state === 'corrupt') return 'pdf-corrupt';
+     if (attempts > 0) return 'pdf-missing-after-attempt';
+     let pdf: Uint8Array;
+-    try { pdf = render(response); } catch { return 'failed'; }
++    try { pdf = render(response); } catch (e) { return isDefinitelyNotSent(e) ? 'not-now' : 'failed'; }
+     await responses.savePdf(key, pdf);
+     return (await responses.loadPdf(key)) ?? 'pdf-corrupt';
+   }
+@@ -476,6 +476,7 @@
+         { expectedSha256: null, actualSha256: null, bytes: i.state === 'corrupt' ? i.bytes : null }, i.state === 'corrupt' ? i.problem : 'missing');
+     }
+     const pdf = await bytesFor(key, response, attemptsBefore);
++    if (pdf === 'not-now') { await store.dropToken(tokenKey(key, attemptsBefore + 1)); return { requestKey: key, status: 'retry-later', attempts: attemptsBefore }; }
+     if (pdf === 'failed') { await finish(key, 'failed'); return { requestKey: key, status: 'failed', attempts: attemptsBefore }; }
+     // P1e: corrupt or missing bytes are terminal for automation (needs-owner), with evidence.
+     if (pdf === 'pdf-corrupt' || pdf === 'pdf-missing-after-attempt') return needsOwner(key, pdf, attemptsBefore);

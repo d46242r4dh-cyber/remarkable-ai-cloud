@@ -1,0 +1,98 @@
+{
+  "$comment": "Agent 10 synthetic advanced response fixture (UX10.2 D/E/F). Synthetic worked example for design review; not engine output.",
+  "synthetic": true,
+  "id": "m01-solution-set",
+  "area": "math",
+  "capability": "supported (polynomial ≤ degree 8, rational roots)",
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-adv-m01-solution-set",
+    "title": "AI · Math · Solution · p3 · 2026-12-15 1500",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Interim response document. Your original page is unchanged; native inline answers are a planned future feature."
+      },
+      {
+        "type": "heading",
+        "text": "Your question (as read)"
+      },
+      {
+        "type": "transcript",
+        "lines": [
+          {
+            "kind": "math",
+            "text": "x^3 - 6x^2 + 11x - 6 = 0",
+            "uncertain": false
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Solution"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "latex",
+        "latex": "\\begin{aligned} x^3 - 6x^2 + 11x - 6 &= 0 \\\\ (x - 1)(x^2 - 5x + 6) &= 0 \\\\ (x - 1)(x - 2)(x - 3) &= 0 \\end{aligned}"
+      },
+      {
+        "type": "paragraph",
+        "text": "x = 1 is a root because 1 − 6 + 11 − 6 = 0, so (x − 1) is a factor. The quadratic that remains factors as (x − 2)(x − 3)."
+      },
+      {
+        "type": "heading",
+        "text": "Answer: all solutions"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "latex",
+        "latex": "x \\in \\{1,\\ 2,\\ 3\\}"
+      },
+      {
+        "type": "heading",
+        "text": "Verification"
+      },
+      {
+        "type": "source",
+        "source": "engine",
+        "label": "Verified by the calculation engine"
+      },
+      {
+        "type": "paragraph",
+        "text": "Check passed for each root: x = 1 gives 0; x = 2 gives 8 − 24 + 22 − 6 = 0; x = 3 gives 27 − 54 + 33 − 6 = 0. A cubic has at most three roots, so none is missing."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": true
+    }
+  },
+  "design": {
+    "kicker": "SMART MATH · SOLUTION",
+    "docTitle": "Solving a cubic equation",
+    "answerBoxes": [
+      "x = 1, x = 2 or x = 3 (three solutions)"
+    ],
+    "proposals": [
+      "P-KICKER",
+      "P-ANSWER-BOX"
+    ],
+    "notes": []
+  }
+}

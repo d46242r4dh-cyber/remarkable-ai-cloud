@@ -1,0 +1,111 @@
+{
+  "$comment": "Agent 10 synthetic renderer sample fixture (UX10.2 C). Synthetic content only. See docs/agent10/RENDERER-SAMPLE-FIXTURES.md.",
+  "synthetic": true,
+  "id": "09-revision-plan",
+  "prototype": "09",
+  "svg": [
+    "09-revision-plan.svg"
+  ],
+  "expect": {
+    "pages": 1
+  },
+  "response": {
+    "v": 1,
+    "requestKey": "agent10-fixture-09",
+    "title": "Study · Biology · Plan · Unit test · 2026-12-15",
+    "style": "detailed",
+    "blocks": [
+      {
+        "type": "notice",
+        "text": "Advisory plan only; no reminders are scheduled."
+      },
+      {
+        "type": "heading",
+        "text": "Priority topics"
+      },
+      {
+        "type": "paragraph",
+        "text": "Based on your saved learning record (on your PC): osmosis (2 of 3 recent questions had a direction error); enzymes (not practised yet)."
+      },
+      {
+        "type": "heading",
+        "text": "Two-week plan"
+      },
+      {
+        "type": "figure",
+        "spec": {
+          "kind": "table",
+          "title": "Plan",
+          "columns": [
+            "Day",
+            "Focus",
+            "Activity",
+            "Time"
+          ],
+          "rows": [
+            [
+              "Mon",
+              "Osmosis",
+              "8 flashcards + 2 questions",
+              "20 min"
+            ],
+            [
+              "Tue",
+              "Enzymes",
+              "Read guide section 2",
+              "15 min"
+            ],
+            [
+              "Wed",
+              "Mixed",
+              "Practice set A",
+              "25 min"
+            ],
+            [
+              "Thu",
+              "Osmosis",
+              "Redo Tuesday mistakes",
+              "15 min"
+            ],
+            [
+              "Fri",
+              "Rest",
+              "—",
+              "—"
+            ]
+          ]
+        }
+      },
+      {
+        "type": "paragraph",
+        "text": "Tick each day by hand when it is done."
+      }
+    ],
+    "warnings": [],
+    "provenance": {
+      "recognizer": "synthetic-fixture",
+      "recognition": "mock",
+      "llm": null,
+      "verified": false
+    }
+  },
+  "design": {
+    "page": {
+      "width": 447.3,
+      "height": 596.4,
+      "marginOuter": 36,
+      "contentTop": 58,
+      "contentBottom": 46,
+      "footerBaseline": 22,
+      "units": "pt"
+    },
+    "footer": "AI-generated · your notebook is unchanged · Page {i} of {n}",
+    "runningHeader": "{KICKER} (left) · Page {i} of {n} (right), 8 pt, grey 0.35, every page",
+    "kicker": "STUDY CENTRE · REVISION PLAN",
+    "tickBoxes": "empty 9 pt squares in a final table column (P-TICKBOX)",
+    "proposals": [
+      "P-KICKER",
+      "P-TICKBOX"
+    ]
+  }
+}

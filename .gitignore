@@ -1,0 +1,68 @@
+# --- Dependencies ---
+node_modules/
+
+# --- Private runtime data (also kept outside the repository from batch B2) ---
+data/
+*.part
+staging/
+snapshots/
+export-allowlist*.json
+
+# --- Original private specifications and local-only records (never in the cloud repository) ---
+/Master-Specification*.md
+/Stage-0B-Technical-Plan*.md
+/docs/CHECKPOINTS.md
+/docs/HARDWARE.md
+/local/
+
+# --- Secrets and credentials ---
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+secrets/
+credentials*.json
+
+# --- Tablet content and private fixtures ---
+*.rmdoc
+*.rm
+*.pdf
+tests/fixtures/private/
+
+# --- Recovery archives ---
+*.bundle
+*.zip
+*.7z
+*.tar
+*.tar.gz
+
+# --- Databases ---
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# --- Logs and build output ---
+logs/
+*.log
+coverage/
+dist/
+*.tsbuildinfo
+
+# --- Local editor and agent settings ---
+.claude/settings.local.json
+.vscode/
+.idea/
+
+# --- OS files ---
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- Cloud bridge local data (encrypted vault, state) ---
+.cloud-data/

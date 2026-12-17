@@ -1,0 +1,331 @@
+{
+ "generatedAt": "2026-12-15T04:49:09.099Z",
+ "node": "v22.23.5",
+ "platform": "linux",
+ "rows": [
+  {
+   "case": "sqrt-graph-19-terms",
+   "class": "graph sampling (exact sqrt)",
+   "firstHeading": "Not supported",
+   "base": {
+    "ms": 2011.7,
+    "cpuMs": 2012.1,
+    "maxEventLoopBlockMs": 2012,
+    "signalPolls": 30211,
+    "maxGapBetweenPollsMs": 3.4
+   },
+   "timer100": {
+    "settledMs": 2017.8,
+    "settled": "returned: \"Not supported\"",
+    "cpuAfter200Ms": 0.2
+   },
+   "deadlinePoll100": {
+    "settledMs": 100.2,
+    "settled": "TimeoutError",
+    "polls": 1584,
+    "cpuAfter200Ms": 0.4
+   },
+   "worker100": {
+    "terminatedWithinMs": 6.7,
+    "startupMs": 128.8
+   }
+  },
+  {
+   "case": "sqrt-graph-6-terms",
+   "class": "graph sampling (exact sqrt)",
+   "firstHeading": "Interpreted question",
+   "base": {
+    "ms": 673.7,
+    "cpuMs": 671.5,
+    "maxEventLoopBlockMs": 674,
+    "signalPolls": 10674,
+    "maxGapBetweenPollsMs": 1.9
+   },
+   "timer100": {
+    "settledMs": 678.2,
+    "settled": "returned: \"Interpreted question\"",
+    "cpuAfter200Ms": 0.2
+   },
+   "deadlinePoll100": {
+    "settledMs": 100.6,
+    "settled": "TimeoutError",
+    "polls": 1499,
+    "cpuAfter200Ms": 0.2
+   },
+   "worker100": {
+    "terminatedWithinMs": 5.8,
+    "startupMs": 112.4
+   }
+  },
+  {
+   "case": "graph-high-degree",
+   "class": "graph sampling",
+   "firstHeading": "Not supported",
+   "base": {
+    "ms": 0.4,
+    "cpuMs": 0.4,
+    "maxEventLoopBlockMs": 1.2,
+    "signalPolls": 8,
+    "maxGapBetweenPollsMs": 0.3
+   },
+   "timer100": {
+    "settledMs": 0.4,
+    "settled": "returned: \"Not supported\"",
+    "cpuAfter200Ms": 0.4
+   },
+   "deadlinePoll100": {
+    "settledMs": 0.7,
+    "settled": "returned a result before the deadline",
+    "polls": 8,
+    "cpuAfter200Ms": 0.2
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 123.7
+   }
+  },
+  {
+   "case": "graph-rational-pole",
+   "class": "graph sampling",
+   "firstHeading": "Interpreted question",
+   "base": {
+    "ms": 2.5,
+    "cpuMs": 2.3,
+    "maxEventLoopBlockMs": 2.6,
+    "signalPolls": 2256,
+    "maxGapBetweenPollsMs": 0.3
+   },
+   "timer100": {
+    "settledMs": 2.2,
+    "settled": "returned: \"Interpreted question\"",
+    "cpuAfter200Ms": 0.5
+   },
+   "deadlinePoll100": {
+    "settledMs": 2.5,
+    "settled": "returned a result before the deadline",
+    "polls": 2256,
+    "cpuAfter200Ms": 0.1
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 114.9
+   }
+  },
+  {
+   "case": "factor-composite-constant",
+   "class": "factorization limits",
+   "firstHeading": "Not supported",
+   "base": {
+    "ms": 203.8,
+    "cpuMs": 235.7,
+    "maxEventLoopBlockMs": 204,
+    "signalPolls": 90681,
+    "maxGapBetweenPollsMs": 181.9
+   },
+   "timer100": {
+    "settledMs": 184.3,
+    "settled": "returned: \"Not supported\"",
+    "cpuAfter200Ms": 0.1
+   },
+   "deadlinePoll100": {
+    "settledMs": 188,
+    "settled": "TimeoutError",
+    "polls": 54243,
+    "cpuAfter200Ms": 0.2
+   },
+   "worker100": {
+    "terminatedWithinMs": 2.6,
+    "startupMs": 116.2
+   }
+  },
+  {
+   "case": "factor-large-coefficients",
+   "class": "factorization limits",
+   "firstHeading": "Interpreted question",
+   "base": {
+    "ms": 1.3,
+    "cpuMs": 1.2,
+    "maxEventLoopBlockMs": 1.4,
+    "signalPolls": 25,
+    "maxGapBetweenPollsMs": 0.2
+   },
+   "timer100": {
+    "settledMs": 0.5,
+    "settled": "returned: \"Interpreted question\"",
+    "cpuAfter200Ms": 0.4
+   },
+   "deadlinePoll100": {
+    "settledMs": 0.7,
+    "settled": "returned a result before the deadline",
+    "polls": 25,
+    "cpuAfter200Ms": 0.2
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 111.9
+   }
+  },
+  {
+   "case": "expand-400",
+   "class": "operation budget",
+   "firstHeading": "Not supported",
+   "base": {
+    "ms": 0.2,
+    "cpuMs": 0.2,
+    "maxEventLoopBlockMs": 1.1,
+    "signalPolls": 8,
+    "maxGapBetweenPollsMs": 0.1
+   },
+   "timer100": {
+    "settledMs": 0.3,
+    "settled": "returned: \"Not supported\"",
+    "cpuAfter200Ms": 0.4
+   },
+   "deadlinePoll100": {
+    "settledMs": 0.3,
+    "settled": "returned a result before the deadline",
+    "polls": 8,
+    "cpuAfter200Ms": 0.1
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 119.7
+   }
+  },
+  {
+   "case": "power-tower",
+   "class": "operation budget",
+   "firstHeading": "Not supported",
+   "base": {
+    "ms": 0.2,
+    "cpuMs": 0.3,
+    "maxEventLoopBlockMs": 1.5,
+    "signalPolls": 10,
+    "maxGapBetweenPollsMs": 0.2
+   },
+   "timer100": {
+    "settledMs": 0.2,
+    "settled": "returned: \"Not supported\"",
+    "cpuAfter200Ms": 0.4
+   },
+   "deadlinePoll100": {
+    "settledMs": 0.3,
+    "settled": "returned a result before the deadline",
+    "polls": 10,
+    "cpuAfter200Ms": 0.1
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 113.1
+   }
+  },
+  {
+   "case": "long-sum-3000",
+   "class": "input limit",
+   "firstHeading": "Not supported",
+   "base": {
+    "ms": 0,
+    "cpuMs": 0,
+    "maxEventLoopBlockMs": 1.2,
+    "signalPolls": 3,
+    "maxGapBetweenPollsMs": 0
+   },
+   "timer100": {
+    "settledMs": 0.1,
+    "settled": "returned: \"Not supported\"",
+    "cpuAfter200Ms": 0.6
+   },
+   "deadlinePoll100": {
+    "settledMs": 0.1,
+    "settled": "returned a result before the deadline",
+    "polls": 3,
+    "cpuAfter200Ms": 0.1
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 113
+   }
+  },
+  {
+   "case": "check-work-left-to-right",
+   "class": "uncharged evaluation (leftToRightValue)",
+   "firstHeading": "Interpreted question",
+   "base": {
+    "ms": 3.4,
+    "cpuMs": 3.4,
+    "maxEventLoopBlockMs": 3.6,
+    "signalPolls": 303,
+    "maxGapBetweenPollsMs": 1.4
+   },
+   "timer100": {
+    "settledMs": 1.7,
+    "settled": "returned: \"Interpreted question\"",
+    "cpuAfter200Ms": 0.5
+   },
+   "deadlinePoll100": {
+    "settledMs": 2.4,
+    "settled": "returned a result before the deadline",
+    "polls": 303,
+    "cpuAfter200Ms": 0.1
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 113.2
+   }
+  },
+  {
+   "case": "biology-1920-chars",
+   "class": "biology lookup scaling",
+   "firstHeading": "Interpreted question",
+   "base": {
+    "ms": 0.6,
+    "cpuMs": 0.6,
+    "maxEventLoopBlockMs": 1.1,
+    "signalPolls": 3,
+    "maxGapBetweenPollsMs": 0.4
+   },
+   "timer100": {
+    "settledMs": 0.6,
+    "settled": "returned: \"Interpreted question\"",
+    "cpuAfter200Ms": 0.5
+   },
+   "deadlinePoll100": {
+    "settledMs": 0.8,
+    "settled": "returned a result before the deadline",
+    "polls": 3,
+    "cpuAfter200Ms": 0.1
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 68.5
+   }
+  },
+  {
+   "case": "quadratic (control)",
+   "class": "control",
+   "firstHeading": "Interpreted question",
+   "base": {
+    "ms": 0.6,
+    "cpuMs": 0.6,
+    "maxEventLoopBlockMs": 1.1,
+    "signalPolls": 44,
+    "maxGapBetweenPollsMs": 0.1
+   },
+   "timer100": {
+    "settledMs": 0.7,
+    "settled": "returned: \"Interpreted question\"",
+    "cpuAfter200Ms": 0.4
+   },
+   "deadlinePoll100": {
+    "settledMs": 0.8,
+    "settled": "returned a result before the deadline",
+    "polls": 44,
+    "cpuAfter200Ms": 0.2
+   },
+   "worker100": {
+    "finishedBeforeKill": true,
+    "startupMs": 122.5
+   }
+  }
+ ]
+}

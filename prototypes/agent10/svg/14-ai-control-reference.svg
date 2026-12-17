@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447.3 596.4" width="447.3" height="596.4">
+<!-- Agent 10 static design prototype. Synthetic content only. Not production output, not a functioning control, no device integration. Spec: docs/agent10/GRAYSCALE-DESIGN-SYSTEM.md -->
+<title>Prototype 14 · AI Control reference sheet</title>
+<rect x="0" y="0" width="447.3" height="596.4" fill="#ffffff"/>
+<g font-family="Helvetica, Arial, sans-serif" fill="#000000">
+<text x="36" y="34" font-size="8" fill="#595959" letter-spacing="0.6">AI CONTROL · REFERENCE SHEET</text>
+<text x="411.3" y="34" font-size="8" fill="#595959" text-anchor="end">Page 1 of 1</text>
+<text x="36" y="62" font-size="8.5" fill="#595959" letter-spacing="0.6">AI CONTROL · REFERENCE SHEET</text>
+<text x="36" y="81" font-size="15" font-weight="bold">Commands and what to expect</text>
+<text x="36" y="96" font-size="8" fill="#595959">Version 1 · for the AI Control notebook</text>
+<line x1="36" y1="104" x2="411.3" y2="104" stroke="#000000" stroke-width="1"/>
+<text x="36" y="118" font-size="9.5" font-style="italic">A reminder to keep in your AI Control notebook. This sheet does nothing</text>
+<text x="36" y="131" font-size="9.5" font-style="italic">by itself: the bridge on your PC reads what you write.</text>
+<text x="36" y="153" font-size="8" font-weight="bold" letter-spacing="0.4">THE THREE COMMANDS</text>
+<line x1="36" y1="158" x2="411.3" y2="158" stroke="#000000" stroke-width="0.75"/>
+<text x="36" y="175" font-size="13" font-weight="bold" letter-spacing="0.5">ANSWER</text>
+<text x="128" y="175" font-size="9.5">Where: any notebook the bridge watches.</text>
+<text x="128" y="187" font-size="9.5">Does: answers the question written just above it, once.</text>
+<text x="128" y="199" font-size="9.5">You see: one new document in AI Responses.</text>
+<line x1="36" y1="207" x2="411.3" y2="207" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="223" font-size="13" font-weight="bold" letter-spacing="0.5">LOCK AI</text>
+<text x="128" y="223" font-size="9.5">Where: any watched notebook, while the AI is unlocked.</text>
+<text x="128" y="235" font-size="9.5">Does: turns AI help off until it is unlocked.</text>
+<text x="128" y="247" font-size="9.5">You see: nothing on the tablet. Check the PC.</text>
+<line x1="36" y1="255" x2="411.3" y2="255" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="271" font-size="13" font-weight="bold" letter-spacing="0.5">UNLOCK AI</text>
+<text x="128" y="271" font-size="9.5">Where: only in this AI Control notebook.</text>
+<text x="128" y="283" font-size="9.5">Never works during an exam lock or against a PC lock.</text>
+<text x="128" y="295" font-size="9.5">Does: allows ANSWER again. It never answers anything.</text>
+<line x1="36" y1="303" x2="411.3" y2="303" stroke="#999999" stroke-width="0.5"/>
+<text x="36" y="319" font-size="8" font-weight="bold" letter-spacing="0.4">HOW TO WRITE A COMMAND</text>
+<line x1="36" y1="324" x2="411.3" y2="324" stroke="#000000" stroke-width="0.75"/>
+<rect x="36.0" y="332" width="112" height="74" fill="none" stroke="#000000" stroke-width="0.75"/>
+<polyline points="46.0,348 66.0,345 86.0,349 106.0,346 126.0,348" fill="none" stroke="#595959" stroke-width="1"/>
+<polyline points="46.0,362 61.0,359 76.0,363 91.0,360 106.0,362" fill="none" stroke="#595959" stroke-width="1"/>
+<text x="46.0" y="386" font-size="11" font-weight="bold">ANSWER</text>
+<text x="36.0" y="419" font-size="8" font-weight="bold" letter-spacing="0.4">WORKS</text>
+<text x="36.0" y="431" font-size="9">Capitals, on its own line,</text>
+<text x="36.0" y="442" font-size="9">under your question.</text>
+<rect x="167.6" y="332" width="112" height="74" fill="none" stroke="#000000" stroke-width="0.75"/>
+<polyline points="177.6,348 197.6,345 217.6,349 237.6,346 257.6,348" fill="none" stroke="#595959" stroke-width="1"/>
+<polyline points="177.6,366 187.6,363 197.6,367 207.6,364 217.6,366" fill="none" stroke="#595959" stroke-width="1"/>
+<text x="223.6" y="370" font-size="8.5" font-weight="bold">ANSWER</text>
+<text x="167.6" y="419" font-size="8" font-weight="bold" letter-spacing="0.4">IGNORED</text>
+<text x="167.6" y="431" font-size="9">On the same line as</text>
+<text x="167.6" y="442" font-size="9">the question.</text>
+<rect x="299.2" y="332" width="112" height="74" fill="none" stroke="#000000" stroke-width="0.75"/>
+<polyline points="309.2,348 329.2,345 349.2,349 369.2,346 389.2,348" fill="none" stroke="#595959" stroke-width="1"/>
+<polyline points="309.2,362 324.2,359 339.2,363 354.2,360 369.2,362" fill="none" stroke="#595959" stroke-width="1"/>
+<text x="309.2" y="386" font-size="11">answer</text>
+<text x="299.2" y="419" font-size="8" font-weight="bold" letter-spacing="0.4">IGNORED</text>
+<text x="299.2" y="431" font-size="9">Lower case is not</text>
+<text x="299.2" y="442" font-size="9">a command.</text>
+<rect x="36" y="458" width="3" height="40" fill="#000000"/>
+<text x="47" y="467" font-size="8" font-weight="bold" letter-spacing="0.4">! IF UNSURE, NOTHING HAPPENS</text>
+<text x="47" y="480" font-size="9.5">If a command cannot be read clearly, the bridge does nothing. Write it</text>
+<text x="47" y="493" font-size="9.5">again more clearly. Each ANSWER is used only once.</text>
+<rect x="36" y="508" width="3" height="40" fill="#000000"/>
+<text x="47" y="517" font-size="8" font-weight="bold" letter-spacing="0.4">THE PC LOCK IS ALWAYS IN CHARGE</text>
+<text x="47" y="530" font-size="9.5">A lock set on the PC, or an exam lock, cannot be lifted by handwriting.</text>
+<text x="47" y="543" font-size="9.5">The PC shows the true AI status at any time.</text>
+<text x="36" y="574" font-size="8" fill="#595959">Reference sheet · imported once by you · not a control · Page 1 of 1</text>
+</g>
+</svg>

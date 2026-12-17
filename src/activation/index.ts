@@ -1,0 +1,21 @@
+// Public entry points of the activation area (Agent 2).
+export type { CommandCandidate, CommandRejection, CommandThresholds, RejectionReason } from './commands.ts';
+export { DEFAULT_THRESHOLDS, MIN_THRESHOLD, detectCommands, sameLine, validateThresholds } from './commands.ts';
+export type { ActivationConfig, ActivationEngine, CommandProvenance, PageCountEvidence, TrustedPageCount, BaselineResult, SweepResult, BatchDecision, BatchInput, BatchNote, BatchPage, ProcessingScope } from './engine.ts';
+export type { DispatchRefusal, Dispatched, StudyLockState } from './engine.ts';
+export type { UnresolvedLockReason } from './engine.ts';
+export type { ConfirmRefusal, ConfirmResult, DeclineResult, HeldAnswer, HeldAnswers, OwnerConfirmation } from './engine.ts';
+export { CONFIRMATION_TTL_MS, HOLD_TTL_MS, MAX_HOLDS, MAX_HOLD_RECORD_BYTES, POSSIBLE_ANSWER_FLOOR, cancelMarkerKey } from './holds.ts';
+export { LOCK_PLAUSIBLE, TRUSTED_PAGE_COUNT_SOURCES, trustedPageCount, createActivationEngine, isCancellation } from './engine.ts';
+export type { CommandIdentity, IdentitySource } from './identity.ts';
+export type { CommandIdentities } from './identity.ts';
+export { CELL_SIZE, MIN_SHAPE_POINTS, NO_IDENTITY, commandIdentities, commandIdentity, shapeHash, strokeClaimId, strokeHash, strokesInBox, validKey } from './identity.ts';
+export type { ActivationLedger, LedgerEntry, LedgerOptions, LedgerState } from './ledger.ts';
+export { DEFAULT_FULL_SCAN_EVERY, TERMINAL_STATES, canTransition, createLedger } from './ledger.ts';
+export type { EffectiveLock, HandwrittenUnlockResult, LiftResult, LockController, LockRecord, LockSource, PcUnlockResult, SuspendResult, TrackedWork } from './lockState.ts';
+export { createLockController, isLockChange, isSuspended } from './lockState.ts';
+export type { OwnerAction, OwnerActionCheck, OwnerActionIssuer, OwnerActionKind } from './ownerAction.ts';
+export { OWNER_ACTION_KINDS, OWNER_ACTION_TTL_MS, claimOwnerActionIssuer, isOwnerAction, spendOwnerAction } from './ownerAction.ts';
+export type { RequestMutex } from './mutex.ts';
+export { createRequestMutex } from './mutex.ts';
+export { sha256, sha256Hex } from './sha256.ts';
