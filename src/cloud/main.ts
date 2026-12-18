@@ -5,6 +5,7 @@
 //   node src/cloud/main.ts run       watch the account and answer, for BRIDGE_MINUTES minutes
 //                                    (0 = one quick check: two passes, then stop)
 //   node src/cloud/main.ts status    what the cloud holds and what the bridge last did (changes nothing)
+//   node src/cloud/main.ts check     how the cloud stores the newest documents, file by file (changes nothing)
 //   node src/cloud/main.ts lock | unlock
 //
 // Settings (environment):

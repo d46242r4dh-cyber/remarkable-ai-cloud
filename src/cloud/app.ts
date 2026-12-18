@@ -1,4 +1,4 @@
-// Cloud bridge: the commands (connect, run, status, lock, unlock). Everything that reaches
+// Cloud bridge: the commands (connect, run, status, check, lock, unlock). Everything that reaches
 // outside (the reMarkable cloud, Gemini, the clock, the environment) is passed in, so the
 // commands are tested against rmapi-js's simulated cloud. main.ts wires the real things.
 // Nothing here loads rmapi-js itself (types only), so this file also loads where it is not installed.
@@ -6,6 +6,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from '
 import { join } from 'node:path';
 import type { Client, DeviceToken } from 'rmapi-js';
 import type { CloudTablet } from './cloudTablet.ts';
+import { checkAccount } from './check.ts';
 import { collectFiles, open, restoreFiles, seal, type VaultContent } from './vault.ts';
 import { runSession, type SessionOptions } from './session.ts';
 import type { NotebookReader } from '../live/reader.ts';
@@ -144,7 +145,8 @@ export async function runCommand(command: string, d: AppDeps): Promise<number> {
   restoreFiles(dir, vault.files);
   const store = new StateFile(dir);
   const save = () => saveVault({ ...vault, files: collectFiles(dir) });
-  const tablet = d.makeTablet(d.makeClient(d.parseToken(vault.deviceToken)));
+  const client = d.makeClient(d.parseToken(vault.deviceToken));
+  const tablet = d.makeTablet(client);
   const models = env('BRIDGE_MODELS').split(',').map((s) => s.trim()).filter(Boolean);
 
   if (command === 'lock' || command === 'unlock') {
@@ -175,7 +177,12 @@ export async function runCommand(command: string, d: AppDeps): Promise<number> {
     say(`Saved state (last finished run): AI is ${s.locked ? 'LOCKED' : 'on'}; replies waiting to upload: ${s.pending.length}; commands handled: ${Object.values(s.handled).flat().length}${vault.authFailedAt ? `; pairing refused at ${vault.authFailedAt}` : ''}.`);
     return 0;
   }
-  if (command !== 'run') { say(`Unknown command ${command}. Use connect, run, status, lock or unlock.`); return 1; }
+  if (command === 'check') {
+    // Reads only: how the cloud stores the newest documents, file by file (see check.ts).
+    await checkAccount(client, say, { days: 3, most: 16, now: now() });
+    return 0;
+  }
+  if (command !== 'run') { say(`Unknown command ${command}. Use connect, run, status, check, lock or unlock.`); return 1; }
 
   // Every state change also goes into the vault file at once, so a cancelled run loses nothing.
   const writeState = store.save.bind(store);

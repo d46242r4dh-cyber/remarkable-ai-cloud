@@ -19,7 +19,7 @@ name: Cloud bridge (no laptop)
 run-name: >-
   ${{ github.event_name == 'schedule' && 'Check that the bridge is on'
   || inputs.action == 'connect' && 'Pair with reMarkable'
-  || inputs.action == 'status' && 'Status'
+  || (inputs.action == 'status' || inputs.action == 'check') && 'Status'
   || 'Bridge' }}
 
 on:
@@ -30,7 +30,7 @@ on:
       action:
         description: 'What to do'
         type: choice
-        options: [run, connect, status]
+        options: [run, connect, status, check]
         default: run
       code:
         description: 'For "connect" only: the one-time code from my.remarkable.com/device/browser/connect'
@@ -191,10 +191,10 @@ jobs:
           echo "Could not start the next run. The schedule starts it instead."
           exit 1
 
-  # Shows what the cloud holds and what the bridge last did. Reads only, and does not wait for
-  # (or disturb) a bridge that is running.
+  # Shows what the cloud holds and what the bridge last did ("check": how the newest documents are
+  # stored, file by file). Reads only, and does not wait for (or disturb) a bridge that is running.
   status:
-    if: github.event_name == 'workflow_dispatch' && inputs.action == 'status'
+    if: github.event_name == 'workflow_dispatch' && (inputs.action == 'status' || inputs.action == 'check')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -214,7 +214,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           BRIDGE_SECRET: ${{ secrets.BRIDGE_SECRET }}
-        run: node src/cloud/main.ts status
+          ACTION: ${{ inputs.action }}
+        run: node src/cloud/main.ts "$ACTION"
 
   # Pairs with the reMarkable account. Stops a running bridge first: it holds the old connection
   # and would save it over the new one when it ends.
