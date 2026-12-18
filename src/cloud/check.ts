@@ -21,33 +21,50 @@ const stamp = (v: unknown): string => {
   return t && typeof t === 'object' ? String(t.timestamp ?? '?') : '-';
 };
 
-/** A page file's blocks as type:oldest-version:version:length, and the author numbers of its author table. */
-export function describePage(bytes: Uint8Array): { blocks: string[]; authors: number[]; problem?: string } {
+/** What describePage finds in a page file. */
+export interface PageDescription {
+  /** Every block as type:oldest-version:version:length. */
+  blocks: string[];
+  /** The block types, in file order (5 = a stroke, 7 = the typed text). */
+  types: number[];
+  /** The author numbers of the page's author table, and each author's id as the file stores it (hex). */
+  authors: number[];
+  authorKeys: string[];
+  problem?: string;
+}
+
+/** A page file's blocks and the authors its author table names. */
+export function describePage(bytes: Uint8Array): PageDescription {
   const blocks: string[] = [];
+  const types: number[] = [];
   const authors: number[] = [];
+  const authorKeys: string[] = [];
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const head = new TextDecoder('latin1').decode(bytes.subarray(0, 43));
-  if (!head.startsWith('reMarkable .lines file, version=6')) return { blocks, authors, problem: `not a version 6 page (${head.slice(0, 40).trim()})` };
+  const found = (problem?: string): PageDescription => ({ blocks, types, authors, authorKeys, ...(problem ? { problem } : {}) });
+  if (!head.startsWith('reMarkable .lines file, version=6')) return found(`not a version 6 page (${head.slice(0, 40).trim()})`);
   let at = 43;
   while (at < bytes.length) {
-    if (at + 8 > bytes.length) return { blocks, authors, problem: `cut off inside a block header at byte ${at}` };
+    if (at + 8 > bytes.length) return found(`cut off inside a block header at byte ${at}`);
     const length = view.getUint32(at, true);
     const type = bytes[at + 7]!;
     blocks.push(`${type}:${bytes[at + 5]}:${bytes[at + 6]}:${length}`);
+    types.push(type);
     const body = at + 8;
-    if (body + length > bytes.length) return { blocks, authors, problem: `block at byte ${at} runs past the end of the file` };
+    if (body + length > bytes.length) return found(`block at byte ${at} runs past the end of the file`);
     if (type === 9) {
       // The author table: a count, then per author a sub-block holding a 16-byte uuid and a 2-byte number.
       let p = body + 1;
       for (let i = 0; i < bytes[body]! && p + 24 <= body + length; i++) {
         const inner = view.getUint32(p + 1, true);
         authors.push(view.getUint16(p + 5 + inner - 2, true));
+        authorKeys.push(Buffer.from(bytes.subarray(p + 6, p + 22)).toString('hex'));
         p += 5 + inner;
       }
     }
     at = body + length;
   }
-  return { blocks, authors };
+  return found();
 }
 
 /** What a .content file says about its pages and authors (no names). */

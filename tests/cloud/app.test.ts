@@ -153,6 +153,31 @@ test('connect, then a session that sees new writing, answers it and hands over; 
     assert.match(status, new RegExp(`Notebook ${w.notebook.slice(0, 4)}: 1 page\\(s\\), changed .*; read at this version; handled 1 \\(last ANSWER p1 answered `));
     assert.match(status, /Cloud: 1 notebooks, 2 items; newest other document changed 2026-/);
     assert.ok(!status.includes(NOTEBOOK));
+
+    // The deeper check reads the newest documents file by file. It changes nothing and names nothing.
+    w.lines.length = 0;
+    assert.equal(await w.run('check'), 0);
+    assert.equal(w.cloud.rootHash, before);
+    const check = w.lines.join('\n');
+    assert.match(check, /^Cloud: index format 4, .* 2 items, 0 lines that are not items, 0 items that cannot be read\.$/m);
+    assert.match(check, /pdf: \d+ bytes, checksum [0-9a-f]{8}/);
+    assert.match(check, /^Check done: no problems found in what the cloud holds\.$/m);
+    assert.match(check, /Nothing was changed\.$/m);
+    assert.ok(!check.includes(NOTEBOOK) && !check.includes('Secret sums'));
+
+    // Repair has nothing to take back here: replies are PDFs, and the setting for typed pages is ignored.
+    w.lines.length = 0;
+    assert.equal(await w.run('repair'), 0);
+    assert.equal(w.cloud.rootHash, before);
+    assert.match(w.lines.join('\n'), /Removed 0 of 0 typed page\(s\) of the bridge\.|nothing to look at\./);
+    w.settings.BRIDGE_REPLY = 'notebook';
+    w.clock += 60_000; w.tabletWrites();
+    w.found = [{ ...w.found[0]!, question: 'another question' }];
+    w.lines.length = 0; w.between = () => {};
+    assert.equal(await w.run('run'), 0);
+    assert.match(w.lines.join('\n'), /BRIDGE_REPLY=notebook is ignored/);
+    assert.equal(w.replies().length, 2, 'the reply is a PDF');
+    assert.match(w.lines.join('\n'), /Replies: separate PDF\./);
   } finally { w.dispose(); }
 });
 

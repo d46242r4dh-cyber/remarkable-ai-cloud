@@ -6,6 +6,7 @@
 //                                    (0 = one quick check: two passes, then stop)
 //   node src/cloud/main.ts status    what the cloud holds and what the bridge last did (changes nothing)
 //   node src/cloud/main.ts check     how the cloud stores the newest documents, file by file (changes nothing)
+//   node src/cloud/main.ts repair    removes the typed reply pages an earlier version added inside notebooks
 //   node src/cloud/main.ts lock | unlock
 //
 // Settings (environment):
@@ -16,7 +17,7 @@
 //   BRIDGE_INTERVAL   seconds between checks (default 20); BRIDGE_QUICK while a change waits (default 6)
 //   BRIDGE_SETTLE     seconds a synced notebook must stay unchanged before it is read (default 5)
 //   BRIDGE_MODELS     comma list of Gemini models
-//   BRIDGE_REPLY      notebook = reply as a typed page in the notebook; anything else = a separate PDF
+//   BRIDGE_REPLY      no longer used: replies are always separate PDFs (tablets cannot open typed reply pages)
 //   BRIDGE_LOG        quiet = log problems and totals only (no line per reply)
 //   BRIDGE_EVENT      what started the run (schedule, workflow_dispatch)
 //   REMARKABLE_CODE   connect only: the one-time code

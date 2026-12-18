@@ -60,10 +60,18 @@ In the list of runs (Actions tab) you will see these names:
   limit for a run), then starts the next one, which carries on from the saved state.
 - **Check that the bridge is on**: twice an hour GitHub looks whether a bridge run is going.
   If one is, this check ends in a few seconds (its bridge part shows as skipped). If none is,
-  it becomes the bridge. This is the safety net when a run ends unexpectedly.
-- **Status** and **Pair with reMarkable**: the two things you can start by hand (below).
+  it becomes the bridge. This is what starts the bridge in the morning, and the safety net when
+  a run ends unexpectedly.
+- **Status** and **Pair with reMarkable**: the things you can start by hand (below).
 
 Only one bridge runs at a time, so a question never gets two replies from it.
+
+**Hours.** The bridge is on every day from 7:00 to 22:00 (10 PM), your local time. The last run
+of the day ends at 22:00 and starts no other. From 6:00 the twice-hourly check starts it again;
+that is an hour early on purpose, because GitHub often starts scheduled runs late, so the
+bridge is normally on well before 7:00. Outside those hours nothing runs. To use it at night,
+press Run workflow with action `run`: it then runs for almost 6 hours. The hours are set at the
+top of the workflow file (see Settings).
 
 ## Everyday use
 
@@ -71,9 +79,14 @@ Only one bridge runs at a time, so a question never gets two replies from it.
 - Do not run the laptop bridge and the cloud bridge at the same time, or a question can get two replies.
 - **A reply does not come?** First look at the tablet: is the Wi-Fi symbol on, and does the
   notebook show as synced? The bridge can only read what has reached the reMarkable cloud.
+  Is it between 7:00 and 22:00? Outside those hours the bridge is off (see Hours above).
   Then start a status run: Actions, "Cloud bridge (no laptop)", Run workflow, action `status`.
   It does not disturb the bridge. Its log shows when each of the newest notebooks last changed
   in the cloud, whether the bridge has read that version, and what it did with it.
+- **A deeper look**: action `check` reads every file of the documents changed in the last three
+  days, as the cloud stores them, and prints sizes, checksums and page structure (never a name
+  or anything written on a page). It changes nothing. It is for finding out why a tablet will
+  not sync or will not show a page.
 - **Restart the bridge**: Run workflow with action `run`. The run that is going notices within
   about a minute, saves its state and lets the new one take over. Nothing is lost or answered
   twice.
@@ -91,19 +104,17 @@ Only one bridge runs at a time, so a question never gets two replies from it.
 
 At the top of `.github/workflows/cloud-bridge.yml`:
 
-- `ACTIVE_DAYS`, `ACTIVE_FROM`, `ACTIVE_TO`: when the bridge keeps itself running. Empty
-  `ACTIVE_DAYS` means day and night. `'12345'` with `'7'` and `'18'` means Monday to Friday,
-  7:00 to 18:00; outside those hours "Run workflow" with action `run` still starts it for
-  one run of almost 6 hours.
+- `ACTIVE_DAYS`, `ACTIVE_FROM`, `ACTIVE_TO`: when the bridge keeps itself running. Now
+  `'1234567'`, `'6'` and `'22'`: every day, started from 6:00 (so that it is on by 7:00) until
+  22:00. Days are 1 = Monday to 7 = Sunday, so `'12345'` would be Monday to Friday. Empty
+  `ACTIVE_DAYS` means day and night. Outside the hours "Run workflow" with action `run` still
+  starts it for one run of almost 6 hours.
 - `UTC_OFFSET`: your local time as hours from UTC (`'-7'` for Vancouver). Used for the active
   hours and for the time in reply titles.
 - `RUN_MINUTES`: how long one run watches (340).
 
 As repository variables (Settings, Secrets and variables, Actions, Variables):
 
-- `BRIDGE_REPLY` = `notebook`: the reply is typed onto a new page right after your question's
-  page, inside the notebook, instead of a separate PDF (a reply with a graph or figure still
-  comes as a PDF). Off by default until it has been checked on a real tablet.
 - `BRIDGE_LOG` = `quiet`: see above.
 - `BRIDGE_TZ` (for example `America/Toronto`): a named time zone for reply titles, instead of
   `UTC_OFFSET`.
@@ -120,6 +131,9 @@ As repository variables (Settings, Secrets and variables, Actions, Variables):
   decide to switch the workflow off. Limiting the hours with `ACTIVE_DAYS` keeps the use
   small. If GitHub ever stops it, the same code can run on any computer that stays on
   (`src/cloud/main.ts` lists its settings at the top).
+- GitHub's schedule is not exact: the twice-hourly check can come late or be skipped, and
+  after the workflow file changes it can take a few hours before the checks start again. If the
+  bridge is not on in the morning, Run workflow with action `run` starts it at once.
 - GitHub pauses scheduled runs in a repository with no changes for 60 days; pressing
   "Enable workflow" on the Actions page turns them back on.
 - Notebooks not opened for 50 days stop syncing on the free plan, so they are not read. The
@@ -127,3 +141,9 @@ As repository variables (Settings, Secrets and variables, Actions, Variables):
 - Gemini's free tier allows a limited number of requests a day. When it is used up the bridge
   waits and tries again, so a reply can be late.
 - Typed text (keyboard) is not read yet, only handwriting.
+- Replies come as separate PDFs only. A reply typed onto a new page inside the notebook was
+  tried on 2026-12-17 and is switched off: the tablet (software 3.30) could not open the page
+  the cloud library wrote ("Unable to view page"), although the library itself read it back
+  without a problem. The action `repair` removes such pages again: it marks deleted, the way
+  the tablet does, every page that the bridge wrote alone and that holds only typed text.
+  Handwriting and pages anyone else wrote on are never touched.

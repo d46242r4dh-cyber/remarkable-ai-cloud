@@ -3,9 +3,10 @@ name: Cloud bridge (no laptop)
 # Answers the tablet through the reMarkable cloud, so no laptop has to be on. See docs/CLOUD-BRIDGE.md.
 #
 # Public repository: one run watches the account for almost 6 hours, checking the cloud every
-# 20 seconds, and starts the next run when it ends. The schedule below is only the safety net:
-# it starts the bridge when it is not running. ACTIVE_DAYS can limit all of this to some days
-# and hours.
+# 20 seconds, and starts the next run when it ends. ACTIVE_DAYS, ACTIVE_FROM and ACTIVE_TO (below)
+# limit this to some days and hours: the last run of the day ends at ACTIVE_TO and starts no
+# other. The schedule starts the bridge when it is not running: in the morning, and after a
+# run that failed.
 # Private repository: nothing runs by itself (the free plan's minutes would not last long);
 # "Run workflow" makes one quick check.
 #
@@ -19,7 +20,7 @@ name: Cloud bridge (no laptop)
 run-name: >-
   ${{ github.event_name == 'schedule' && 'Check that the bridge is on'
   || inputs.action == 'connect' && 'Pair with reMarkable'
-  || (inputs.action == 'status' || inputs.action == 'check') && 'Status'
+  || (inputs.action == 'status' || inputs.action == 'check' || inputs.action == 'repair') && 'Status'
   || 'Bridge' }}
 
 on:
@@ -30,7 +31,7 @@ on:
       action:
         description: 'What to do'
         type: choice
-        options: [run, connect, status, check]
+        options: [run, connect, status, check, repair]
         default: run
       code:
         description: 'For "connect" only: the one-time code from my.remarkable.com/device/browser/connect'
@@ -47,9 +48,11 @@ env:
   # When the bridge keeps itself running in a public repository. Empty ACTIVE_DAYS = day and night.
   # Example: ACTIVE_DAYS '12345', ACTIVE_FROM '7', ACTIVE_TO '18' = Monday to Friday, 7:00 to 18:00.
   # Outside these hours "Run workflow" still starts it for one run.
-  ACTIVE_DAYS: ''
-  ACTIVE_FROM: '7'
-  ACTIVE_TO: '18'
+  # Now: every day until 22:00. It is meant to be on from 7:00; ACTIVE_FROM is an hour earlier
+  # because GitHub starts scheduled runs late, sometimes by most of an hour.
+  ACTIVE_DAYS: '1234567'
+  ACTIVE_FROM: '6'
+  ACTIVE_TO: '22'
   # Local time = UTC + this many whole hours. Also used for the time in reply titles.
   UTC_OFFSET: '-7'
   WORKFLOW_FILE: cloud-bridge.yml
@@ -123,20 +126,28 @@ jobs:
         id: plan
         env:
           PRIVATE: ${{ github.event.repository.private }}
+          EVENT: ${{ github.event_name }}
+          STARTED_BY: ${{ github.triggering_actor }}
         run: |
           minutes=$RUN_MINUTES
           if [ "$PRIVATE" = true ]; then
             minutes=0   # private repository: one quick check
           elif [ -n "$ACTIVE_DAYS" ]; then
+            inside=false
             read -r dow hour minute <<<"$(date -u -d "$UTC_OFFSET hours" '+%u %-H %-M')"
             case "$ACTIVE_DAYS" in
-              *"$dow"*)
-                if [ "$hour" -ge "$ACTIVE_FROM" ] && [ "$hour" -lt "$ACTIVE_TO" ]; then
-                  left=$(( (ACTIVE_TO - hour) * 60 - minute ))
-                  if [ "$left" -lt "$minutes" ]; then minutes=$left; fi
-                  if [ "$minutes" -lt 2 ]; then minutes=2; fi
-                fi ;;
+              *"$dow"*) if [ "$hour" -ge "$ACTIVE_FROM" ] && [ "$hour" -lt "$ACTIVE_TO" ]; then inside=true; fi ;;
             esac
+            if [ "$inside" = true ]; then
+              # Not past the end of the active hours.
+              left=$(( (ACTIVE_TO - hour) * 60 - minute ))
+              if [ "$left" -lt "$minutes" ]; then minutes=$left; fi
+              if [ "$minutes" -lt 2 ]; then minutes=2; fi
+            elif [ "$EVENT" = schedule ] || [ "$STARTED_BY" = 'github-actions[bot]' ]; then
+              # Started by the schedule or by the run before it, a moment before the active hours
+              # ended: one quick check and no more. (A run somebody starts by hand gets its full time.)
+              minutes=0
+            fi
           fi
           # The time zone for reply titles, from the offset (Etc/GMT+7 is UTC-7).
           if [ "$UTC_OFFSET" -le 0 ]; then tz="Etc/GMT+$(( -UTC_OFFSET ))"; else tz="Etc/GMT-$UTC_OFFSET"; fi
@@ -193,8 +204,12 @@ jobs:
 
   # Shows what the cloud holds and what the bridge last did ("check": how the newest documents are
   # stored, file by file). Reads only, and does not wait for (or disturb) a bridge that is running.
+  # "repair" is the one exception to reading only: it removes the typed reply pages an earlier
+  # version of the bridge added inside notebooks, which tablets cannot open.
   status:
-    if: github.event_name == 'workflow_dispatch' && (inputs.action == 'status' || inputs.action == 'check')
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      (inputs.action == 'status' || inputs.action == 'check' || inputs.action == 'repair')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -268,5 +283,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if [ -n "$ACTIVE_DAYS" ]; then
+            inside=false
+            read -r dow hour <<<"$(date -u -d "$UTC_OFFSET hours" '+%u %-H')"
+            case "$ACTIVE_DAYS" in
+              *"$dow"*) if [ "$hour" -ge "$ACTIVE_FROM" ] && [ "$hour" -lt "$ACTIVE_TO" ]; then inside=true; fi ;;
+            esac
+            if [ "$inside" = false ]; then
+              echo "Paired. The bridge is outside its active hours now: it starts by itself when they begin, or at once with Run workflow (action run)."
+              exit 0
+            fi
+          fi
           gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/$WORKFLOW_FILE/dispatches" \
             -f ref="$GITHUB_REF_NAME" -f 'inputs[action]=run'

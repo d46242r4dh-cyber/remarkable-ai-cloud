@@ -1,4 +1,4 @@
-// Cloud bridge: the commands (connect, run, status, check, lock, unlock). Everything that reaches
+// Cloud bridge: the commands (connect, run, status, check, repair, lock, unlock). Everything that reaches
 // outside (the reMarkable cloud, Gemini, the clock, the environment) is passed in, so the
 // commands are tested against rmapi-js's simulated cloud. main.ts wires the real things.
 // Nothing here loads rmapi-js itself (types only), so this file also loads where it is not installed.
@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import type { Client, DeviceToken } from 'rmapi-js';
 import type { CloudTablet } from './cloudTablet.ts';
 import { checkAccount } from './check.ts';
+import { removeOwnTypedPages } from './repair.ts';
 import { collectFiles, open, restoreFiles, seal, type VaultContent } from './vault.ts';
 import { runSession, type SessionOptions } from './session.ts';
 import type { NotebookReader } from '../live/reader.ts';
@@ -178,11 +179,18 @@ export async function runCommand(command: string, d: AppDeps): Promise<number> {
     return 0;
   }
   if (command === 'check') {
-    // Reads only: how the cloud stores the newest documents, file by file (see check.ts).
+    // Reads only: how the cloud stores the newest documents, file by file (see check.ts), and
+    // which typed pages of the bridge "repair" would remove.
     await checkAccount(client, say, { days: 3, most: 16, now: now() });
+    await removeOwnTypedPages(client, say, { days: 7, now: now(), dry: true });
     return 0;
   }
-  if (command !== 'run') { say(`Unknown command ${command}. Use connect, run, status, check, lock or unlock.`); return 1; }
+  if (command === 'repair') {
+    // Takes back the typed reply pages an earlier version added inside notebooks (see repair.ts).
+    const r = await removeOwnTypedPages(client, say, { days: 7, now: now(), dry: false });
+    return r.removed === r.found ? 0 : 1;
+  }
+  if (command !== 'run') { say(`Unknown command ${command}. Use connect, run, status, check, repair, lock or unlock.`); return 1; }
 
   // Every state change also goes into the vault file at once, so a cancelled run loses nothing.
   const writeState = store.save.bind(store);
@@ -190,7 +198,10 @@ export async function runCommand(command: string, d: AppDeps): Promise<number> {
 
   const quiet = env('BRIDGE_LOG').toLowerCase() === 'quiet';
   let unprinted = 0;
-  const inNotebook = env('BRIDGE_REPLY').toLowerCase() === 'notebook';
+  // Replies typed into the notebook are switched off: a tablet on software 3.30 cannot open the
+  // pages the cloud library writes ("Unable to view page"). Every reply is a separate PDF.
+  const inNotebook = false;
+  if (env('BRIDGE_REPLY').toLowerCase() === 'notebook') say('BRIDGE_REPLY=notebook is ignored: tablets cannot open typed reply pages. Replies come as PDFs.');
   const bridge = new LiveBridge({
     tablet, store,
     reader: d.makeReader(apiKey, models),
@@ -202,7 +213,7 @@ export async function runCommand(command: string, d: AppDeps): Promise<number> {
     now: () => new Date(now()),
   });
   const minutes = Math.max(0, Number(env('BRIDGE_MINUTES') || '0') || 0);
-  say(`Cloud bridge running${minutes ? ` for ${minutes} min` : ' one check'}. AI is ${bridge.locked ? 'LOCKED' : 'on'}. Replies: ${inNotebook ? 'page in the notebook' : 'separate PDF'}.`);
+  say(`Cloud bridge running${minutes ? ` for ${minutes} min` : ' one check'}. AI is ${bridge.locked ? 'LOCKED' : 'on'}. Replies: separate PDF.`);
 
   const result = await runSession({
     pass: async (signal) => {

@@ -4,24 +4,37 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { checkAccount, describeContent, describeMetadata, describePage } from '../../src/cloud/check.ts';
+import { isOwnTypedPage } from '../../src/cloud/repair.ts';
 
 const HEADER = 'reMarkable .lines file, version=6          ';
 
-/** A page file: the header, an author table naming one author, and one more block. */
-function pageBytes(author: number, cut = 0): Uint8Array {
+const AUTHOR_KEY = '0102030405060708090a0b0c0d0e0f10';
+
+/** A page file: the header, an author table naming one author (or two), and one more block per type. */
+function pageBytes(author: number, cut = 0, types: number[] = [0], second = false): Uint8Array {
   const uuid = Array.from({ length: 16 }, (_, i) => i + 1);
-  const table = [1, 0x0c, 19, 0, 0, 0, 16, ...uuid, author & 0xff, author >> 8];
+  const row = (id: number[], n: number) => [0x0c, 19, 0, 0, 0, 16, ...id, n & 0xff, n >> 8];
+  const table = second ? [2, ...row(uuid, author), ...row(uuid.map((x) => x + 100), 1)] : [1, ...row(uuid, author)];
   const other = [0x1f, 1, 1, 0x21, 1];
   const block = (type: number, body: number[]) => [body.length, 0, 0, 0, 0, 1, 1, type, ...body];
-  const all = [...new TextEncoder().encode(HEADER), ...block(9, table), ...block(0, other)];
+  const all = [...new TextEncoder().encode(HEADER), ...block(9, table), ...types.flatMap((type) => block(type, other))];
   return new Uint8Array(all.slice(0, all.length - cut));
 }
 
 test('a page is described by its blocks and author numbers', () => {
-  assert.deepEqual(describePage(pageBytes(187)), { blocks: ['9:1:1:25', '0:1:1:5'], authors: [187] });
+  assert.deepEqual(describePage(pageBytes(187)), { blocks: ['9:1:1:25', '0:1:1:5'], types: [9, 0], authors: [187], authorKeys: [AUTHOR_KEY] });
   assert.deepEqual(describePage(pageBytes(300)).authors, [300]);
   assert.match(describePage(pageBytes(1, 2)).problem ?? '', /runs past the end/);
   assert.match(describePage(new TextEncoder().encode('reMarkable .lines file, version=5          ')).problem ?? '', /not a version 6 page/);
+});
+
+test('only a page of typed text that one author wrote alone counts as that author\'s typed page', () => {
+  assert.equal(isOwnTypedPage(pageBytes(223, 0, [0, 7, 2]), AUTHOR_KEY), true);
+  assert.equal(isOwnTypedPage(pageBytes(223, 0, [0, 7, 2]), AUTHOR_KEY.replace('01', 'ff')), false, 'somebody else wrote it');
+  assert.equal(isOwnTypedPage(pageBytes(223, 0, [0, 2]), AUTHOR_KEY), false, 'no typed text');
+  assert.equal(isOwnTypedPage(pageBytes(223, 0, [0, 7, 5]), AUTHOR_KEY), false, 'it has a stroke');
+  assert.equal(isOwnTypedPage(pageBytes(223, 0, [0, 7, 2], true), AUTHOR_KEY), false, 'a second author wrote on it');
+  assert.equal(isOwnTypedPage(pageBytes(223, 3, [0, 7, 2]), AUTHOR_KEY), false, 'a damaged file');
 });
 
 test('a .content and a .metadata are described without names', () => {
