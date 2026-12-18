@@ -39,8 +39,9 @@ test('a .content and a .metadata are described without names', () => {
   assert.match(content, /type notebook, format 2, pageCount 2; authors \[eeee=187, ffff=1\]; last opened page cccc at 1:1/);
   assert.match(content, /cccc\(idx ba at 1:2, template at 1:1\) dddd\(idx bb at 187:3, template at 187:3, deleted 1 at 1:9, also surprise\)/);
 
-  const metadata = describeMetadata({ visibleName: 'Private Maths Notes', parent: '', type: 'DocumentType', lastModified: '1797556768270', pinned: false, version: 1, tagsOfMine: [] });
-  assert.equal(metadata, 'in top; type=DocumentType lastModified=1797556768270 pinned=false version=1; also tagsOfMine');
+  const metadata = describeMetadata({ visibleName: 'Private Maths Notes', parent: '', type: 'DocumentType', lastModified: '1797556768270', pinned: false, version: 1, tagsOfMine: [], source: 'com.example.drive.private-file-id' });
+  assert.equal(metadata, 'in top; type=DocumentType lastModified=1797556768270 pinned=false version=1 source=set; also tagsOfMine');
+  assert.match(describeMetadata({ parent: '', source: '' }), /source=none$/);
   assert.match(describeMetadata({ parent: 'trash' }), /^in trash/);
   assert.match(describeMetadata({ parent: 'abcdef12-0000-4000-8000-000000000005' }), /^in folder abcd/);
 });

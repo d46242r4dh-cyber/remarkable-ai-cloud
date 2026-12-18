@@ -70,9 +70,12 @@ export function describeContent(c: Json): string {
 /** What a .metadata file says, without the name. */
 export function describeMetadata(m: Json): string {
   const parent = m.parent === '' ? 'top' : m.parent === 'trash' ? 'trash' : `folder ${short(m.parent)}`;
-  const shown = ['type', 'lastModified', 'lastOpened', 'lastOpenedPage', 'createdTime', 'new', 'deleted', 'pinned', 'source', 'version', 'modified', 'metadatamodified', 'synced'];
+  // Only fields whose values say nothing private: times, counters and flags. "source" can hold the
+  // id of a file in the owner's cloud drive, so only whether it is set is shown.
+  const shown = ['type', 'lastModified', 'lastOpened', 'lastOpenedPage', 'createdTime', 'new', 'deleted', 'pinned', 'version', 'modified', 'metadatamodified', 'synced'];
   const fields = shown.filter((k) => k in m).map((k) => `${k}=${String(m[k])}`);
-  const other = Object.keys(m).filter((k) => !shown.includes(k) && k !== 'visibleName' && k !== 'parent');
+  if ('source' in m) fields.push(`source=${m.source ? 'set' : 'none'}`);
+  const other = Object.keys(m).filter((k) => !shown.includes(k) && k !== 'visibleName' && k !== 'parent' && k !== 'source');
   return `in ${parent}; ${fields.join(' ')}${other.length ? `; also ${other.join('+')}` : ''}`;
 }
 
