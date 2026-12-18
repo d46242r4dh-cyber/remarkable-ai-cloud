@@ -37,16 +37,19 @@ test('only a page of typed text that one author wrote alone counts as that autho
   assert.equal(isOwnTypedPage(pageBytes(223, 3, [0, 7, 2]), AUTHOR_KEY), false, 'a damaged file');
 });
 
+/** A made-up id that starts with one letter eight times, so the first letters tell the ids apart. */
+const madeUpId = (letter: string, n: number) => `${letter.repeat(8)}-0000-4000-8000-${String(n).padStart(12, '0')}`;
+
 test('a .content and a .metadata are described without names', () => {
   const content = describeContent({
     fileType: 'notebook', formatVersion: 2, pageCount: 2,
     cPages: {
-      lastOpened: { timestamp: '1:1', value: 'cccccccc-0000-4000-8000-000000000001' },
+      lastOpened: { timestamp: '1:1', value: madeUpId('c', 1) },
       pages: [
-        { id: 'cccccccc-0000-4000-8000-000000000001', idx: { timestamp: '1:2', value: 'ba' }, template: { timestamp: '1:1', value: 'Blank' } },
-        { id: 'dddddddd-0000-4000-8000-000000000002', idx: { timestamp: '187:3', value: 'bb' }, template: { timestamp: '187:3', value: 'Blank' }, deleted: { timestamp: '1:9', value: 1 }, surprise: 1 },
+        { id: madeUpId('c', 1), idx: { timestamp: '1:2', value: 'ba' }, template: { timestamp: '1:1', value: 'Blank' } },
+        { id: madeUpId('d', 2), idx: { timestamp: '187:3', value: 'bb' }, template: { timestamp: '187:3', value: 'Blank' }, deleted: { timestamp: '1:9', value: 1 }, surprise: 1 },
       ],
-      uuids: [{ first: 'eeeeeeee-0000-4000-8000-000000000003', second: 187 }, { first: 'ffffffff-0000-4000-8000-000000000004', second: 1 }],
+      uuids: [{ first: madeUpId('e', 3), second: 187 }, { first: madeUpId('f', 4), second: 1 }],
     },
   });
   assert.match(content, /type notebook, format 2, pageCount 2; authors \[eeee=187, ffff=1\]; last opened page cccc at 1:1/);
@@ -56,7 +59,7 @@ test('a .content and a .metadata are described without names', () => {
   assert.equal(metadata, 'in top; type=DocumentType lastModified=1797556768270 pinned=false version=1 source=set; also tagsOfMine');
   assert.match(describeMetadata({ parent: '', source: '' }), /source=none$/);
   assert.match(describeMetadata({ parent: 'trash' }), /^in trash/);
-  assert.match(describeMetadata({ parent: 'abcdef12-0000-4000-8000-000000000005' }), /^in folder abcd/);
+  assert.match(describeMetadata({ parent: madeUpId('a', 5) }), /^in folder aaaa/);
 });
 
 test('the check reads every file of the newest documents and reports one that cannot be read', async (t) => {
