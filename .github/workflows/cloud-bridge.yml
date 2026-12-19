@@ -3,10 +3,12 @@ name: Cloud bridge (no laptop)
 # Answers the tablet through the reMarkable cloud, so no laptop has to be on. See docs/CLOUD-BRIDGE.md.
 #
 # Public repository: one run watches the account for almost 6 hours, checking the cloud every
-# 20 seconds, and starts the next run when it ends. ACTIVE_DAYS, ACTIVE_FROM and ACTIVE_TO (below)
-# limit this to some days and hours: the last run of the day ends at ACTIVE_TO and starts no
-# other. The schedule starts the bridge when it is not running: in the morning, and after a
-# run that failed.
+# 20 seconds, and starts the next run when it ends, day and night. The schedule is only the
+# safety net: it starts the bridge when it is not running, for example after a run that failed.
+# ACTIVE_DAYS, ACTIVE_FROM and ACTIVE_TO (below) can limit all of this to some days and hours:
+# the last run of the day then ends at ACTIVE_TO and starts no other, and only the schedule can
+# start the bridge again in the morning. GitHub runs the schedule late or not at all, so with
+# hours set the morning start is not dependable (docs/CLOUD-BRIDGE.md, "Limits to know").
 # Private repository: nothing runs by itself (the free plan's minutes would not last long);
 # "Run workflow" makes one quick check.
 #
@@ -48,9 +50,10 @@ env:
   # When the bridge keeps itself running in a public repository. Empty ACTIVE_DAYS = day and night.
   # Example: ACTIVE_DAYS '12345', ACTIVE_FROM '7', ACTIVE_TO '18' = Monday to Friday, 7:00 to 18:00.
   # Outside these hours "Run workflow" still starts it for one run.
-  # Now: every day until 22:00. It is meant to be on from 7:00; ACTIVE_FROM is an hour earlier
-  # because GitHub starts scheduled runs late, sometimes by most of an hour.
-  ACTIVE_DAYS: '1234567'
+  # Now: day and night. Hours ('1234567', from '6' to '22') were live for one day (2026-12-18)
+  # and taken back: only GitHub's schedule can start the bridge in the morning, and it ran 5 of
+  # about 46 checks that day, so the bridge came on at 8:43 instead of 6:00.
+  ACTIVE_DAYS: ''
   ACTIVE_FROM: '6'
   ACTIVE_TO: '22'
   # Local time = UTC + this many whole hours. Also used for the time in reply titles.
@@ -190,16 +193,18 @@ jobs:
           filter="$filter and .event == \"workflow_dispatch\" and .display_title == \"Bridge\")] | length"
           waiting=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$WORKFLOW_FILE/runs?per_page=20" --jq "$filter" || echo 0)
           if [ "${waiting:-0}" -gt 0 ]; then echo "Another run is already waiting: it takes over."; exit 0; fi
-          for attempt in 1 2 3 4 5; do
+          # Keeps trying for about 6 minutes (the job has that much time left): the schedule, the
+          # only other thing that could start the bridge, is often skipped by GitHub.
+          for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
             if gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/$WORKFLOW_FILE/dispatches" \
                 -f ref="$GITHUB_REF_NAME" -f 'inputs[action]=run'; then
               echo "Started the next run."
               exit 0
             fi
             echo "GitHub did not accept the start (attempt $attempt)."
-            sleep 15
+            sleep 30
           done
-          echo "Could not start the next run. The schedule starts it instead."
+          echo "Could not start the next run. Run workflow (action run) starts it at once; otherwise the schedule does when GitHub next runs it."
           exit 1
 
   # Shows what the cloud holds and what the bridge last did ("check": how the newest documents are

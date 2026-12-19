@@ -60,18 +60,20 @@ In the list of runs (Actions tab) you will see these names:
   limit for a run), then starts the next one, which carries on from the saved state.
 - **Check that the bridge is on**: twice an hour GitHub looks whether a bridge run is going.
   If one is, this check ends in a few seconds (its bridge part shows as skipped). If none is,
-  it becomes the bridge. This is what starts the bridge in the morning, and the safety net when
-  a run ends unexpectedly.
+  it becomes the bridge. This is the safety net when a run ends unexpectedly. GitHub often
+  skips these checks, so do not count on them (see Limits to know).
 - **Status** and **Pair with reMarkable**: the things you can start by hand (below).
 
 Only one bridge runs at a time, so a question never gets two replies from it.
 
-**Hours.** The bridge is on every day from 7:00 to 22:00 (10 PM), your local time. The last run
-of the day ends at 22:00 and starts no other. From 6:00 the twice-hourly check starts it again;
-that is an hour early on purpose, because GitHub often starts scheduled runs late, so the
-bridge is normally on well before 7:00. Outside those hours nothing runs. To use it at night,
-press Run workflow with action `run`: it then runs for almost 6 hours. The hours are set at the
-top of the workflow file (see Settings).
+**Hours.** The bridge is on day and night: each run starts the next one itself, so nothing
+depends on GitHub's schedule. It can be limited to some days and hours at the top of the
+workflow file (see Settings). The last run of the day then ends at the closing hour and starts
+no other, and only the twice-hourly check can start the bridge again in the morning. That is
+the weak point: GitHub runs those checks late or not at all, so with hours set the bridge can
+come on hours late, and the way to start it then is Run workflow with action `run`. Hours from
+7:00 to 22:00 were live for one day (2026-12-18) and taken back for that reason: GitHub ran 5
+of about 46 checks that day, and the bridge came on at 8:43 instead of 6:00.
 
 ## Everyday use
 
@@ -79,8 +81,8 @@ top of the workflow file (see Settings).
 - Do not run the laptop bridge and the cloud bridge at the same time, or a question can get two replies.
 - **A reply does not come?** First look at the tablet: is the Wi-Fi symbol on, and does the
   notebook show as synced? The bridge can only read what has reached the reMarkable cloud.
-  Is it between 7:00 and 22:00? Outside those hours the bridge is off (see Hours above).
-  Then start a status run: Actions, "Cloud bridge (no laptop)", Run workflow, action `status`.
+  Is a run called Bridge going (Actions tab)? If none is, start it: Run workflow with action
+  `run`. Then start a status run: Actions, "Cloud bridge (no laptop)", Run workflow, action `status`.
   It does not disturb the bridge. Its log shows when each of the newest notebooks last changed
   in the cloud, whether the bridge has read that version, and what it did with it.
 - **A deeper look**: action `check` reads every file of the documents changed in the last three
@@ -105,10 +107,11 @@ top of the workflow file (see Settings).
 At the top of `.github/workflows/cloud-bridge.yml`:
 
 - `ACTIVE_DAYS`, `ACTIVE_FROM`, `ACTIVE_TO`: when the bridge keeps itself running. Now
-  `'1234567'`, `'6'` and `'22'`: every day, started from 6:00 (so that it is on by 7:00) until
-  22:00. Days are 1 = Monday to 7 = Sunday, so `'12345'` would be Monday to Friday. Empty
-  `ACTIVE_DAYS` means day and night. Outside the hours "Run workflow" with action `run` still
-  starts it for one run of almost 6 hours.
+  `ACTIVE_DAYS` is empty, which means day and night (the other two are then not used). With
+  `'1234567'`, `'6'` and `'22'` it would be on every day from 6:00 until 22:00; days are
+  1 = Monday to 7 = Sunday, so `'12345'` would be Monday to Friday. Outside the hours "Run
+  workflow" with action `run` still starts it for one run of almost 6 hours. Read Hours above
+  before setting them: the start in the morning is then not dependable.
 - `UTC_OFFSET`: your local time as hours from UTC (`'-7'` for Vancouver). Used for the active
   hours and for the time in reply titles.
 - `RUN_MINUTES`: how long one run watches (340).
@@ -128,12 +131,15 @@ As repository variables (Settings, Secrets and variables, Actions, Variables):
 - GitHub's rules: GitHub Actions is free for public repositories, but its terms say the free
   machines are meant for building and testing a repository's software, not for running a
   service around the clock. Small always-on jobs like this one are common, and GitHub may still
-  decide to switch the workflow off. Limiting the hours with `ACTIVE_DAYS` keeps the use
-  small. If GitHub ever stops it, the same code can run on any computer that stays on
+  decide to switch the workflow off. Limiting the hours with `ACTIVE_DAYS` makes the use
+  smaller, at the price of a start in the morning that cannot be counted on (next point). If
+  GitHub ever stops it, the same code can run on any computer that stays on
   (`src/cloud/main.ts` lists its settings at the top).
-- GitHub's schedule is not exact: the twice-hourly check can come late or be skipped, and
-  after the workflow file changes it can take a few hours before the checks start again. If the
-  bridge is not on in the morning, Run workflow with action `run` starts it at once.
+- GitHub's schedule cannot be counted on: the twice-hourly check often comes late or not at
+  all (5 of about 46 ran on 2026-12-18, and others report the same in 2026), and after
+  the workflow file changes it can take hours before the checks start again. Day and night the
+  bridge does not need the schedule. If a Bridge run ever ends with an error and none follows,
+  Run workflow with action `run` starts it at once.
 - GitHub pauses scheduled runs in a repository with no changes for 60 days; pressing
   "Enable workflow" on the Actions page turns them back on.
 - Notebooks not opened for 50 days stop syncing on the free plan, so they are not read. The
