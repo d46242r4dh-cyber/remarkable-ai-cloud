@@ -1,5 +1,6 @@
 // Taking back the typed reply pages an earlier version of the bridge added inside notebooks:
-// only a page the bridge wrote alone and that holds nothing but typed text is removed.
+// only a page the bridge wrote alone, the old way, and that holds nothing but typed text is
+// removed. A page written the way a tablet writes its own (as replies are now) is left alone.
 // Runs against rmapi-js's simulated cloud; skipped when rmapi-js is not installed.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -33,20 +34,33 @@ test('repair removes the typed pages the bridge added and nothing else', async (
   };
   const cloud = new testing.FakeCloud();
   // A: a question page, and (soon) the bridge's typed reply. B: the owner's own typed page and a
-  // handwritten one. C: the bridge's typed reply, on which the owner then wrote.
-  const [a, b, c] = [cloud.newItemId(), cloud.newItemId(), cloud.newItemId()];
+  // handwritten one. C: the bridge's typed reply, on which the owner then wrote. D: a question
+  // page and a reply written the way replies are written now.
+  const [a, b, c, d] = [cloud.newItemId(), cloud.newItemId(), cloud.newItemId(), cloud.newItemId()];
   const aPage = cloud.newPageId();
   const seeding = cloud.seeding();
   seeding.notebook(a, 'Question one', [{ id: aPage, rm: handwritten() }]);
   seeding.notebook(b, 'Typed by me', [{ id: cloud.newPageId(), rm: typedOnTablet() }, { id: cloud.newPageId(), rm: handwritten() }]);
   seeding.notebook(c, 'Question two', [{ id: cloud.newPageId(), rm: handwritten() }]);
+  seeding.notebook(d, 'Question three', [{ id: cloud.newPageId(), rm: handwritten() }]);
   seeding.put();
 
   const client = new rm.Client(rm.DeviceToken.parse(cloud.deviceToken), { fetch: cloud.fetch, ...testing.testHosts() });
   const tablet = new CloudTablet(client);
   await tablet.listAll();
-  await tablet.appendTextPage(a, 1, [{ text: 'AI reply', style: 'heading' }, { text: 'x = 2', style: 'plain' }]);
-  await tablet.appendTextPage(c, 1, [{ text: 'AI reply', style: 'heading' }]);
+  /** Adds a typed page as the first version of the bridge did: straight from the library, under its own writer number. */
+  const appendOldWay = async (id: string, text: string) => {
+    const ref = [...(await client.listItems()).items].find((li) => li.item.id === id)!.item as import('rmapi-js').DocumentRef;
+    const content = await client.content(ref) as import('rmapi-js').ClientDocumentContent;
+    const page = client.blankPage(ref, content.addPage('end'), 'RM110');
+    try {
+      page.edit().textOrCreate('RM110').insert(0, text);
+      await client.batch().add(content).add(page).push('merge');
+    } finally { page[Symbol.dispose](); }
+  };
+  await appendOldWay(a, 'AI reply\nx = 2');
+  await appendOldWay(c, 'AI reply');
+  await tablet.appendTextPage(d, 1, [{ text: 'AI reply', style: 'heading' }, { text: 'x = 2', style: 'text' }]);
   // The owner writes on the bridge's page in C, as the tablet would sync it.
   const cReply = cloud.fileNames(c).filter((n) => n.endsWith('.rm')).find((n) => !repair.isOwnTypedPage(cloud.file(c, n)!, 'none') && rm.Page.parse(cloud.file(c, n)!).text() !== undefined)!;
   const drawnOn = rm.Page.parse(cloud.file(c, cReply)!);
@@ -75,6 +89,7 @@ test('repair removes the typed pages the bridge added and nothing else', async (
   assert.deepEqual(await pagesOf(a), [aPage]);
   assert.equal((await pagesOf(b)).length, 2);
   assert.equal((await pagesOf(c)).length, 2);
+  assert.equal((await pagesOf(d)).length, 2, 'a reply written the new way stays');
   assert.deepEqual(cloud.item(b), bBefore);
   assert.deepEqual(cloud.item(c), cBefore);
   assert.match(lines.join('\n'), new RegExp(`^Notebook ${a.slice(0, 4)}: removed the typed page the bridge added \\(page 2 of 2\\); 1 page\\(s\\) left\\.$`, 'm'));

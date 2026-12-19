@@ -9,7 +9,8 @@ TUTOR), `SEARCH`, `SUMMARIZE`, `STUDY GUIDE`, `FLASHCARDS`, `PRACTICE EXAM`, `AN
 `LOCK AI` / `UNLOCK AI`.
 
 The reply arrives as a new PDF in the tablet's main folder, named "AI reply" with the page, the
-topic and the time.
+topic and the time. Once your tablet has passed a short test (see "Answers inside the notebook"
+below), the reply is a new page right after your question instead.
 
 ## How it works
 
@@ -102,6 +103,31 @@ of about 46 checks that day, and the bridge came on at 8:43 instead of 6:00.
   removed under "Devices" in the account), the Bridge run fails with "Pair again": do setup
   step 2 once more.
 
+## Answers inside the notebook
+
+A reply can be a typed page right after the page you asked on, so that you do not have to
+leave the notebook. This stays off until your tablet has shown that it opens the pages the
+bridge writes, because the pages an earlier version wrote could not be opened ("Unable to view
+page"). The test takes about two minutes:
+
+1. On the tablet, make a new notebook and name it `Bridge test`.
+2. Keep Wi-Fi on and wait a minute or two. Six pages appear after your first page, marked A to
+   F. Each is written a little differently.
+3. Draw a tick on every page you can read. Page E has no typed text: it shows the words PAGE E
+   drawn with a pen. Leave a page that says "Unable to view page" as it is.
+
+The bridge sees the ticks at the tablet's next sync. Ink on a page proves that the tablet
+opened that page and could save it again. Page B is written exactly as a reply is, and page D
+is a long reply with maths signs. Once both carry a tick, replies go into the notebook they
+were asked in from then on. The bridge's log says so, and action `status` shows where the test
+stands.
+
+- A reply with a graph or a figure still comes as a PDF, and so does a reply whose page could
+  not be added for any reason.
+- The bridge never reads or answers a notebook named `Bridge test` (capital letters, spaces
+  and digits in the name do not matter). Delete it when the test is done.
+- To go back to PDFs for every reply, set the repository variable `BRIDGE_REPLY` to `pdf`.
+
 ## Settings
 
 At the top of `.github/workflows/cloud-bridge.yml`:
@@ -112,7 +138,7 @@ At the top of `.github/workflows/cloud-bridge.yml`:
   1 = Monday to 7 = Sunday, so `'12345'` would be Monday to Friday. Outside the hours "Run
   workflow" with action `run` still starts it for one run of almost 6 hours. Read Hours above
   before setting them: the start in the morning is then not dependable.
-- `UTC_OFFSET`: your local time as hours from UTC (`'-7'` for Vancouver). Used for the active
+- `UTC_OFFSET`: your local time as hours from UTC (`'-7'` is seven hours behind UTC). Used for the active
   hours and for the time in reply titles.
 - `RUN_MINUTES`: how long one run watches (340).
 
@@ -122,6 +148,10 @@ As repository variables (Settings, Secrets and variables, Actions, Variables):
 - `BRIDGE_TZ` (for example `America/Toronto`): a named time zone for reply titles, instead of
   `UTC_OFFSET`.
 - `BRIDGE_MODELS`: a comma-separated list of Gemini models to use instead of the built-in list.
+- `BRIDGE_REPLY` = `pdf`: every reply is a separate PDF, and the notebook named `Bridge test`
+  is left alone. `notebook`: replies go into notebooks without waiting for the test (only when
+  you have seen the test pages open on the tablet yourself). Not set: replies go into notebooks
+  once the test is passed.
 
 ## Limits to know
 
@@ -147,9 +177,16 @@ As repository variables (Settings, Secrets and variables, Actions, Variables):
 - Gemini's free tier allows a limited number of requests a day. When it is used up the bridge
   waits and tries again, so a reply can be late.
 - Typed text (keyboard) is not read yet, only handwriting.
-- Replies come as separate PDFs only. A reply typed onto a new page inside the notebook was
-  tried on 2026-12-17 and is switched off: the tablet (software 3.30) could not open the page
-  the cloud library wrote ("Unable to view page"), although the library itself read it back
-  without a problem. The action `repair` removes such pages again: it marks deleted, the way
-  the tablet does, every page that the bridge wrote alone and that holds only typed text.
-  Handwriting and pages anyone else wrote on are never touched.
+- A reply typed onto a new page inside the notebook was first tried on 2026-12-17: the tablet
+  (software 3.30) could not open the page the cloud library wrote ("Unable to view page"),
+  although the library itself and a second reader read it back without a problem. Compared
+  byte for byte with pages the tablet writes, that page differed in its writer number (the
+  library used 223; tablets number the writers of a page 1, 2, 3) and in the text counts of
+  the page (left at 0). The likely cause is the writer number: a number of 128 or more takes
+  a second byte if the tablet reads it as a variable-length number. Pages are now written
+  under writer number 1 with the counts filled in, and the test above shows on your own
+  tablet whether that is enough, before any reply goes into a notebook.
+- The action `repair` removes the pages of that first try: it marks deleted, the way the
+  tablet does, every page that the bridge wrote alone under a writer number of 128 or more and
+  that holds only typed text. Handwriting, pages anyone else wrote on, and pages written the
+  new way are never touched.

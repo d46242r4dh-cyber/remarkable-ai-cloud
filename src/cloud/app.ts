@@ -10,6 +10,7 @@ import { checkAccount } from './check.ts';
 import { removeOwnTypedPages } from './repair.ts';
 import { collectFiles, open, restoreFiles, seal, type VaultContent } from './vault.ts';
 import { runSession, type SessionOptions } from './session.ts';
+import { trialStep, trialSummary, type TrialState } from './trial.ts';
 import type { NotebookReader } from '../live/reader.ts';
 import { StateFile } from '../live/state.ts';
 import { LiveBridge } from '../live/loop.ts';
@@ -122,7 +123,7 @@ export async function runCommand(command: string, d: AppDeps): Promise<number> {
       return 1;
     }
     // Saved before anything else can fail: the code cannot be used twice.
-    saveVault({ deviceToken: token.toString(), files: vault.files });
+    saveVault({ deviceToken: token.toString(), files: vault.files, ...(vault.trial ? { trial: vault.trial } : {}) });
     try {
       const listing = await d.makeClient(token).listItems();
       say(`Connected to the reMarkable cloud: ${[...listing.items].length} items visible.`);
@@ -158,6 +159,20 @@ export async function runCommand(command: string, d: AppDeps): Promise<number> {
     return 0;
   }
 
+  /** The trial's test pages nobody wrote on: counted (dry) or taken back out. False when some would not go. */
+  const trialPagesBack = async (dry: boolean): Promise<boolean> => {
+    await tablet.listAll();
+    let all = true;
+    for (const nb of tablet.trialNotebooks()) {
+      const r = await tablet.takeBackTrialPages(nb.id, dry);
+      say(dry
+        ? `Test notebook ${nb.id.slice(0, 4)}: ${r.found} test page(s) nobody else wrote on. Nothing was changed.`
+        : `Test notebook ${nb.id.slice(0, 4)}: ${r.removed} of ${r.found} test page(s) taken back out.`);
+      if (!dry && r.removed !== r.found) all = false;
+    }
+    return all;
+  };
+
   if (command === 'status') {
     // Reads only. The saved state is the one of the last finished run: a run in progress knows more.
     const s = store.load();
@@ -175,6 +190,7 @@ export async function runCommand(command: string, d: AppDeps): Promise<number> {
     }
     const newestOther = all.filter((e) => e.kind !== 'notebook' && e.kind !== 'folder').map((e) => e.modified).sort().pop();
     say(`Cloud: ${notebooks.length} notebooks, ${all.length} items; newest other document changed ${newestOther ?? 'never'}.`);
+    say(trialSummary(vault.trial));
     say(`Saved state (last finished run): AI is ${s.locked ? 'LOCKED' : 'on'}; replies waiting to upload: ${s.pending.length}; commands handled: ${Object.values(s.handled).flat().length}${vault.authFailedAt ? `; pairing refused at ${vault.authFailedAt}` : ''}.`);
     return 0;
   }
@@ -183,12 +199,15 @@ export async function runCommand(command: string, d: AppDeps): Promise<number> {
     // which typed pages of the bridge "repair" would remove.
     await checkAccount(client, say, { days: 3, most: 16, now: now() });
     await removeOwnTypedPages(client, say, { days: 7, now: now(), dry: true });
+    await trialPagesBack(true);
     return 0;
   }
   if (command === 'repair') {
-    // Takes back the typed reply pages an earlier version added inside notebooks (see repair.ts).
+    // Takes back the typed reply pages an earlier version added inside notebooks (see repair.ts),
+    // and the trial's test pages that nobody wrote on.
     const r = await removeOwnTypedPages(client, say, { days: 7, now: now(), dry: false });
-    return r.removed === r.found ? 0 : 1;
+    const back = await trialPagesBack(false);
+    return r.removed === r.found && back ? 0 : 1;
   }
   if (command !== 'run') { say(`Unknown command ${command}. Use connect, run, status, check, repair, lock or unlock.`); return 1; }
 
@@ -198,27 +217,43 @@ export async function runCommand(command: string, d: AppDeps): Promise<number> {
 
   const quiet = env('BRIDGE_LOG').toLowerCase() === 'quiet';
   let unprinted = 0;
-  // Replies typed into the notebook are switched off: a tablet on software 3.30 cannot open the
-  // pages the cloud library writes ("Unable to view page"). Every reply is a separate PDF.
-  const inNotebook = false;
-  if (env('BRIDGE_REPLY').toLowerCase() === 'notebook') say('BRIDGE_REPLY=notebook is ignored: tablets cannot open typed reply pages. Replies come as PDFs.');
+  // A reply goes into the notebook it was asked in only once the owner's tablet has shown that it
+  // opens the pages the bridge writes (trial.ts); until then, and for a reply with a graph, it is
+  // a separate PDF. BRIDGE_REPLY=pdf keeps every reply a PDF and leaves the test notebook alone;
+  // BRIDGE_REPLY=notebook writes into notebooks without waiting for the proof.
+  const replyMode = env('BRIDGE_REPLY').toLowerCase();
+  const trial: TrialState = vault.trial ??= { notebooks: {} };
+  const inNotebook = () => replyMode !== 'pdf' && (replyMode === 'notebook' || trial.provenAt !== undefined);
+  let trialRetryAt = 0;
+  const lookAfterTrial = async () => {
+    if (replyMode === 'pdf' || now() < trialRetryAt) return;
+    try {
+      if (await trialStep(tablet, trial, new Date(now()), say)) save();
+    } catch (e) {
+      if (d.signal.aborted || d.isAuthError(e)) throw e;
+      trialRetryAt = now() + 5 * 60_000;
+      // Ids and checksums are kept out of the log.
+      say(`Could not look after the test notebook (${(e as Error).message.replace(/[0-9a-f]{8}[0-9a-f-]*/gi, '…').slice(0, 120)}); trying again in 5 min.`);
+    }
+  };
   const bridge = new LiveBridge({
     tablet, store,
     reader: d.makeReader(apiKey, models),
     // In quiet mode only problems are printed; the rest is counted.
     log: (l) => { if (!quiet || PROBLEM.test(l)) say(l); else unprinted++; },
-    inNotebook,
+    get inNotebook() { return inNotebook(); },
     // A notebook reaches the cloud whole, when the tablet syncs it: no need to wait long for the writing to stop.
     settleMs: seconds('BRIDGE_SETTLE', 5, 0),
     now: () => new Date(now()),
   });
   const minutes = Math.max(0, Number(env('BRIDGE_MINUTES') || '0') || 0);
-  say(`Cloud bridge running${minutes ? ` for ${minutes} min` : ' one check'}. AI is ${bridge.locked ? 'LOCKED' : 'on'}. Replies: separate PDF.`);
+  say(`Cloud bridge running${minutes ? ` for ${minutes} min` : ' one check'}. AI is ${bridge.locked ? 'LOCKED' : 'on'}. Replies: ${inNotebook() ? 'inside the notebook (a separate PDF when there is a graph)' : 'separate PDF'}.`);
 
   const result = await runSession({
     pass: async (signal) => {
       const r = await bridge.pass(signal);
       if (vault.authFailedAt) { delete vault.authFailedAt; save(); }
+      await lookAfterTrial();
       return r;
     },
     save,

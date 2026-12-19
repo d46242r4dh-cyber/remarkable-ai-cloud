@@ -4,6 +4,7 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import type { TrialState } from './trial.ts';
 
 export interface VaultContent {
   /** The reMarkable device token from the one-time pairing, or '' before pairing. */
@@ -12,6 +13,8 @@ export interface VaultContent {
   files: Record<string, string>;
   /** Set when the reMarkable cloud stopped accepting the pairing (ISO time); cleared when it works again. */
   authFailedAt?: string;
+  /** The trial of pages written into notebooks: what was added, and what the tablet proved (trial.ts). */
+  trial?: TrialState;
 }
 
 const MAGIC = Buffer.from('RMAIV1');
@@ -36,7 +39,14 @@ export function open(data: Buffer, secret: string): VaultContent {
   try {
     const json = Buffer.concat([d.update(body), d.final()]).toString('utf8');
     const v = JSON.parse(json) as Partial<VaultContent>;
-    return { deviceToken: v.deviceToken ?? '', files: v.files ?? {}, ...(typeof v.authFailedAt === 'string' ? { authFailedAt: v.authFailedAt } : {}) };
+    const trial = v.trial && typeof v.trial === 'object' && v.trial.notebooks && typeof v.trial.notebooks === 'object'
+      ? { notebooks: v.trial.notebooks, ...(typeof v.trial.provenAt === 'string' ? { provenAt: v.trial.provenAt } : {}) }
+      : undefined;
+    return {
+      deviceToken: v.deviceToken ?? '', files: v.files ?? {},
+      ...(typeof v.authFailedAt === 'string' ? { authFailedAt: v.authFailedAt } : {}),
+      ...(trial ? { trial } : {}),
+    };
   } catch {
     throw new Error('the saved connection cannot be unlocked (was the GEMINI_API_KEY secret changed?). Pair again (run the workflow with action connect).');
   }

@@ -1,8 +1,10 @@
 // Cloud bridge: takes back the typed reply pages an earlier version added inside notebooks.
 // A tablet on software 3.30 cannot open those pages ("Unable to view page"), so each one is
 // marked deleted in the notebook's page list, the way deleting a page on the tablet marks it.
-// Only a page this bridge wrote alone is touched: its author table names the bridge and nobody
-// else, and it holds typed text and not a single stroke. Handwriting is never removed.
+// Only a page this bridge wrote alone, the old way, is touched: its author table names the
+// bridge and nobody else, under a writer number of 128 or more (pages written since carry a
+// tablet's number, see typedPage.ts, and are left alone), and it holds typed text and not a
+// single stroke. Handwriting is never removed.
 import { randomUUID } from 'node:crypto';
 import type { Client, ClientDocumentContent, DocumentRef } from 'rmapi-js';
 import { describePage } from './check.ts';
@@ -35,11 +37,38 @@ export function ownAuthorKey(client: Client, anyDocument: DocumentRef): string {
   }
 }
 
-/** True for a page that holds typed text only and was written by `author` alone. */
+/** Writer numbers from here up are the cloud library's own: no tablet numbers a writer that high. */
+export const OLD_WAY_FROM = 128;
+
+/** True for a page that holds typed text only and was written by `author` alone, the old way. */
 export function isOwnTypedPage(bytes: Uint8Array, author: string): boolean {
   const d = describePage(bytes);
-  return !d.problem && d.authorKeys.length === 1 && d.authorKeys[0] === author
+  return !d.problem && d.authorKeys.length === 1 && d.authorKeys[0] === author && (d.authors[0] ?? 0) >= OLD_WAY_FROM
     && d.types.includes(7) && d.types.every((t) => TYPED_ONLY.has(t));
+}
+
+/**
+ * Takes the trial's test pages back out of one notebook (trial.ts): marks deleted every page
+ * this client wrote alone, typed or drawn. A page anyone else wrote on stays, and so does the
+ * notebook's last page. Returns how many such pages there were and how many went.
+ */
+export async function takeBackOwnPages(client: Client, ref: DocumentRef, dry: boolean): Promise<{ found: number; removed: number }> {
+  const content = await client.content(ref) as ClientDocumentContent;
+  const order = content.pageOrder();
+  const files = (await client.raw().itemIndex(ref)).files();
+  const mine = ownAuthorKey(client, ref);
+  const own: string[] = [];
+  for (const pid of order) {
+    const file = files.find((f) => f.name.type === 'page' && f.name.page === pid);
+    if (!file) continue; // a page nobody has written on has no file
+    const d = describePage(await client.raw().blob(file));
+    if (!d.problem && d.authorKeys.length === 1 && d.authorKeys[0] === mine) own.push(pid);
+  }
+  if (own.length === 0 || own.length === order.length || dry) return { found: own.length, removed: 0 };
+  for (const pid of own) content.deletePage(pid);
+  await content.push('merge');
+  const after = (await client.content(content.item) as ClientDocumentContent).pageOrder();
+  return { found: own.length, removed: own.filter((pid) => !after.includes(pid)).length };
 }
 
 /** Finds the bridge's own typed pages in recently changed notebooks and marks them deleted. */

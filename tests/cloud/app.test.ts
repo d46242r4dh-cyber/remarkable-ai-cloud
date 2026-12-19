@@ -62,6 +62,10 @@ async function world(t: { skip: (why: string) => void }) {
     waits: 0,
     /** The tablet syncs new writing in the notebook. */
     tabletWrites() { w.cloud.metadataEdit(w.notebook)!.setLastModified(new Date(w.clock)).put(); },
+    /** The cloud library, and the account as another program sees it (the tablet, for the tests). */
+    rm,
+    asTablet: () => new rm.Client(rm.DeviceToken.parse(w.cloud.deviceToken), { fetch: w.cloud.fetch, ...testing.testHosts(), name: 'tablet' }),
+    blankPage: () => rm.Page.blank('RM110').toBytes(),
     replies: () => w.cloud.items().filter((i) => (w.cloud.metadata(i.id)?.name ?? '').startsWith('AI reply')),
     vault: () => open(readFileSync(join(dir, 'vault.bin')), KEY),
     state: () => JSON.parse(Buffer.from(w.vault().files['state.json']!, 'base64').toString('utf8')) as LiveState,
@@ -165,19 +169,152 @@ test('connect, then a session that sees new writing, answers it and hands over; 
     assert.match(check, /Nothing was changed\.$/m);
     assert.ok(!check.includes(NOTEBOOK) && !check.includes('Secret sums'));
 
-    // Repair has nothing to take back here: replies are PDFs, and the setting for typed pages is ignored.
+    // Repair has nothing to take back here: replies are PDFs until the tablet has proven itself.
     w.lines.length = 0;
     assert.equal(await w.run('repair'), 0);
     assert.equal(w.cloud.rootHash, before);
     assert.match(w.lines.join('\n'), /Removed 0 of 0 typed page\(s\) of the bridge\.|nothing to look at\./);
-    w.settings.BRIDGE_REPLY = 'notebook';
     w.clock += 60_000; w.tabletWrites();
     w.found = [{ ...w.found[0]!, question: 'another question' }];
     w.lines.length = 0; w.between = () => {};
     assert.equal(await w.run('run'), 0);
-    assert.match(w.lines.join('\n'), /BRIDGE_REPLY=notebook is ignored/);
     assert.equal(w.replies().length, 2, 'the reply is a PDF');
     assert.match(w.lines.join('\n'), /Replies: separate PDF\./);
+    assert.equal(w.vault().trial?.provenAt, undefined);
+  } finally { w.dispose(); }
+});
+
+test('the trial: test pages go into the notebook named Bridge test, and ticks on pages B and D put replies into notebooks', async (t) => {
+  const w = await world(t); if (!w) return;
+  try {
+    const { writerNumbers } = await import('../../src/cloud/typedPage.ts');
+    w.settings.REMARKABLE_CODE = 'abcdefgh';
+    assert.equal(await w.run('connect'), 0);
+    assert.equal(await w.run('run'), 0);
+    assert.ok(!w.lines.join('\n').includes('Test notebook'));
+
+    // The owner makes the notebook for the test. It gets the six pages once, and the AI never reads it.
+    const book = w.cloud.newItemId();
+    w.cloud.seeding().notebook(book, ' bridge  Test', [{ id: w.cloud.newPageId(), rm: w.blankPage() }]).put();
+    w.lines.length = 0;
+    assert.equal(await w.run('run'), 0);
+    assert.equal(w.lines.filter((l) => l === 'Test notebook: 6 test pages added (A, B, C, D, E, F).').length, 1);
+    assert.equal(w.reads, 0);
+    const pages = w.vault().trial!.notebooks[book]!.pages;
+    assert.deepEqual(pages.map((p) => [p.kind, p.strokes > 0]), [['plain', false], ['reply', false], ['library', false], ['long', false], ['drawn', true], ['older', false]]);
+    const tablet = w.asTablet();
+    const bookRef = async () => [...(await tablet.listItems()).items].find((li) => li.item.id === book)!.item as import('rmapi-js').DocumentRef;
+    const order = (await tablet.content(await bookRef()) as import('rmapi-js').ClientDocumentContent).pageOrder();
+    assert.deepEqual(order.slice(1), pages.map((p) => p.id), 'after the owner\'s own page, in order');
+    for (const p of pages) {
+      const page = (await tablet.page(await bookRef(), p.id))!;
+      assert.deepEqual(writerNumbers(page), [p.kind === 'library' ? 2 : 1], `page ${p.kind} is written under a tablet's writer number`);
+      assert.equal(page.text() !== undefined, p.kind !== 'drawn');
+      page[Symbol.dispose]();
+    }
+    assert.ok(w.cloud.isWhole(), 'every file the account names is stored');
+
+    // The tablet draws on a page, as a tick does.
+    const tick = async (kind: string) => {
+      const page = (await tablet.page(await bookRef(), pages.find((p) => p.kind === kind)!.id))!;
+      page.edit().drawingLayer().addStroke({ pen: w.rm.Pen.Fineliner2, color: 0, points: new Float32Array([-300, 200, 0, 16, 0, 200, -100, 260, 0, 16, 0, 200]) });
+      await page.push('merge');
+      page[Symbol.dispose]();
+    };
+    // A tick on page B alone is not the proof yet: a question is still answered with a PDF.
+    await tick('reply');
+    w.clock += 60_000; w.lines.length = 0; w.waits = 0;
+    w.between = (waits) => { if (waits === 1) w.tabletWrites(); };
+    assert.equal(await w.run('run'), 0);
+    assert.match(w.lines.join('\n'), /^Test notebook: ink seen on test page\(s\) B\.$/m);
+    assert.equal(w.vault().trial!.provenAt, undefined);
+    assert.equal(w.replies().length, 1, 'the reply is a PDF');
+    assert.equal(w.reads, 1, 'only the question was read');
+
+    // Page D as well: from then on a reply is a page of the notebook it was asked in.
+    await tick('long');
+    w.clock += 60_000; w.lines.length = 0; w.waits = 0;
+    w.found = [{ ...w.found[0]!, question: 'another question' }];
+    assert.equal(await w.run('run'), 0);
+    const log = w.lines.join('\n');
+    assert.match(log, /^Test notebook: ink seen on test page\(s\) B, D\.$/m);
+    assert.match(log, /^The tablet opens the pages the bridge writes: replies now go into the notebook they were asked in\.$/m);
+    assert.match(w.vault().trial!.provenAt!, /^2026-12-17T/);
+    assert.equal(w.replies().length, 1, 'no second PDF');
+    const asked = [...(await tablet.listItems()).items].find((li) => li.item.id === w.notebook)!.item as import('rmapi-js').DocumentRef;
+    const askedPages = (await tablet.content(asked) as import('rmapi-js').ClientDocumentContent).pageOrder();
+    assert.equal(askedPages.length, 2);
+    const reply = (await tablet.page(asked, askedPages[1]!))!;
+    assert.deepEqual(writerNumbers(reply), [1]);
+    assert.match(JSON.stringify(reply.text()), /AI reply/);
+    reply[Symbol.dispose]();
+    assert.ok(!log.includes(NOTEBOOK) && !/bridge\s+test/i.test(log), 'no notebook name in the log');
+
+    // The status report says where the trial stands; the next run starts with replies inside notebooks.
+    w.lines.length = 0;
+    assert.equal(await w.run('status'), 0);
+    assert.match(w.lines.join('\n'), /^Trial of pages inside notebooks: test pages added 2026-12-17T.* in 1 notebook\(s\); ink on page\(s\) B, D; proven 2026-12-17T/m);
+    w.lines.length = 0; w.between = () => {};
+    assert.equal(await w.run('run'), 0);
+    assert.match(w.lines.join('\n'), /Replies: inside the notebook \(a separate PDF when there is a graph\)\./);
+
+    // BRIDGE_REPLY=pdf keeps every reply a PDF, whatever the trial showed.
+    w.settings.BRIDGE_REPLY = 'pdf';
+    w.clock += 60_000; w.lines.length = 0; w.waits = 0;
+    w.found = [{ ...w.found[0]!, page: 1, question: 'a third question' }];
+    w.between = (waits) => { if (waits === 1) w.tabletWrites(); };
+    assert.equal(await w.run('run'), 0);
+    assert.match(w.lines.join('\n'), /Replies: separate PDF\./);
+    assert.equal(w.replies().length, 2);
+  } finally { w.dispose(); }
+});
+
+test('the trial: test pages nobody ticks are taken back out after an hour, come back when the notebook is opened, and repair removes them at once', async (t) => {
+  const w = await world(t); if (!w) return;
+  try {
+    w.settings.REMARKABLE_CODE = 'abcdefgh';
+    assert.equal(await w.run('connect'), 0);
+    const book = w.cloud.newItemId();
+    const first = w.cloud.newPageId();
+    w.cloud.seeding().notebook(book, 'Bridge test', [{ id: first, rm: w.blankPage() }]).put();
+    const tablet = w.asTablet();
+    const entry = async () => [...(await tablet.listItems()).items].find((li) => li.item.id === book)!;
+    const pageCount = async () => (await tablet.content((await entry()).item as import('rmapi-js').DocumentRef) as import('rmapi-js').ClientDocumentContent).pageOrder().length;
+    assert.equal(await w.run('run'), 0);
+    assert.equal(await pageCount(), 7);
+
+    // The check counts them and changes nothing.
+    w.lines.length = 0;
+    const before = w.cloud.rootHash;
+    assert.equal(await w.run('check'), 0);
+    assert.equal(w.cloud.rootHash, before);
+    assert.match(w.lines.join('\n'), new RegExp(`^Test notebook ${book.slice(0, 4)}: 6 test page\\(s\\) nobody else wrote on\\. Nothing was changed\\.$`, 'm'));
+
+    // An hour later nobody has drawn on them: the bridge takes them back out, the owner's page stays.
+    w.clock += 58 * 60_000; w.lines.length = 0;
+    assert.equal(await w.run('run'), 0);
+    assert.match(w.lines.join('\n'), /^Test notebook: no ink on the test pages after an hour, so 6 of 6 were taken back out\. Opening the notebook again puts them back\.$/m);
+    assert.deepEqual((await tablet.content((await entry()).item as import('rmapi-js').DocumentRef) as import('rmapi-js').ClientDocumentContent).pageOrder(), [first]);
+    assert.ok(w.cloud.isWhole());
+    w.lines.length = 0;
+    assert.equal(await w.run('run'), 0);
+    assert.ok(!w.lines.join('\n').includes('Test notebook'), 'nothing more happens by itself');
+
+    // The owner opens the notebook again: the pages come back.
+    const li = await entry();
+    await tablet.putMetadata(li.item, li.metadata.setLastOpened(new Date(w.clock)));
+    w.clock += 60_000; w.lines.length = 0;
+    assert.equal(await w.run('run'), 0);
+    assert.match(w.lines.join('\n'), /^Test notebook: opened again, 6 test pages added again \(time 2 of 3\)\.$/m);
+    assert.equal(await pageCount(), 7);
+
+    // Repair takes them out at once.
+    w.lines.length = 0;
+    assert.equal(await w.run('repair'), 0);
+    assert.match(w.lines.join('\n'), new RegExp(`^Test notebook ${book.slice(0, 4)}: 6 of 6 test page\\(s\\) taken back out\\.$`, 'm'));
+    assert.equal(await pageCount(), 1);
+    assert.ok(w.cloud.isWhole());
+    assert.ok(!w.lines.join('\n').includes('Bridge test'));
   } finally { w.dispose(); }
 });
 
